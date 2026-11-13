@@ -1,305 +1,1114 @@
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
-import { Clock, ShoppingBag, UtensilsCrossed, ArrowRight, MapPin, CheckCircle2, ChevronRight, PlayCircle, Star, Users, GraduationCap, Building } from 'lucide-react';
+import { 
+  UtensilsCrossed, 
+  ArrowRight, 
+  MapPin, 
+  CheckCircle2, 
+  Sparkles,
+  GraduationCap,
+  Store,
+  Shield,
+  Clock,
+  Flame,
+  ChefHat,
+  ShoppingBag,
+  Plus,
+  TrendingUp,
+  BarChart3,
+  Layers,
+  Smartphone,
+  ChevronRight,
+  ShieldCheck,
+  Check
+} from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
+import { useCart } from '../hooks/useCart';
+import toast from 'react-hot-toast';
+
+const DEFAULT_OUTLETS = [
+  {
+    id: 'nescafe',
+    name: 'NesCafe',
+    location: 'Campus Café, Central Block',
+    description: 'Artisanal hot & cold coffees, signature sandwiches, fresh pastas, loaded fries, and krushers.',
+    image: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&q=80&w=600',
+    itemCount: 89,
+    prepTime: '8-10 min',
+    rating: '4.8',
+    isOpen: true
+  },
+  {
+    id: 'soya-chaap',
+    name: 'Soya Chaap Amritsari Kulcha',
+    location: 'Apartment Food Courts, Wing A',
+    description: 'Tandoori malai chaap, Amritsari chur chur kulchas, spicy rolls, and rich butter gravies.',
+    image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&q=80&w=600',
+    itemCount: 83,
+    prepTime: '12-15 min',
+    rating: '4.9',
+    isOpen: true
+  },
+  {
+    id: 'south-city',
+    name: 'South City Café',
+    location: 'Apartment Food Courts, Wing B',
+    description: 'Traditional South Indian dosas, ghee podi idlis, crispy vadas, and authentic filter coffee.',
+    image: 'https://images.unsplash.com/photo-1610192773928-86641e7f34ad?auto=format&fit=crop&q=80&w=600',
+    itemCount: 35,
+    prepTime: '6-8 min',
+    rating: '4.7',
+    isOpen: true
+  },
+  {
+    id: 'kitchen-ette',
+    name: 'Kitchen Ette',
+    location: 'Campus Café, Food Court',
+    description: 'Authentic homestyle North Indian thalis, stuffed tawa paranthas, and rich gravies.',
+    image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&q=80&w=600',
+    itemCount: 34,
+    prepTime: '10-12 min',
+    rating: '4.6',
+    isOpen: true
+  }
+];
+
+const FOOD_SHOWCASE = [
+  // Burgers
+  {
+    id: 'food_1',
+    category: 'Burgers',
+    name: 'Maharaja Burger',
+    outlet: 'NesCafe',
+    price: 100,
+    prepTime: '8 mins',
+    isVeg: true,
+    image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&q=80&w=600',
+  },
+  {
+    id: 'food_2',
+    category: 'Burgers',
+    name: 'Schezwan Cheese Burger',
+    outlet: 'NesCafe',
+    price: 70,
+    prepTime: '6 mins',
+    isVeg: true,
+    image: 'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&q=80&w=600',
+  },
+  // Pizza
+  {
+    id: 'food_3',
+    category: 'Pizza',
+    name: 'Farmhouse Veggie Pizza',
+    outlet: 'Oven Express',
+    price: 160,
+    prepTime: '12 mins',
+    isVeg: true,
+    image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&q=80&w=600',
+  },
+  {
+    id: 'food_4',
+    category: 'Pizza',
+    name: 'Peppy Paneer Pizza',
+    outlet: 'Oven Express',
+    price: 180,
+    prepTime: '12 mins',
+    isVeg: true,
+    image: 'https://images.unsplash.com/photo-1579697096985-41fe1430e58f?auto=format&fit=crop&q=80&w=600',
+  },
+  // Maggi
+  {
+    id: 'food_5',
+    category: 'Maggi',
+    name: 'Special Masala Maggi',
+    outlet: 'NesCafe',
+    price: 65,
+    prepTime: '5 mins',
+    isVeg: true,
+    image: 'https://images.unsplash.com/photo-1612929633738-8fe01f7c81d6?auto=format&fit=crop&q=80&w=600',
+  },
+  {
+    id: 'food_6',
+    category: 'Maggi',
+    name: 'Double Cheese Maggi',
+    outlet: 'Chai Sutta Bar',
+    price: 75,
+    prepTime: '6 mins',
+    isVeg: true,
+    image: 'https://images.unsplash.com/photo-1612929633738-8fe01f7c81d6?auto=format&fit=crop&q=80&w=600',
+  },
+  // Sandwiches
+  {
+    id: 'food_7',
+    category: 'Sandwiches',
+    name: 'Chipotle Paneer Sandwich (with Fries)',
+    outlet: 'NesCafe',
+    price: 140,
+    prepTime: '8 mins',
+    isVeg: true,
+    image: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&q=80&w=600',
+  },
+  {
+    id: 'food_8',
+    category: 'Sandwiches',
+    name: 'Paneer Makhni Sandwich',
+    outlet: 'NesCafe',
+    price: 110,
+    prepTime: '7 mins',
+    isVeg: true,
+    image: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&q=80&w=600',
+  },
+  // Dosa
+  {
+    id: 'food_9',
+    category: 'Dosa',
+    name: 'Butter Masala Dosa',
+    outlet: 'South City Café',
+    price: 65,
+    prepTime: '8 mins',
+    isVeg: true,
+    image: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&q=80&w=600',
+  },
+  {
+    id: 'food_10',
+    category: 'Dosa',
+    name: 'Mysore Masala Dosa',
+    outlet: 'South City Café',
+    price: 75,
+    prepTime: '8 mins',
+    isVeg: true,
+    image: 'https://images.unsplash.com/photo-1610192773928-86641e7f34ad?auto=format&fit=crop&q=80&w=600',
+  },
+  // Rolls
+  {
+    id: 'food_11',
+    category: 'Rolls',
+    name: 'Classic Paneer Kathi Roll',
+    outlet: 'Kathi Roll',
+    price: 90,
+    prepTime: '8 mins',
+    isVeg: true,
+    image: 'https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&q=80&w=600',
+  },
+  {
+    id: 'food_12',
+    category: 'Rolls',
+    name: 'Tandoori Malai Chaap',
+    outlet: 'Soya Chaap Amritsari Kulcha',
+    price: 110,
+    prepTime: '10 mins',
+    isVeg: true,
+    image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&q=80&w=600',
+  },
+  // Beverages
+  {
+    id: 'food_13',
+    category: 'Beverages',
+    name: 'Classic Cold Coffee (with Ice Cream)',
+    outlet: 'NesCafe',
+    price: 90,
+    prepTime: '4 mins',
+    isVeg: true,
+    image: 'https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&q=80&w=600',
+  },
+  {
+    id: 'food_14',
+    category: 'Beverages',
+    name: 'Adrak Chai (Kulhad)',
+    outlet: 'Chai Sutta Bar',
+    price: 20,
+    prepTime: '3 mins',
+    isVeg: true,
+    image: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&q=80&w=600',
+  },
+  {
+    id: 'food_15',
+    category: 'Beverages',
+    name: 'Fresh Mosambi Juice',
+    outlet: 'Nand Juice',
+    price: 60,
+    prepTime: '5 mins',
+    isVeg: true,
+    image: 'https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&q=80&w=600',
+  },
+  // Desserts
+  {
+    id: 'food_16',
+    category: 'Desserts',
+    name: 'Belgian Chocolate Waffle',
+    outlet: 'Belgian Waffle',
+    price: 120,
+    prepTime: '7 mins',
+    isVeg: true,
+    image: 'https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&q=80&w=600',
+  },
+  {
+    id: 'food_17',
+    category: 'Desserts',
+    name: 'Royal Kulfi Falooda',
+    outlet: 'Basant Ice Cream',
+    price: 80,
+    prepTime: '3 mins',
+    isVeg: true,
+    image: 'https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=600',
+  }
+];
+
+const FOOD_CATEGORIES = ['All', 'Burgers', 'Pizza', 'Maggi', 'Sandwiches', 'Dosa', 'Rolls', 'Beverages', 'Desserts'];
 
 const Home = () => {
-  const { user } = useAuth();
-  const [outlets, setOutlets] = useState([]);
-  
+  const { user, login } = useAuth();
+  const { addToCart } = useCart();
+  const navigate = useNavigate();
+  const [outlets, setOutlets] = useState(DEFAULT_OUTLETS);
+  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [switchingUser, setSwitchingUser] = useState(false);
+  const [partnerModal, setPartnerModal] = useState(false);
+
   useEffect(() => {
-    // Fetch real outlet data for the Explore section
+    // Fetch real outlets from server, fallback to default outlets
     const fetchOutlets = async () => {
       try {
         const { data } = await axios.get('/api/shops');
-        // Get unique outlets to avoid repeating identical names across food courts in the demo display
-        const unique = [];
-        const seen = new Set();
-        data.forEach(shop => {
-          if (!seen.has(shop.name)) {
-            seen.add(shop.name);
-            unique.push(shop);
-          }
-        });
-        setOutlets(unique.slice(0, 6)); // Display top 6
+        if (data && data.length > 0) {
+          const formatted = data.slice(0, 4).map((shop, idx) => ({
+            id: shop._id,
+            name: shop.name || DEFAULT_OUTLETS[idx % DEFAULT_OUTLETS.length].name,
+            location: shop.foodCourtId?.name ? `${shop.foodCourtId.name}, Counter ${idx + 1}` : DEFAULT_OUTLETS[idx % DEFAULT_OUTLETS.length].location,
+            description: shop.description || DEFAULT_OUTLETS[idx % DEFAULT_OUTLETS.length].description,
+            image: shop.image || DEFAULT_OUTLETS[idx % DEFAULT_OUTLETS.length].image,
+            itemCount: 20 + (idx * 14),
+            prepTime: `${8 + (idx * 2)}-${12 + (idx * 2)} min`,
+            rating: '4.8',
+            isOpen: shop.isOpen !== false
+          }));
+          setOutlets(formatted);
+        }
       } catch (err) {
-        console.error(err);
+        console.log('Using default mock campus outlets');
       }
     };
     fetchOutlets();
   }, []);
 
+  const handleQuickLogin = async (roleType, email, password, defaultName, redirectUrl) => {
+    setSwitchingUser(true);
+    try {
+      await login(email, password);
+      toast.success(`Demo Access: Switched to ${defaultName}`);
+      setTimeout(() => {
+        navigate(redirectUrl);
+      }, 50);
+    } catch (err) {
+      toast.error('Failed to switch user');
+    } finally {
+      setSwitchingUser(false);
+    }
+  };
+
+  const handleAddShowcaseItem = (food) => {
+    addToCart({
+      _id: food.id,
+      name: food.name,
+      price: food.price
+    }, 'nescafe-campus');
+    toast.success(`Added ${food.name} to tray!`, {
+      icon: '🛒',
+    });
+  };
+
+  const filteredFood = selectedCategory === 'All' 
+    ? FOOD_SHOWCASE 
+    : FOOD_SHOWCASE.filter(item => item.category === selectedCategory);
+
   return (
-    <div className="flex flex-col min-h-screen">
-      {/* 1. HERO SECTION */}
-      <section className="relative h-screen flex items-center justify-center -mt-16 overflow-hidden">
-        {/* Video Background Architecture */}
-        <div className="absolute inset-0 z-0 bg-black">
-          {/* Note: The video source is a placeholder for local architecture. 
-              In production, place the real MP4 in /public/videos/eazyeats-hero.mp4 */}
-          <video 
-            autoPlay 
-            muted 
-            loop 
-            playsInline 
-            className="w-full h-full object-cover opacity-60"
-            poster="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&q=80&w=1920"
-          >
-            <source src="/videos/eazyeats-hero.mp4" type="video/mp4" />
-          </video>
-          {/* Fallback dark overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/60 to-gray-900/30"></div>
-        </div>
+    <div className="flex flex-col min-h-screen bg-[#050705] text-[#F5F7F2]">
+      
+      {/* 1. HERO SECTION (DARK FOREST BLACK + RESTRAINED LIME GLOW) */}
+      <section className="relative bg-[#050705] text-[#F5F7F2] py-16 sm:py-20 lg:py-28 overflow-hidden border-b border-[#263323]">
+        {/* Subtle radial dark-green gradient with restrained lime ambient glow */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[550px] bg-[#101710] rounded-full blur-[140px] pointer-events-none opacity-80"></div>
+        <div className="absolute bottom-0 right-1/4 w-[450px] h-[350px] bg-[#8FFF00]/10 rounded-full blur-[120px] pointer-events-none"></div>
 
-        <div className="relative z-10 w-full max-w-5xl mx-auto px-4 text-center mt-16">
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }} 
-            animate={{ opacity: 1, y: 0 }} 
-            transition={{ duration: 0.8 }}
-          >
-            <h1 className="text-5xl sm:text-6xl md:text-8xl font-black text-white tracking-tight leading-[1.1] mb-6">
-              SKIP THE QUEUE.<br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-blue-200">
-                ENJOY YOUR BREAK.
-              </span>
-            </h1>
-            <p className="text-xl md:text-2xl text-gray-300 font-medium mb-10 max-w-2xl mx-auto leading-relaxed">
-              Order ahead from your campus food courts, pick it up exactly when it's ready.
-            </p>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
             
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              {user ? (
-                <Link to={user.role === 'VENDOR' ? "/vendor/dashboard" : "/student/shops"} className="bg-primary hover:bg-primary-dark text-white font-bold px-8 py-4 rounded-full text-lg transition-all shadow-xl hover:shadow-blue-500/30 hover:-translate-y-1 w-full sm:w-auto flex items-center justify-center gap-2">
-                  Go to Dashboard <ArrowRight className="w-5 h-5" />
-                </Link>
-              ) : (
-                <Link to="/login" className="bg-primary hover:bg-primary-dark text-white font-bold px-8 py-4 rounded-full text-lg transition-all shadow-xl hover:shadow-blue-500/30 hover:-translate-y-1 w-full sm:w-auto flex items-center justify-center gap-2">
-                  Start Ordering <ArrowRight className="w-5 h-5" />
-                </Link>
-              )}
-              <a href="#explore" className="bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/20 font-bold px-8 py-4 rounded-full text-lg transition-all w-full sm:w-auto">
-                Explore Food Courts
-              </a>
-            </div>
-            
-            <div className="mt-16 flex flex-wrap justify-center gap-6 text-sm text-gray-400 font-medium">
-              <span className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-blue-400" /> Trusted Campus Food Experience</span>
-              <span className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-blue-400" /> 15+ Outlets</span>
-              <span className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-blue-400" /> Live Order Tracking</span>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* 2. WHY EAZYEATS? */}
-      <section className="py-24 bg-white px-4">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-black text-gray-900 mb-4">Why EazyEats?</h2>
-            <p className="text-xl text-gray-500 max-w-2xl mx-auto">We're reimagining the campus dining experience.</p>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {[
-              { title: "Skip Long Queues", desc: "Order while you're in class. Never stand in line again.", icon: Clock, color: "text-blue-600", bg: "bg-blue-50" },
-              { title: "Save Your Break", desc: "Pick up exactly when your food is hot and ready.", icon: UtensilsCrossed, color: "text-orange-600", bg: "bg-orange-50" },
-              { title: "Know Your Status", desc: "Track your order in real time from your phone.", icon: Activity, color: "text-green-600", bg: "bg-green-50" },
-              { title: "Easy Pickup", desc: "Show your order number and collect immediately.", icon: ShoppingBag, color: "text-purple-600", bg: "bg-purple-50" }
-            ].map((feature, i) => (
-              <div key={i} className="p-8 rounded-3xl bg-gray-50 hover:bg-white hover:shadow-xl transition-all duration-300 border border-gray-100 group">
-                <div className={`w-14 h-14 rounded-2xl ${feature.bg} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform`}>
-                  <feature.icon className={`w-7 h-7 ${feature.color}`} />
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-3">{feature.title}</h3>
-                <p className="text-gray-500 leading-relaxed">{feature.desc}</p>
+            {/* LEFT SIDE: Hero Copy */}
+            <div className="lg:col-span-7 space-y-6">
+              {/* Small Lime Badge */}
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#101710] border border-[#8FFF00]/40 text-[#8FFF00] font-bold text-xs tracking-wider uppercase shadow-[0_0_15px_rgba(143, 255, 0,0.15)]">
+                <Flame className="w-3.5 h-3.5 text-[#8FFF00]" />
+                CAMPUS FOOD PRE-ORDERING PLATFORM
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* 3. HOW EAZYEATS WORKS */}
-      <section id="how-it-works" className="py-24 bg-gray-900 px-4 text-white overflow-hidden relative">
-        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-blue-600/10 rounded-full blur-3xl translate-x-1/2 -translate-y-1/2"></div>
-        <div className="max-w-7xl mx-auto relative z-10">
-          <div className="text-center mb-20">
-            <h2 className="text-4xl font-black mb-4">How EazyEats Works</h2>
-            <p className="text-xl text-gray-400 max-w-2xl mx-auto">Four simple steps to food freedom.</p>
-          </div>
+              {/* Main Headline */}
+              <h1 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl text-[#F5F7F2] tracking-tight leading-[1.12]">
+                Skip the Queue.<br />
+                <span className="text-[#8FFF00] drop-shadow-[0_0_20px_rgba(143, 255, 0,0.3)]">Order Ahead.</span><br />
+                Enjoy Your Break.
+              </h1>
 
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            {[
-              { step: "01", title: "Choose Food Court", desc: "Select your preferred campus dining location." },
-              { step: "02", title: "Pick Your Favorite Outlet", desc: "Browse menus from over 15+ different restaurants." },
-              { step: "03", title: "Order & Pay", desc: "Customize your meal and use our seamless checkout." },
-              { step: "04", title: "Pick Up When Ready", desc: "We'll notify you the exact moment your food is ready." }
-            ].map((item, i) => (
-              <div key={i} className="relative">
-                {i < 3 && <div className="hidden md:block absolute top-12 left-1/2 w-full h-0.5 bg-gray-800"></div>}
-                <div className="relative z-10 flex flex-col items-center text-center">
-                  <div className="w-24 h-24 rounded-full bg-gray-800 border-4 border-gray-900 flex items-center justify-center mb-6 text-2xl font-black text-blue-400 shadow-2xl">
-                    {item.step}
+              {/* Supporting Text */}
+              <p className="text-base sm:text-lg text-[#B1B9AF] max-w-xl leading-relaxed font-normal">
+                Browse your campus canteens, order your favourite food before the rush, and collect it when it's ready. Spend your break enjoying your food, not standing in line.
+              </p>
+
+              {/* CTA Buttons */}
+              <div className="pt-2 flex flex-wrap items-center gap-4">
+                <Link
+                  to="/student/shops"
+                  className="btn-lime px-7 py-3.5 text-base font-black rounded-xl inline-flex items-center gap-2 shadow-[0_4px_16px_rgba(143, 255, 0,0.3)] hover:shadow-[0_6px_28px_rgba(143, 255, 0,0.5)] active:scale-[0.98]"
+                >
+                  Order Ahead <ArrowRight className="w-5 h-5 text-[#050705]" />
+                </Link>
+
+                <a
+                  href="#campus-outlets"
+                  className="btn-secondary px-6 py-3.5 text-base font-semibold rounded-xl inline-flex items-center gap-2"
+                >
+                  Explore Campus Canteens
+                </a>
+              </div>
+
+              {/* Below Buttons Trust Indicators */}
+              <div className="pt-4 flex flex-wrap items-center gap-6 sm:gap-8 text-xs sm:text-sm text-[#B1B9AF] font-medium border-t border-[#263323]/70">
+                <span className="flex items-center gap-2">
+                  <div className="w-4 h-4 rounded-full bg-[#8FFF00]/20 flex items-center justify-center text-[#8FFF00]">
+                    <Check className="w-3 h-3 stroke-[3]" />
                   </div>
-                  <h3 className="text-xl font-bold mb-3">{item.title}</h3>
-                  <p className="text-gray-400">{item.desc}</p>
+                  Counter Pickup
+                </span>
+                <span className="flex items-center gap-2">
+                  <div className="w-4 h-4 rounded-full bg-[#8FFF00]/20 flex items-center justify-center text-[#8FFF00]">
+                    <Check className="w-3 h-3 stroke-[3]" />
+                  </div>
+                  Live Order Tracking
+                </span>
+                <span className="flex items-center gap-2">
+                  <div className="w-4 h-4 rounded-full bg-[#8FFF00]/20 flex items-center justify-center text-[#8FFF00]">
+                    <Check className="w-3 h-3 stroke-[3]" />
+                  </div>
+                  Zero Delivery Fees
+                </span>
+              </div>
+            </div>
+
+            {/* RIGHT SIDE: Floating Mobile-App-Inspired Order Preview Card */}
+            <div className="lg:col-span-5 flex justify-center relative">
+              {/* Subtle dark green/electric lime ambient glow behind floating card */}
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-[#8FFF00]/15 rounded-full blur-[90px] pointer-events-none"></div>
+              
+              <div className="w-full max-w-md bg-[#101710] text-[#F5F7F2] rounded-[26px] p-6 shadow-[0_20px_50px_rgba(0,0,0,0.85)] border border-[#263323] relative hover:border-[#8FFF00]/50 transition-all duration-300">
+                
+                {/* Subtle lime glow accent on top edge */}
+                <div className="absolute top-0 left-1/4 right-1/4 h-[1px] bg-gradient-to-r from-transparent via-[#8FFF00]/60 to-transparent"></div>
+
+                {/* Outlet Header */}
+                <div className="flex items-center justify-between pb-4 border-b border-[#263323]">
+                  <div className="flex items-center gap-3">
+                    <div className="w-11 h-11 rounded-xl bg-[#151F15] border border-[#1B261B] flex items-center justify-center text-[#8FFF00] shadow-inner">
+                      <UtensilsCrossed className="w-5 h-5 stroke-[2.4]" />
+                    </div>
+                    <div>
+                      <h3 className="font-display font-bold text-base text-[#F5F7F2] leading-tight">
+                        Campus Café — NesCafe
+                      </h3>
+                      <p className="text-xs text-[#929B90] flex items-center gap-1 font-medium mt-0.5">
+                        <MapPin className="w-3.5 h-3.5 text-[#8FFF00]" /> Central Academic Quad
+                      </p>
+                    </div>
+                  </div>
+                  <span className="badge-open">OPEN</span>
+                </div>
+
+                {/* Live Preparation Progress Status Box */}
+                <div className="mt-4 bg-[#151F15] border border-[#263323] rounded-2xl p-4 space-y-3">
+                  <div className="flex items-center justify-between text-xs font-semibold">
+                    <span className="text-[#B1B9AF] font-mono">Order #EL-1049</span>
+                    <span className="text-[#8FFF00] tracking-wider uppercase font-bold flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-[#8FFF00] animate-ping"></span>
+                      Kitchen Preparing
+                    </span>
+                  </div>
+
+                  {/* Neo Lime Progress Bar */}
+                  <div className="w-full h-2 bg-[#101710] rounded-full overflow-hidden p-0.5 border border-[#263323]">
+                    <div className="h-full bg-gradient-to-r from-[#70D900] to-[#8FFF00] rounded-full w-[68%] transition-all duration-500 shadow-[0_0_10px_rgba(143, 255, 0,0.4)]"></div>
+                  </div>
+
+                  {/* Token Row */}
+                  <div className="flex items-center justify-between pt-1">
+                    <span className="text-xs font-medium text-[#929B90]">Pickup Counter Token:</span>
+                    <span className="badge-token">PIN 4291</span>
+                  </div>
+                </div>
+
+                {/* Food Item Photographs & Realistic Details */}
+                <div className="mt-4 space-y-2.5">
+                  <div className="flex items-center justify-between p-2.5 bg-[#151F15]/70 rounded-xl border border-[#263323]">
+                    <div className="flex items-center gap-3">
+                      <img 
+                        src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&q=80&w=150" 
+                        alt="Butter Masala Dosa" 
+                        className="w-12 h-12 rounded-lg object-cover border border-[#263323]"
+                      />
+                      <div>
+                        <p className="font-bold text-xs text-[#F5F7F2] leading-tight">Butter Masala Dosa</p>
+                        <p className="text-[11px] text-[#929B90] flex items-center gap-1 mt-0.5">
+                          <Clock className="w-3 h-3 text-[#8FFF00]" /> Ready in ~8 mins
+                        </p>
+                      </div>
+                    </div>
+                    <span className="font-bold text-sm text-[#F5F7F2]">₹65.00</span>
+                  </div>
+
+                  <div className="flex items-center justify-between p-2.5 bg-[#151F15]/70 rounded-xl border border-[#263323]">
+                    <div className="flex items-center gap-3">
+                      <img 
+                        src="https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&q=80&w=150" 
+                        alt="Tandoori Paneer Roll" 
+                        className="w-12 h-12 rounded-lg object-cover border border-[#263323]"
+                      />
+                      <div>
+                        <p className="font-bold text-xs text-[#F5F7F2] leading-tight">Tandoori Paneer Roll</p>
+                        <p className="text-[11px] text-[#929B90] flex items-center gap-1 mt-0.5">
+                          <Clock className="w-3 h-3 text-[#8FFF00]" /> Ready in ~8 mins
+                        </p>
+                      </div>
+                    </div>
+                    <span className="font-bold text-sm text-[#F5F7F2]">₹75.00</span>
+                  </div>
+                </div>
+
+                {/* Bottom Card CTA */}
+                <div className="mt-5">
+                  <Link
+                    to="/student/shops"
+                    className="w-full btn-lime text-sm py-3 px-4 rounded-xl flex items-center justify-center gap-2 font-bold shadow-[0_2px_12px_rgba(143, 255, 0,0.25)] hover:shadow-[0_4px_20px_rgba(143, 255, 0,0.4)]"
+                  >
+                    <ShoppingBag className="w-4 h-4 text-[#050705]" /> Browse Menu
+                  </Link>
                 </div>
               </div>
-            ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 4. EXPLORE CAMPUS FOOD */}
-      <section id="explore" className="py-24 bg-gray-50 px-4">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
-            <div>
-              <h2 className="text-4xl font-black text-gray-900 mb-4">Explore Campus Food</h2>
-              <p className="text-xl text-gray-500">Discover what's cooking across campus right now.</p>
+      {/* 2. INSTANT DEMO ACCESS BAR (DARK SURFACE WITH NEO LIME/SKY/AMBER BADGES) */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-20 w-full">
+        <div className="bg-[#101710] border border-[#263323] rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row items-center justify-between gap-4 shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
+          <div className="flex items-center gap-3.5">
+            <div className="w-10 h-10 rounded-xl bg-[#151F15] text-[#8FFF00] border border-[#1B261B] flex items-center justify-center shadow-sm shrink-0">
+              <Sparkles className="w-5 h-5" />
             </div>
-            <Link to="/student/shops" className="text-primary font-bold flex items-center gap-2 hover:text-primary-dark group">
-              View all outlets <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            <div>
+              <h3 className="font-display font-bold text-sm text-[#F5F7F2] leading-tight">
+                Instant Demo Access
+              </h3>
+              <p className="text-xs text-[#929B90] font-medium">
+                Test EatLays right away without manual credentials
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5 w-full md:w-auto">
+            <button
+              onClick={() => handleQuickLogin('STUDENT', 'student@demo.com', 'Student@123', 'Demo Student', '/student/shops')}
+              disabled={switchingUser}
+              className="flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#151F15] text-[#8FFF00] border border-[#1B261B] hover:border-[#8FFF00] transition-all"
+            >
+              <GraduationCap className="w-3.5 h-3.5" /> Student Access
+            </button>
+
+            <button
+              onClick={() => handleQuickLogin('VENDOR', 'vendor@demo.com', 'Vendor@123', 'NesCafe Vendor', '/vendor/dashboard')}
+              disabled={switchingUser}
+              className="flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#151F15] text-[#FFB547] border border-[#1B261B] hover:border-[#FFB547] transition-all"
+            >
+              <Store className="w-3.5 h-3.5" /> Vendor: NesCafe
+            </button>
+
+            <button
+              onClick={() => handleQuickLogin('ADMIN', 'admin@demo.com', 'Admin@123', 'Campus Admin', '/admin')}
+              disabled={switchingUser}
+              className="flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#151F15] text-[#67A6C8] border border-[#1B261B] hover:border-[#67A6C8] transition-all"
+            >
+              <Shield className="w-3.5 h-3.5" /> Campus Admin
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. CAMPUS CANTEENS SECTION (4 CARDS PER ROW, DARK SURFACE #101710, LIME CTA) */}
+      <section id="campus-outlets" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          {/* Header Row */}
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+            <div>
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#8FFF00] uppercase tracking-wider mb-2">
+                <Store className="w-4 h-4" /> Campus Dining Hub
+              </div>
+              <h2 className="font-display font-black text-3xl sm:text-4xl text-[#F5F7F2] tracking-tight">
+                Explore Your Campus Favourites.
+              </h2>
+              <p className="text-[#B1B9AF] text-sm sm:text-base font-normal mt-1.5">
+                Your favourite food outlets, just a tap away.
+              </p>
+            </div>
+
+            <Link
+              to="/student/shops"
+              className="text-sm font-bold text-[#8FFF00] hover:text-[#A3FF12] flex items-center gap-1.5 group transition-colors"
+            >
+              View all canteens <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {outlets.map((shop) => (
-              <Link to={user ? "/student/shops" : "/login"} key={shop._id} className="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group border border-gray-100">
-                <div className="h-48 overflow-hidden relative">
-                  <img src={shop.image} alt={shop.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                  <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-black shadow-sm flex items-center gap-1">
-                    <Star className="w-3 h-3 text-yellow-500 fill-yellow-500" /> 4.8
+          {/* 4 Outlets Grid (4 cols desktop, 2 cols tablet, 1 col mobile) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {outlets.map((outlet) => (
+              <div
+                key={outlet.id}
+                className="bg-[#101710] border border-[#263323] rounded-2xl overflow-hidden shadow-[0_8px_24px_rgba(0,0,0,0.35)] hover:border-[#8FFF00]/50 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group"
+              >
+                <div>
+                  {/* Image Container with Dark Gradient Overlay & Open Badge */}
+                  <div className="h-44 relative overflow-hidden bg-[#151F15]">
+                    <img 
+                      src={outlet.image} 
+                      alt={outlet.name}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#101710] via-transparent to-black/40"></div>
+                    
+                    <div className="absolute top-3 right-3">
+                      <span className="badge-open">OPEN</span>
+                    </div>
+
+                    <div className="absolute bottom-3 left-3 flex items-center gap-2">
+                      <span className="bg-[#050705]/80 backdrop-blur-md text-[11px] font-semibold text-[#F5F7F2] px-2.5 py-0.5 rounded-full border border-[#263323]">
+                        ★ {outlet.rating || '4.8'}
+                      </span>
+                      <span className="bg-[#050705]/80 backdrop-blur-md text-[11px] font-semibold text-[#8FFF00] px-2.5 py-0.5 rounded-full border border-[#263323] flex items-center gap-1">
+                        <Clock className="w-3 h-3" /> {outlet.prepTime}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Body Content */}
+                  <div className="p-5 space-y-2">
+                    <h3 className="font-display font-bold text-base text-[#F5F7F2] leading-snug line-clamp-1 group-hover:text-[#8FFF00] transition-colors">
+                      {outlet.name}
+                    </h3>
+
+                    <p className="text-xs text-[#929B90] flex items-center gap-1 line-clamp-1 font-medium">
+                      <MapPin className="w-3.5 h-3.5 text-[#8FFF00] shrink-0" />
+                      {outlet.location}
+                    </p>
+
+                    <p className="text-xs text-[#B1B9AF] line-clamp-2 leading-relaxed pt-1">
+                      {outlet.description}
+                    </p>
                   </div>
                 </div>
-                <div className="p-6">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-2">{shop.name}</h3>
-                  <div className="flex items-center text-gray-500 text-sm font-medium gap-2 mb-4">
-                    <MapPin className="w-4 h-4" /> {shop.foodCourtId?.name || "Campus Food Court"}
-                  </div>
-                  <div className="flex justify-between items-center pt-4 border-t border-gray-100">
-                    <span className="text-sm font-bold text-gray-400">~15 min prep</span>
-                    <span className="text-primary font-bold group-hover:translate-x-1 transition-transform flex items-center">Menu <ChevronRight className="w-4 h-4" /></span>
-                  </div>
+
+                {/* Bottom Row */}
+                <div className="p-5 pt-0 flex items-center justify-between border-t border-[#263323] mt-2">
+                  <span className="text-xs font-semibold text-[#929B90]">
+                    {outlet.itemCount} items available
+                  </span>
+
+                  <Link
+                    to={`/student/shop/${outlet._id || outlet.id}`}
+                    className="btn-lime text-xs font-bold px-4 py-2 rounded-xl shadow-[0_2px_8px_rgba(143, 255, 0,0.2)]"
+                  >
+                    View Menu →
+                  </Link>
                 </div>
-              </Link>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 5. LIVE ORDER TRACKING (MOCKUP) */}
-      <section className="py-24 bg-white px-4 overflow-hidden">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          <div className="order-2 lg:order-1 relative">
-            <div className="absolute inset-0 bg-blue-50 rounded-full blur-3xl transform scale-150 -z-10"></div>
-            <div className="bg-white border border-gray-100 p-8 md:p-12 rounded-3xl shadow-2xl max-w-md mx-auto">
-              <div className="flex justify-between items-center mb-8 pb-6 border-b border-gray-100">
-                <div>
-                  <h4 className="font-black text-gray-900 text-xl">Order #NQ1024</h4>
-                  <p className="text-gray-500">Protein House</p>
-                </div>
-                <span className="bg-orange-100 text-orange-700 font-bold px-3 py-1 rounded-full text-sm">PREPARING</span>
+      {/* 4. FOOD DISCOVERY SECTION ("Cravings? We've Got You.") */}
+      <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#101710]/50 border-y border-[#263323]">
+        <div className="max-w-7xl mx-auto">
+          {/* Section Header */}
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+            <div>
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#8FFF00] uppercase tracking-wider mb-2">
+                <Flame className="w-4 h-4" /> Fast Campus Cravings
               </div>
+              <h2 className="font-display font-black text-3xl sm:text-4xl text-[#F5F7F2] tracking-tight">
+                Cravings? We've Got You.
+              </h2>
+              <p className="text-[#B1B9AF] text-sm sm:text-base font-normal mt-1.5">
+                Freshly prepared bites and hot student meals ready for counter collection.
+              </p>
+            </div>
 
-              <div className="space-y-8 relative before:absolute before:inset-0 before:ml-[15px] before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-gray-200 before:to-transparent">
-                {[
-                  { status: 'Order Placed', time: '10:32 AM', active: true },
-                  { status: 'Accepted', time: '10:33 AM', active: true },
-                  { status: 'Preparing', time: '10:35 AM', active: true, pulse: true },
-                  { status: 'Ready for Pickup', time: 'Waiting...', active: false },
-                  { status: 'Completed', time: '', active: false }
-                ].map((step, i) => (
-                  <div key={i} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
-                    <div className="flex items-center justify-center w-8 h-8 rounded-full border-4 border-white bg-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 relative z-10">
-                      <div className={`w-3 h-3 rounded-full ${step.active ? 'bg-primary' : 'bg-gray-300'} ${step.pulse ? 'animate-ping opacity-75' : ''}`}></div>
-                      {step.pulse && <div className="absolute w-3 h-3 rounded-full bg-primary"></div>}
+            {/* Category Filter Pills */}
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-2 scrollbar-none">
+              {FOOD_CATEGORIES.map((cat) => (
+                <button
+                  key={cat}
+                  onClick={() => setSelectedCategory(cat)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all whitespace-nowrap ${
+                    selectedCategory === cat 
+                      ? 'bg-[#8FFF00] text-[#050705] shadow-[0_0_12px_rgba(143, 255, 0,0.35)]' 
+                      : 'bg-[#101710] text-[#B1B9AF] hover:text-[#F5F7F2] border border-[#263323]'
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Food Cards Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {filteredFood.map((food) => (
+              <div
+                key={food.id}
+                className="bg-[#101710] border border-[#263323] rounded-2xl overflow-hidden shadow-[0_8px_24px_rgba(0,0,0,0.35)] hover:border-[#8FFF00]/50 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group"
+              >
+                <div>
+                  {/* Food Image with Dark Gradient & Veg Indicator */}
+                  <div className="h-44 relative overflow-hidden bg-[#151F15]">
+                    <img 
+                      src={food.image} 
+                      alt={food.name}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#101710] via-transparent to-black/40"></div>
+                    
+                    {/* Veg indicator badge */}
+                    <div className="absolute top-3 left-3 bg-[#050705]/80 backdrop-blur-md px-2 py-1 rounded-md border border-[#263323] flex items-center gap-1.5">
+                      <div className="w-2.5 h-2.5 border border-[#8FFF00] flex items-center justify-center p-0.5">
+                        <div className="w-1.5 h-1.5 bg-[#8FFF00] rounded-full"></div>
+                      </div>
+                      <span className="text-[10px] font-bold text-[#F5F7F2]">VEG</span>
                     </div>
-                    <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white p-4 rounded-xl border border-gray-100 shadow-sm flex justify-between items-center">
-                      <span className={`font-bold ${step.active ? 'text-gray-900' : 'text-gray-400'}`}>{step.status}</span>
-                      <span className="text-xs text-gray-400 font-medium">{step.time}</span>
+
+                    <div className="absolute bottom-3 left-3">
+                      <span className="text-[11px] font-semibold text-[#8FFF00] bg-[#050705]/85 backdrop-blur-md px-2.5 py-0.5 rounded-full border border-[#263323] flex items-center gap-1">
+                        <Clock className="w-3 h-3" /> {food.prepTime}
+                      </span>
                     </div>
                   </div>
-                ))}
+
+                  {/* Body Info */}
+                  <div className="p-4 space-y-1">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#8FFF00]">
+                      {food.category}
+                    </p>
+                    <h3 className="font-display font-bold text-base text-[#F5F7F2] leading-snug line-clamp-1 group-hover:text-[#8FFF00] transition-colors">
+                      {food.name}
+                    </h3>
+                    <p className="text-xs text-[#929B90] flex items-center gap-1 font-medium">
+                      <Store className="w-3 h-3 text-[#8FFF00]" /> {food.outlet}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Price and Add to Cart Action */}
+                <div className="p-4 pt-2 border-t border-[#263323] flex items-center justify-between">
+                  <span className="font-display font-black text-lg text-[#F5F7F2]">
+                    ₹{food.price}.00
+                  </span>
+
+                  <button
+                    onClick={() => handleAddShowcaseItem(food)}
+                    className="btn-lime px-3.5 py-1.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 shadow-[0_2px_8px_rgba(143, 255, 0,0.2)]"
+                  >
+                    <Plus className="w-3.5 h-3.5 stroke-[3]" /> Add to Tray
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. HOW EATLAYS WORKS (3 DARK CARDS WITH LARGE LIME STEP NUMBERS) */}
+      <section id="how-it-works" className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 relative">
+        <div className="max-w-7xl mx-auto">
+          {/* Header */}
+          <div className="text-center max-w-2xl mx-auto mb-14">
+            <span className="inline-block px-4 py-1 rounded-full bg-[#101710] border border-[#8FFF00]/40 text-[#8FFF00] text-xs font-bold tracking-wider uppercase mb-3">
+              Campus Pre-Order Flow
+            </span>
+            <h2 className="font-display font-black text-3xl sm:text-4xl text-[#F5F7F2] tracking-tight">
+              Your Break. Three Simple Steps.
+            </h2>
+            <p className="text-[#B1B9AF] text-sm sm:text-base font-normal mt-2">
+              Order before the lecture ends. Zero time wasted standing in long counter lines.
+            </p>
+          </div>
+
+          {/* 3 Step Cards Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {/* Step 1 */}
+            <div className="bg-[#101710] border border-[#263323] rounded-2xl p-7 flex flex-col justify-between hover:border-[#8FFF00]/40 transition-all duration-300 group shadow-[0_8px_24px_rgba(0,0,0,0.35)]">
+              <div>
+                <span className="font-display font-black text-5xl text-[#8FFF00] block mb-4 group-hover:scale-105 transition-transform">
+                  01
+                </span>
+                <h3 className="font-display font-bold text-xl text-[#F5F7F2] mb-2.5">
+                  Choose Your Canteen
+                </h3>
+                <p className="text-sm text-[#B1B9AF] leading-relaxed">
+                  Browse menus across academic blocks, hostel concourses, and food courts. Filter by preparation time to match your break schedule.
+                </p>
+              </div>
+              <div className="pt-6 mt-6 border-t border-[#263323] flex items-center gap-1.5 text-xs text-[#8FFF00] font-bold">
+                <MapPin className="w-3.5 h-3.5" /> Filtered by Campus Block & Counter
+              </div>
+            </div>
+
+            {/* Step 2 */}
+            <div className="bg-[#101710] border border-[#263323] rounded-2xl p-7 flex flex-col justify-between hover:border-[#8FFF00]/40 transition-all duration-300 group shadow-[0_8px_24px_rgba(0,0,0,0.35)]">
+              <div>
+                <span className="font-display font-black text-5xl text-[#8FFF00] block mb-4 group-hover:scale-105 transition-transform">
+                  02
+                </span>
+                <h3 className="font-display font-bold text-xl text-[#F5F7F2] mb-2.5">
+                  Order Before the Rush
+                </h3>
+                <p className="text-sm text-[#B1B9AF] leading-relaxed">
+                  Select your items and pay securely with Student UPI or Campus ID. The kitchen immediately schedules preparation for your selected break slot.
+                </p>
+              </div>
+              <div className="pt-6 mt-6 border-t border-[#263323] flex items-center gap-1.5 text-xs text-[#8FFF00] font-bold">
+                <ChefHat className="w-3.5 h-3.5" /> Direct Kitchen Ticket Transmission
+              </div>
+            </div>
+
+            {/* Step 3 */}
+            <div className="bg-[#101710] border border-[#263323] rounded-2xl p-7 flex flex-col justify-between hover:border-[#8FFF00]/40 transition-all duration-300 group shadow-[0_8px_24px_rgba(0,0,0,0.35)]">
+              <div>
+                <span className="font-display font-black text-5xl text-[#8FFF00] block mb-4 group-hover:scale-105 transition-transform">
+                  03
+                </span>
+                <h3 className="font-display font-bold text-xl text-[#F5F7F2] mb-2.5">
+                  Pick Up and Enjoy
+                </h3>
+                <p className="text-sm text-[#B1B9AF] leading-relaxed">
+                  Bypass the general queue straight to the designated EatLays Fast Counter. Flash your digital PIN token and collect your hot meal instantly.
+                </p>
+              </div>
+              <div className="pt-6 mt-6 border-t border-[#263323] flex items-center gap-1.5 text-xs text-[#8FFF00] font-bold">
+                <Clock className="w-3.5 h-3.5" /> 0 Minutes Wasted in Line
               </div>
             </div>
           </div>
-          
-          <div className="order-1 lg:order-2">
-            <h2 className="text-4xl font-black text-gray-900 mb-6">Live Order Tracking</h2>
-            <p className="text-xl text-gray-500 mb-8 leading-relaxed">
-              No more guessing. Watch your order progress in real-time from the moment it's accepted until the second it's ready for collection.
-            </p>
-            <ul className="space-y-6">
-              <li className="flex gap-4">
-                <div className="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center shrink-0">
-                  <PlayCircle className="w-6 h-6 text-primary" />
-                </div>
-                <div>
-                  <h4 className="text-xl font-bold text-gray-900 mb-1">Instant Notifications</h4>
-                  <p className="text-gray-500">See immediately when a vendor starts preparing your food.</p>
-                </div>
-              </li>
-              <li className="flex gap-4">
-                <div className="w-12 h-12 rounded-full bg-orange-50 flex items-center justify-center shrink-0">
-                  <CheckCircle2 className="w-6 h-6 text-orange-500" />
-                </div>
-                <div>
-                  <h4 className="text-xl font-bold text-gray-900 mb-1">Zero Wait Time</h4>
-                  <p className="text-gray-500">Walk up to the counter exactly when your order status turns to READY.</p>
-                </div>
-              </li>
-            </ul>
-          </div>
         </div>
       </section>
 
-      {/* 6. FOR EVERYONE ON CAMPUS */}
-      <section className="py-24 bg-gray-50 px-4 border-t border-gray-100">
+      {/* 6. LIVE ORDER TRACKING SECTION (5-STAGE STATUS PIPELINE WITH LIME ACTIVE) */}
+      <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#101710]/40 border-y border-[#263323]">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-black text-gray-900 mb-4">One campus. One place to order.</h2>
-            <p className="text-xl text-gray-500 max-w-2xl mx-auto">Built for everyone who calls this campus home.</p>
-          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            
+            {/* Left Info */}
+            <div className="lg:col-span-5 space-y-5">
+              <span className="inline-block px-3.5 py-1 rounded-full bg-[#101710] border border-[#8FFF00]/40 text-[#8FFF00] text-xs font-bold uppercase tracking-wider">
+                Precision Queue Technology
+              </span>
+              <h2 className="font-display font-black text-3xl sm:text-4xl text-[#F5F7F2] tracking-tight">
+                Real-Time Preparation Tracking.
+              </h2>
+              <p className="text-sm sm:text-base text-[#B1B9AF] leading-relaxed">
+                Know the exact minute your sandwich, dosa or coffee is entering the kitchen grill and when it is packed at the pickup station. No guessing, no crowded counters.
+              </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              { title: "Students", icon: GraduationCap, color: "text-blue-600", bg: "bg-blue-100" },
-              { title: "Faculty", icon: Building, color: "text-purple-600", bg: "bg-purple-100" },
-              { title: "Visitors", icon: Users, color: "text-green-600", bg: "bg-green-100" }
-            ].map((role, i) => (
-              <div key={i} className="bg-white p-8 rounded-3xl text-center border border-gray-100 shadow-sm hover:shadow-xl transition-shadow">
-                <div className={`w-20 h-20 mx-auto rounded-full ${role.bg} flex items-center justify-center mb-6`}>
-                  <role.icon className={`w-10 h-10 ${role.color}`} />
+              <div className="space-y-3 pt-2">
+                <div className="flex items-start gap-3">
+                  <div className="w-5 h-5 rounded-full bg-[#8FFF00]/20 flex items-center justify-center text-[#8FFF00] mt-0.5 shrink-0">
+                    <Check className="w-3.5 h-3.5 stroke-[3]" />
+                  </div>
+                  <p className="text-xs text-[#B1B9AF]">
+                    <strong className="text-[#F5F7F2]">Dedicated Fast Track Counter:</strong> Separate express collection bay exclusively for EatLays digital orders.
+                  </p>
                 </div>
-                <h3 className="text-2xl font-black text-gray-900">{role.title}</h3>
+                <div className="flex items-start gap-3">
+                  <div className="w-5 h-5 rounded-full bg-[#8FFF00]/20 flex items-center justify-center text-[#8FFF00] mt-0.5 shrink-0">
+                    <Check className="w-3.5 h-3.5 stroke-[3]" />
+                  </div>
+                  <p className="text-xs text-[#B1B9AF]">
+                    <strong className="text-[#F5F7F2]">Secure 4-Digit PIN Token:</strong> Guarantees your hot food is handed only to you.
+                  </p>
+                </div>
               </div>
-            ))}
+
+              <div className="pt-2">
+                <Link
+                  to="/student/shops"
+                  className="btn-lime text-sm px-6 py-3 rounded-xl font-bold inline-flex items-center gap-2"
+                >
+                  Experience Live Tracking <ChevronRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Right Interactive Tracking Card */}
+            <div className="lg:col-span-7">
+              <div className="bg-[#101710] border border-[#263323] rounded-3xl p-6 sm:p-8 shadow-[0_12px_40px_rgba(0,0,0,0.5)]">
+                
+                {/* Header with PIN */}
+                <div className="flex flex-wrap items-center justify-between pb-6 border-b border-[#263323] gap-4">
+                  <div>
+                    <span className="text-xs font-mono text-[#929B90]">CAMPUS PRE-ORDER</span>
+                    <h3 className="font-display font-black text-xl text-[#F5F7F2] mt-0.5">Order #EL-1049</h3>
+                    <p className="text-xs text-[#8FFF00] font-semibold flex items-center gap-1 mt-0.5">
+                      <Store className="w-3.5 h-3.5" /> Central Food Court — NesCafe Station
+                    </p>
+                  </div>
+
+                  <div className="flex flex-col items-end">
+                    <span className="text-[11px] text-[#929B90] uppercase font-bold tracking-wider">Pickup PIN</span>
+                    <span className="badge-token text-base py-1 px-4 mt-0.5">PIN 4291</span>
+                  </div>
+                </div>
+
+                {/* 5-Step Pipeline */}
+                <div className="py-8">
+                  <div className="relative">
+                    {/* Connecting line */}
+                    <div className="absolute top-4 left-4 right-4 h-1 bg-[#151F15] -z-0">
+                      <div className="h-full bg-[#8FFF00] w-[60%] transition-all"></div>
+                    </div>
+
+                    <div className="grid grid-cols-5 relative z-10 text-center gap-1">
+                      {/* Step 1: Placed */}
+                      <div className="flex flex-col items-center">
+                        <div className="w-8 h-8 rounded-full bg-[#8FFF00] text-[#050705] flex items-center justify-center font-bold text-xs shadow-[0_0_12px_rgba(143, 255, 0,0.5)]">
+                          ✓
+                        </div>
+                        <span className="text-[11px] font-bold text-[#F5F7F2] mt-2">Placed</span>
+                        <span className="text-[9px] text-[#929B90]">1:10 PM</span>
+                      </div>
+
+                      {/* Step 2: Accepted */}
+                      <div className="flex flex-col items-center">
+                        <div className="w-8 h-8 rounded-full bg-[#8FFF00] text-[#050705] flex items-center justify-center font-bold text-xs shadow-[0_0_12px_rgba(143, 255, 0,0.5)]">
+                          ✓
+                        </div>
+                        <span className="text-[11px] font-bold text-[#F5F7F2] mt-2">Accepted</span>
+                        <span className="text-[9px] text-[#929B90]">1:11 PM</span>
+                      </div>
+
+                      {/* Step 3: Preparing */}
+                      <div className="flex flex-col items-center">
+                        <div className="w-8 h-8 rounded-full bg-[#8FFF00] text-[#050705] flex items-center justify-center font-bold text-xs shadow-[0_0_12px_rgba(143, 255, 0,0.5)] animate-pulse">
+                          🍳
+                        </div>
+                        <span className="text-[11px] font-black text-[#8FFF00] mt-2">Preparing</span>
+                        <span className="text-[9px] text-[#8FFF00]">In Kitchen</span>
+                      </div>
+
+                      {/* Step 4: Ready */}
+                      <div className="flex flex-col items-center">
+                        <div className="w-8 h-8 rounded-full bg-[#151F15] text-[#929B90] border border-[#1B261B] flex items-center justify-center font-bold text-xs">
+                          4
+                        </div>
+                        <span className="text-[11px] font-medium text-[#929B90] mt-2">Ready</span>
+                        <span className="text-[9px] text-[#929B90]">ETA 4m</span>
+                      </div>
+
+                      {/* Step 5: Completed */}
+                      <div className="flex flex-col items-center">
+                        <div className="w-8 h-8 rounded-full bg-[#151F15] text-[#929B90] border border-[#1B261B] flex items-center justify-center font-bold text-xs">
+                          5
+                        </div>
+                        <span className="text-[11px] font-medium text-[#929B90] mt-2">Collected</span>
+                        <span className="text-[9px] text-[#929B90]">Final</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Progress Alert Banner */}
+                <div className="bg-[#151F15] border border-[#1B261B] rounded-2xl p-4 flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <div className="w-2.5 h-2.5 rounded-full bg-[#8FFF00] animate-ping"></div>
+                    <p className="text-xs font-semibold text-[#F5F7F2]">
+                      Chef is currently grilling your <span className="text-[#8FFF00]">Butter Masala Dosa</span>.
+                    </p>
+                  </div>
+                  <span className="text-xs font-mono font-bold text-[#8FFF00] bg-[#101710] px-3 py-1 rounded-lg border border-[#263323]">
+                    ~4 Mins Left
+                  </span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 7. FINAL CTA */}
-      <section className="py-24 bg-primary px-4 text-center relative overflow-hidden">
-        <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
-        <div className="max-w-3xl mx-auto relative z-10">
-          <h2 className="text-4xl md:text-5xl font-black text-white mb-6">Your break is too short to spend in a queue.</h2>
-          <p className="text-blue-100 text-xl md:text-2xl mb-12 font-medium">Join the thousands already eating smarter.</p>
-          <Link to="/register" className="bg-white text-primary hover:bg-gray-50 hover:scale-105 font-black px-12 py-5 rounded-full text-xl transition-all shadow-2xl inline-block">
-            Start Ordering Now
-          </Link>
+      {/* 7. PARTNER WITH EATLAYS SECTION */}
+      <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="bg-[#101710] border border-[#263323] rounded-3xl p-8 sm:p-12 lg:p-16 relative overflow-hidden shadow-[0_16px_50px_rgba(0,0,0,0.6)]">
+            
+            {/* Ambient Lime Glow behind content */}
+            <div className="absolute top-0 right-0 w-96 h-96 bg-[#8FFF00]/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+              {/* Left Info */}
+              <div className="lg:col-span-6 space-y-6">
+                <span className="inline-block px-3.5 py-1 rounded-full bg-[#151F15] border border-[#8FFF00]/40 text-[#8FFF00] text-xs font-bold uppercase tracking-wider">
+                  For Campus Canteen Operators
+                </span>
+                
+                <h2 className="font-display font-black text-3xl sm:text-4xl text-[#F5F7F2] tracking-tight">
+                  Your Canteen. Smarter Operations.
+                </h2>
+                
+                <p className="text-sm sm:text-base text-[#B1B9AF] leading-relaxed">
+                  Eliminate counter chaos during peak lecture breaks. Modernize your kitchen with real-time digital ticket queues, dynamic inventory control, and live sales analytics.
+                </p>
+
+                {/* Features List */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
+                  <div className="flex items-center gap-2.5 text-xs text-[#F5F7F2] font-semibold bg-[#151F15] p-3 rounded-xl border border-[#263323]">
+                    <Layers className="w-4 h-4 text-[#8FFF00]" /> Digital Order Management
+                  </div>
+                  <div className="flex items-center gap-2.5 text-xs text-[#F5F7F2] font-semibold bg-[#151F15] p-3 rounded-xl border border-[#263323]">
+                    <UtensilsCrossed className="w-4 h-4 text-[#8FFF00]" /> Dynamic Menu Control
+                  </div>
+                  <div className="flex items-center gap-2.5 text-xs text-[#F5F7F2] font-semibold bg-[#151F15] p-3 rounded-xl border border-[#263323]">
+                    <BarChart3 className="w-4 h-4 text-[#8FFF00]" /> Smart Inventory Tracking
+                  </div>
+                  <div className="flex items-center gap-2.5 text-xs text-[#F5F7F2] font-semibold bg-[#151F15] p-3 rounded-xl border border-[#263323]">
+                    <TrendingUp className="w-4 h-4 text-[#8FFF00]" /> Real-Time Sales Analytics
+                  </div>
+                </div>
+
+                <div className="pt-2 flex flex-wrap items-center gap-4">
+                  <Link
+                    to="/vendor/dashboard"
+                    className="btn-lime px-6 py-3.5 text-sm font-black rounded-xl inline-flex items-center gap-2 shadow-[0_2px_12px_rgba(143, 255, 0,0.25)]"
+                  >
+                    Become an EatLays Partner <ArrowRight className="w-4 h-4 text-[#050705]" />
+                  </Link>
+
+                  <Link
+                    to="/admin"
+                    className="btn-secondary px-5 py-3.5 text-sm font-bold rounded-xl"
+                  >
+                    Campus Admin Console
+                  </Link>
+                </div>
+              </div>
+
+              {/* Right Visual Dashboard Preview */}
+              <div className="lg:col-span-6">
+                <div className="bg-[#151F15] border border-[#1B261B] rounded-2xl p-5 shadow-2xl space-y-4">
+                  {/* Dashboard header mock */}
+                  <div className="flex items-center justify-between pb-3 border-b border-[#263323]">
+                    <div className="flex items-center gap-2">
+                      <div className="w-3 h-3 rounded-full bg-[#FF5555]"></div>
+                      <div className="w-3 h-3 rounded-full bg-[#FFB547]"></div>
+                      <div className="w-3 h-3 rounded-full bg-[#8FFF00]"></div>
+                      <span className="text-xs font-mono text-[#929B90] ml-2">Kitchen Console Live</span>
+                    </div>
+                    <span className="text-xs font-bold text-[#8FFF00] bg-[#101710] px-2.5 py-0.5 rounded-full border border-[#263323]">
+                      Peak Break Hours
+                    </span>
+                  </div>
+
+                  {/* 3 Metrics */}
+                  <div className="grid grid-cols-3 gap-3">
+                    <div className="bg-[#101710] p-3 rounded-xl border border-[#263323]">
+                      <span className="text-[10px] text-[#929B90] uppercase font-bold">Active Queue</span>
+                      <p className="font-display font-black text-xl text-[#F5F7F2] mt-0.5">14 Orders</p>
+                    </div>
+                    <div className="bg-[#101710] p-3 rounded-xl border border-[#263323]">
+                      <span className="text-[10px] text-[#929B90] uppercase font-bold">Today Revenue</span>
+                      <p className="font-display font-black text-xl text-[#8FFF00] mt-0.5">₹14,820</p>
+                    </div>
+                    <div className="bg-[#101710] p-3 rounded-xl border border-[#263323]">
+                      <span className="text-[10px] text-[#929B90] uppercase font-bold">Avg Prep Time</span>
+                      <p className="font-display font-black text-xl text-[#F5F7F2] mt-0.5">7.4 min</p>
+                    </div>
+                  </div>
+
+                  {/* Sample Live Order Items in Kitchen */}
+                  <div className="space-y-2 pt-1">
+                    <div className="p-2.5 bg-[#101710] rounded-xl border border-[#263323] flex items-center justify-between text-xs">
+                      <div>
+                        <p className="font-bold text-[#F5F7F2]">#EL-1052 • PIN 8301</p>
+                        <p className="text-[11px] text-[#929B90]">2x Masala Maggi, 1x Cold Coffee</p>
+                      </div>
+                      <span className="bg-[#8FFF00]/20 text-[#8FFF00] font-bold px-2 py-0.5 rounded text-[10px]">
+                        PREPARING
+                      </span>
+                    </div>
+
+                    <div className="p-2.5 bg-[#101710] rounded-xl border border-[#263323] flex items-center justify-between text-xs">
+                      <div>
+                        <p className="font-bold text-[#F5F7F2]">#EL-1051 • PIN 4291</p>
+                        <p className="text-[11px] text-[#929B90]">1x Paneer Tikka Sandwich</p>
+                      </div>
+                      <span className="bg-[#FFB547]/20 text-[#FFB547] font-bold px-2 py-0.5 rounded text-[10px]">
+                        ACCEPTED
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
+
+      {/* 8. FINAL CTA SECTION ("Ready to Reclaim Your Break?") */}
+      <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8" id="about-us">
+        <div className="max-w-7xl mx-auto">
+          <div className="bg-gradient-to-b from-[#101710] to-[#050705] border border-[#263323] rounded-[28px] p-8 sm:p-12 md:p-16 text-center text-white relative overflow-hidden shadow-[0_0_50px_rgba(143, 255, 0,0.12)]">
+            
+            {/* Subtle Lime Ambient Glow */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] bg-[#8FFF00]/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+            <div className="relative z-10 max-w-2xl mx-auto space-y-5">
+              <span className="inline-block px-4 py-1 rounded-full bg-[#151F15] border border-[#8FFF00]/40 text-[#8FFF00] text-xs font-bold uppercase tracking-wider">
+                Start Eating Smart
+              </span>
+
+              <h2 className="font-display font-black text-3xl sm:text-4xl md:text-5xl tracking-tight leading-tight text-[#F5F7F2]">
+                Ready to Reclaim Your Break?
+              </h2>
+
+              <p className="text-sm sm:text-base text-[#B1B9AF] leading-relaxed font-normal">
+                Join thousands of students and faculty pre-ordering hot food ahead of peak lecture bells. Zero counter queues, zero service fees.
+              </p>
+
+              <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
+                <Link
+                  to="/student/shops"
+                  className="btn-lime px-8 py-3.5 text-sm sm:text-base font-black rounded-xl shadow-[0_4px_16px_rgba(143, 255, 0,0.3)] hover:shadow-[0_6px_28px_rgba(143, 255, 0,0.5)]"
+                >
+                  Start Ordering
+                </Link>
+
+                <Link
+                  to="/register"
+                  className="btn-secondary px-7 py-3.5 text-sm sm:text-base font-semibold rounded-xl"
+                >
+                  Create Your Account
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </div>
   );
 };
-
-// Activity Icon Component (since it's not exported by default from lucide in this environment)
-const Activity = (props) => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
-  </svg>
-);
 
 export default Home;

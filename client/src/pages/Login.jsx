@@ -1,67 +1,152 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
+import { UtensilsCrossed, GraduationCap, Store, Shield, ArrowRight } from 'lucide-react';
+import toast from 'react-hot-toast';
 
 const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
   const { login } = useAuth();
   const navigate = useNavigate();
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    try {
-      const user = await login(email, password);
-      if (user.role === 'STUDENT') navigate('/student/shops');
-      else if (user.role === 'VENDOR') navigate('/vendor');
-      else if (user.role === 'ADMIN') navigate('/admin');
-    } catch (err) {
-      setError(err.response?.data?.message || 'Failed to login');
+  const handleLoginSuccess = (role) => {
+    if (role === 'STUDENT' || role === 'TEACHER' || role === 'VISITOR') {
+      navigate('/student/shops');
+    } else if (role === 'VENDOR') {
+      navigate('/vendor/dashboard');
+    } else if (role === 'ADMIN') {
+      navigate('/admin');
+    } else {
+      navigate('/');
     }
   };
 
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError('');
+    setLoading(true);
+    try {
+      const user = await login(email, password);
+      toast.success(`Welcome back, ${user.name || 'User'}!`);
+      handleLoginSuccess(user.role);
+    } catch (err) {
+      setError(err.response?.data?.message || 'Invalid email or password');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const fillDemo = (demoEmail, demoPass) => {
+    setEmail(demoEmail);
+    setPassword(demoPass);
+    setError('');
+  };
+
   return (
-    <div className="max-w-md mx-auto mt-16">
-      <div className="card p-8">
-        <h2 className="text-2xl font-bold text-center mb-6">Welcome Back</h2>
-        {error && <div className="bg-red-50 text-red-500 p-3 rounded-lg mb-4 text-sm">{error}</div>}
-        
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
-            <input
-              type="email"
-              required
-              className="input-field"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
+    <div className="min-h-[85vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-[#050705] text-[#F5F7F2]">
+      <div className="w-full max-w-md space-y-6">
+        {/* Brand header */}
+        <div className="text-center space-y-2">
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[#101710] border border-[#1B261B] text-[#8FFF00] shadow-[0_0_15px_rgba(143, 255, 0,0.2)] mb-1">
+            <UtensilsCrossed className="w-6 h-6 stroke-[2.4]" />
           </div>
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Password</label>
-            <input
-              type="password"
-              required
-              className="input-field"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
-          </div>
-          <button type="submit" className="btn-primary w-full mt-2">
-            Login
-          </button>
-        </form>
-        
-        <div className="mt-6 text-center text-sm text-gray-600">
-          Don't have an account? <Link to="/register" className="text-primary font-medium hover:underline">Sign up</Link>
+          <h2 className="font-display font-black text-3xl text-[#F5F7F2] tracking-tight">
+            Sign In to Eat<span className="text-[#8FFF00]">Lays</span>
+          </h2>
+          <p className="text-xs text-[#B1B9AF] font-medium">
+            Campus food pre-ordering & queue management
+          </p>
         </div>
 
-        <div className="mt-8 pt-6 border-t border-gray-100">
-          <p className="text-xs text-center text-gray-500 mb-3">Demo Accounts</p>
-          <div className="grid grid-cols-2 gap-2 text-xs">
-            <button onClick={() => { setEmail('student@demo.com'); setPassword('Student@123'); }} className="p-2 bg-gray-50 rounded hover:bg-gray-100">Student</button>
-            <button onClick={() => { setEmail('vendor@demo.com'); setPassword('Vendor@123'); }} className="p-2 bg-gray-50 rounded hover:bg-gray-100">Vendor</button>
+        {/* Login Card */}
+        <div className="bg-[#101710] border border-[#263323] rounded-3xl p-7 sm:p-8 shadow-2xl">
+          {error && (
+            <div className="mb-5 p-3.5 rounded-xl bg-[#151F15] border border-[#FF5555]/40 text-[#FF5555] text-xs font-bold">
+              {error}
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#B1B9AF] mb-1.5">
+                Campus Email
+              </label>
+              <input
+                type="email"
+                required
+                placeholder="e.g. student@demo.com"
+                className="input-field"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#B1B9AF] mb-1.5">
+                Password
+              </label>
+              <input
+                type="password"
+                required
+                placeholder="••••••••"
+                className="input-field"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="btn-lime w-full py-3 mt-3 font-bold text-sm shadow-[0_4px_16px_rgba(143, 255, 0,0.3)]"
+            >
+              {loading ? 'Signing in...' : 'Sign In →'}
+            </button>
+          </form>
+
+          <div className="mt-6 text-center text-xs text-[#B1B9AF] font-normal">
+            Don't have an account?{' '}
+            <Link to="/register" className="text-[#8FFF00] font-bold hover:underline">
+              Create student account
+            </Link>
+          </div>
+
+          {/* Quick Demo Switcher */}
+          <div className="mt-6 pt-5 border-t border-[#263323]">
+            <p className="text-[10px] font-bold uppercase tracking-widest text-[#929B90] text-center mb-3">
+              One-Click Demo Credentials
+            </p>
+            <div className="grid grid-cols-3 gap-2">
+              <button
+                type="button"
+                onClick={() => fillDemo('student@demo.com', 'Student@123')}
+                className="p-2.5 bg-[#151F15] hover:border-[#8FFF00] text-[#8FFF00] border border-[#263323] rounded-xl text-xs font-bold transition flex flex-col items-center gap-1.5"
+              >
+                <GraduationCap className="w-4 h-4 text-[#8FFF00]" />
+                <span>Student</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => fillDemo('vendor@demo.com', 'Vendor@123')}
+                className="p-2.5 bg-[#151F15] hover:border-[#FFB547] text-[#FFB547] border border-[#263323] rounded-xl text-xs font-bold transition flex flex-col items-center gap-1.5"
+              >
+                <Store className="w-4 h-4 text-[#FFB547]" />
+                <span>Vendor</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => fillDemo('admin@demo.com', 'Admin@123')}
+                className="p-2.5 bg-[#151F15] hover:border-[#67A6C8] text-[#67A6C8] border border-[#263323] rounded-xl text-xs font-bold transition flex flex-col items-center gap-1.5"
+              >
+                <Shield className="w-4 h-4 text-[#67A6C8]" />
+                <span>Admin</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>

@@ -1,6 +1,6 @@
 # Architecture Documentation
 
-EazyEats is designed around a traditional Monorepo client-server architecture. This document outlines the core components and data flow of the application.
+EatLays is designed around a traditional Monorepo client-server architecture. This document outlines the core components and data flow of the application.
 
 ## Overview
 

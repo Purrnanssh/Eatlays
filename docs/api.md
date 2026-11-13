@@ -1,6 +1,6 @@
 # API Documentation
 
-This document outlines the major REST API endpoints available in the EazyEats backend.
+This document outlines the major REST API endpoints available in the EatLays backend.
 
 ## Authentication
 

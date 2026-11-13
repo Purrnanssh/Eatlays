@@ -28,13 +28,16 @@ app.use('/api/shops', require('./routes/shopRoutes'));
 app.use('/api/menu', require('./routes/menuRoutes'));
 app.use('/api/orders', require('./routes/orderRoutes'));
 app.use('/api/admin', require('./routes/adminRoutes'));
+app.use('/api/privacy', require('./routes/privacyRoutes'));
 
 // Serve static files (like profile images)
 const path = require('path');
-app.use(express.static(path.join(__dirname, '../../public')));
+const publicDir = path.join(__dirname, '../../public');
+app.use(express.static(publicDir));
+app.use('/uploads', express.static(path.join(publicDir, 'uploads')));
 
 app.get('/', (req, res) => {
-  res.send('EazyEats API is running');
+  res.send('EatLays API is running');
 });
 
 // Error handling middleware
@@ -49,6 +52,10 @@ app.use((err, req, res, next) => {
 
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
-  console.log(`Server running in ${process.env.NODE_ENV || 'development'} mode on port ${PORT}`);
-});
+if (process.env.NODE_ENV !== 'test') {
+  app.listen(PORT, () => {
+    console.log(`Server running in ${process.env.NODE_ENV || 'development'} mode on port ${PORT}`);
+  });
+}
+
+module.exports = app;

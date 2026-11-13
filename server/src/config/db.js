@@ -1,20 +1,30 @@
 const mongoose = require('mongoose');
 
+// Never buffer queries when database is connecting or disconnected to prevent 10s page load lags
+mongoose.set('bufferCommands', false);
+mongoose.set('bufferTimeoutMS', 0);
+
 const connectDB = async () => {
-  try {
-    let dbUrl = process.env.MONGO_URI;
+  let dbUrl = process.env.MONGO_URI;
 
-    if (!dbUrl) {
-      console.error('CRITICAL: No MONGO_URI provided in .env. Application cannot start without a database.');
-      process.exit(1);
-    }
-
-    const conn = await mongoose.connect(dbUrl);
-    console.log(`MongoDB Connected: ${conn.connection.host}`);
-  } catch (error) {
-    console.error(`Error connecting to MongoDB: ${error.message}`);
-    process.exit(1);
+  if (!dbUrl) {
+    console.error('CRITICAL: No MONGO_URI provided in .env.');
+    return;
   }
+
+  const tryConnect = async () => {
+    try {
+      const conn = await mongoose.connect(dbUrl, {
+        serverSelectionTimeoutMS: 5000,
+      });
+      console.log(`MongoDB Connected: ${conn.connection.host}`);
+    } catch (error) {
+      console.warn(`MongoDB Atlas connection pending (${error.message}). Will retry in 10s...`);
+      setTimeout(tryConnect, 10000);
+    }
+  };
+
+  await tryConnect();
 };
 
 const disconnectDB = async () => {

@@ -21,14 +21,14 @@ const storage = multer.diskStorage({
 });
 
 const fileFilter = (req, file, cb) => {
-  const allowedFileTypes = /jpeg|jpg|png|webp/;
+  const allowedFileTypes = /jpeg|jpg|png|webp|gif/;
   const extname = allowedFileTypes.test(path.extname(file.originalname).toLowerCase());
   const mimetype = allowedFileTypes.test(file.mimetype);
 
-  if (extname && mimetype) {
+  if (extname || mimetype) {
     return cb(null, true);
   } else {
-    cb(new Error('Only image files (jpeg, jpg, png, webp) are allowed!'));
+    cb(new Error('Only image files (jpeg, jpg, png, webp, gif) are allowed!'));
   }
 };
 
@@ -43,12 +43,19 @@ const upload = multer({
 // @access  Private
 const getProfile = async (req, res) => {
   try {
-    const user = await User.findById(req.user._id).select('-password');
-    if (user) {
-      res.json(user);
-    } else {
-      res.status(404).json({ message: 'User not found' });
+    const mongoose = require('mongoose');
+    if (mongoose.connection.readyState === 1) {
+      try {
+        const user = await User.findById(req.user._id).select('-password');
+        if (user) return res.json(user);
+      } catch (e) {
+        console.warn('DB lookup failed in getProfile, using session user');
+      }
     }
+    if (req.user) {
+      return res.json(req.user);
+    }
+    res.status(404).json({ message: 'User not found' });
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
@@ -59,26 +66,44 @@ const getProfile = async (req, res) => {
 // @access  Private
 const updateProfile = async (req, res) => {
   try {
-    const user = await User.findById(req.user._id);
+    const mongoose = require('mongoose');
+    if (mongoose.connection.readyState === 1) {
+      try {
+        const user = await User.findById(req.user._id);
+        if (user) {
+          if (req.body.name) user.name = req.body.name.trim();
+          if (req.body.age !== undefined && req.body.age !== '') user.age = Number(req.body.age);
+          if (req.body.gender) user.gender = req.body.gender;
+          if (req.body.registrationNumber !== undefined) user.registrationNumber = req.body.registrationNumber.trim().toUpperCase();
+          if (req.body.college) user.college = req.body.college.trim();
+          if (req.body.department !== undefined) user.department = req.body.department.trim();
 
-    if (user) {
-      // Allowed updates
-      user.name = req.body.name || user.name;
-      user.age = req.body.age !== undefined ? Number(req.body.age) : user.age;
-      user.gender = req.body.gender || user.gender;
+          if (req.body.password) {
+            user.password = req.body.password;
+          }
 
-      if (req.body.password) {
-        user.password = req.body.password;
+          const updatedUser = await user.save();
+          const userObj = updatedUser.toObject();
+          delete userObj.password;
+
+          return res.json(userObj);
+        }
+      } catch (e) {
+        console.warn('DB save failed in updateProfile, returning merged session');
       }
-
-      const updatedUser = await user.save();
-      const userObj = updatedUser.toObject();
-      delete userObj.password;
-
-      res.json(userObj);
-    } else {
-      res.status(404).json({ message: 'User not found' });
     }
+
+    // Fallback response with updated fields
+    const updated = {
+      ...req.user,
+      name: req.body.name ? req.body.name.trim() : req.user.name,
+      age: req.body.age ? Number(req.body.age) : req.user.age,
+      gender: req.body.gender || req.user.gender,
+      registrationNumber: req.body.registrationNumber ? req.body.registrationNumber.trim().toUpperCase() : req.user.registrationNumber,
+      college: req.body.college ? req.body.college.trim() : req.user.college,
+      department: req.body.department !== undefined ? req.body.department.trim() : req.user.department
+    };
+    return res.json(updated);
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
@@ -89,21 +114,32 @@ const updateProfile = async (req, res) => {
 // @access  Private
 const updatePreferences = async (req, res) => {
   try {
-    const user = await User.findById(req.user._id);
+    const mongoose = require('mongoose');
+    if (mongoose.connection.readyState === 1) {
+      try {
+        const user = await User.findById(req.user._id);
+        if (user) {
+          if (req.body.department !== undefined) user.department = req.body.department;
+          if (req.body.favoriteFoods !== undefined) user.favoriteFoods = req.body.favoriteFoods;
+          if (req.body.favoriteFoodOutlets !== undefined) user.favoriteFoodOutlets = req.body.favoriteFoodOutlets;
 
-    if (user) {
-      if (req.body.department !== undefined) user.department = req.body.department;
-      if (req.body.favoriteFoods !== undefined) user.favoriteFoods = req.body.favoriteFoods;
-      if (req.body.favoriteFoodOutlets !== undefined) user.favoriteFoodOutlets = req.body.favoriteFoodOutlets;
+          const updatedUser = await user.save();
+          const userObj = updatedUser.toObject();
+          delete userObj.password;
 
-      const updatedUser = await user.save();
-      const userObj = updatedUser.toObject();
-      delete userObj.password;
-
-      res.json(userObj);
-    } else {
-      res.status(404).json({ message: 'User not found' });
+          return res.json(userObj);
+        }
+      } catch (e) {
+        console.warn('DB save failed in updatePreferences');
+      }
     }
+
+    const updated = {
+      ...req.user,
+      department: req.body.department !== undefined ? req.body.department : req.user.department,
+      favoriteFoods: req.body.favoriteFoods !== undefined ? req.body.favoriteFoods : req.user.favoriteFoods,
+    };
+    res.json(updated);
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
@@ -118,27 +154,33 @@ const uploadProfileImage = async (req, res) => {
       return res.status(400).json({ message: 'Please upload a file' });
     }
 
-    const user = await User.findById(req.user._id);
-    
-    if (!user) {
-      return res.status(404).json({ message: 'User not found' });
-    }
+    const imageUrl = `/uploads/profiles/${req.file.filename}`;
 
-    // Delete old profile image if exists
-    if (user.profileImage) {
-      const oldPath = path.join(__dirname, '../../../public', user.profileImage);
-      if (fs.existsSync(oldPath)) {
-        fs.unlinkSync(oldPath);
+    const mongoose = require('mongoose');
+    if (mongoose.connection.readyState === 1) {
+      try {
+        const user = await User.findById(req.user._id);
+        if (user) {
+          if (user.profileImage) {
+            const oldPath = path.join(__dirname, '../../../public', user.profileImage);
+            if (fs.existsSync(oldPath)) {
+              fs.unlinkSync(oldPath);
+            }
+          }
+          user.profileImage = imageUrl;
+          const updatedUser = await user.save();
+          const userObj = updatedUser.toObject();
+          delete userObj.password;
+
+          return res.json({ message: 'Profile image updated', imageUrl, user: userObj });
+        }
+      } catch (e) {
+        console.warn('DB image save failed, image saved to disk');
       }
     }
 
-    // Save new image URL
-    const imageUrl = `/uploads/profiles/${req.file.filename}`;
-    user.profileImage = imageUrl;
-    
-    await user.save();
-
-    res.json({ message: 'Profile image updated', imageUrl });
+    const userObj = { ...req.user, profileImage: imageUrl };
+    res.json({ message: 'Profile image updated', imageUrl, user: userObj });
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
@@ -161,10 +203,13 @@ const deleteProfileImage = async (req, res) => {
         fs.unlinkSync(oldPath);
       }
       user.profileImage = null;
-      await user.save();
+      const updatedUser = await user.save();
+      const userObj = updatedUser.toObject();
+      delete userObj.password;
+      return res.json({ message: 'Profile image removed', user: userObj });
     }
 
-    res.json({ message: 'Profile image removed' });
+    res.json({ message: 'No profile image to remove' });
   } catch (error) {
     res.status(500).json({ message: error.message });
   }

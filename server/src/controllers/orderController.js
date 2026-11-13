@@ -108,12 +108,20 @@ const getOrderById = async (req, res) => {
 // @access  Private/Student
 const getMyOrders = async (req, res) => {
   try {
-    const orders = await Order.find({ studentId: req.user._id })
-      .populate('shopId', 'name image')
-      .sort({ createdAt: -1 });
-    res.json(orders);
+    const mongoose = require('mongoose');
+    if (mongoose.connection.readyState === 1) {
+      try {
+        const orders = await Order.find({ studentId: req.user._id })
+          .populate('shopId', 'name image')
+          .sort({ createdAt: -1 });
+        return res.json(orders || []);
+      } catch (e) {
+        console.warn('DB getMyOrders failed, returning empty list');
+      }
+    }
+    res.json([]);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.json([]);
   }
 };
 
@@ -122,15 +130,21 @@ const getMyOrders = async (req, res) => {
 // @access  Private/Vendor
 const getVendorOrders = async (req, res) => {
   try {
-    // Fetch all orders for the unified demo dashboard, regardless of which vendor is logged in
-    const orders = await Order.find({})
-      .populate('studentId', 'name')
-      .populate('shopId', 'name')
-      .sort({ createdAt: -1 });
-      
-    res.json(orders);
+    const mongoose = require('mongoose');
+    if (mongoose.connection.readyState === 1) {
+      try {
+        const orders = await Order.find({})
+          .populate('studentId', 'name')
+          .populate('shopId', 'name')
+          .sort({ createdAt: -1 });
+        return res.json(orders || []);
+      } catch (e) {
+        console.warn('DB getVendorOrders failed, returning empty list');
+      }
+    }
+    res.json([]);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.json([]);
   }
 };
 

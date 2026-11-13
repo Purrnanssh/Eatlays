@@ -1,4 +1,4 @@
-# EazyEats
+# EatLays
 
 Skip the Queue. Enjoy Your Break.
 
@@ -8,11 +8,11 @@ During college breaks, large numbers of students rush to campus food shops simul
 
 ## Solution
 
-EazyEats solves this problem through a campus food pre-ordering and pickup platform. Students can browse campus food shops, select food items, place an order in advance, track preparation status, and collect the order when it is ready without standing in a traditional queue.
+EatLays solves this problem through a campus food pre-ordering and pickup platform. Students can browse campus food shops, select food items, place an order in advance, track preparation status, and collect the order when it is ready without standing in a traditional queue.
 
 ## Project Status
 
-**EazyEats is a functional full-stack MVP/prototype.** 
+**EatLays is a functional full-stack MVP/prototype.** 
 It is designed to demonstrate a complete campus food ordering workflow and is not currently deployed for real-world campus transactions.
 
 ## Features
@@ -112,7 +112,7 @@ graph TD
 ### 1. Clone Repository
 ```bash
 git clone <your-repository-url>
-cd EazyEats
+cd EatLays
 ```
 
 ### 2. Install Dependencies

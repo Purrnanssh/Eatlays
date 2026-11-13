@@ -1,8 +1,10 @@
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import { useCart } from '../../hooks/useCart';
-import { ShoppingCart, LogOut, User as UserIcon, Menu } from 'lucide-react';
+import { ShoppingBag, LogOut, UtensilsCrossed, Menu, X, Shield, ChefHat } from 'lucide-react';
 import { useState } from 'react';
+
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
 const Navbar = () => {
   const { user, logout } = useAuth();
@@ -11,116 +13,307 @@ const Navbar = () => {
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  const getAvatarUrl = (img) => {
+    if (!img) return null;
+    if (img.startsWith('http://') || img.startsWith('https://') || img.startsWith('data:')) return img;
+    return `${API_URL}${img.startsWith('/') ? '' : '/'}${img}`;
+  };
+
   const handleLogout = () => {
     logout();
     navigate('/');
   };
 
   const isHome = location.pathname === '/';
+  const isAdminPage = location.pathname.startsWith('/admin');
+  const isVendorPage = location.pathname.startsWith('/vendor');
 
   return (
-    <nav className="bg-white shadow-sm border-b border-gray-100 sticky top-0 z-50">
-      <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-        <Link to="/" className="text-2xl font-bold text-primary flex items-center">
-          <span><span className="text-food-accent">Eazy</span>Eats</span>
+    <header className="sticky top-0 z-50 bg-[#050705]/95 backdrop-blur-md border-b border-[#263323] text-[#F5F7F2] transition-all">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+        {/* Brand */}
+        <Link to="/" className="flex items-center gap-3 group">
+          <div className="w-10 h-10 rounded-xl bg-[#101710] border border-[#263323] flex items-center justify-center text-[#8FFF00] shadow-[0_0_15px_rgba(143,255,0,0.18)] group-hover:border-[#8FFF00] group-hover:shadow-[0_0_20px_rgba(143,255,0,0.3)] group-hover:scale-105 transition-all">
+            <UtensilsCrossed className="w-5 h-5 stroke-[2.4]" />
+          </div>
+          <div className="flex flex-col">
+            <div className="flex items-center gap-1.5">
+              <span className="font-display font-black text-2xl tracking-tight text-[#F5F7F2] group-hover:text-[#8FFF00] transition-colors">
+                Eat<span className="text-[#8FFF00]">Lays</span>
+              </span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#A3FF12] animate-pulse"></span>
+            </div>
+            <span className="text-[9px] font-bold tracking-[0.2em] text-[#929B90] uppercase leading-none">
+              Order Smart • Skip The Queue
+            </span>
+          </div>
         </Link>
-        
-        {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-6">
-          {!user ? (
-            <>
-              <Link to="/" className="text-text-secondary hover:text-primary font-bold transition-colors">Home</Link>
-              {isHome && <a href="#how-it-works" className="text-text-secondary hover:text-primary font-bold transition-colors">How It Works</a>}
-              {isHome && <a href="#explore" className="text-text-secondary hover:text-primary font-bold transition-colors">Food Courts</a>}
-              <Link to="/login" className="text-text-secondary hover:text-primary font-bold transition-colors ml-4">Login</Link>
-              <Link to="/register" className="btn-primary py-2 px-5 text-sm rounded-full shadow-md hover:-translate-y-0.5 transition-transform">Get Started</Link>
-            </>
+
+        {/* Desktop Links */}
+        <nav className="hidden md:flex items-center gap-8 text-sm font-semibold text-[#B1B9AF]">
+          <Link 
+            to="/student/shops" 
+            className="hover:text-[#8FFF00] transition-colors py-1 flex items-center gap-1.5"
+          >
+            Campus Canteens
+          </Link>
+
+          {isHome ? (
+            <a 
+              href="#how-it-works" 
+              className="hover:text-[#8FFF00] transition-colors py-1"
+            >
+              How It Works
+            </a>
           ) : (
-            <>
-              <Link to="/" className="text-text-secondary hover:text-primary font-bold transition-colors">Home</Link>
-              
-              {user.role === 'VENDOR' ? (
-                <Link to="/vendor/dashboard" className="text-text-secondary hover:text-primary font-bold transition-colors">Vendor Dashboard</Link>
-              ) : (
-                <>
-                  <Link to="/student/shops" className="text-text-secondary hover:text-primary font-bold transition-colors">Food Courts</Link>
-                  <Link to="/student/orders" className="text-text-secondary hover:text-primary font-bold transition-colors">Orders</Link>
-                </>
-              )}
-
-              <Link to="/profile" className="text-text-secondary hover:text-primary font-bold transition-colors">Profile</Link>
-              
-              <div className="flex items-center gap-4 ml-4 pl-4 border-l border-gray-200">
-                {user.role !== 'VENDOR' && (
-                  <Link to="/student/cart" className="relative p-2 text-gray-600 hover:text-primary transition bg-gray-50 rounded-full hover:bg-blue-50">
-                    <ShoppingCart className="w-5 h-5" />
-                    {cartCount > 0 && (
-                      <span className="absolute -top-1 -right-1 bg-food-accent text-white text-[10px] font-black w-5 h-5 flex items-center justify-center rounded-full border-2 border-white">
-                        {cartCount}
-                      </span>
-                    )}
-                  </Link>
-                )}
-
-                <div className="flex items-center gap-2 group">
-                  <Link to="/profile" className="w-9 h-9 rounded-full bg-blue-100 flex items-center justify-center text-primary overflow-hidden border-2 border-transparent hover:border-primary transition-all">
-                    {user.profileImage ? (
-                      <img src={`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}${user.profileImage}`} alt="Profile" className="w-full h-full object-cover" />
-                    ) : (
-                      <UserIcon className="w-4 h-4" />
-                    )}
-                  </Link>
-                </div>
-                
-                <button onClick={handleLogout} className="text-gray-400 hover:text-red-500 transition-colors p-2 rounded-full hover:bg-red-50" title="Logout">
-                  <LogOut className="w-5 h-5" />
-                </button>
-              </div>
-            </>
+            <Link 
+              to="/#how-it-works" 
+              className="hover:text-[#8FFF00] transition-colors py-1"
+            >
+              How It Works
+            </Link>
           )}
-        </div>
 
-        {/* Mobile Menu Button */}
-        <div className="md:hidden flex items-center gap-4">
-          {user && (
-            <Link to="/student/cart" className="relative p-2 text-gray-600">
-              <ShoppingCart className="w-5 h-5" />
+          {isHome ? (
+            <a 
+              href="#about-us" 
+              className="hover:text-[#8FFF00] transition-colors py-1"
+            >
+              About Us
+            </a>
+          ) : (
+            <Link 
+              to="/#about-us" 
+              className="hover:text-[#8FFF00] transition-colors py-1"
+            >
+              About Us
+            </Link>
+          )}
+
+          {user?.role === 'ADMIN' && (
+            <Link 
+              to="/admin" 
+              className={`hover:text-[#8FFF00] transition-colors py-1 flex items-center gap-1.5 ${
+                isAdminPage ? 'text-[#8FFF00] font-bold' : ''
+              }`}
+            >
+              <Shield className="w-4 h-4 text-[#8FFF00]" />
+              Admin Console
+            </Link>
+          )}
+
+          {user?.role === 'VENDOR' && (
+            <Link 
+              to="/vendor/dashboard" 
+              className={`hover:text-[#8FFF00] transition-colors py-1 flex items-center gap-1.5 ${
+                isVendorPage ? 'text-[#8FFF00] font-bold' : ''
+              }`}
+            >
+              <ChefHat className="w-4 h-4 text-[#8FFF00]" />
+              Kitchen Dashboard
+            </Link>
+          )}
+
+          {user && user.role !== 'VENDOR' && user.role !== 'ADMIN' && (
+            <Link 
+              to="/student/orders" 
+              className="hover:text-[#8FFF00] transition-colors py-1"
+            >
+              My Orders
+            </Link>
+          )}
+        </nav>
+
+        {/* Right CTA / User Area */}
+        <div className="hidden md:flex items-center gap-4">
+          {/* Cart Icon */}
+          {user?.role !== 'VENDOR' && user?.role !== 'ADMIN' && (
+            <Link
+              to="/student/cart"
+              className="relative p-2.5 rounded-xl bg-[#101710] hover:bg-[#151F15] text-[#F5F7F2] transition border border-[#263323] hover:border-[#8FFF00]/40"
+              title="Pre-Order Cart"
+            >
+              <ShoppingBag className="w-5 h-5 text-[#B1B9AF] hover:text-[#8FFF00] transition-colors" />
               {cartCount > 0 && (
-                <span className="absolute -top-1 -right-1 bg-food-accent text-white text-[10px] font-black w-5 h-5 flex items-center justify-center rounded-full border-2 border-white">
+                <span className="absolute -top-1.5 -right-1.5 bg-[#8FFF00] text-[#050705] text-[10px] font-black w-5 h-5 flex items-center justify-center rounded-full shadow-[0_0_10px_rgba(143,255,0,0.4)]">
                   {cartCount}
                 </span>
               )}
             </Link>
           )}
-          <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="p-2 text-gray-600">
-            <Menu className="w-6 h-6" />
+
+          {!user ? (
+            <div className="flex items-center gap-3">
+              <Link
+                to="/login"
+                className="text-sm font-bold text-[#B1B9AF] hover:text-[#F5F7F2] transition-colors px-3 py-2"
+              >
+                Sign In
+              </Link>
+              <Link
+                to="/student/shops"
+                className="btn-lime text-sm px-5 py-2.5 rounded-xl font-bold"
+              >
+                Order Ahead
+              </Link>
+            </div>
+          ) : (
+            <div className="flex items-center gap-3">
+              <Link
+                to="/profile"
+                className="flex items-center gap-2.5 bg-[#101710] hover:bg-[#151F15] px-3.5 py-2 rounded-xl border border-[#263323] hover:border-[#263323] transition-all"
+              >
+                <div className="w-8 h-8 rounded-lg bg-[#151F15] text-[#8FFF00] border border-[#263323] flex items-center justify-center text-xs font-bold overflow-hidden shrink-0">
+                  {user.profileImage ? (
+                    <img 
+                      src={getAvatarUrl(user.profileImage)} 
+                      alt={user.name} 
+                      className="w-full h-full object-cover" 
+                      onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                    />
+                  ) : (
+                    <span>{user.name ? user.name.charAt(0).toUpperCase() : 'U'}</span>
+                  )}
+                </div>
+                <div className="text-left text-xs">
+                  <p className="font-bold text-[#F5F7F2] leading-none line-clamp-1 max-w-[110px]">{user.name}</p>
+                  <p className="text-[10px] text-[#8FFF00] font-semibold capitalize mt-0.5">{user.role?.toLowerCase()}</p>
+                </div>
+              </Link>
+
+              <button
+                onClick={handleLogout}
+                className="p-2.5 text-[#929B90] hover:text-[#FF5555] hover:bg-[#101710] border border-transparent hover:border-[#263323] rounded-xl transition-all"
+                title="Sign Out"
+              >
+                <LogOut className="w-4 h-4" />
+              </button>
+            </div>
+          )}
+        </div>
+
+        {/* Mobile Hamburger */}
+        <div className="md:hidden flex items-center gap-3">
+          {user?.role !== 'VENDOR' && user?.role !== 'ADMIN' && (
+            <Link
+              to="/student/cart"
+              className="relative p-2.5 rounded-xl bg-[#101710] border border-[#263323] text-[#F5F7F2]"
+            >
+              <ShoppingBag className="w-5 h-5 text-[#8FFF00]" />
+              {cartCount > 0 && (
+                <span className="absolute -top-1 -right-1 bg-[#8FFF00] text-[#050705] text-[10px] font-black w-4 h-4 flex items-center justify-center rounded-full shadow-[0_0_8px_rgba(143,255,0,0.3)]">
+                  {cartCount}
+                </span>
+              )}
+            </Link>
+          )}
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="p-2.5 text-[#F5F7F2] bg-[#101710] border border-[#263323] rounded-xl hover:border-[#1B261B] transition-colors"
+            aria-label="Toggle menu"
+          >
+            {mobileMenuOpen ? <X className="w-5 h-5 text-[#8FFF00]" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Nav Dropdown */}
+      {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white border-t border-gray-100 py-4 px-4 shadow-lg absolute w-full left-0">
-          <div className="flex flex-col gap-4">
+        <div className="md:hidden bg-[#101710] border-t border-[#263323] px-5 py-5 space-y-3.5 shadow-2xl">
+          <Link
+            to="/student/shops"
+            onClick={() => setMobileMenuOpen(false)}
+            className="block text-sm font-semibold py-2 text-[#F5F7F2] hover:text-[#8FFF00] transition-colors"
+          >
+            Campus Canteens
+          </Link>
+          <a
+            href="#how-it-works"
+            onClick={() => setMobileMenuOpen(false)}
+            className="block text-sm font-semibold py-2 text-[#B1B9AF] hover:text-[#8FFF00] transition-colors"
+          >
+            How It Works
+          </a>
+          <a
+            href="#about-us"
+            onClick={() => setMobileMenuOpen(false)}
+            className="block text-sm font-semibold py-2 text-[#B1B9AF] hover:text-[#8FFF00] transition-colors"
+          >
+            About Us
+          </a>
+
+          {user?.role === 'ADMIN' && (
+            <Link
+              to="/admin"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block text-sm font-semibold py-2 text-[#8FFF00]"
+            >
+              Campus Admin Console
+            </Link>
+          )}
+
+          {user?.role === 'VENDOR' && (
+            <Link
+              to="/vendor/dashboard"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block text-sm font-semibold py-2 text-[#8FFF00]"
+            >
+              Kitchen Dashboard
+            </Link>
+          )}
+
+          {user && (
+            <Link
+              to="/student/orders"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block text-sm font-semibold py-2 text-[#B1B9AF] hover:text-[#8FFF00] transition-colors"
+            >
+              My Orders
+            </Link>
+          )}
+
+          <div className="pt-4 border-t border-[#263323] flex flex-col gap-2.5">
             {!user ? (
               <>
-                <Link to="/" onClick={() => setMobileMenuOpen(false)} className="font-bold text-gray-700">Home</Link>
-                {isHome && <a href="#how-it-works" onClick={() => setMobileMenuOpen(false)} className="font-bold text-gray-700">How It Works</a>}
-                <Link to="/login" onClick={() => setMobileMenuOpen(false)} className="font-bold text-gray-700">Login</Link>
-                <Link to="/register" onClick={() => setMobileMenuOpen(false)} className="btn-primary text-center py-2 rounded-full">Get Started</Link>
+                <Link
+                  to="/login"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="btn-secondary w-full text-center py-2.5 text-sm"
+                >
+                  Sign In
+                </Link>
+                <Link
+                  to="/student/shops"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="btn-lime w-full text-center py-2.5 text-sm"
+                >
+                  Order Ahead
+                </Link>
               </>
             ) : (
               <>
-                <Link to="/student/shops" onClick={() => setMobileMenuOpen(false)} className="font-bold text-gray-700">Food Courts</Link>
-                <Link to="/student/orders" onClick={() => setMobileMenuOpen(false)} className="font-bold text-gray-700">Orders</Link>
-                <Link to="/profile" onClick={() => setMobileMenuOpen(false)} className="font-bold text-gray-700">Profile</Link>
-                <button onClick={() => { handleLogout(); setMobileMenuOpen(false); }} className="text-left font-bold text-red-500">Logout</button>
+                <Link
+                  to="/profile"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block text-sm font-semibold py-1.5 text-[#F5F7F2]"
+                >
+                  My Profile ({user.name})
+                </Link>
+                <button
+                  onClick={() => {
+                    handleLogout();
+                    setMobileMenuOpen(false);
+                  }}
+                  className="text-left text-sm font-bold text-[#FF5555] py-1.5"
+                >
+                  Sign Out
+                </button>
               </>
             )}
           </div>
         </div>
       )}
-    </nav>
+    </header>
   );
 };
 

@@ -1,13 +1,13 @@
 {
-  "name": "capstone",
+  "name": "eatlays",
   "version": "1.0.0",
-  "description": "",
+  "description": "EatLays - Campus Food Pre-Order & Queue Management",
   "main": "index.js",
   "scripts": {
-    "start": "concurrently \"npm run server\" \"npm run client\"",
-    "server": "npm run dev --prefix server",
+    "start": "concurrently \"npm:server\" \"npm:client\"",
+    "server": "node server/src/index.js",
     "client": "npm run dev --prefix client",
-    "seed": "npm run seed --prefix server"
+    "seed": "node server/src/utils/seed.js"
   },
   "keywords": [],
   "author": "",

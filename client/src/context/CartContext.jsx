@@ -3,12 +3,12 @@ import { CartContext } from './cart';
 
 export const CartProvider = ({ children }) => {
   const [cart, setCart] = useState(() => {
-    const saved = localStorage.getItem('eazyeats_cart');
+    const saved = localStorage.getItem('eatlays_cart');
     return saved ? JSON.parse(saved) : { items: [], shopId: null };
   });
 
   useEffect(() => {
-    localStorage.setItem('eazyeats_cart', JSON.stringify(cart));
+    localStorage.setItem('eatlays_cart', JSON.stringify(cart));
   }, [cart]);
 
   const addToCart = (item, shopId) => {

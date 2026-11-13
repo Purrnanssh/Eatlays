@@ -61,6 +61,28 @@ const userSchema = new mongoose.Schema({
   profileImage: {
     type: String,
   },
+  privacyPreferences: {
+    marketingConsent: {
+      type: Boolean,
+      default: false,
+    },
+    marketingConsentUpdatedAt: {
+      type: Date,
+      default: Date.now,
+    },
+    termsAcceptedAt: {
+      type: Date,
+      default: null,
+    },
+    privacyPolicyAcknowledgedAt: {
+      type: Date,
+      default: null,
+    },
+    policyVersion: {
+      type: String,
+      default: 'v1.0-draft',
+    },
+  },
 }, {
   timestamps: true,
 });
