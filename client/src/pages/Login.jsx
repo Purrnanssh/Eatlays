@@ -1,23 +1,57 @@
-import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useState, useEffect, useRef } from 'react';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
-import { UtensilsCrossed, GraduationCap, Store, Shield, ArrowRight } from 'lucide-react';
+import { UtensilsCrossed, GraduationCap, Store, Shield, Truck, ShieldAlert, ArrowRight } from 'lucide-react';
 import toast from 'react-hot-toast';
+
+const formatAuthError = (err) => {
+  if (!err?.response) {
+    return 'Unable to reach EatLays API server. Verify backend server and database connectivity (/api/health).';
+  }
+  const status = err.response.status;
+  const serverMsg = err.response?.data?.message;
+  if (status === 503) {
+    return serverMsg || 'Authentication service unavailable (503). Verify MongoDB connection is active.';
+  }
+  if (status >= 500) {
+    return serverMsg || `Server error (${status}) while signing in. Verify backend API and database status.`;
+  }
+  return serverMsg || 'Invalid email or password';
+};
 
 const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [demoNotice, setDemoNotice] = useState('');
+  const passwordInputRef = useRef(null);
   const { login } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const demoEmail = params.get('demoEmail');
+    if (demoEmail) {
+      setEmail(demoEmail);
+      const envPass = import.meta.env.VITE_DEMO_PASSWORD || '';
+      if (envPass) {
+        setPassword(envPass);
+      } else {
+        setDemoNotice('Demo email prefilled. Enter your configured local EATLAYS_DEMO_PASSWORD to sign in.');
+      }
+    }
+  }, [location.search]);
 
   const handleLoginSuccess = (role) => {
     if (role === 'STUDENT' || role === 'TEACHER' || role === 'VISITOR') {
       navigate('/student/shops');
+    } else if (role === 'DELIVERY_PARTNER') {
+      navigate('/minuteman/partner/dashboard');
     } else if (role === 'VENDOR') {
       navigate('/vendor/dashboard');
-    } else if (role === 'ADMIN') {
+    } else if (role === 'ADMIN' || role === 'MASTER_ADMIN') {
       navigate('/admin');
     } else {
       navigate('/');
@@ -33,16 +67,25 @@ const Login = () => {
       toast.success(`Welcome back, ${user.name || 'User'}!`);
       handleLoginSuccess(user.role);
     } catch (err) {
-      setError(err.response?.data?.message || 'Invalid email or password');
+      setError(formatAuthError(err));
     } finally {
       setLoading(false);
     }
   };
 
-  const fillDemo = (demoEmail, demoPass) => {
+  const fillDemo = (demoEmail, roleSpecificEnvVar) => {
+    const envPass = roleSpecificEnvVar || import.meta.env.VITE_DEMO_PASSWORD || '';
     setEmail(demoEmail);
-    setPassword(demoPass);
+    setPassword(envPass);
     setError('');
+    if (!envPass) {
+      setDemoNotice(
+        `Prefilled ${demoEmail}. Enter your local EATLAYS_DEMO_PASSWORD (or set VITE_DEMO_PASSWORD in client/.env for one-click autofill).`
+      );
+      setTimeout(() => passwordInputRef.current?.focus(), 0);
+    } else {
+      setDemoNotice('');
+    }
   };
 
   return (
@@ -89,6 +132,7 @@ const Login = () => {
                 Password
               </label>
               <input
+                ref={passwordInputRef}
                 type="password"
                 required
                 placeholder="••••••••"
@@ -117,12 +161,17 @@ const Login = () => {
           {/* Quick Demo Switcher */}
           <div className="mt-6 pt-5 border-t border-[#263323]">
             <p className="text-[10px] font-bold uppercase tracking-widest text-[#929B90] text-center mb-3">
-              One-Click Demo Credentials
+              Demo Account Quick-Fill
             </p>
+            {demoNotice && (
+              <div className="mb-3 rounded-xl bg-[#151F15] border border-[#263323] px-3 py-2 text-[11px] text-[#929B90]">
+                {demoNotice}
+              </div>
+            )}
             <div className="grid grid-cols-3 gap-2">
               <button
                 type="button"
-                onClick={() => fillDemo('student@demo.com', 'Student@123')}
+                onClick={() => fillDemo('student@demo.com', import.meta.env.VITE_DEMO_STUDENT_PASSWORD)}
                 className="p-2.5 bg-[#151F15] hover:border-[#8FFF00] text-[#8FFF00] border border-[#263323] rounded-xl text-xs font-bold transition flex flex-col items-center gap-1.5"
               >
                 <GraduationCap className="w-4 h-4 text-[#8FFF00]" />
@@ -131,7 +180,7 @@ const Login = () => {
 
               <button
                 type="button"
-                onClick={() => fillDemo('vendor@demo.com', 'Vendor@123')}
+                onClick={() => fillDemo('vendor.nescafe@eatlays.local', import.meta.env.VITE_DEMO_VENDOR_PASSWORD)}
                 className="p-2.5 bg-[#151F15] hover:border-[#FFB547] text-[#FFB547] border border-[#263323] rounded-xl text-xs font-bold transition flex flex-col items-center gap-1.5"
               >
                 <Store className="w-4 h-4 text-[#FFB547]" />
@@ -140,11 +189,29 @@ const Login = () => {
 
               <button
                 type="button"
-                onClick={() => fillDemo('admin@demo.com', 'Admin@123')}
-                className="p-2.5 bg-[#151F15] hover:border-[#67A6C8] text-[#67A6C8] border border-[#263323] rounded-xl text-xs font-bold transition flex flex-col items-center gap-1.5"
+                onClick={() => fillDemo('partner@demo.com', import.meta.env.VITE_DEMO_PARTNER_PASSWORD)}
+                className="p-2.5 bg-[#151F15] hover:border-[#8FFF00] text-[#C8E6A5] border border-[#263323] rounded-xl text-xs font-bold transition flex flex-col items-center gap-1.5"
+              >
+                <Truck className="w-4 h-4 text-[#8FFF00]" />
+                <span>Partner</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => fillDemo('admin@demo.com', import.meta.env.VITE_DEMO_ADMIN_PASSWORD)}
+                className="p-2.5 bg-[#151F15] hover:border-[#67A6C8] text-[#67A6C8] border border-[#263323] rounded-xl text-xs font-bold transition flex flex-col items-center gap-1.5 col-span-1"
               >
                 <Shield className="w-4 h-4 text-[#67A6C8]" />
                 <span>Admin</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => fillDemo('masteradmin@demo.com', import.meta.env.VITE_DEMO_MASTER_ADMIN_PASSWORD)}
+                className="p-2.5 bg-[#151F15] hover:border-[#A78BFA] text-[#A78BFA] border border-[#263323] rounded-xl text-xs font-bold transition flex flex-col items-center gap-1.5 col-span-2"
+              >
+                <ShieldAlert className="w-4 h-4 text-[#A78BFA]" />
+                <span>Master Admin</span>
               </button>
             </div>
           </div>

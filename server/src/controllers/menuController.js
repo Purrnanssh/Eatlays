@@ -1,6 +1,33 @@
 const MenuItem = require('../models/MenuItem');
 const Shop = require('../models/Shop');
 const authenticMenus = require('../utils/authenticMenus');
+const {
+  resolvePersistedShop,
+  getVendorAuthorizedShopIds,
+  selectDefaultAuthorizedShopId,
+  isValidObjectIdHex,
+} = require('../utils/resolveSkipQueueShop');
+
+const formatPersistedMenuItem = (item, shopDoc) => {
+  const obj = typeof item?.toObject === 'function' ? item.toObject() : { ...item };
+  const shopOrderable =
+    !shopDoc ||
+    (shopDoc.isActive !== false &&
+      shopDoc.isOpen !== false &&
+      shopDoc.foodCourtId?.status !== 'CLOSED');
+  return {
+    ...obj,
+    isShowcaseOnly: false,
+    isOrderable: obj.isAvailable !== false && shopOrderable,
+  };
+};
+
+const formatShowcaseMenuItems = (items = []) =>
+  items.map((item) => ({
+    ...item,
+    isShowcaseOnly: true,
+    isOrderable: false,
+  }));
 
 // Helper to normalize shop names for lookup
 const normalizeName = (str) => {
@@ -57,59 +84,92 @@ const getMenuByShop = async (req, res) => {
 
     if (mongoose.connection.readyState === 1) {
       try {
-        if (mongoose.Types.ObjectId.isValid(shopId)) {
-          shopDoc = await Shop.findById(shopId);
-          const menuItems = await MenuItem.find({ shopId });
-          if (menuItems && menuItems.length > 0) {
-            return res.json(menuItems);
-          }
-        } else {
-          shopDoc = await Shop.findOne({
-            $or: [
-              { _id: shopId },
-              { name: new RegExp(shopId.replace(/-/g, ' '), 'i') }
-            ]
-          });
-          if (shopDoc) {
-            const menuItems = await MenuItem.find({ shopId: shopDoc._id });
-            if (menuItems && menuItems.length > 0) {
-              return res.json(menuItems);
-            }
-          }
+        shopDoc = await resolvePersistedShop(shopId);
+        const menuItems = await MenuItem.find({ shopId: shopDoc._id });
+        if (menuItems && menuItems.length > 0) {
+          return res.json(menuItems.map((item) => formatPersistedMenuItem(item, shopDoc)));
         }
       } catch (e) {
-        console.warn('DB getMenuByShop search failed, falling back to authentic menu dictionary:', e.message);
+        if (e.statusCode === 400) {
+          return res.status(400).json({ message: e.message });
+        }
+        console.warn('DB getMenuByShop search failed, serving showcase menu:', e.message);
       }
     }
 
-    // Always return strictly authentic menu items with respect to the food outlet
+    // Fallback items are browse-only showcase records and strictly non-orderable
     const authenticItems = findAuthenticMenu(shopId, shopDoc);
-    return res.json(authenticItems);
+    return res.json(formatShowcaseMenuItems(authenticItems));
   } catch (error) {
-    return res.json(authenticMenus['NesCafe'] || []);
+    return res.json(formatShowcaseMenuItems(authenticMenus['NesCafe'] || []));
   }
 };
 
 // @desc    Create a menu item
 // @route   POST /api/menu
-// @access  Private/Vendor
+// @access  Private/Vendor or Admin
 const addMenuItem = async (req, res) => {
   try {
-    const { name, description, price, category, image, isAvailable } = req.body;
-    
-    const shopId = req.user.outletId;
-    if (!shopId) {
-      return res.status(403).json({ message: 'No shop assigned to this vendor' });
+    const { name, description, price, category, image, isAvailable, shopId: bodyShopId } = req.body;
+    const trimmedName = typeof name === 'string' ? name.trim() : '';
+    const numericPrice = Number(price);
+
+    if (!trimmedName) {
+      return res.status(400).json({ message: 'Menu item name is required' });
+    }
+    if (!Number.isFinite(numericPrice) || numericPrice < 0) {
+      return res.status(400).json({ message: 'Menu item price must be a non-negative number' });
+    }
+
+    let targetShopId = null;
+
+    if (req.user.role === 'VENDOR') {
+      const authorizedShopIds = await getVendorAuthorizedShopIds(req.user);
+
+      if (bodyShopId !== undefined && bodyShopId !== null && String(bodyShopId).trim() !== '') {
+        const trimmedShopId = String(bodyShopId).trim();
+        if (!isValidObjectIdHex(trimmedShopId)) {
+          return res.status(400).json({ message: 'Invalid shopId' });
+        }
+        if (!authorizedShopIds.some((id) => id.toString() === trimmedShopId)) {
+          return res.status(403).json({ message: 'Not authorized for this shop' });
+        }
+        targetShopId = trimmedShopId;
+      } else {
+        targetShopId = selectDefaultAuthorizedShopId(req.user, authorizedShopIds);
+      }
+
+      if (!targetShopId) {
+        return res.status(403).json({ message: 'No active shop owned by this vendor' });
+      }
+    } else if (['ADMIN', 'MASTER_ADMIN'].includes(req.user.role)) {
+      const trimmedShopId = bodyShopId !== undefined && bodyShopId !== null ? String(bodyShopId).trim() : '';
+      if (!trimmedShopId || !isValidObjectIdHex(trimmedShopId)) {
+        return res.status(400).json({ message: 'Valid shopId is required' });
+      }
+      const shop = await Shop.findById(trimmedShopId);
+      if (!shop) {
+        return res.status(404).json({ message: 'Shop not found' });
+      }
+      targetShopId = shop._id;
+    } else {
+      return res.status(403).json({ message: 'Not authorized to create menu items' });
     }
 
     const menuItem = new MenuItem({
-      shopId, name, description, price, category, image, isAvailable
+      shopId: targetShopId,
+      name: trimmedName,
+      description: description !== undefined ? String(description).trim() : '',
+      price: numericPrice,
+      category: category || 'Snacks & Quick Bites',
+      image: image !== undefined ? String(image).trim() : '',
+      isAvailable: isAvailable !== undefined ? Boolean(isAvailable) : true,
     });
 
     const createdMenuItem = await menuItem.save();
-    res.status(201).json(createdMenuItem);
+    return res.status(201).json(createdMenuItem);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    return res.status(500).json({ message: error.message });
   }
 };
 
@@ -118,20 +178,38 @@ const addMenuItem = async (req, res) => {
 // @access  Private/Vendor
 const updateMenuItem = async (req, res) => {
   try {
+    if (!isValidObjectIdHex(req.params.id)) {
+      return res.status(400).json({ message: 'Invalid menu item ID' });
+    }
     const { name, description, price, category, image, isAvailable } = req.body;
     const menuItem = await MenuItem.findById(req.params.id);
 
     if (menuItem) {
-      if (!req.user.outletId || menuItem.shopId.toString() !== req.user.outletId.toString()) {
-        return res.status(403).json({ message: 'Not authorized for this shop' });
+      if (req.user.role === 'VENDOR') {
+        const authorizedShopIds = (await getVendorAuthorizedShopIds(req.user)).map((id) => id.toString());
+        if (!authorizedShopIds.includes(menuItem.shopId.toString())) {
+          return res.status(403).json({ message: 'Not authorized for this shop' });
+        }
       }
 
-      menuItem.name = name || menuItem.name;
-      menuItem.description = description || menuItem.description;
-      menuItem.price = price !== undefined ? price : menuItem.price;
-      menuItem.category = category || menuItem.category;
-      menuItem.image = image || menuItem.image;
-      menuItem.isAvailable = isAvailable !== undefined ? isAvailable : menuItem.isAvailable;
+      if (name !== undefined) {
+        const trimmedName = String(name).trim();
+        if (!trimmedName) {
+          return res.status(400).json({ message: 'Menu item name cannot be empty' });
+        }
+        menuItem.name = trimmedName;
+      }
+      if (description !== undefined) menuItem.description = String(description).trim();
+      if (price !== undefined) {
+        const numericPrice = Number(price);
+        if (!Number.isFinite(numericPrice) || numericPrice < 0) {
+          return res.status(400).json({ message: 'Menu item price must be a non-negative number' });
+        }
+        menuItem.price = numericPrice;
+      }
+      if (category !== undefined) menuItem.category = String(category).trim() || menuItem.category;
+      if (image !== undefined) menuItem.image = String(image).trim();
+      if (isAvailable !== undefined) menuItem.isAvailable = Boolean(isAvailable);
 
       const updatedMenuItem = await menuItem.save();
       res.json(updatedMenuItem);
@@ -148,11 +226,17 @@ const updateMenuItem = async (req, res) => {
 // @access  Private/Vendor
 const deleteMenuItem = async (req, res) => {
   try {
+    if (!isValidObjectIdHex(req.params.id)) {
+      return res.status(400).json({ message: 'Invalid menu item ID' });
+    }
     const menuItem = await MenuItem.findById(req.params.id);
     
     if (menuItem) {
-      if (!req.user.outletId || menuItem.shopId.toString() !== req.user.outletId.toString()) {
-        return res.status(403).json({ message: 'Not authorized for this shop' });
+      if (req.user.role === 'VENDOR') {
+        const authorizedShopIds = (await getVendorAuthorizedShopIds(req.user)).map((id) => id.toString());
+        if (!authorizedShopIds.includes(menuItem.shopId.toString())) {
+          return res.status(403).json({ message: 'Not authorized for this shop' });
+        }
       }
 
       await menuItem.deleteOne();

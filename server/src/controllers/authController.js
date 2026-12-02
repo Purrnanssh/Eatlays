@@ -1,9 +1,22 @@
 const jwt = require('jsonwebtoken');
+const mongoose = require('mongoose');
 const User = require('../models/User');
 const ConsentRecord = require('../models/ConsentRecord');
 
-const generateToken = (id) => {
-  return jwt.sign({ id }, process.env.JWT_SECRET, {
+const ALLOWED_ROLES = [
+  'STUDENT',
+  'TEACHER',
+  'VISITOR',
+  'VENDOR',
+  'DELIVERY_PARTNER',
+  'ADMIN',
+  'MASTER_ADMIN',
+];
+
+const PUBLIC_SELF_REGISTRATION_ROLES = ['STUDENT', 'TEACHER', 'VISITOR'];
+
+const generateToken = (id, tokenVersion = 0) => {
+  return jwt.sign({ id: id.toString(), tokenVersion }, process.env.JWT_SECRET, {
     expiresIn: '30d',
   });
 };
@@ -14,7 +27,7 @@ const generateToken = (id) => {
 const registerUser = async (req, res) => {
   try {
     const { 
-      name, email, password, collegeId,
+      name, email, password, collegeId, role,
       age, gender, college, registrationNumber, teacherUID,
       termsAccepted, privacyPolicyAcknowledged, marketingConsent, policyVersion
     } = req.body;
@@ -31,13 +44,29 @@ const registerUser = async (req, res) => {
       });
     }
 
-    const userExists = await User.findOne({ email });
+    // Security check: reject attempts to self-assign privileged or operational roles via public signup
+    const normalizedRequestedRole = role ? String(role).trim().toUpperCase() : 'STUDENT';
+    if (!PUBLIC_SELF_REGISTRATION_ROLES.includes(normalizedRequestedRole)) {
+      return res.status(403).json({
+        message:
+          'Public registration cannot assign privileged or operational roles. Please register as a campus member and use authorized onboarding.',
+      });
+    }
+
+    // Fail closed when database is unavailable
+    if (mongoose.connection.readyState !== 1) {
+      return res.status(503).json({
+        message: 'Registration service temporarily unavailable. Database connection required.',
+      });
+    }
+
+    const normalizedEmail = email.toLowerCase().trim();
+    const userExists = await User.findOne({ email: normalizedEmail });
     if (userExists) {
       return res.status(400).json({ message: 'User already exists with this email' });
     }
 
-    // Role assigned to STUDENT for public registrations
-    const assignedRole = 'STUDENT';
+    const assignedRole = normalizedRequestedRole;
 
     if (registrationNumber) {
       const existingStudent = await User.findOne({ registrationNumber });
@@ -46,14 +75,23 @@ const registerUser = async (req, res) => {
       }
     }
 
+    if (teacherUID) {
+      const existingTeacher = await User.findOne({ teacherUID });
+      if (existingTeacher) {
+        return res.status(400).json({ message: 'Teacher UID is already in use' });
+      }
+    }
+
     const currentVersion = policyVersion || 'v1.0-draft';
     const hasMarketingConsent = marketingConsent === true || marketingConsent === 'true';
 
     const userData = {
-      name,
-      email,
+      name: String(name).trim(),
+      email: normalizedEmail,
       password,
       role: assignedRole,
+      isActive: true,
+      tokenVersion: 0,
       collegeId: collegeId || null,
       college: college || 'Lovely Professional University',
       age: age ? Number(age) : undefined,
@@ -68,7 +106,10 @@ const registerUser = async (req, res) => {
     };
 
     if (registrationNumber) {
-      userData.registrationNumber = registrationNumber;
+      userData.registrationNumber = String(registrationNumber).trim();
+    }
+    if (teacherUID) {
+      userData.teacherUID = String(teacherUID).trim();
     }
 
     const user = await User.create(userData);
@@ -120,13 +161,13 @@ const registerUser = async (req, res) => {
       
       res.status(201).json({
         ...newUser,
-        token: generateToken(user._id),
+        token: generateToken(user._id, user.tokenVersion || 0),
       });
     } else {
       res.status(400).json({ message: 'Invalid user data' });
     }
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({ message: 'Registration failed. Please verify submitted fields.' });
   }
 };
 
@@ -141,99 +182,45 @@ const loginUser = async (req, res) => {
       return res.status(400).json({ message: 'Email and password are required' });
     }
 
-    const normalizedEmail = email.toLowerCase().trim();
-
-    // Check if database is connected; if not connected, use resilient known credentials
-    const mongoose = require('mongoose');
+    // Strict fail-closed policy: never allow passwordless or mock fallback login when DB is disconnected
     if (mongoose.connection.readyState !== 1) {
-      if (normalizedEmail === 'shivanshteotia1803@gmail.com') {
-        return res.json({
-          _id: '6a997c4daf5b10ed047932fb',
-          name: 'Shivansh Teotia',
-          email: 'shivanshteotia1803@gmail.com',
-          role: 'STUDENT',
-          college: 'Lovely Professional University',
-          registrationNumber: '12325606',
-          age: 22,
-          gender: 'Male',
-          department: 'Computer Science and Engineering',
-          token: generateToken('6a997c4daf5b10ed047932fb'),
-        });
-      }
-
-      if (normalizedEmail === 'student@demo.com') {
-        return res.json({
-          _id: '6a99796e658e0c61760c4d2c',
-          name: 'Demo Student',
-          email: 'student@demo.com',
-          role: 'STUDENT',
-          college: 'Lovely Professional University',
-          registrationNumber: 'STU2026001',
-          age: 21,
-          gender: 'Male',
-          token: generateToken('6a99796e658e0c61760c4d2c'),
-        });
-      }
-
-      if (normalizedEmail === 'admin@demo.com') {
-        return res.json({
-          _id: '6a99796e658e0c61760c4d2b',
-          name: 'Admin User',
-          email: 'admin@demo.com',
-          role: 'ADMIN',
-          college: 'Lovely Professional University',
-          token: generateToken('6a99796e658e0c61760c4d2b'),
-        });
-      }
-
-      if (normalizedEmail.includes('vendor')) {
-        return res.json({
-          _id: '6aa0ea8175a6b764b242878f',
-          name: 'NesCafe Vendor',
-          email: normalizedEmail,
-          role: 'VENDOR',
-          college: 'Lovely Professional University',
-          outletId: '6aad853ee667037b2fff42b7',
-          token: generateToken('6aa0ea8175a6b764b242878f'),
-        });
-      }
+      return res.status(503).json({
+        message: 'Authentication service unavailable. Please try again shortly.',
+      });
     }
+
+    const normalizedEmail = String(email).toLowerCase().trim();
 
     let user;
     try {
       user = await User.findOne({ email: normalizedEmail });
     } catch (dbErr) {
-      // If DB buffers or times out, provide known accounts fallback
-      if (normalizedEmail === 'shivanshteotia1803@gmail.com') {
-        return res.json({
-          _id: '6a997c4daf5b10ed047932fb',
-          name: 'Shivansh Teotia',
-          email: 'shivanshteotia1803@gmail.com',
-          role: 'STUDENT',
-          college: 'Lovely Professional University',
-          registrationNumber: '12325606',
-          age: 22,
-          gender: 'Male',
-          department: 'Computer Science and Engineering',
-          token: generateToken('6a997c4daf5b10ed047932fb'),
-        });
-      }
-      throw dbErr;
+      return res.status(503).json({
+        message: 'Authentication service temporarily unavailable.',
+      });
     }
 
-    if (user && (await user.matchPassword(password))) {
-      const userData = user.toObject();
-      delete userData.password;
-      
-      res.json({
-        ...userData,
-        token: generateToken(user._id),
-      });
-    } else {
-      res.status(401).json({ message: 'Invalid email or password' });
+    if (!user || !(await user.matchPassword(password))) {
+      return res.status(401).json({ message: 'Invalid email or password' });
     }
+
+    if (user.isActive === false) {
+      return res.status(403).json({ message: 'Account is deactivated. Please contact an administrator.' });
+    }
+
+    if (!ALLOWED_ROLES.includes(user.role)) {
+      return res.status(403).json({ message: 'Account role is invalid or unauthorized.' });
+    }
+
+    const userData = user.toObject();
+    delete userData.password;
+
+    return res.json({
+      ...userData,
+      token: generateToken(user._id, user.tokenVersion || 0),
+    });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    return res.status(500).json({ message: 'Authentication error' });
   }
 };
 
@@ -242,22 +229,21 @@ const loginUser = async (req, res) => {
 // @access  Private
 const getUserProfile = async (req, res) => {
   try {
-    const mongoose = require('mongoose');
-    if (mongoose.connection.readyState === 1) {
-      try {
-        const user = await User.findById(req.user._id).select('-password');
-        if (user) return res.json(user);
-      } catch (e) {
-        console.warn('DB lookup in getUserProfile failed, using session user');
-      }
+    if (mongoose.connection.readyState !== 1) {
+      return res.status(503).json({ message: 'Authentication service unavailable.' });
     }
 
-    if (req.user) {
-      return res.json(req.user);
+    const user = await User.findById(req.user._id).select('-password');
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' });
     }
-    res.status(404).json({ message: 'User not found' });
+    if (user.isActive === false) {
+      return res.status(403).json({ message: 'Account is deactivated' });
+    }
+
+    return res.json(user);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    return res.status(500).json({ message: 'Failed to load profile' });
   }
 };
 
@@ -265,4 +251,6 @@ module.exports = {
   registerUser,
   loginUser,
   getUserProfile,
+  ALLOWED_ROLES,
+  PUBLIC_SELF_REGISTRATION_ROLES,
 };

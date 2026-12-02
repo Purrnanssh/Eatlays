@@ -75,9 +75,11 @@ const Register = () => {
       
       if (user.role === 'STUDENT' || user.role === 'TEACHER' || user.role === 'VISITOR') {
         navigate('/student/shops');
+      } else if (user.role === 'DELIVERY_PARTNER') {
+        navigate('/minuteman/partner/dashboard');
       } else if (user.role === 'VENDOR') {
         navigate('/vendor/dashboard');
-      } else if (user.role === 'ADMIN') {
+      } else if (user.role === 'ADMIN' || user.role === 'MASTER_ADMIN') {
         navigate('/admin');
       }
     } catch (err) {
@@ -177,6 +179,18 @@ const Register = () => {
                 </span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-black text-[#F5F7F2] mb-6">Create your Account</h2>
+
+              {role === 'VENDOR' && (
+                <div className="bg-[#151F15] border border-[#FFB547]/40 text-[#FFB547] p-4 rounded-xl mb-6 text-xs font-medium flex items-start gap-2.5">
+                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                  <div>
+                    <p className="font-bold">Administrator Provisioning Required for Vendors</p>
+                    <p className="text-[#B1B9AF] mt-1">
+                      Public self-registration is restricted to campus members (Student, Teacher, Visitor) to prevent unauthorized privilege assignment. Canteen Vendor and Outlet assignments require administrator provisioning.
+                    </p>
+                  </div>
+                </div>
+              )}
               
               {error && (
                 <div className="bg-[#151F15] border border-[#FF5555]/40 text-[#FF5555] p-4 rounded-xl mb-6 text-xs font-bold flex items-center gap-2">

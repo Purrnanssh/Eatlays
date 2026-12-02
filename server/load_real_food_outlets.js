@@ -169,6 +169,8 @@ const SHOP_DESCRIPTIONS = {
   'Dimsum': 'Steamed & fried momos, kurkure paneer dim sums, and spicy chilli garlic momos.'
 };
 
+const { assertSafeSeedEnvironment } = require('./src/seed/seedGuard');
+
 const run = async () => {
   try {
     const mongoUri = process.env.MONGO_URI;
@@ -176,6 +178,7 @@ const run = async () => {
       console.error('MONGO_URI is missing in .env');
       process.exit(1);
     }
+    assertSafeSeedEnvironment({ mongoUri });
     await mongoose.connect(mongoUri);
     console.log('Connected to MongoDB Atlas');
 

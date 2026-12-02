@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import axios from 'axios';
+import { useAuth } from '../hooks/useAuth';
 import { 
   Shield, 
   RotateCw, 
@@ -25,9 +27,29 @@ import {
   ArrowUpRight,
   TrendingUp,
   Search,
-  Filter
+  Filter,
+  Zap,
+  Tag,
+  MapPin,
+  Radio,
+  Wallet,
+  Sliders
 } from 'lucide-react';
 import toast from 'react-hot-toast';
+
+// Minute Man Admin Views
+import MMOverviewView from '../components/admin/minuteman/MMOverviewView';
+import MMInventoryView from '../components/admin/minuteman/MMInventoryView';
+import MMCategoriesView from '../components/admin/minuteman/MMCategoriesView';
+import MMHostelsView from '../components/admin/minuteman/MMHostelsView';
+import MMLocationsView from '../components/admin/minuteman/MMLocationsView';
+import MMPartnersView from '../components/admin/minuteman/MMPartnersView';
+import MMOrdersView from '../components/admin/minuteman/MMOrdersView';
+import MMAssignmentsView from '../components/admin/minuteman/MMAssignmentsView';
+import MMEarningsView from '../components/admin/minuteman/MMEarningsView';
+import MMPaymentsView from '../components/admin/minuteman/MMPaymentsView';
+import MMSettingsView from '../components/admin/minuteman/MMSettingsView';
+import FinancialOverviewView from '../components/admin/financial/FinancialOverviewView';
 
 const DEFAULT_ORDERS_AUDIT = [
   {
@@ -156,6 +178,25 @@ const AdminDashboard = () => {
     { id: 'audit-logs', label: 'Audit Logs', icon: FileSpreadsheet },
   ];
 
+  const { user } = useAuth();
+  const currentUserRole = user?.role || null;
+  const isMasterAdmin = currentUserRole === 'MASTER_ADMIN';
+
+  const minuteManNavItems = [
+    { id: 'mm-overview', label: '1. Minute Man Overview', icon: Zap },
+    { id: 'mm-inventory', label: '2. Inventory Management', icon: Boxes },
+    { id: 'mm-categories', label: '3. Product Categories', icon: Tag },
+    { id: 'mm-hostels', label: '4. Hostel & Block Management', icon: Building2 },
+    { id: 'mm-locations', label: '5. Inventory Locations', icon: MapPin },
+    { id: 'mm-partners', label: '6. Delivery Partner Management', icon: Users },
+    { id: 'mm-orders', label: '7. Minute Man Orders', icon: ShoppingBag },
+    { id: 'mm-assignments', label: '8. Delivery Assignments', icon: Radio },
+    { id: 'mm-earnings', label: '9. Partner Earnings & Payouts', icon: Wallet },
+    { id: 'mm-payments', label: '10. Payments', icon: CreditCard },
+    { id: 'mm-settings', label: '11. Minute Man Settings', icon: Sliders },
+    ...(isMasterAdmin ? [{ id: 'mm-financial', label: '12. Financial Operations', icon: IndianRupee }] : []),
+  ];
+
   return (
     <div className="min-h-screen bg-[#050705] text-[#F5F7F2] flex flex-col md:flex-row">
       
@@ -176,49 +217,148 @@ const AdminDashboard = () => {
           </div>
 
           {/* Navigation Items */}
-          <nav className="space-y-1 max-h-[calc(100vh-220px)] overflow-y-auto pr-1">
-            {adminNavItems.map((item) => {
-              const Icon = item.icon;
-              const isActive = sidebarTab === item.id;
-              return (
-                <button
-                  key={item.id}
-                  onClick={() => {
-                    setSidebarTab(item.id);
-                    if (item.id === 'outlets') setActiveTab('outlets');
-                    if (item.id === 'customers') setActiveTab('users');
-                    if (item.id === 'orders') setActiveTab('orders');
-                  }}
-                  className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all ${
-                    isActive 
-                      ? 'bg-[#151F15] text-[#8FFF00] border border-[#1B261B] shadow-[0_0_15px_rgba(143, 255, 0,0.15)]' 
-                      : 'text-[#B1B9AF] hover:text-[#F5F7F2] hover:bg-[#151F15]/50'
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <Icon className={`w-4 h-4 ${isActive ? 'text-[#8FFF00]' : 'text-[#929B90]'}`} />
-                    <span>{item.label}</span>
-                  </div>
-                </button>
-              );
-            })}
+          <nav className="space-y-4 max-h-[calc(100vh-220px)] overflow-y-auto pr-1">
+            {/* MINUTE MAN MODULE SECTION */}
+            <div className="space-y-1">
+              <div className="px-3 pb-1 flex items-center justify-between">
+                <span className="text-[10px] font-black uppercase tracking-wider text-[#8FFF00] flex items-center gap-1.5">
+                  <Zap className="w-3.5 h-3.5 fill-[#8FFF00]" /> MINUTE MAN
+                </span>
+                <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-[#151F15] text-[#8FFF00] border border-[#8FFF00]/40">
+                  NEW
+                </span>
+              </div>
+              {minuteManNavItems.map((item) => {
+                const Icon = item.icon;
+                const isActive = sidebarTab === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    onClick={() => setSidebarTab(item.id)}
+                    className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold transition-all ${
+                      isActive
+                        ? 'bg-[#151F15] text-[#8FFF00] border border-[#8FFF00]/40 shadow-[0_0_15px_rgba(143,255,0,0.15)]'
+                        : 'text-[#B1B9AF] hover:text-[#F5F7F2] hover:bg-[#151F15]/50'
+                    }`}
+                  >
+                    <div className="flex items-center gap-2.5 truncate">
+                      <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-[#8FFF00]' : 'text-[#929B90]'}`} />
+                      <span className="truncate">{item.label}</span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* EATLAYS CANTEEN SUITE */}
+            <div className="space-y-1 pt-3 border-t border-[#263323]">
+              <div className="px-3 pb-1">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#929B90]">
+                  CANTEEN SUITE
+                </span>
+              </div>
+              {adminNavItems.map((item) => {
+                const Icon = item.icon;
+                const isActive = sidebarTab === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    onClick={() => {
+                      setSidebarTab(item.id);
+                      if (item.id === 'outlets') setActiveTab('outlets');
+                      if (item.id === 'customers') setActiveTab('users');
+                      if (item.id === 'orders') setActiveTab('orders');
+                    }}
+                    className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold transition-all ${
+                      isActive 
+                        ? 'bg-[#151F15] text-[#8FFF00] border border-[#1B261B] shadow-[0_0_15px_rgba(143,255,0,0.15)]' 
+                        : 'text-[#B1B9AF] hover:text-[#F5F7F2] hover:bg-[#151F15]/50'
+                    }`}
+                  >
+                    <div className="flex items-center gap-2.5 truncate">
+                      <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-[#8FFF00]' : 'text-[#929B90]'}`} />
+                      <span className="truncate">{item.label}</span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
           </nav>
         </div>
 
         {/* Admin Authority Badge */}
-        <div className="pt-4 border-t border-[#263323]">
+        <div className="pt-4 border-t border-[#263323] space-y-2">
+          {isMasterAdmin && (
+            <Link
+              to="/admin/financial"
+              className="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-[#152415] text-[#A7D129] border border-[#A7D129]/40 hover:bg-[#1A2D1A] transition-colors"
+            >
+              <IndianRupee className="w-3.5 h-3.5" /> Financial Operations Suite
+            </Link>
+          )}
           <div className="bg-[#151F15] p-3 rounded-xl border border-[#263323] text-xs">
             <span className="text-[#929B90] text-[10px] uppercase font-bold block">Authority Role</span>
-            <p className="font-bold text-[#F5F7F2] mt-0.5">Dining Director</p>
+            <p className="font-bold text-[#F5F7F2] mt-0.5">
+              {isMasterAdmin ? 'Master Administrator' : 'Campus Operations Admin'}
+            </p>
           </div>
         </div>
       </aside>
 
       {/* MAIN ADMIN DASHBOARD */}
       <main className="flex-1 p-6 sm:p-8 lg:p-10 space-y-8 overflow-y-auto">
-        
-        {/* Header Row */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#263323]">
+        {/* MINUTE MAN MODULE VIEWS */}
+        {sidebarTab === 'mm-overview' && <MMOverviewView />}
+        {sidebarTab === 'mm-inventory' && <MMInventoryView />}
+        {sidebarTab === 'mm-categories' && <MMCategoriesView />}
+        {sidebarTab === 'mm-hostels' && <MMHostelsView />}
+        {sidebarTab === 'mm-locations' && <MMLocationsView />}
+        {sidebarTab === 'mm-partners' && <MMPartnersView />}
+        {sidebarTab === 'mm-orders' && <MMOrdersView />}
+        {sidebarTab === 'mm-assignments' && <MMAssignmentsView />}
+        {sidebarTab === 'mm-earnings' && (
+          isMasterAdmin ? (
+            <MMEarningsView />
+          ) : (
+            <div className="bg-[#101710] border border-[#FFB547]/40 rounded-2xl p-8 text-center max-w-xl mx-auto my-8 space-y-2">
+              <Shield className="w-8 h-8 text-[#FFB547] mx-auto" />
+              <h3 className="font-display font-bold text-lg text-[#F5F7F2]">Master Admin Authorization Required</h3>
+              <p className="text-xs text-[#B1B9AF]">
+                Partner earnings ledgers and settlement payouts are restricted strictly to MASTER_ADMIN accounts.
+              </p>
+            </div>
+          )
+        )}
+        {sidebarTab === 'mm-payments' && (
+          isMasterAdmin ? (
+            <MMPaymentsView />
+          ) : (
+            <div className="bg-[#101710] border border-[#FFB547]/40 rounded-2xl p-8 text-center max-w-xl mx-auto my-8 space-y-2">
+              <Shield className="w-8 h-8 text-[#FFB547] mx-auto" />
+              <h3 className="font-display font-bold text-lg text-[#F5F7F2]">Master Admin Authorization Required</h3>
+              <p className="text-xs text-[#B1B9AF]">
+                Payment ledgers and gateway transaction details are restricted strictly to MASTER_ADMIN accounts.
+              </p>
+            </div>
+          )
+        )}
+        {sidebarTab === 'mm-settings' && <MMSettingsView />}
+        {isMasterAdmin && sidebarTab === 'mm-financial' && <FinancialOverviewView />}
+        {!isMasterAdmin && sidebarTab === 'mm-financial' && (
+          <div className="bg-[#101710] border border-[#FF5555]/40 rounded-2xl p-8 text-center max-w-xl mx-auto my-8 space-y-2">
+            <Shield className="w-8 h-8 text-[#FF5555] mx-auto" />
+            <h3 className="font-display font-bold text-lg text-[#F5F7F2]">Master Admin Authorization Required</h3>
+            <p className="text-xs text-[#B1B9AF]">
+              Financial Operations require MASTER_ADMIN privileges.
+            </p>
+          </div>
+        )}
+
+        {/* EATLAYS CANTEEN SUITE (PRESERVED) */}
+        {!sidebarTab.startsWith('mm-') && (
+          <>
+            {/* Header Row */}
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#263323]">
           <div className="space-y-1">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#101710] border border-[#8FFF00]/40 text-[#8FFF00] text-xs font-bold tracking-wider uppercase">
               <Shield className="w-3.5 h-3.5" /> Campus Authority Control
@@ -471,6 +611,8 @@ const AdminDashboard = () => {
               </table>
             </div>
           </div>
+        )}
+          </>
         )}
 
       </main>

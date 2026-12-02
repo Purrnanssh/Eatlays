@@ -11,6 +11,8 @@ const MenuItem = require('./src/models/MenuItem');
 const College = require('./src/models/College');
 const User = require('./src/models/User');
 
+const { assertSafeSeedEnvironment } = require('./src/seed/seedGuard');
+
 const seedData = async () => {
   try {
     const mongoUri = process.env.MONGO_URI;
@@ -18,6 +20,7 @@ const seedData = async () => {
       console.error('MONGO_URI is missing in .env');
       process.exit(1);
     }
+    assertSafeSeedEnvironment({ mongoUri });
     await mongoose.connect(mongoUri);
     console.log('MongoDB connected');
 

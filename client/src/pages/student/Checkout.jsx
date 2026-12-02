@@ -1,10 +1,11 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import axios from 'axios';
 import { useCart } from '../../hooks/useCart';
 import { CheckCircle2, CreditCard, Wallet, Smartphone, ShieldCheck, ChevronRight, ChevronLeft, AlertCircle, ShoppingBag, ArrowLeft, Clock } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import toast from 'react-hot-toast';
+import UnifiedDemoPaymentModal from '../../components/payments/UnifiedDemoPaymentModal';
 
 const Checkout = () => {
   const { cart, cartTotal, clearCart } = useCart();
@@ -12,24 +13,76 @@ const Checkout = () => {
   
   const [step, setStep] = useState(1); // 1: Details, 2: Payment, 3: Review
   const [orderType, setOrderType] = useState('TAKEAWAY');
-  const [paymentMethod, setPaymentMethod] = useState('DEMO_UPI'); // DEMO_UPI, CASH_ON_PICKUP
+  const [paymentMethod, setPaymentMethod] = useState('CASH_ON_PICKUP'); // CASH_ON_PICKUP default until capabilities confirm DEMO_UPI
+  const [demoPaymentsEnabled, setDemoPaymentsEnabled] = useState(false);
+  const [paymentCapabilityStatus, setPaymentCapabilityStatus] = useState('loading'); // loading | ready | unavailable
   const [isProcessingPayment, setIsProcessingPayment] = useState(false);
   
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [shopName, setShopName] = useState('');
+  const [pendingDemoOrder, setPendingDemoOrder] = useState(null);
+  const isSubmittingRef = useRef(false);
 
   useEffect(() => {
+    let isMounted = true;
     if (cart.items.length === 0) {
       navigate('/student/shops');
-      return;
+      return () => { isMounted = false; };
     }
     axios.get(`/api/shops/${cart.shopId}`)
-      .then(res => setShopName(res.data.name))
-      .catch(err => setShopName('Campus Food Court'));
+      .then((res) => {
+        if (isMounted) setShopName(res.data.name);
+      })
+      .catch(() => {
+        if (isMounted) setShopName('Campus Food Court');
+      });
+
+    axios.get('/api/orders/config')
+      .then((res) => {
+        if (!isMounted) return;
+        const enabled = res.data?.demoPaymentsEnabled === true;
+        setDemoPaymentsEnabled(enabled);
+        setPaymentCapabilityStatus('ready');
+        setPaymentMethod(enabled ? 'DEMO_UPI' : 'CASH_ON_PICKUP');
+      })
+      .catch(() => {
+        if (!isMounted) return;
+        setDemoPaymentsEnabled(false);
+        setPaymentCapabilityStatus('unavailable');
+        setPaymentMethod('CASH_ON_PICKUP');
+      });
+
+    return () => {
+      isMounted = false;
+    };
   }, [cart, navigate]);
 
-  const placeOrder = async (isPaid = false) => {
+  const placeOrder = async () => {
+    if (isSubmittingRef.current) return;
+
+    const hasUnorderableItem = cart.items.some(
+      (i) => i.isShowcaseOnly === true || i.isOrderable === false || !/^[a-fA-F0-9]{24}$/.test(String(i.menuItemId || ''))
+    );
+    if (hasUnorderableItem) {
+      const msg = 'Your tray contains browse-only showcase items that cannot be pre-ordered yet. Please clear your tray and select an active outlet.';
+      setError(msg);
+      toast.error(msg);
+      return;
+    }
+
+    if (['DEMO_UPI', 'DEMO_CARD'].includes(paymentMethod) && (!demoPaymentsEnabled || paymentCapabilityStatus !== 'ready')) {
+      const disabledMsg =
+        paymentCapabilityStatus === 'unavailable'
+          ? 'Payment configuration could not be verified. Please use Cash on Counter Pickup.'
+          : 'Simulated online payment is currently disabled. Please select Cash on Counter Pickup.';
+      setPaymentMethod('CASH_ON_PICKUP');
+      setError(disabledMsg);
+      toast.error(disabledMsg);
+      return;
+    }
+
+    isSubmittingRef.current = true;
     setLoading(true);
     setError('');
     try {
@@ -38,54 +91,49 @@ const Checkout = () => {
         items: cart.items,
         orderType,
         paymentMethod,
-        paymentStatus: isPaid ? 'PAID' : 'PENDING'
       };
-      const { data } = await axios.post('/api/orders', payload);
+      const { data: createdOrder } = await axios.post('/api/orders', payload);
+
+      if (['DEMO_UPI', 'DEMO_CARD'].includes(paymentMethod)) {
+        setPendingDemoOrder(createdOrder);
+        return;
+      }
+
       clearCart();
-      toast.success('Pre-order placed successfully! PIN generated.');
-      navigate(`/student/order/${data._id}`);
+      toast.success('Pre-order placed successfully! Pay cash on pickup.');
+      navigate(`/student/order/${createdOrder._id}`);
     } catch (err) {
-      // Demo order fallback
-      const demoOrderId = 'demo_' + Math.floor(100000 + Math.random() * 900000);
-      const demoOrderNumber = 'EL-' + Math.floor(1000 + Math.random() * 9000);
-      const demoOrder = {
-        _id: demoOrderId,
-        orderNumber: demoOrderNumber,
-        status: 'PREPARING',
-        orderType,
-        paymentMethod,
-        paymentStatus: isPaid ? 'PAID' : 'PENDING',
-        items: cart.items,
-        total: cartTotal,
-        shopId: { name: shopName || 'NesCafe' },
-        createdAt: new Date().toISOString()
-      };
-      
-      const existingOrders = JSON.parse(localStorage.getItem('eatlays_demo_orders') || '[]');
-      existingOrders.unshift(demoOrder);
-      localStorage.setItem('eatlays_demo_orders', JSON.stringify(existingOrders));
-      
-      clearCart();
-      toast.success('Pre-order confirmed! Pickup PIN generated.');
-      navigate(`/student/order/${demoOrderId}`);
+      const errMsg =
+        err.response?.status === 401
+          ? 'Please sign in before placing your pre-order. Your tray is saved.'
+          : err.response?.data?.message || 'Unable to place pre-order. Your tray has been preserved — please retry.';
+      setError(errMsg);
+      toast.error(errMsg);
     } finally {
       setLoading(false);
+      setIsProcessingPayment(false);
+      isSubmittingRef.current = false;
+    }
+  };
+
+  const confirmLegacyDemoUpiDirect = async (orderId) => {
+    setIsProcessingPayment(true);
+    try {
+      await axios.post(`/api/orders/${orderId}/demo-payment`, {});
+      setPendingDemoOrder(null);
+      clearCart();
+      toast.success('Pre-order placed with simulated DEMO UPI confirmation!');
+      navigate(`/student/order/${orderId}`);
+    } catch (payErr) {
+      toast.error(payErr.response?.data?.message || 'Simulated payment confirmation failed.');
+    } finally {
+      setIsProcessingPayment(false);
     }
   };
 
   const handleSimulatedPayment = () => {
-    if (paymentMethod === 'CASH_ON_PICKUP') {
-      placeOrder(false);
-      return;
-    }
-    
-    setIsProcessingPayment(true);
-    
-    // Quick payment simulation
-    setTimeout(() => {
-      setIsProcessingPayment(false);
-      placeOrder(true);
-    }, 400);
+    if (isSubmittingRef.current || loading || isProcessingPayment) return;
+    placeOrder();
   };
 
   const nextStep = () => setStep(s => Math.min(s + 1, 3));
@@ -231,28 +279,75 @@ const Checkout = () => {
                     </h2>
                     
                     <div className="space-y-3.5">
-                      <button
-                        type="button"
-                        onClick={() => setPaymentMethod('DEMO_UPI')}
-                        className={`w-full p-4 rounded-2xl border text-left flex items-center justify-between transition-all ${
-                          paymentMethod === 'DEMO_UPI'
-                            ? 'border-[#8FFF00] bg-[#151F15] shadow-[0_0_15px_rgba(143, 255, 0,0.15)]'
-                            : 'border-[#263323] bg-[#101710] hover:border-[#1B261B]'
-                        }`}
-                      >
-                        <div className="flex items-center gap-3.5">
-                          <div className="w-10 h-10 rounded-xl bg-[#151F15] flex items-center justify-center text-[#8FFF00] border border-[#1B261B]">
-                            <Smartphone className="w-5 h-5" />
-                          </div>
+                      {paymentCapabilityStatus === 'ready' && demoPaymentsEnabled ? (
+                        <>
+                          <button
+                            type="button"
+                            onClick={() => setPaymentMethod('DEMO_UPI')}
+                            className={`w-full p-4 rounded-2xl border text-left flex items-center justify-between transition-all ${
+                              paymentMethod === 'DEMO_UPI'
+                                ? 'border-[#8FFF00] bg-[#151F15] shadow-[0_0_15px_rgba(143, 255, 0,0.15)]'
+                                : 'border-[#263323] bg-[#101710] hover:border-[#1B261B]'
+                            }`}
+                          >
+                            <div className="flex items-center gap-3.5">
+                              <div className="w-10 h-10 rounded-xl bg-[#151F15] flex items-center justify-center text-[#8FFF00] border border-[#1B261B]">
+                                <Smartphone className="w-5 h-5" />
+                              </div>
+                              <div>
+                                <p className="font-bold text-sm text-[#F5F7F2]">Student Demo UPI (Simulated Prototype)</p>
+                                <p className="text-xs text-[#B1B9AF]">DEMO PAYMENT — NO REAL MONEY WILL BE CHARGED</p>
+                              </div>
+                            </div>
+                            <span className="text-[10px] font-bold uppercase text-[#8FFF00] bg-[#8FFF00]/15 border border-[#8FFF00]/30 px-2.5 py-0.5 rounded-full">
+                              DEMO
+                            </span>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => setPaymentMethod('DEMO_CARD')}
+                            className={`w-full p-4 rounded-2xl border text-left flex items-center justify-between transition-all ${
+                              paymentMethod === 'DEMO_CARD'
+                                ? 'border-[#8FFF00] bg-[#151F15] shadow-[0_0_15px_rgba(143, 255, 0,0.15)]'
+                                : 'border-[#263323] bg-[#101710] hover:border-[#1B261B]'
+                            }`}
+                          >
+                            <div className="flex items-center gap-3.5">
+                              <div className="w-10 h-10 rounded-xl bg-[#151F15] flex items-center justify-center text-[#8FFF00] border border-[#1B261B]">
+                                <CreditCard className="w-5 h-5" />
+                              </div>
+                              <div>
+                                <p className="font-bold text-sm text-[#F5F7F2]">Student Demo Card (Simulated Prototype)</p>
+                                <p className="text-xs text-[#B1B9AF]">Instant card outcome simulation — no real card details collected</p>
+                              </div>
+                            </div>
+                            <span className="text-[10px] font-bold uppercase text-[#8FFF00] bg-[#8FFF00]/15 border border-[#8FFF00]/30 px-2.5 py-0.5 rounded-full">
+                              DEMO
+                            </span>
+                          </button>
+                        </>
+                      ) : (
+                        <div className="p-4 rounded-2xl border border-[#263323] bg-[#151F15] text-xs text-[#B1B9AF] flex items-start gap-3">
+                          <AlertCircle className="w-4 h-4 text-[#8FFF00] shrink-0 mt-0.5" />
                           <div>
-                            <p className="font-bold text-sm text-[#F5F7F2]">Student UPI (GPay / PhonePe / Paytm)</p>
-                            <p className="text-xs text-[#B1B9AF]">Instant counter ticket transmission & instant PIN</p>
+                            <p className="font-bold text-[#F5F7F2]">
+                              {paymentCapabilityStatus === 'loading'
+                                ? 'Checking payment options...'
+                                : paymentCapabilityStatus === 'unavailable'
+                                ? 'Online Demo UPI Temporarily Unavailable'
+                                : 'Simulated Demo UPI Disabled'}
+                            </p>
+                            <p className="mt-0.5 leading-relaxed">
+                              {paymentCapabilityStatus === 'loading'
+                                ? 'Verifying available checkout methods with the server.'
+                                : paymentCapabilityStatus === 'unavailable'
+                                ? 'Could not confirm online payment availability. Cash on Counter Pickup remains available.'
+                                : 'Simulated online UPI payment is currently turned off by server configuration. Complete your order using Cash on Counter Pickup.'}
+                            </p>
                           </div>
                         </div>
-                        <span className="text-[10px] font-bold uppercase text-[#8FFF00] bg-[#8FFF00]/15 border border-[#8FFF00]/30 px-2.5 py-0.5 rounded-full">
-                          Fastest
-                        </span>
-                      </button>
+                      )}
 
                       <button
                         type="button"
@@ -320,7 +415,13 @@ const Checkout = () => {
                       </div>
                       <div className="flex justify-between">
                         <span className="text-[#B1B9AF]">Payment Mode:</span>
-                        <span className="font-bold text-[#F5F7F2]">{paymentMethod === 'DEMO_UPI' ? 'Student UPI' : 'Cash on Pickup'}</span>
+                        <span className="font-bold text-[#F5F7F2]">
+                          {paymentMethod === 'DEMO_UPI'
+                            ? 'Student Demo UPI (Simulated)'
+                            : paymentMethod === 'DEMO_CARD'
+                              ? 'Student Demo Card (Simulated)'
+                              : 'Cash on Pickup'}
+                        </span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-[#B1B9AF]">Service & Packing Fee:</span>
@@ -340,10 +441,10 @@ const Checkout = () => {
                       <button 
                         type="button"
                         onClick={handleSimulatedPayment}
-                        disabled={loading || isProcessingPayment}
-                        className="btn-lime px-8 py-3 text-sm font-black rounded-xl shadow-[0_4px_16px_rgba(143, 255, 0,0.3)]"
+                        disabled={loading || isProcessingPayment || paymentCapabilityStatus === 'loading'}
+                        className="btn-lime px-8 py-3 text-sm font-black rounded-xl shadow-[0_4px_16px_rgba(143, 255, 0,0.3)] disabled:opacity-50"
                       >
-                        {isProcessingPayment ? 'Processing UPI Payment...' : loading ? 'Placing Pre-Order...' : `Confirm Pre-Order (₹${cartTotal}.00) →`}
+                        {isProcessingPayment ? 'Processing Demo UPI Payment...' : loading ? 'Placing Pre-Order...' : `Confirm Pre-Order (₹${cartTotal}.00) →`}
                       </button>
                     </div>
                   </div>
@@ -376,6 +477,42 @@ const Checkout = () => {
           </div>
         </div>
       </div>
+
+      <UnifiedDemoPaymentModal
+        isOpen={Boolean(pendingDemoOrder)}
+        module="SKIP_THE_QUEUE"
+        orderId={pendingDemoOrder?._id}
+        orderNumber={pendingDemoOrder?.orderNumber}
+        method={paymentMethod === 'DEMO_CARD' ? 'DEMO_CARD' : 'DEMO_UPI'}
+        subtotalLabel={`₹${Number(pendingDemoOrder?.subtotal ?? cartTotal).toFixed(2)}`}
+        feeLabel="₹0.00"
+        totalLabel={`₹${Number(pendingDemoOrder?.total ?? cartTotal).toFixed(2)}`}
+        items={(pendingDemoOrder?.items || cart.items).map((it) => ({
+          name: it.name,
+          quantity: it.quantity,
+          priceLabel: `₹${it.subtotal}`,
+        }))}
+        onSuccess={() => {
+          const id = pendingDemoOrder?._id;
+          setPendingDemoOrder(null);
+          clearCart();
+          navigate(`/student/order/${id}`);
+        }}
+        onQuickUpiConfirm={
+          paymentMethod === 'DEMO_UPI' && pendingDemoOrder?._id
+            ? () => confirmLegacyDemoUpiDirect(pendingDemoOrder._id)
+            : undefined
+        }
+        onClose={() => {
+          const id = pendingDemoOrder?._id;
+          setPendingDemoOrder(null);
+          if (id) {
+            clearCart();
+            toast('Order saved as pending payment. You can view it in Orders.');
+            navigate(`/student/order/${id}`);
+          }
+        }}
+      />
     </div>
   );
 };

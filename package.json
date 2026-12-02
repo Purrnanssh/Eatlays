@@ -6,8 +6,12 @@
   "scripts": {
     "start": "concurrently \"npm:server\" \"npm:client\"",
     "server": "node server/src/index.js",
-    "client": "npm run dev --prefix client",
-    "seed": "node server/src/utils/seed.js"
+    "client": "npm --prefix client run dev",
+    "seed": "node server/src/utils/seed.js",
+    "seed:demo-accounts": "node server/src/seed/provisionDemoAccounts.js",
+    "seed:skip-queue": "node server/src/seed/skipTheQueueSeed.js",
+    "seed:minuteman": "node server/src/seed/seedMinuteManProducts.js",
+    "seed:all": "npm run seed:demo-accounts && npm run seed:skip-queue && npm run seed:minuteman"
   },
   "keywords": [],
   "author": "",

@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const User = require('../models/User');
 const multer = require('multer');
 const path = require('path');
@@ -9,33 +10,48 @@ if (!fs.existsSync(uploadDir)) {
   fs.mkdirSync(uploadDir, { recursive: true });
 }
 
+const MIME_TO_EXT = {
+  'image/jpeg': '.jpg',
+  'image/jpg': '.jpg',
+  'image/png': '.png',
+  'image/webp': '.webp',
+  'image/gif': '.gif',
+};
+
+const ALLOWED_EXTENSIONS = new Set(['.jpeg', '.jpg', '.png', '.webp', '.gif']);
+
 // Multer config for profile image upload
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
     cb(null, uploadDir);
   },
   filename: function (req, file, cb) {
-    const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
-    cb(null, 'profile-' + req.user._id + '-' + uniqueSuffix + path.extname(file.originalname));
-  }
+    const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1e9);
+    // Derive safe extension from validated MIME type map; never trust raw client filename
+    const safeExt = MIME_TO_EXT[(file.mimetype || '').toLowerCase()] || '.jpg';
+    const userIdPart = req.user?._id ? String(req.user._id).replace(/[^a-zA-Z0-9]/g, '') : 'anon';
+    cb(null, `profile-${userIdPart}-${uniqueSuffix}${safeExt}`);
+  },
 });
 
 const fileFilter = (req, file, cb) => {
-  const allowedFileTypes = /jpeg|jpg|png|webp|gif/;
-  const extname = allowedFileTypes.test(path.extname(file.originalname).toLowerCase());
-  const mimetype = allowedFileTypes.test(file.mimetype);
+  const ext = path.extname(file.originalname || '').toLowerCase();
+  const mimetype = (file.mimetype || '').toLowerCase();
+  const validExt = ALLOWED_EXTENSIONS.has(ext);
+  const validMime = Object.prototype.hasOwnProperty.call(MIME_TO_EXT, mimetype);
 
-  if (extname || mimetype) {
+  if (validExt && validMime) {
     return cb(null, true);
-  } else {
-    cb(new Error('Only image files (jpeg, jpg, png, webp, gif) are allowed!'));
   }
+  const err = new Error('Only image files (jpeg, jpg, png, webp, gif) are allowed!');
+  err.statusCode = 400;
+  return cb(err);
 };
 
 const upload = multer({
   storage,
   limits: { fileSize: 5 * 1024 * 1024 }, // 5MB limit
-  fileFilter
+  fileFilter,
 });
 
 // @desc    Get user profile
@@ -43,21 +59,16 @@ const upload = multer({
 // @access  Private
 const getProfile = async (req, res) => {
   try {
-    const mongoose = require('mongoose');
-    if (mongoose.connection.readyState === 1) {
-      try {
-        const user = await User.findById(req.user._id).select('-password');
-        if (user) return res.json(user);
-      } catch (e) {
-        console.warn('DB lookup failed in getProfile, using session user');
-      }
+    if (mongoose.connection.readyState !== 1) {
+      return res.status(503).json({ message: 'Profile service unavailable' });
     }
-    if (req.user) {
-      return res.json(req.user);
+    const user = await User.findById(req.user._id).select('-password');
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' });
     }
-    res.status(404).json({ message: 'User not found' });
+    return res.json(user);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    return res.status(500).json({ message: 'Failed to load profile' });
   }
 };
 
@@ -66,46 +77,35 @@ const getProfile = async (req, res) => {
 // @access  Private
 const updateProfile = async (req, res) => {
   try {
-    const mongoose = require('mongoose');
-    if (mongoose.connection.readyState === 1) {
-      try {
-        const user = await User.findById(req.user._id);
-        if (user) {
-          if (req.body.name) user.name = req.body.name.trim();
-          if (req.body.age !== undefined && req.body.age !== '') user.age = Number(req.body.age);
-          if (req.body.gender) user.gender = req.body.gender;
-          if (req.body.registrationNumber !== undefined) user.registrationNumber = req.body.registrationNumber.trim().toUpperCase();
-          if (req.body.college) user.college = req.body.college.trim();
-          if (req.body.department !== undefined) user.department = req.body.department.trim();
-
-          if (req.body.password) {
-            user.password = req.body.password;
-          }
-
-          const updatedUser = await user.save();
-          const userObj = updatedUser.toObject();
-          delete userObj.password;
-
-          return res.json(userObj);
-        }
-      } catch (e) {
-        console.warn('DB save failed in updateProfile, returning merged session');
-      }
+    if (mongoose.connection.readyState !== 1) {
+      return res.status(503).json({ message: 'Profile service unavailable' });
+    }
+    const user = await User.findById(req.user._id);
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' });
     }
 
-    // Fallback response with updated fields
-    const updated = {
-      ...req.user,
-      name: req.body.name ? req.body.name.trim() : req.user.name,
-      age: req.body.age ? Number(req.body.age) : req.user.age,
-      gender: req.body.gender || req.user.gender,
-      registrationNumber: req.body.registrationNumber ? req.body.registrationNumber.trim().toUpperCase() : req.user.registrationNumber,
-      college: req.body.college ? req.body.college.trim() : req.user.college,
-      department: req.body.department !== undefined ? req.body.department.trim() : req.user.department
-    };
-    return res.json(updated);
+    if (req.body.name) user.name = String(req.body.name).trim();
+    if (req.body.age !== undefined && req.body.age !== '') user.age = Number(req.body.age);
+    if (req.body.gender) user.gender = req.body.gender;
+    if (req.body.registrationNumber !== undefined) {
+      user.registrationNumber = String(req.body.registrationNumber).trim().toUpperCase();
+    }
+    if (req.body.college) user.college = String(req.body.college).trim();
+    if (req.body.department !== undefined) user.department = String(req.body.department).trim();
+
+    if (req.body.password) {
+      user.password = req.body.password;
+      user.tokenVersion = (user.tokenVersion || 0) + 1;
+    }
+
+    const updatedUser = await user.save();
+    const userObj = updatedUser.toObject();
+    delete userObj.password;
+
+    return res.json(userObj);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    return res.status(500).json({ message: 'Failed to update profile' });
   }
 };
 
@@ -114,34 +114,25 @@ const updateProfile = async (req, res) => {
 // @access  Private
 const updatePreferences = async (req, res) => {
   try {
-    const mongoose = require('mongoose');
-    if (mongoose.connection.readyState === 1) {
-      try {
-        const user = await User.findById(req.user._id);
-        if (user) {
-          if (req.body.department !== undefined) user.department = req.body.department;
-          if (req.body.favoriteFoods !== undefined) user.favoriteFoods = req.body.favoriteFoods;
-          if (req.body.favoriteFoodOutlets !== undefined) user.favoriteFoodOutlets = req.body.favoriteFoodOutlets;
-
-          const updatedUser = await user.save();
-          const userObj = updatedUser.toObject();
-          delete userObj.password;
-
-          return res.json(userObj);
-        }
-      } catch (e) {
-        console.warn('DB save failed in updatePreferences');
-      }
+    if (mongoose.connection.readyState !== 1) {
+      return res.status(503).json({ message: 'Profile service unavailable' });
+    }
+    const user = await User.findById(req.user._id);
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' });
     }
 
-    const updated = {
-      ...req.user,
-      department: req.body.department !== undefined ? req.body.department : req.user.department,
-      favoriteFoods: req.body.favoriteFoods !== undefined ? req.body.favoriteFoods : req.user.favoriteFoods,
-    };
-    res.json(updated);
+    if (req.body.department !== undefined) user.department = req.body.department;
+    if (req.body.favoriteFoods !== undefined) user.favoriteFoods = req.body.favoriteFoods;
+    if (req.body.favoriteFoodOutlets !== undefined) user.favoriteFoodOutlets = req.body.favoriteFoodOutlets;
+
+    const updatedUser = await user.save();
+    const userObj = updatedUser.toObject();
+    delete userObj.password;
+
+    return res.json(userObj);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    return res.status(500).json({ message: 'Failed to update preferences' });
   }
 };
 
@@ -150,39 +141,48 @@ const updatePreferences = async (req, res) => {
 // @access  Private
 const uploadProfileImage = async (req, res) => {
   try {
-    if (!req.file) {
-      return res.status(400).json({ message: 'Please upload a file' });
+    const uploadedFile =
+      req.file ||
+      req.files?.image?.[0] ||
+      req.files?.profileImage?.[0];
+
+    if (!uploadedFile) {
+      return res.status(400).json({ message: 'Please upload a valid image file (jpeg, jpg, png, webp, gif)' });
     }
 
-    const imageUrl = `/uploads/profiles/${req.file.filename}`;
+    if (mongoose.connection.readyState !== 1) {
+      if (uploadedFile.path && fs.existsSync(uploadedFile.path)) {
+        fs.unlinkSync(uploadedFile.path);
+      }
+      return res.status(503).json({ message: 'Profile service unavailable' });
+    }
 
-    const mongoose = require('mongoose');
-    if (mongoose.connection.readyState === 1) {
-      try {
-        const user = await User.findById(req.user._id);
-        if (user) {
-          if (user.profileImage) {
-            const oldPath = path.join(__dirname, '../../../public', user.profileImage);
-            if (fs.existsSync(oldPath)) {
-              fs.unlinkSync(oldPath);
-            }
-          }
-          user.profileImage = imageUrl;
-          const updatedUser = await user.save();
-          const userObj = updatedUser.toObject();
-          delete userObj.password;
+    const user = await User.findById(req.user._id);
+    if (!user) {
+      if (uploadedFile.path && fs.existsSync(uploadedFile.path)) {
+        fs.unlinkSync(uploadedFile.path);
+      }
+      return res.status(404).json({ message: 'User not found' });
+    }
 
-          return res.json({ message: 'Profile image updated', imageUrl, user: userObj });
-        }
-      } catch (e) {
-        console.warn('DB image save failed, image saved to disk');
+    const imageUrl = `/uploads/profiles/${path.basename(uploadedFile.filename)}`;
+
+    if (user.profileImage) {
+      const oldFilename = path.basename(user.profileImage);
+      const oldPath = path.join(uploadDir, oldFilename);
+      if (fs.existsSync(oldPath)) {
+        fs.unlinkSync(oldPath);
       }
     }
 
-    const userObj = { ...req.user, profileImage: imageUrl };
-    res.json({ message: 'Profile image updated', imageUrl, user: userObj });
+    user.profileImage = imageUrl;
+    const updatedUser = await user.save();
+    const userObj = updatedUser.toObject();
+    delete userObj.password;
+
+    return res.json({ message: 'Profile image updated', imageUrl, user: userObj });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    return res.status(500).json({ message: 'Profile image upload failed' });
   }
 };
 
@@ -191,14 +191,18 @@ const uploadProfileImage = async (req, res) => {
 // @access  Private
 const deleteProfileImage = async (req, res) => {
   try {
+    if (mongoose.connection.readyState !== 1) {
+      return res.status(503).json({ message: 'Profile service unavailable' });
+    }
+
     const user = await User.findById(req.user._id);
-    
     if (!user) {
       return res.status(404).json({ message: 'User not found' });
     }
 
     if (user.profileImage) {
-      const oldPath = path.join(__dirname, '../../../public', user.profileImage);
+      const oldFilename = path.basename(user.profileImage);
+      const oldPath = path.join(uploadDir, oldFilename);
       if (fs.existsSync(oldPath)) {
         fs.unlinkSync(oldPath);
       }
@@ -209,9 +213,9 @@ const deleteProfileImage = async (req, res) => {
       return res.json({ message: 'Profile image removed', user: userObj });
     }
 
-    res.json({ message: 'No profile image to remove' });
+    return res.json({ message: 'No profile image to remove' });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    return res.status(500).json({ message: 'Failed to remove profile image' });
   }
 };
 
@@ -221,5 +225,7 @@ module.exports = {
   updatePreferences,
   uploadProfileImage,
   deleteProfileImage,
-  upload
+  upload,
+  ALLOWED_EXTENSIONS,
+  MIME_TO_EXT,
 };

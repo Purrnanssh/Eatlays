@@ -21,9 +21,11 @@ const OrderStatus = () => {
   const [order, setOrder] = useState(null);
   const [loading, setLoading] = useState(true);
   const [isRefreshing, setIsRefreshing] = useState(false);
+  const [fetchError, setFetchError] = useState('');
 
   const fetchOrder = useCallback(async (showRefresh = false) => {
     if (showRefresh) setIsRefreshing(true);
+    setFetchError('');
     try {
       const { data } = await axios.get(`/api/orders/${orderId}`);
       if (data) {
@@ -32,26 +34,8 @@ const OrderStatus = () => {
       }
       throw new Error('Order not found');
     } catch (error) {
-      // Check stored demo orders
-      const stored = JSON.parse(localStorage.getItem('eatlays_demo_orders') || '[]');
-      const found = stored.find(o => o._id === orderId);
-      if (found) {
-        setOrder(found);
-      } else {
-        // Fallback demo order with PIN 4291
-        setOrder({
-          _id: orderId,
-          orderNumber: 'EL-1049',
-          status: 'PREPARING',
-          shopId: { name: 'NesCafe' },
-          items: [
-            { name: 'Chipotle Paneer Sandwich (with Fries)', quantity: 1, price: 140, subtotal: 140 },
-            { name: 'Classic Cold Coffee (with Ice Cream)', quantity: 1, price: 90, subtotal: 90 }
-          ],
-          total: 230,
-          createdAt: new Date().toISOString()
-        });
-      }
+      setOrder(null);
+      setFetchError(error.response?.data?.message || 'Order not found or unavailable');
     } finally {
       setLoading(false);
       setIsRefreshing(false);
@@ -78,7 +62,14 @@ const OrderStatus = () => {
       <div className="animate-spin rounded-full h-12 w-12 border-4 border-[#8FFF00] border-t-transparent"></div>
     </div>
   );
-  if (!order) return <div className="p-16 text-center text-[#FF5555] font-bold text-xl bg-[#050705]">Order not found</div>;
+  if (!order) return (
+    <div className="p-16 text-center bg-[#050705] space-y-4">
+      <p className="text-[#FF5555] font-bold text-xl">{fetchError || 'Order not found'}</p>
+      <Link to="/student/orders" className="text-xs font-bold text-[#8FFF00] hover:underline">
+        View My Pre-Orders →
+      </Link>
+    </div>
+  );
 
   const getStatusStep = (status) => {
     switch(status) {

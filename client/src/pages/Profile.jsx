@@ -238,7 +238,7 @@ const Profile = () => {
       const token = localStorage.getItem('eatlays_token');
       if (token && !token.startsWith('demo-jwt')) {
         const formData = new FormData();
-        formData.append('profileImage', file);
+        formData.append('image', file);
 
         const { data } = await axios.post(`${API_URL}/api/profile/image`, formData, {
           headers: {
@@ -247,32 +247,21 @@ const Profile = () => {
           }
         });
 
-        setProfile(data);
-        if (updateUser) updateUser(data);
+        const updatedUser = data?.user || { ...profile, profileImage: data?.imageUrl || profile?.profileImage };
+        setProfile(updatedUser);
+        if (updateUser) updateUser(updatedUser);
         toast.success('Profile photo uploaded successfully!');
         setUploadingImage(false);
         return;
       }
+      toast.error('Please sign in to upload a profile photo.');
+      setUploadingImage(false);
     } catch (error) {
-      console.warn('Backend image upload fallback to local DataURL');
+      toast.error(error.response?.data?.message || 'Profile image upload failed');
+      setUploadingImage(false);
+    } finally {
+      if (fileInputRef.current) fileInputRef.current.value = '';
     }
-
-    const reader = new FileReader();
-    reader.onload = (event) => {
-      const dataUrl = event.target.result;
-      const updated = { ...profile, profileImage: dataUrl };
-      setProfile(updated);
-      if (updateUser) updateUser(updated);
-      toast.success('Profile photo updated!');
-      setUploadingImage(false);
-    };
-    reader.onerror = () => {
-      toast.error('Failed to read image file');
-      setUploadingImage(false);
-    };
-    reader.readAsDataURL(file);
-
-    if (fileInputRef.current) fileInputRef.current.value = '';
   };
 
   const handleRemoveImage = async () => {
@@ -315,7 +304,11 @@ const Profile = () => {
 
   const completion = calculateCompletion();
   const avatarUrl = getImageUrl(currentProfile.profileImage);
-  const isStudent = currentProfile.role === 'STUDENT' || !currentProfile.role || currentProfile.role === 'VISITOR';
+  const isStudent =
+    currentProfile.role === 'STUDENT' ||
+    !currentProfile.role ||
+    currentProfile.role === 'VISITOR' ||
+    currentProfile.role === 'DELIVERY_PARTNER';
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 mb-20 bg-[#050705] text-[#F5F7F2]">

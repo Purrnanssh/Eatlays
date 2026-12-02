@@ -21,7 +21,8 @@ import {
   Smartphone,
   ChevronRight,
   ShieldCheck,
-  Check
+  Check,
+  Zap
 } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 import { useCart } from '../hooks/useCart';
@@ -293,29 +294,36 @@ const Home = () => {
   }, []);
 
   const handleQuickLogin = async (roleType, email, password, defaultName, redirectUrl) => {
+    const resolvedPassword = password || import.meta.env.VITE_DEMO_PASSWORD || '';
+    if (!resolvedPassword) {
+      toast('Enter your local demo password on the Sign In page.');
+      navigate(`/login?demoEmail=${encodeURIComponent(email)}`);
+      return;
+    }
+
     setSwitchingUser(true);
     try {
-      await login(email, password);
+      await login(email, resolvedPassword);
       toast.success(`Demo Access: Switched to ${defaultName}`);
       setTimeout(() => {
         navigate(redirectUrl);
       }, 50);
     } catch (err) {
-      toast.error('Failed to switch user');
+      const status = err?.response?.status;
+      const msg =
+        err?.response?.data?.message ||
+        (status === 503
+          ? 'Database unavailable (503). Start MongoDB and run npm run seed:demo-accounts.'
+          : 'Demo login failed. Verify demo accounts are seeded.');
+      toast.error(msg);
     } finally {
       setSwitchingUser(false);
     }
   };
 
   const handleAddShowcaseItem = (food) => {
-    addToCart({
-      _id: food.id,
-      name: food.name,
-      price: food.price
-    }, 'nescafe-campus');
-    toast.success(`Added ${food.name} to tray!`, {
-      icon: '🛒',
-    });
+    toast(`Browse an open outlet menu to order "${food.name}"!`);
+    navigate('/student/shops');
   };
 
   const filteredFood = selectedCategory === 'All' 
@@ -515,7 +523,7 @@ const Home = () => {
 
           <div className="flex flex-wrap items-center gap-2.5 w-full md:w-auto">
             <button
-              onClick={() => handleQuickLogin('STUDENT', 'student@demo.com', 'Student@123', 'Demo Student', '/student/shops')}
+              onClick={() => handleQuickLogin('STUDENT', 'student@demo.com', import.meta.env.VITE_DEMO_STUDENT_PASSWORD, 'Demo Student', '/student/shops')}
               disabled={switchingUser}
               className="flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#151F15] text-[#8FFF00] border border-[#1B261B] hover:border-[#8FFF00] transition-all"
             >
@@ -523,7 +531,7 @@ const Home = () => {
             </button>
 
             <button
-              onClick={() => handleQuickLogin('VENDOR', 'vendor@demo.com', 'Vendor@123', 'NesCafe Vendor', '/vendor/dashboard')}
+              onClick={() => handleQuickLogin('VENDOR', 'vendor.nescafe@eatlays.local', import.meta.env.VITE_DEMO_VENDOR_PASSWORD, 'NesCafe Vendor', '/vendor/dashboard')}
               disabled={switchingUser}
               className="flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#151F15] text-[#FFB547] border border-[#1B261B] hover:border-[#FFB547] transition-all"
             >
@@ -531,12 +539,67 @@ const Home = () => {
             </button>
 
             <button
-              onClick={() => handleQuickLogin('ADMIN', 'admin@demo.com', 'Admin@123', 'Campus Admin', '/admin')}
+              onClick={() => handleQuickLogin('ADMIN', 'admin@demo.com', import.meta.env.VITE_DEMO_ADMIN_PASSWORD, 'Campus Admin', '/admin')}
               disabled={switchingUser}
               className="flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#151F15] text-[#67A6C8] border border-[#1B261B] hover:border-[#67A6C8] transition-all"
             >
               <Shield className="w-3.5 h-3.5" /> Campus Admin
             </button>
+          </div>
+        </div>
+      </section>
+
+      {/* MINUTE MAN SPOTLIGHT HERO (HOSTEL DOORSTEP DELIVERY) */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 w-full">
+        <div className="bg-gradient-to-r from-[#101710] via-[#151F15] to-[#101710] border-2 border-[#8FFF00]/50 rounded-3xl p-6 sm:p-10 shadow-[0_0_35px_rgba(143,255,0,0.18)] flex flex-col lg:flex-row items-center justify-between gap-8 relative overflow-hidden">
+          <div className="space-y-4 max-w-xl text-center lg:text-left">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#151F15] border border-[#8FFF00]/40 text-[#8FFF00] text-xs font-black uppercase tracking-wider">
+              <Zap className="w-3.5 h-3.5 fill-[#8FFF00]" /> Minute Man
+            </div>
+            <h2 className="font-display font-black text-3xl sm:text-4xl text-[#F5F7F2] tracking-tight">
+              Need it? <span className="text-[#8FFF00]">Get it in a Minute.</span>
+            </h2>
+            <p className="text-sm font-semibold text-[#8FFF00]">Your hostel essentials, delivered.</p>
+            <p className="text-sm text-[#B1B9AF] leading-relaxed">
+              Hostel students can now order midnight snacks, instant noodles, chilled beverages, and everyday essentials delivered directly to their hostel room door by peer student delivery partners.
+            </p>
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+              <Link
+                to="/minuteman"
+                className="btn-lime px-6 py-3 rounded-xl font-black text-xs inline-flex items-center gap-2 shadow-lg hover:scale-105 transition-transform"
+              >
+                Order from Minute Man <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                to="/minuteman/partner/apply"
+                className="bg-[#151F15] hover:bg-[#1B271B] text-[#8FFF00] border border-[#263323] px-5 py-3 rounded-xl font-bold text-xs inline-flex items-center gap-1.5 transition"
+              >
+                Become a Student Delivery Partner
+              </Link>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 w-full max-w-sm shrink-0 text-left text-xs">
+            <div className="bg-[#101710] p-4 rounded-2xl border border-[#263323]">
+              <span className="text-[#8FFF00] font-black text-lg font-mono block">13</span>
+              <span className="font-bold text-[#F5F7F2]">Boys Hostels</span>
+              <p className="text-[10px] text-[#929B90]">BH-1 to BH-13 covered</p>
+            </div>
+            <div className="bg-[#101710] p-4 rounded-2xl border border-[#263323]">
+              <span className="text-[#8FFF00] font-black text-lg font-mono block">12</span>
+              <span className="font-bold text-[#F5F7F2]">Girls Hostels</span>
+              <p className="text-[10px] text-[#929B90]">GH-1 to GH-12 covered</p>
+            </div>
+            <div className="bg-[#101710] p-4 rounded-2xl border border-[#263323]">
+              <span className="text-[#8FFF00] font-black text-lg font-mono block">1</span>
+              <span className="font-bold text-[#F5F7F2]">Uni-Apartment</span>
+              <p className="text-[10px] text-[#929B90]">Full tower coverage</p>
+            </div>
+            <div className="bg-[#101710] p-4 rounded-2xl border border-[#263323]">
+              <span className="text-[#8FFF00] font-black text-lg font-mono block">OTP</span>
+              <span className="font-bold text-[#F5F7F2]">Secure Handover</span>
+              <p className="text-[10px] text-[#929B90]">Verified at your door</p>
+            </div>
           </div>
         </div>
       </section>

@@ -17,8 +17,16 @@ const userSchema = new mongoose.Schema({
   },
   role: {
     type: String,
-    enum: ['STUDENT', 'TEACHER', 'VISITOR', 'VENDOR', 'ADMIN'],
+    enum: ['STUDENT', 'TEACHER', 'VISITOR', 'VENDOR', 'DELIVERY_PARTNER', 'ADMIN', 'MASTER_ADMIN'],
     default: 'STUDENT',
+  },
+  isActive: {
+    type: Boolean,
+    default: true,
+  },
+  tokenVersion: {
+    type: Number,
+    default: 0,
   },
   collegeId: {
     type: mongoose.Schema.Types.ObjectId,
@@ -60,6 +68,19 @@ const userSchema = new mongoose.Schema({
   }],
   profileImage: {
     type: String,
+  },
+  // Minute Man Residential Assignment
+  residentialHostelId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'MinuteManHostel',
+  },
+  residentialBlockId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'MinuteManBlock',
+  },
+  residentialRoomNumber: {
+    type: String,
+    trim: true,
   },
   privacyPreferences: {
     marketingConsent: {

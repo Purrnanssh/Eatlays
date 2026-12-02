@@ -67,12 +67,30 @@ const orderSchema = new mongoose.Schema({
   },
   paymentMethod: {
     type: String,
+    enum: ['CASH_ON_PICKUP', 'DEMO_UPI', 'DEMO_CARD'],
     default: 'CASH_ON_PICKUP',
   },
   paymentStatus: {
     type: String,
-    enum: ['PENDING', 'PAID'],
+    enum: ['PENDING', 'PAID', 'FAILED'],
     default: 'PENDING',
+  },
+  isDemoPayment: {
+    type: Boolean,
+    default: false,
+  },
+  paidAt: {
+    type: Date,
+    default: null,
+  },
+  demoPaymentReference: {
+    type: String,
+    default: null,
+  },
+  paymentConfirmedBy: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'User',
+    default: null,
   },
   status: {
     type: String,

@@ -2,9 +2,16 @@ import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import axios from 'axios';
 import { useCart } from '../../hooks/useCart';
-import { Clock, Plus, Minus, Search, ChevronRight, MapPin, ShoppingBag, ArrowLeft, Star, Sparkles } from 'lucide-react';
+import { Clock, Plus, Minus, Search, ChevronRight, MapPin, ShoppingBag, ArrowLeft, Star, Sparkles, Info } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { AUTHENTIC_MENUS } from '../../data/authenticMenus';
+
+const HEX_24_REGEX = /^[a-fA-F0-9]{24}$/;
+const isShowcaseItem = (item) =>
+  !item || item.isShowcaseOnly === true || item.isOrderable === false || !HEX_24_REGEX.test(String(item._id || ''));
+
+const markShowcaseItems = (items = []) =>
+  items.map((item) => ({ ...item, isShowcaseOnly: true, isOrderable: false }));
 
 // Helper to resolve the user's authentic menu for any outlet
 const resolveAuthenticMenu = (shopIdentifier, shopName) => {
@@ -61,18 +68,20 @@ const ShopDetails = () => {
         let currentShop = shopRes?.data;
         let menuItems = menuRes?.data;
 
-        // If shop data not found via API, create clean outlet details
+        // If shop data not found via API, create clean showcase outlet details
         if (!currentShop) {
           const { outletName } = resolveAuthenticMenu(shopId);
           currentShop = {
             _id: shopId,
             name: outletName,
             location: shopId.includes('apt') ? 'Apartment Food Courts' : 'Campus Café',
-            description: `Authentic ${outletName} canteen counter. Order ahead and pick up without queuing.`,
+            description: `Authentic ${outletName} canteen counter showcase. Browse dishes and prices.`,
             image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&q=80&w=1200',
             estimatedPreparationTime: 10,
             rating: '4.8',
             isOpen: true,
+            isShowcaseOnly: true,
+            isOrderable: false,
             foodCourtId: { name: shopId.includes('apt') ? 'Apartment Food Courts' : 'Campus Café' }
           };
         }
@@ -82,7 +91,7 @@ const ShopDetails = () => {
         
         if (!menuItems || !Array.isArray(menuItems) || menuItems.length === 0 || isGenericDemo) {
           const { items } = resolveAuthenticMenu(shopId, currentShop.name);
-          menuItems = items;
+          menuItems = markShowcaseItems(items);
         }
 
         setShop(currentShop);
@@ -95,20 +104,23 @@ const ShopDetails = () => {
         setQuantities(initialQuantities);
       } catch (error) {
         const { outletName, items } = resolveAuthenticMenu(shopId);
+        const showcaseItems = markShowcaseItems(items);
         setShop({
           _id: shopId,
           name: outletName,
           location: 'Campus Dining Counter',
-          description: `Authentic ${outletName} menu.`,
+          description: `Authentic ${outletName} showcase menu.`,
           image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&q=80&w=1200',
           estimatedPreparationTime: 10,
           rating: '4.8',
           isOpen: true,
+          isShowcaseOnly: true,
+          isOrderable: false,
           foodCourtId: { name: 'Campus Food Court' }
         });
-        setMenu(items);
+        setMenu(showcaseItems);
         const initialQuantities = {};
-        items.forEach(item => {
+        showcaseItems.forEach(item => {
           initialQuantities[item._id] = 1;
         });
         setQuantities(initialQuantities);
@@ -127,6 +139,11 @@ const ShopDetails = () => {
   };
 
   const handleAddToCart = (item) => {
+    if (shop?.isShowcaseOnly === true || isShowcaseItem(item)) {
+      toast.error('Browse-only showcase menu: live pre-ordering is not enabled for this outlet yet.');
+      return;
+    }
+
     const qty = quantities[item._id] || 1;
     for (let i = 0; i < qty; i++) {
       addToCart(item, shopId);
@@ -146,6 +163,10 @@ const ShopDetails = () => {
   if (!shop) return <div className="p-16 text-center text-[#FF5555] font-black text-xl">Shop not found.</div>;
 
   const categories = ['All', ...new Set(menu.map(item => item.category))];
+  const isShowcaseMenu =
+    Boolean(shop?.isShowcaseOnly) ||
+    (menu.length > 0 && menu.every(isShowcaseItem)) ||
+    menu.some((item) => item?.isShowcaseOnly === true);
   
   const filteredMenu = menu.filter(item => {
     const matchesCategory = activeCategory === 'All' || item.category === activeCategory;
@@ -207,6 +228,19 @@ const ShopDetails = () => {
         {/* Main Content Layout */}
         <div className="flex flex-col lg:flex-row gap-8 relative items-start">
           <div className="flex-1 min-w-0 w-full space-y-6">
+            {isShowcaseMenu && (
+              <div className="bg-[#101710] border border-[#8FFF00]/35 rounded-2xl p-4 sm:p-5 flex items-start gap-3 shadow-md">
+                <Info className="w-5 h-5 text-[#8FFF00] shrink-0 mt-0.5" />
+                <div className="text-xs space-y-1">
+                  <p className="font-bold text-[#F5F7F2] uppercase tracking-wide">
+                    Browse-Only Showcase Menu
+                  </p>
+                  <p className="text-[#B1B9AF] leading-relaxed">
+                    You can explore dishes and counter prices here, while online tray ordering is disabled until this outlet&apos;s live menu is published in the database.
+                  </p>
+                </div>
+              </div>
+            )}
             
             {/* Search and Category Filter */}
             <div className="bg-[#101710] border border-[#263323] rounded-2xl p-4 shadow-lg flex flex-col md:flex-row items-center justify-between gap-4">
@@ -317,13 +351,26 @@ const ShopDetails = () => {
                       </div>
 
                       {/* Add Button */}
-                      <button 
-                        onClick={() => handleAddToCart(item)}
-                        disabled={!item.isAvailable || !shop.isOpen}
-                        className="btn-lime px-4 py-2 text-xs font-bold rounded-xl shadow-[0_2px_8px_rgba(143, 255, 0,0.2)] hover:shadow-[0_4px_16px_rgba(143, 255, 0,0.35)] disabled:opacity-40 flex items-center gap-1.5 transition-all"
-                      >
-                        <Plus className="w-3.5 h-3.5" /> Add to Tray
-                      </button>
+                      {(() => {
+                        const itemShowcaseOnly = Boolean(shop?.isShowcaseOnly) || isShowcaseItem(item);
+                        const addDisabled = itemShowcaseOnly || !item.isAvailable || !shop.isOpen;
+                        return (
+                          <button 
+                            onClick={() => handleAddToCart(item)}
+                            disabled={addDisabled}
+                            className="btn-lime px-4 py-2 text-xs font-bold rounded-xl shadow-[0_2px_8px_rgba(143, 255, 0,0.2)] hover:shadow-[0_4px_16px_rgba(143, 255, 0,0.35)] disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5 transition-all"
+                          >
+                            <Plus className="w-3.5 h-3.5" />
+                            {itemShowcaseOnly
+                              ? 'Browse Only'
+                              : !item.isAvailable
+                              ? 'Unavailable'
+                              : !shop.isOpen
+                              ? 'Closed'
+                              : 'Add to Tray'}
+                          </button>
+                        );
+                      })()}
                     </div>
                   </div>
                 ))}

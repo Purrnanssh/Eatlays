@@ -52,6 +52,14 @@ const Navbar = () => {
         {/* Desktop Links */}
         <nav className="hidden md:flex items-center gap-8 text-sm font-semibold text-[#B1B9AF]">
           <Link 
+            to="/minuteman" 
+            className="hover:text-[#8FFF00] transition-colors py-1 flex items-center gap-1.5 font-bold text-[#F5F7F2]"
+          >
+            <span className="w-2 h-2 rounded-full bg-[#8FFF00] animate-pulse"></span>
+            Minute Man
+          </Link>
+
+          <Link 
             to="/student/shops" 
             className="hover:text-[#8FFF00] transition-colors py-1 flex items-center gap-1.5"
           >
@@ -90,7 +98,7 @@ const Navbar = () => {
             </Link>
           )}
 
-          {user?.role === 'ADMIN' && (
+          {['ADMIN', 'MASTER_ADMIN'].includes(user?.role) && (
             <Link 
               to="/admin" 
               className={`hover:text-[#8FFF00] transition-colors py-1 flex items-center gap-1.5 ${
@@ -99,6 +107,19 @@ const Navbar = () => {
             >
               <Shield className="w-4 h-4 text-[#8FFF00]" />
               Admin Console
+            </Link>
+          )}
+
+          {user?.role === 'MASTER_ADMIN' && (
+            <Link
+              to="/admin/financial"
+              className={`hover:text-[#A7D129] transition-colors py-1 flex items-center gap-1.5 ${
+                location.pathname.startsWith('/admin/financial') || location.pathname.startsWith('/admin/collections') || location.pathname.startsWith('/admin/payments') || location.pathname.startsWith('/admin/refunds') || location.pathname.startsWith('/admin/earnings') || location.pathname.startsWith('/admin/settlements') || location.pathname.startsWith('/admin/reconciliation')
+                  ? 'text-[#A7D129] font-bold'
+                  : ''
+              }`}
+            >
+              Financial Ops
             </Link>
           )}
 
@@ -114,20 +135,28 @@ const Navbar = () => {
             </Link>
           )}
 
-          {user && user.role !== 'VENDOR' && user.role !== 'ADMIN' && (
-            <Link 
-              to="/student/orders" 
-              className="hover:text-[#8FFF00] transition-colors py-1"
-            >
-              My Orders
-            </Link>
+          {user && user.role !== 'VENDOR' && !['ADMIN', 'MASTER_ADMIN'].includes(user.role) && (
+            <>
+              <Link 
+                to="/student/orders" 
+                className="hover:text-[#8FFF00] transition-colors py-1"
+              >
+                My Orders
+              </Link>
+              <Link 
+                to="/minuteman/partner/dashboard" 
+                className="hover:text-[#8FFF00] transition-colors py-1"
+              >
+                Partner Dashboard
+              </Link>
+            </>
           )}
         </nav>
 
         {/* Right CTA / User Area */}
         <div className="hidden md:flex items-center gap-4">
           {/* Cart Icon */}
-          {user?.role !== 'VENDOR' && user?.role !== 'ADMIN' && (
+          {user?.role !== 'VENDOR' && !['ADMIN', 'MASTER_ADMIN'].includes(user?.role) && (
             <Link
               to="/student/cart"
               className="relative p-2.5 rounded-xl bg-[#101710] hover:bg-[#151F15] text-[#F5F7F2] transition border border-[#263323] hover:border-[#8FFF00]/40"
@@ -194,7 +223,7 @@ const Navbar = () => {
 
         {/* Mobile Hamburger */}
         <div className="md:hidden flex items-center gap-3">
-          {user?.role !== 'VENDOR' && user?.role !== 'ADMIN' && (
+          {user?.role !== 'VENDOR' && !['ADMIN', 'MASTER_ADMIN'].includes(user?.role) && (
             <Link
               to="/student/cart"
               className="relative p-2.5 rounded-xl bg-[#101710] border border-[#263323] text-[#F5F7F2]"
@@ -242,13 +271,23 @@ const Navbar = () => {
             About Us
           </a>
 
-          {user?.role === 'ADMIN' && (
+          {['ADMIN', 'MASTER_ADMIN'].includes(user?.role) && (
             <Link
               to="/admin"
               onClick={() => setMobileMenuOpen(false)}
               className="block text-sm font-semibold py-2 text-[#8FFF00]"
             >
               Campus Admin Console
+            </Link>
+          )}
+
+          {user?.role === 'MASTER_ADMIN' && (
+            <Link
+              to="/admin/financial"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block text-sm font-semibold py-2 text-[#A7D129]"
+            >
+              Financial Operations Suite
             </Link>
           )}
 

@@ -1,11 +1,59 @@
+# Environment and secrets
 .env
 .env.*
 !.env.example
+!.env.sample
+!.env.template
+
+# Dependencies
 node_modules/
-dist/
-build/
 client/node_modules/
 server/node_modules/
+
+# Build output
+dist/
+build/
 client/dist/
 server/dist/
+.vite/
+coverage/
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+.test_crash_state.json
+
+# Local databases and backups
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.bak
+backups/
+
+# OS files
 .DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE files
+.vscode/
+.idea/
+
+# Private certificates and keys
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Internal EatLays audit and execution reports
+EATLAYS_PHASE_*_REPORT.md
+EATLAYS_*_AUDIT*.md
+EATLAYS_*_VERIFICATION_REPORT.md
+EATLAYS_*_REMEDIATION_REPORT.md
+EATLAYS_*_ACTIVATION_REPORT.md

@@ -12,6 +12,12 @@ export const CartProvider = ({ children }) => {
   }, [cart]);
 
   const addToCart = (item, shopId) => {
+    // Reject browse-only showcase items or non-ObjectId records from entering cart
+    const isValidOrderableId = /^[a-fA-F0-9]{24}$/.test(String(item?._id || ''));
+    if (!item || item.isShowcaseOnly === true || item.isOrderable === false || !isValidOrderableId) {
+      return;
+    }
+
     setCart((prev) => {
       // Clear cart if adding from a different shop
       let items = prev.items;

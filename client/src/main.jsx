@@ -4,6 +4,7 @@ import App from './App.jsx'
 import './index.css'
 import { AuthProvider } from './context/AuthContext'
 import { CartProvider } from './context/CartContext'
+import { MinuteManCartProvider } from './context/MinuteManCartContext'
 
 import axios from 'axios'
 
@@ -15,7 +16,9 @@ createRoot(document.getElementById('root')).render(
   <StrictMode>
     <AuthProvider>
       <CartProvider>
-        <App />
+        <MinuteManCartProvider>
+          <App />
+        </MinuteManCartProvider>
       </CartProvider>
     </AuthProvider>
   </StrictMode>,

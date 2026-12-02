@@ -21,6 +21,7 @@ import VendorDashboard from './pages/vendor/VendorDashboard';
 
 // Admin Pages
 import AdminDashboard from './pages/AdminDashboard';
+import FinancialDashboardPage from './pages/admin/FinancialDashboardPage';
 
 // Legal & Privacy Pages
 import PrivacyPolicy from './pages/legal/PrivacyPolicy';
@@ -28,7 +29,20 @@ import TermsOfService from './pages/legal/TermsOfService';
 import RefundPolicy from './pages/legal/RefundPolicy';
 import CookiePolicy from './pages/legal/CookiePolicy';
 
-// Protect routes for logged in users
+// Minute Man Delivery Partner Pages
+import PartnerApply from './pages/minuteman/partner/PartnerApply';
+import PartnerApplicationStatus from './pages/minuteman/partner/PartnerApplicationStatus';
+import PartnerProfile from './pages/minuteman/partner/PartnerProfile';
+import PartnerDashboard from './pages/minuteman/partner/PartnerDashboard';
+
+// Minute Man Student Pages
+import MinuteManHome from './pages/minuteman/MinuteManHome';
+import MinuteManCart from './pages/minuteman/MinuteManCart';
+import MinuteManCheckout from './pages/minuteman/MinuteManCheckout';
+import MinuteManOrderStatus from './pages/minuteman/MinuteManOrderStatus';
+import MinuteManOrders from './pages/minuteman/MinuteManOrders';
+
+// Protect routes using verified session user only (no client-side localStorage role bypass)
 const PrivateRoute = ({ children, role }) => {
   const { user, loading } = useAuth();
   
@@ -40,27 +54,11 @@ const PrivateRoute = ({ children, role }) => {
     );
   }
 
-  // Fallback to stored user if state is re-rendering
-  let currentUser = user;
-  if (!currentUser) {
-    const saved = localStorage.getItem('eatlays_demo_user');
-    if (saved) {
-      try { currentUser = JSON.parse(saved); } catch (e) {}
-    }
-  }
-
-  if (!currentUser) return <Navigate to="/login" />;
+  if (!user) return <Navigate to="/login" />;
 
   if (role) {
     const allowedRoles = Array.isArray(role) ? role : [role];
-    if (!allowedRoles.includes(currentUser.role)) {
-      const saved = localStorage.getItem('eatlays_demo_user');
-      if (saved) {
-        try {
-          const parsed = JSON.parse(saved);
-          if (allowedRoles.includes(parsed.role)) return children;
-        } catch (e) {}
-      }
+    if (!allowedRoles.includes(user.role)) {
       return <Navigate to="/" />;
     }
   }
@@ -111,15 +109,37 @@ function App() {
             <Route path="/student/cart" element={<Cart />} />
             <Route path="/student/checkout" element={<Checkout />} />
             <Route path="/student/order/:orderId" element={<OrderStatus />} />
-            <Route path="/student/orders" element={<PrivateRoute role={['STUDENT', 'TEACHER', 'VISITOR']}><Orders /></PrivateRoute>} />
+            <Route path="/student/orders" element={<PrivateRoute role={['STUDENT', 'TEACHER', 'VISITOR', 'DELIVERY_PARTNER', 'ADMIN', 'MASTER_ADMIN']}><Orders /></PrivateRoute>} />
             
             {/* Vendor Routes */}
             <Route path="/vendor" element={<PrivateRoute role={['VENDOR']}><VendorDashboard /></PrivateRoute>} />
             <Route path="/vendor/dashboard" element={<PrivateRoute role={['VENDOR']}><VendorDashboard /></PrivateRoute>} />
             
-            {/* Campus Admin Console */}
-            <Route path="/admin" element={<PrivateRoute role={['ADMIN']}><AdminDashboard /></PrivateRoute>} />
-            <Route path="/admin/console" element={<PrivateRoute role={['ADMIN']}><AdminDashboard /></PrivateRoute>} />
+            {/* Campus Admin & Unified Master Admin Console */}
+            <Route path="/admin" element={<PrivateRoute role={['ADMIN', 'MASTER_ADMIN']}><AdminDashboard /></PrivateRoute>} />
+            <Route path="/admin/console" element={<PrivateRoute role={['ADMIN', 'MASTER_ADMIN']}><AdminDashboard /></PrivateRoute>} />
+            {/* Master Admin Financial Operations Console */}
+            <Route path="/admin/financial" element={<PrivateRoute role={['MASTER_ADMIN']}><FinancialDashboardPage /></PrivateRoute>} />
+            <Route path="/admin/minuteman/financial" element={<PrivateRoute role={['MASTER_ADMIN']}><FinancialDashboardPage /></PrivateRoute>} />
+            <Route path="/admin/collections" element={<PrivateRoute role={['MASTER_ADMIN']}><FinancialDashboardPage /></PrivateRoute>} />
+            <Route path="/admin/payments" element={<PrivateRoute role={['MASTER_ADMIN']}><FinancialDashboardPage /></PrivateRoute>} />
+            <Route path="/admin/refunds" element={<PrivateRoute role={['MASTER_ADMIN']}><FinancialDashboardPage /></PrivateRoute>} />
+            <Route path="/admin/earnings" element={<PrivateRoute role={['MASTER_ADMIN']}><FinancialDashboardPage /></PrivateRoute>} />
+            <Route path="/admin/settlements" element={<PrivateRoute role={['MASTER_ADMIN']}><FinancialDashboardPage /></PrivateRoute>} />
+            <Route path="/admin/reconciliation" element={<PrivateRoute role={['MASTER_ADMIN']}><FinancialDashboardPage /></PrivateRoute>} />
+
+            {/* Minute Man Partner Routes */}
+            <Route path="/minuteman/partner/apply" element={<PrivateRoute role={['STUDENT', 'TEACHER', 'VISITOR', 'DELIVERY_PARTNER']}><PartnerApply /></PrivateRoute>} />
+            <Route path="/minuteman/partner/application-status" element={<PrivateRoute role={['STUDENT', 'TEACHER', 'VISITOR', 'DELIVERY_PARTNER']}><PartnerApplicationStatus /></PrivateRoute>} />
+            <Route path="/minuteman/partner/profile" element={<PrivateRoute role={['STUDENT', 'TEACHER', 'VISITOR', 'DELIVERY_PARTNER']}><PartnerProfile /></PrivateRoute>} />
+            <Route path="/minuteman/partner/dashboard" element={<PrivateRoute role={['STUDENT', 'TEACHER', 'VISITOR', 'DELIVERY_PARTNER']}><PartnerDashboard /></PrivateRoute>} />
+
+            {/* Minute Man Student Routes */}
+            <Route path="/minuteman" element={<MinuteManHome />} />
+            <Route path="/minuteman/cart" element={<MinuteManCart />} />
+            <Route path="/minuteman/checkout" element={<PrivateRoute role={['STUDENT', 'TEACHER', 'VISITOR', 'DELIVERY_PARTNER', 'ADMIN', 'MASTER_ADMIN']}><MinuteManCheckout /></PrivateRoute>} />
+            <Route path="/minuteman/order/:orderId" element={<PrivateRoute role={['STUDENT', 'TEACHER', 'VISITOR', 'DELIVERY_PARTNER', 'ADMIN', 'MASTER_ADMIN']}><MinuteManOrderStatus /></PrivateRoute>} />
+            <Route path="/minuteman/orders" element={<PrivateRoute role={['STUDENT', 'TEACHER', 'VISITOR', 'DELIVERY_PARTNER', 'ADMIN', 'MASTER_ADMIN']}><MinuteManOrders /></PrivateRoute>} />
 
             {/* Legal & Privacy Routes */}
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />

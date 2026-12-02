@@ -1,0 +1,401 @@
+/**
+ * EatLays — Phase 3.1 Skip the Queue Canonical Outlet & Demo Vendor Inventory
+ *
+ * Aligns source outlet catalogs (SHOP_SLUG_CATALOG, seedFoodCourts, authenticMenus)
+ * without fabricating missing prices, vendor accounts, or auto-activating every outlet.
+ */
+
+const authenticMenus = require('../utils/authenticMenus');
+
+const COLLEGE_SEED = {
+  name: 'Lovely Professional University',
+  location: 'Phagwara, Punjab',
+};
+
+const FOOD_COURTS_SEED = [
+  { name: 'Campus Café', status: 'OPEN' },
+  { name: 'Apartment Food Courts', status: 'OPEN' },
+];
+
+/**
+ * Intentional development demo vendor accounts.
+ * Credentials are NEVER stored here; they are supplied at provisioning time via env vars.
+ */
+const DEMO_VENDORS_CATALOG = [
+  {
+    key: 'nescafe',
+    name: 'NesCafe Counter Manager',
+    email: 'vendor.nescafe@eatlays.local',
+    defaultOutletSlug: 'nescafe-campus',
+    ownedSlugs: ['nescafe-campus', 'nescafe-apt'],
+  },
+  {
+    key: 'kitchenette',
+    name: 'Kitchen Ette Manager',
+    email: 'vendor.kitchenette@eatlays.local',
+    defaultOutletSlug: 'kitchen-ette-campus',
+    ownedSlugs: ['kitchen-ette-campus', 'kitchen-ette-apt'],
+  },
+  {
+    key: 'chaisutta',
+    name: 'Chai Sutta Bar Manager',
+    email: 'vendor.chaisutta@eatlays.local',
+    defaultOutletSlug: 'chai-sutta-campus',
+    ownedSlugs: ['chai-sutta-campus'],
+  },
+  {
+    key: 'soyachaap',
+    name: 'Soya Chaap Counter Manager',
+    email: 'vendor.soyachaap@eatlays.local',
+    defaultOutletSlug: 'soya-chaap-apt',
+    ownedSlugs: ['soya-chaap-apt'],
+  },
+  {
+    key: 'southcity',
+    name: 'South City Café Manager',
+    email: 'vendor.southcity@eatlays.local',
+    defaultOutletSlug: 'south-city-apt',
+    ownedSlugs: ['south-city-apt'],
+  },
+];
+
+const SHOP_IMAGES = {
+  NesCafe: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&q=80&w=600',
+  'Kitchen Ette': 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&q=80&w=600',
+  'Protein House': 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&q=80&w=600',
+  'Nand Juice': 'https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&q=80&w=600',
+  'Chai Sutta Bar': 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&q=80&w=600',
+  'Belgian Waffle': 'https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&q=80&w=600',
+  'Oven Express': 'https://images.unsplash.com/photo-1579697096985-41fe1430e58f?auto=format&fit=crop&q=80&w=600',
+  Hangouts: 'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&q=80&w=600',
+  'Kathi Roll': 'https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&q=80&w=600',
+  'Soya Chaap Amritsari Kulcha': 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&q=80&w=600',
+  'Basant Ice Cream': 'https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=600',
+  'South City Café': 'https://images.unsplash.com/photo-1610192773928-86641e7f34ad?auto=format&fit=crop&q=80&w=600',
+  'Lamba Juice Bar': 'https://images.unsplash.com/photo-1622597467836-f3285f2131b8?auto=format&fit=crop&q=80&w=600',
+  'Chaat Current': 'https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&q=80&w=600',
+  'Kannu Ki Chai': 'https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&q=80&w=600',
+  'Yippee Café': 'https://images.unsplash.com/photo-1612929633738-8fe01f7c81d6?auto=format&fit=crop&q=80&w=600',
+  'Chinese Café': 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&q=80&w=600',
+  Dimsum: 'https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&q=80&w=600',
+};
+
+const getAuthenticMenuItemsForOutlet = (menuKey) => {
+  if (!menuKey) return [];
+  if (Array.isArray(authenticMenus[menuKey])) return authenticMenus[menuKey];
+  const matchedKey = Object.keys(authenticMenus).find(
+    (k) => k.toLowerCase() === String(menuKey).toLowerCase()
+  );
+  return matchedKey && Array.isArray(authenticMenus[matchedKey])
+    ? authenticMenus[matchedKey]
+    : [];
+};
+
+/**
+ * Full 24-outlet canonical inventory:
+ *  - 7 active orderable outlets (backed by 5 distinct vendor accounts + persisted menus)
+ *  - 15 menu-seeded outlets left unassigned & non-operational until vendor provisioning
+ *  - 2 browse-only showcase outlets lacking menu data (Tripti, South Centre)
+ */
+const OUTLET_CATALOG = [
+  // ======================== CAMPUS CAFÉ (9 SEEDED + 1 SHOWCASE) ========================
+  {
+    slug: 'nescafe-campus',
+    name: 'NesCafe',
+    foodCourtName: 'Campus Café',
+    vendorKey: 'nescafe',
+    isActive: true,
+    isOpen: true,
+    prototypeStatus: 'ORDERABLE_PROTOTYPE',
+    menuSourceKey: 'NesCafe',
+    description: 'Artisanal hot & cold coffees, signature sandwiches, fresh pastas, loaded fries, and krushers.',
+    estimatedPreparationTime: 10,
+  },
+  {
+    slug: 'kitchen-ette-campus',
+    name: 'Kitchen Ette',
+    foodCourtName: 'Campus Café',
+    vendorKey: 'kitchenette',
+    isActive: true,
+    isOpen: true,
+    prototypeStatus: 'ORDERABLE_PROTOTYPE',
+    menuSourceKey: 'Kitchen Ette',
+    description: 'Authentic homestyle North Indian thalis, stuffed tawa paranthas, and rich gravies.',
+    estimatedPreparationTime: 12,
+  },
+  {
+    slug: 'chai-sutta-campus',
+    name: 'Chai Sutta Bar',
+    foodCourtName: 'Campus Café',
+    vendorKey: 'chaisutta',
+    isActive: true,
+    isOpen: true,
+    prototypeStatus: 'ORDERABLE_PROTOTYPE',
+    menuSourceKey: 'Chai Sutta Bar',
+    description: 'Famous aromatic kulhad chai varieties, toasted bun maska, and peri-peri snacks.',
+    estimatedPreparationTime: 5,
+  },
+  {
+    slug: 'protein-house-campus',
+    name: 'Protein House',
+    foodCourtName: 'Campus Café',
+    vendorKey: null,
+    isActive: false,
+    isOpen: false,
+    prototypeStatus: 'UNASSIGNED_NON_OPERATIONAL',
+    menuSourceKey: 'Protein House',
+    description: 'High-protein fitness meals, wholesome tofu subs, hearty salads, and clean shakes.',
+    estimatedPreparationTime: 10,
+  },
+  {
+    slug: 'nand-juice-campus',
+    name: 'Nand Juice',
+    foodCourtName: 'Campus Café',
+    vendorKey: null,
+    isActive: false,
+    isOpen: false,
+    prototypeStatus: 'UNASSIGNED_NON_OPERATIONAL',
+    menuSourceKey: 'Nand Juice',
+    description: '100% fresh cold-pressed seasonal juices, fruit platters, and thick milkshakes.',
+    estimatedPreparationTime: 6,
+  },
+  {
+    slug: 'belgian-waffle-campus',
+    name: 'Belgian Waffle',
+    foodCourtName: 'Campus Café',
+    vendorKey: null,
+    isActive: false,
+    isOpen: false,
+    prototypeStatus: 'UNASSIGNED_NON_OPERATIONAL',
+    menuSourceKey: 'Belgian Waffle',
+    description: 'Crispy warm waffles, loaded chocolate drizzles, red velvet, and ice cream combos.',
+    estimatedPreparationTime: 8,
+  },
+  {
+    slug: 'oven-express-campus',
+    name: 'Oven Express',
+    foodCourtName: 'Campus Café',
+    vendorKey: null,
+    isActive: false,
+    isOpen: false,
+    prototypeStatus: 'UNASSIGNED_NON_OPERATIONAL',
+    menuSourceKey: 'Oven Express',
+    description: 'Wood-fired oven pizzas, cheesy garlic breads, stuffed calzones, and burgers.',
+    estimatedPreparationTime: 12,
+  },
+  {
+    slug: 'hangouts-campus',
+    name: 'Hangouts',
+    foodCourtName: 'Campus Café',
+    vendorKey: null,
+    isActive: false,
+    isOpen: false,
+    prototypeStatus: 'UNASSIGNED_NON_OPERATIONAL',
+    menuSourceKey: 'Hangouts',
+    description: 'Juicy gourmet burgers, loaded salsa nachos, potato wedges, and chilled mocktails.',
+    estimatedPreparationTime: 10,
+  },
+  {
+    slug: 'kathi-roll-campus',
+    name: 'Kathi Roll',
+    foodCourtName: 'Campus Café',
+    vendorKey: null,
+    isActive: false,
+    isOpen: false,
+    prototypeStatus: 'UNASSIGNED_NON_OPERATIONAL',
+    menuSourceKey: 'Kathi Roll',
+    description: 'Authentic street-style flaky kathi rolls loaded with marinated paneer and fresh herbs.',
+    estimatedPreparationTime: 9,
+  },
+  {
+    slug: 'tripti-campus',
+    name: 'Tripti',
+    foodCourtName: 'Campus Café',
+    vendorKey: null,
+    isActive: false,
+    isOpen: false,
+    prototypeStatus: 'SHOWCASE_ONLY_NO_MENU',
+    menuSourceKey: null,
+    description: 'Delicious Indian street snacks, samosa chaat, chole bhature, and hot beverages.',
+    estimatedPreparationTime: 7,
+  },
+
+  // ======================== APARTMENT FOOD COURTS (13 SEEDED + 1 SHOWCASE) ========================
+  {
+    slug: 'nescafe-apt',
+    name: 'NesCafe',
+    foodCourtName: 'Apartment Food Courts',
+    vendorKey: 'nescafe',
+    isActive: true,
+    isOpen: true,
+    prototypeStatus: 'ORDERABLE_PROTOTYPE',
+    menuSourceKey: 'NesCafe',
+    description: 'Signature iced frappes, grilled paninis, cheese garlic bread, and maggi.',
+    estimatedPreparationTime: 8,
+  },
+  {
+    slug: 'kitchen-ette-apt',
+    name: 'Kitchen Ette',
+    foodCourtName: 'Apartment Food Courts',
+    vendorKey: 'kitchenette',
+    isActive: true,
+    isOpen: true,
+    prototypeStatus: 'ORDERABLE_PROTOTYPE',
+    menuSourceKey: 'Kitchen Ette',
+    description: 'Special student meal thalis, dal makhani, shahi paneer, and hot rotis.',
+    estimatedPreparationTime: 12,
+  },
+  {
+    slug: 'soya-chaap-apt',
+    name: 'Soya Chaap Amritsari Kulcha',
+    foodCourtName: 'Apartment Food Courts',
+    vendorKey: 'soyachaap',
+    isActive: true,
+    isOpen: true,
+    prototypeStatus: 'ORDERABLE_PROTOTYPE',
+    menuSourceKey: 'Soya Chaap Amritsari Kulcha',
+    description: 'Tandoori malai chaap, Amritsari chur chur kulchas, spicy rolls, and rich gravies.',
+    estimatedPreparationTime: 15,
+  },
+  {
+    slug: 'south-city-apt',
+    name: 'South City Café',
+    foodCourtName: 'Apartment Food Courts',
+    vendorKey: 'southcity',
+    isActive: true,
+    isOpen: true,
+    prototypeStatus: 'ORDERABLE_PROTOTYPE',
+    menuSourceKey: 'South City Café',
+    description: 'Traditional South Indian dosas, ghee podi idlis, crispy vadas, and filter coffee.',
+    estimatedPreparationTime: 8,
+  },
+  {
+    slug: 'protein-house-apt',
+    name: 'Protein House',
+    foodCourtName: 'Apartment Food Courts',
+    vendorKey: null,
+    isActive: false,
+    isOpen: false,
+    prototypeStatus: 'UNASSIGNED_NON_OPERATIONAL',
+    menuSourceKey: 'Protein House',
+    description: 'Gym diets, boiled sprouts, peanut butter oats bowls, and clean whey smoothies.',
+    estimatedPreparationTime: 10,
+  },
+  {
+    slug: 'nand-juice-apt',
+    name: 'Nand Juice',
+    foodCourtName: 'Apartment Food Courts',
+    vendorKey: null,
+    isActive: false,
+    isOpen: false,
+    prototypeStatus: 'UNASSIGNED_NON_OPERATIONAL',
+    menuSourceKey: 'Nand Juice',
+    description: 'Fresh seasonal fruit bowls, citrus juices, energy smoothies, and coconut water.',
+    estimatedPreparationTime: 5,
+  },
+  {
+    slug: 'basant-icecream-apt',
+    name: 'Basant Ice Cream',
+    foodCourtName: 'Apartment Food Courts',
+    vendorKey: null,
+    isActive: false,
+    isOpen: false,
+    prototypeStatus: 'UNASSIGNED_NON_OPERATIONAL',
+    menuSourceKey: 'Basant Ice Cream',
+    description: 'Legendary Punjab ice creams, thick sundaes, royal kulfis, and rabri falooda.',
+    estimatedPreparationTime: 5,
+  },
+  {
+    slug: 'lamba-juice-apt',
+    name: 'Lamba Juice Bar',
+    foodCourtName: 'Apartment Food Courts',
+    vendorKey: null,
+    isActive: false,
+    isOpen: false,
+    prototypeStatus: 'UNASSIGNED_NON_OPERATIONAL',
+    menuSourceKey: 'Lamba Juice Bar',
+    description: 'Refreshing citrus juices, pomegranate juice, and wholesome fruit milkshakes.',
+    estimatedPreparationTime: 6,
+  },
+  {
+    slug: 'chaat-current-apt',
+    name: 'Chaat Current',
+    foodCourtName: 'Apartment Food Courts',
+    vendorKey: null,
+    isActive: false,
+    isOpen: false,
+    prototypeStatus: 'UNASSIGNED_NON_OPERATIONAL',
+    menuSourceKey: 'Chaat Current',
+    description: 'Crispy tangy Delhi-style golgappe, dahi bhalla, sev puri, and hot aloo tikkis.',
+    estimatedPreparationTime: 6,
+  },
+  {
+    slug: 'kannu-chai-apt',
+    name: 'Kannu Ki Chai',
+    foodCourtName: 'Apartment Food Courts',
+    vendorKey: null,
+    isActive: false,
+    isOpen: false,
+    prototypeStatus: 'UNASSIGNED_NON_OPERATIONAL',
+    menuSourceKey: 'Kannu ki Chai',
+    description: 'Pure milk adrak-elaichi chai, crusty samosas, and evening snacks.',
+    estimatedPreparationTime: 4,
+  },
+  {
+    slug: 'yippee-apt',
+    name: 'Yippee Café',
+    foodCourtName: 'Apartment Food Courts',
+    vendorKey: null,
+    isActive: false,
+    isOpen: false,
+    prototypeStatus: 'UNASSIGNED_NON_OPERATIONAL',
+    menuSourceKey: 'Yippee Café',
+    description: 'Quick-tossed spicy noodles, schezwan stir-fry bowls, and cheesy bites.',
+    estimatedPreparationTime: 7,
+  },
+  {
+    slug: 'chinese-cafe-apt',
+    name: 'Chinese Café',
+    foodCourtName: 'Apartment Food Courts',
+    vendorKey: null,
+    isActive: false,
+    isOpen: false,
+    prototypeStatus: 'UNASSIGNED_NON_OPERATIONAL',
+    menuSourceKey: 'Chinese Café',
+    description: 'Hakka noodles, manchurian gravies, chilli paneer, and fried rice bowls.',
+    estimatedPreparationTime: 11,
+  },
+  {
+    slug: 'dimsum-apt',
+    name: 'Dimsum',
+    foodCourtName: 'Apartment Food Courts',
+    vendorKey: null,
+    isActive: false,
+    isOpen: false,
+    prototypeStatus: 'UNASSIGNED_NON_OPERATIONAL',
+    menuSourceKey: 'Dimsum',
+    description: 'Steamed momos, fried kurkure momos, chilli garlic dip, and hot wonton soups.',
+    estimatedPreparationTime: 8,
+  },
+  {
+    slug: 'south-centre-apt',
+    name: 'South Centre',
+    foodCourtName: 'Apartment Food Courts',
+    vendorKey: null,
+    isActive: false,
+    isOpen: false,
+    prototypeStatus: 'SHOWCASE_ONLY_NO_MENU',
+    menuSourceKey: null,
+    description: 'Mysore masala dosas, onion uttapams, piping hot sambar, and coconut chutney.',
+    estimatedPreparationTime: 9,
+  },
+];
+
+module.exports = {
+  COLLEGE_SEED,
+  FOOD_COURTS_SEED,
+  DEMO_VENDORS_CATALOG,
+  SHOP_IMAGES,
+  OUTLET_CATALOG,
+  getAuthenticMenuItemsForOutlet,
+};

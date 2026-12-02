@@ -2,6 +2,30 @@ const Shop = require('../models/Shop');
 const College = require('../models/College');
 const FoodCourt = require('../models/FoodCourt');
 const mongoose = require('mongoose');
+const {
+  resolvePersistedShop,
+  getVendorAuthorizedShopIds,
+  selectDefaultAuthorizedShopId,
+  isValidObjectIdHex,
+} = require('../utils/resolveSkipQueueShop');
+
+const formatPersistedShop = (shop) => {
+  const obj = typeof shop?.toObject === 'function' ? shop.toObject() : { ...shop };
+  return {
+    ...obj,
+    isShowcaseOnly: false,
+    isOrderable:
+      obj.isActive !== false &&
+      obj.isOpen !== false &&
+      obj.foodCourtId?.status !== 'CLOSED',
+  };
+};
+
+const formatShowcaseShop = (shop) => ({
+  ...shop,
+  isShowcaseOnly: true,
+  isOrderable: false,
+});
 
 // Authentic 22 Campus Shops for instant 0ms response
 const AUTHENTIC_SHOPS = [
@@ -199,38 +223,42 @@ const getShops = async (req, res) => {
       try {
         const shops = await Shop.find({}).populate('foodCourtId', 'name status');
         if (shops && shops.length > 0) {
-          return res.json(shops);
+          return res.json(shops.map(formatPersistedShop));
         }
       } catch (e) {
-        console.warn('DB Shop.find failed, returning authentic campus outlets immediately');
+        console.warn('DB Shop.find failed, returning showcase campus outlets immediately');
       }
     }
-    res.json(AUTHENTIC_SHOPS);
+    return res.json(AUTHENTIC_SHOPS.map(formatShowcaseShop));
   } catch (error) {
-    res.json(AUTHENTIC_SHOPS);
+    return res.json(AUTHENTIC_SHOPS.map(formatShowcaseShop));
   }
 };
 
-// @desc    Fetch single shop
+// @desc    Fetch single shop (by persisted ObjectId or valid slug)
 // @route   GET /api/shops/:id
 // @access  Public
 const getShopById = async (req, res) => {
   try {
     if (mongoose.connection.readyState === 1) {
       try {
-        const shop = await Shop.findById(req.params.id).populate('foodCourtId', 'name');
-        if (shop) return res.json(shop);
-      } catch (e) {
-        console.warn('DB Shop.findById failed, checking cache');
+        const shop = await resolvePersistedShop(req.params.id);
+        return res.json(formatPersistedShop(shop));
+      } catch (resolveErr) {
+        if (resolveErr.statusCode === 400) {
+          return res.status(400).json({ message: resolveErr.message });
+        }
       }
     }
 
-    const cached = AUTHENTIC_SHOPS.find(s => s._id === req.params.id || s.name.toLowerCase() === req.params.id.toLowerCase());
-    if (cached) return res.json(cached);
+    const cached = AUTHENTIC_SHOPS.find(
+      (s) => s._id === req.params.id || s.name.toLowerCase() === String(req.params.id).toLowerCase()
+    );
+    if (cached) return res.json(formatShowcaseShop(cached));
 
-    res.status(404).json({ message: 'Shop not found' });
+    return res.status(404).json({ message: 'Shop not found' });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    return res.status(500).json({ message: error.message });
   }
 };
 
@@ -257,7 +285,7 @@ const createShop = async (req, res) => {
   }
 };
 
-// @desc    Get logged in vendor's shop
+// @desc    Get logged in vendor's shop(s)
 // @route   GET /api/shops/my-shop
 // @access  Private/Vendor
 const getMyShop = async (req, res) => {
@@ -265,17 +293,47 @@ const getMyShop = async (req, res) => {
     if (req.user.role !== 'VENDOR') {
       return res.status(403).json({ message: 'Only vendors have a shop' });
     }
-    
-    const shop = await Shop.findById(req.user.outletId)
+
+    const shopIds = await getVendorAuthorizedShopIds(req.user);
+    const preferredId = selectDefaultAuthorizedShopId(req.user, shopIds);
+    if (!preferredId) {
+      return res.status(404).json({ message: 'No active shop owned by this vendor' });
+    }
+
+    const shop = await Shop.findById(preferredId)
       .populate('collegeId', 'name')
       .populate('foodCourtId', 'name');
-    if (shop) {
-      res.json(shop);
-    } else {
-      res.status(404).json({ message: 'Shop not found for this vendor' });
+    if (shop && shop.isActive !== false) {
+      return res.json(formatPersistedShop(shop));
     }
+    return res.status(404).json({ message: 'No active shop owned by this vendor' });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    return res.status(500).json({ message: error.message });
+  }
+};
+
+// @desc    Get all active shops owned by logged in vendor
+// @route   GET /api/shops/vendor/my-shops
+// @access  Private/Vendor
+const getMyShops = async (req, res) => {
+  try {
+    if (req.user.role !== 'VENDOR') {
+      return res.status(403).json({ message: 'Only vendors have owned shops' });
+    }
+
+    const shopIds = await getVendorAuthorizedShopIds(req.user);
+    if (!shopIds || shopIds.length === 0) {
+      return res.json([]);
+    }
+
+    const shops = await Shop.find({ _id: { $in: shopIds }, isActive: true })
+      .populate('collegeId', 'name')
+      .populate('foodCourtId', 'name status')
+      .sort({ name: 1 });
+
+    return res.json(shops.map((shop) => formatPersistedShop(shop)));
+  } catch (error) {
+    return res.status(500).json({ message: error.message });
   }
 };
 
@@ -284,17 +342,24 @@ const getMyShop = async (req, res) => {
 // @access  Private/Vendor or Admin
 const updateShop = async (req, res) => {
   try {
-    const { isOpen, estimatedPreparationTime, description } = req.body;
+    if (!isValidObjectIdHex(req.params.id)) {
+      return res.status(400).json({ message: 'Invalid shop ID' });
+    }
+    const { isOpen, isActive, estimatedPreparationTime, description } = req.body;
     const shop = await Shop.findById(req.params.id);
 
     if (shop) {
       if (req.user.role === 'VENDOR') {
-        if (!req.user.outletId || shop._id.toString() !== req.user.outletId.toString()) {
+        const authorizedShopIds = (await getVendorAuthorizedShopIds(req.user)).map((id) => id.toString());
+        if (!authorizedShopIds.includes(shop._id.toString())) {
           return res.status(403).json({ message: 'Not authorized to update this shop' });
         }
       }
 
       if (isOpen !== undefined) shop.isOpen = isOpen;
+      if (isActive !== undefined && ['ADMIN', 'MASTER_ADMIN'].includes(req.user.role)) {
+        shop.isActive = Boolean(isActive);
+      }
       if (estimatedPreparationTime !== undefined) shop.estimatedPreparationTime = estimatedPreparationTime;
       if (description !== undefined) shop.description = description;
 
@@ -308,4 +373,4 @@ const updateShop = async (req, res) => {
   }
 };
 
-module.exports = { getShops, getShopById, createShop, updateShop, getMyShop };
+module.exports = { getShops, getShopById, createShop, updateShop, getMyShop, getMyShops };
