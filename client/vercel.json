@@ -1,0 +1,9 @@
+
+{
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://eatlays.onrender.com/api/$1"
+    }
+  ]
+}
