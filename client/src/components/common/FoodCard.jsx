@@ -92,26 +92,26 @@ const FoodCard = ({
 
   // variant === 'menu'
   const action = disabled ? (
-    <span className="inline-flex items-center h-9 px-3.5 rounded-full bg-[#F4F2EF] text-[12.5px] font-semibold text-[#8C8580] whitespace-nowrap">
+    <span className="inline-flex items-center h-10 sm:h-9 px-3.5 rounded-full bg-[#F4F2EF] text-[12.5px] font-semibold text-[#8C8580] whitespace-nowrap">
       {disabledLabel}
     </span>
   ) : cartQuantity > 0 ? (
-    <div className="inline-flex items-center h-9 rounded-full bg-[#E23744] text-white">
+    <div className="inline-flex items-center h-10 sm:h-9 rounded-full bg-[#E23744] text-white">
       <button
         type="button"
         onClick={() => onDecrement?.(item)}
-        className="w-9 h-9 rounded-full hover:bg-white/15 flex items-center justify-center transition-colors focus-ring"
+        className="w-10 h-10 sm:w-9 sm:h-9 rounded-full hover:bg-white/15 flex items-center justify-center transition-colors focus-ring"
         aria-label={`Remove one ${item.name}`}
       >
         <Minus className="w-3.5 h-3.5" strokeWidth={2.75} />
       </button>
-      <span className="min-w-[16px] text-center font-bold text-[14px] tabular-nums" aria-live="polite">
+      <span className="min-w-[18px] text-center font-bold text-[14px] tabular-nums" aria-live="polite">
         {cartQuantity}
       </span>
       <button
         type="button"
         onClick={() => onIncrement?.(item)}
-        className="w-9 h-9 rounded-full hover:bg-white/15 flex items-center justify-center transition-colors focus-ring"
+        className="w-10 h-10 sm:w-9 sm:h-9 rounded-full hover:bg-white/15 flex items-center justify-center transition-colors focus-ring"
         aria-label={`Add one more ${item.name}`}
       >
         <Plus className="w-3.5 h-3.5" strokeWidth={2.75} />
@@ -122,7 +122,7 @@ const FoodCard = ({
       type="button"
       onClick={() => onAction?.(item)}
       aria-label={`Add ${item.name}`}
-      className="inline-flex items-center gap-1.5 h-9 pl-4 pr-3.5 rounded-full bg-[#FFF1F2] text-[#E23744] font-bold text-[13px] tracking-[0.04em] hover:bg-[#FFE4E6] transition-colors duration-150 focus-ring"
+      className="inline-flex items-center gap-1.5 h-10 sm:h-9 pl-4 pr-3.5 rounded-full bg-[#FFF1F2] text-[#E23744] font-bold text-[13px] tracking-[0.04em] hover:bg-[#FFE4E6] transition-colors duration-150 focus-ring"
     >
       ADD
       <Plus className="w-3.5 h-3.5" strokeWidth={3} />
@@ -131,11 +131,11 @@ const FoodCard = ({
 
   return (
     <article
-      className={`relative flex gap-4 p-3 pr-4 rounded-[22px] bg-white ring-1 ring-[#EFECE8] ${
+      className={`relative flex gap-3 sm:gap-4 p-3 pr-3.5 sm:pr-4 rounded-[22px] bg-white ring-1 ring-[#EFECE8] ${
         disabled ? 'opacity-[0.88]' : ''
       }`}
     >
-      <div className="relative shrink-0 w-[108px] h-[108px] sm:w-[118px] sm:h-[118px] rounded-[16px] overflow-hidden bg-[#F4F2EF]">
+      <div className="relative shrink-0 w-[96px] h-[96px] min-[390px]:w-[104px] min-[390px]:h-[104px] sm:w-[118px] sm:h-[118px] rounded-[16px] overflow-hidden bg-[#F4F2EF]">
         <img
           src={imgSrc}
           alt={item.name}
@@ -148,22 +148,22 @@ const FoodCard = ({
         <div className="absolute inset-0 rounded-[16px] ring-1 ring-inset ring-black/5" aria-hidden="true" />
       </div>
 
-      <div className="flex-1 min-w-0 flex flex-col py-1">
+      <div className="flex-1 min-w-0 flex flex-col py-0.5 sm:py-1">
         <div className="flex items-start gap-2">
           <VegMark isVeg={isVeg} className="mt-[4px]" />
-          <h4 className="text-[15.5px] sm:text-[16px] font-semibold text-[#1F1B18] leading-[1.3] tracking-[-0.01em] line-clamp-2">
+          <h4 className="text-[15px] sm:text-[16px] font-semibold text-[#1F1B18] leading-[1.3] tracking-[-0.01em] line-clamp-2">
             {item.name}
           </h4>
         </div>
         {description ? (
-          <p className="mt-1 pl-[21px] text-[13px] text-[#7A736D] leading-[1.45] line-clamp-2">{description}</p>
+          <p className="mt-1 sm:pl-[21px] text-[13px] text-[#7A736D] leading-[1.45] line-clamp-2">{description}</p>
         ) : item.prepTime ? (
-          <p className="mt-1 pl-[21px] inline-flex items-center gap-1.5 text-[12.5px] text-[#7A736D]">
+          <p className="mt-1 sm:pl-[21px] inline-flex items-center gap-1.5 text-[12.5px] text-[#7A736D]">
             <Clock className="w-3.5 h-3.5" /> {item.prepTime}
           </p>
         ) : null}
 
-        <div className="mt-auto pt-3 pl-[21px] flex items-center justify-between gap-3">
+        <div className="mt-auto pt-2.5 sm:pt-3 sm:pl-[21px] flex items-center justify-between gap-2.5">
           <span className="text-[16px] font-bold text-[#1F1B18] tabular-nums tracking-[-0.01em]">₹{item.price}</span>
           {action}
         </div>

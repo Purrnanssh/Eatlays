@@ -539,8 +539,81 @@ const VendorDashboard = () => {
 
   return (
     <div className="min-h-screen bg-[#FFFFFF] text-[#222222] flex flex-col md:flex-row">
-      {/* SIDEBAR */}
-      <aside className="w-full md:w-64 bg-[#FFFFFF] border-r border-[#EBEBEB] shrink-0 p-5 flex flex-col justify-between">
+      {/* MOBILE COMPACT TOP BAR + HORIZONTAL NAV */}
+      <div className="md:hidden bg-[#FFFFFF] border-b border-[#EBEBEB] px-4 py-3 space-y-3">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-9 h-9 rounded-xl bg-[#F7F7F7] border border-[#EBEBEB] flex items-center justify-center text-[#E23744] shrink-0">
+              <ChefHat className="w-4 h-4 stroke-[2.4]" />
+            </div>
+            <div className="min-w-0">
+              <h2 className="font-display font-black text-sm text-[#222222] leading-tight truncate">
+                {selectedShop?.name || 'No Outlet Assigned'}
+              </h2>
+              <p className="text-[10px] text-[#6A6A6A] font-bold uppercase tracking-wider mt-0.5">
+                {selectedShop ? (selectedShop.isOpen ? 'Open for orders' : 'Closed') : 'Offline'}
+              </p>
+            </div>
+          </div>
+
+          {selectedShop && (
+            <button
+              type="button"
+              onClick={toggleShopOpenState}
+              disabled={togglingShop}
+              className="shrink-0 min-h-[38px] px-3 py-1.5 rounded-full text-[11px] font-bold bg-[#F7F7F7] border border-[#EBEBEB] text-[#222222] flex items-center gap-1.5"
+            >
+              <Power className="w-3.5 h-3.5 text-[#E23744]" />
+              {togglingShop ? '...' : selectedShop.isOpen ? 'Close' : 'Open'}
+            </button>
+          )}
+        </div>
+
+        {myShops.length > 1 && (
+          <select
+            value={selectedShopId}
+            onChange={(e) => setSelectedShopId(e.target.value)}
+            aria-label="Active outlet"
+            className="input-field bg-[#F7F7F7] min-h-[42px] py-2 text-sm font-bold"
+          >
+            {myShops.map((shop) => (
+              <option key={shop._id} value={shop._id}>
+                {shop.name}
+              </option>
+            ))}
+          </select>
+        )}
+
+        <nav aria-label="Vendor sections" className="flex gap-2 overflow-x-auto scrollbar-none -mx-4 px-4 pb-0.5">
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            const isActive = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setActiveTab(item.id)}
+                className={`shrink-0 inline-flex items-center gap-2 h-10 px-3.5 rounded-full text-xs font-bold whitespace-nowrap border transition-colors ${
+                  isActive
+                    ? 'bg-[#222222] border-[#222222] text-white'
+                    : 'bg-[#F7F7F7] border-[#EBEBEB] text-[#484848]'
+                }`}
+              >
+                <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-white' : 'text-[#E23744]'}`} />
+                <span>{item.label}</span>
+                {item.count !== undefined && item.count > 0 && (
+                  <span className="bg-[#E23744] text-white text-[10px] font-black px-1.5 py-0.5 rounded-full leading-none">
+                    {item.count}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </nav>
+      </div>
+
+      {/* DESKTOP SIDEBAR */}
+      <aside className="hidden md:flex w-64 bg-[#FFFFFF] border-r border-[#EBEBEB] shrink-0 p-5 flex-col justify-between">
         <div className="space-y-6">
           {/* Outlet Logo & Title */}
           <div className="space-y-3 pb-5 border-b border-[#EBEBEB]">
@@ -650,7 +723,7 @@ const VendorDashboard = () => {
       </aside>
 
       {/* MAIN CONTENT AREA */}
-      <main className="flex-1 p-6 sm:p-8 lg:p-10 space-y-8 overflow-y-auto">
+      <main className="flex-1 min-w-0 p-4 sm:p-8 lg:p-10 space-y-6 sm:space-y-8 overflow-y-auto">
         {apiError && (
           <div className="bg-[#F7F7F7] border border-[#FFE1E4] text-[#E23744] rounded-2xl p-4 flex items-center gap-3 text-xs font-bold">
             <AlertCircle className="w-4 h-4 shrink-0" />
@@ -1244,15 +1317,17 @@ const VendorDashboard = () => {
 
       {/* MENU ITEM ADD/EDIT MODAL */}
       {dishModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
-          <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl w-full max-w-md p-6 space-y-4 shadow-card">
+        <div className="fixed inset-0 z-[75] bg-black/55 backdrop-blur-xs flex items-end sm:items-center justify-center sm:p-4">
+          <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-t-[28px] sm:rounded-3xl w-full sm:max-w-md max-h-[92dvh] overflow-y-auto p-5 sm:p-6 safe-pb space-y-4 shadow-card animate-sheet-up">
             <div className="flex items-center justify-between pb-3 border-b border-[#EBEBEB]">
               <h3 className="font-display font-bold text-lg text-[#222222]">
                 {editingDishId ? 'Edit Menu Item' : 'Add New Menu Item'}
               </h3>
               <button
+                type="button"
                 onClick={() => setDishModalOpen(false)}
-                className="p-1.5 text-[#6A6A6A] hover:text-[#222222] rounded-lg"
+                aria-label="Close dish modal"
+                className="w-10 h-10 flex items-center justify-center text-[#6A6A6A] hover:text-[#222222] rounded-full hover:bg-[#F7F7F7]"
               >
                 <X className="w-4 h-4" />
               </button>

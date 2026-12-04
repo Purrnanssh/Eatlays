@@ -87,35 +87,35 @@ export const findCraving = (value) => {
   );
 };
 
-// One strict row, no scrolling: the grid makes as many equal columns as fit,
-// and any circle that would wrap goes into a zero-height row and is clipped.
+// Swipeable horizontal rail on phones/tablets so every craving is reachable,
+// expanding into a clean single-row grid on wide desktop screens.
 const CravingRail = ({ active, onSelect }) => {
   const activeKey = active?.trim().toLowerCase();
 
   return (
     <section aria-labelledby="craving-rail-title" className="bg-[#F8F7F4] border-b border-[#EFEDE8]">
-      <div className="container-wide pt-7 sm:pt-9 pb-6 sm:pb-8">
+      <div className="container-wide pt-5 sm:pt-9 pb-4 sm:pb-7">
         <h2
           id="craving-rail-title"
-          className="text-[20px] sm:text-[24px] font-semibold tracking-[-0.02em] text-[#222222]"
+          className="text-[19px] sm:text-[24px] font-semibold tracking-[-0.02em] text-[#222222]"
         >
           What are you craving?
         </h2>
 
-        <ul className="mt-4 sm:mt-5 grid grid-cols-[repeat(auto-fill,minmax(82px,1fr))] sm:grid-cols-[repeat(auto-fill,minmax(118px,1fr))] [grid-template-rows:auto] [grid-auto-rows:0] gap-x-2 sm:gap-x-4 gap-y-0 overflow-hidden pt-1.5">
+        <ul className="mt-3.5 sm:mt-5 flex overflow-x-auto snap-x snap-mandatory scroll-smooth scrollbar-none -mx-4 px-4 scroll-px-4 sm:-mx-8 sm:px-8 sm:scroll-px-8 lg:mx-0 lg:px-0 lg:scroll-px-0 gap-3 sm:gap-4 pt-1 pb-2 lg:grid lg:grid-cols-11 lg:overflow-visible">
           {CRAVINGS.map((c) => {
             const selected = activeKey === c.query;
             const dimmed = Boolean(activeKey && !selected);
             return (
-              <li key={c.query} className="min-w-0 flex justify-center pb-4">
+              <li key={c.query} className="shrink-0 w-[78px] sm:w-[96px] lg:w-auto min-w-0 snap-start flex justify-center">
                 <button
                   type="button"
                   onClick={() => onSelect(selected ? '' : c.query)}
                   aria-pressed={selected}
-                  className="group flex flex-col items-center gap-2.5 w-full rounded-2xl pt-1 focus-ring"
+                  className="group flex flex-col items-center gap-2 w-full rounded-2xl py-1 focus-ring"
                 >
                   <span
-                    className={`relative block w-[74px] h-[74px] sm:w-[110px] sm:h-[110px] rounded-full transition-all duration-200 ease-out ${
+                    className={`relative block w-[72px] h-[72px] sm:w-[92px] sm:h-[92px] xl:w-[104px] xl:h-[104px] rounded-full transition-all duration-200 ease-out ${
                       selected
                         ? 'p-[3px] sm:p-[3.5px] bg-[#E23744] shadow-[0_2px_8px_rgba(34,34,34,0.12)]'
                         : 'p-[3px] sm:p-[3.5px] bg-white shadow-[0_1px_4px_rgba(34,34,34,0.1)] group-hover:shadow-[0_4px_12px_rgba(34,34,34,0.14)]'
@@ -146,7 +146,7 @@ const CravingRail = ({ active, onSelect }) => {
                     </span>
                   </span>
                   <span
-                    className={`max-w-full truncate text-[12.5px] sm:text-[14.5px] leading-tight transition-colors ${
+                    className={`max-w-full truncate text-[12px] sm:text-[13.5px] leading-tight transition-colors ${
                       selected
                         ? 'font-semibold text-[#E23744]'
                         : dimmed

@@ -1,4 +1,5 @@
 import { useState, useEffect, useLayoutEffect, useCallback, useMemo, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useMinuteManCart } from '../../context/MinuteManCartContext';
 import { useSavedItems } from '../../hooks/useSavedItems';
@@ -121,24 +122,24 @@ const FilterSheet = ({ initial, subcategories = [], countFor, onApply, onClose }
     };
   }, [onClose]);
 
-  return (
-    <div className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center sm:p-6" role="dialog" aria-modal="true" aria-labelledby="mm-filters-title">
+  return createPortal(
+    <div className="fixed inset-0 z-[75] flex items-end sm:items-center justify-center sm:p-6" role="dialog" aria-modal="true" aria-labelledby="mm-filters-title">
       <button type="button" aria-label="Close filters" onClick={onClose} className="absolute inset-0 bg-black/40 animate-fade-in cursor-default" />
 
-      <div className="relative w-full sm:max-w-[520px] max-h-[88vh] flex flex-col bg-white rounded-t-[28px] sm:rounded-[28px] shadow-float animate-sheet-up">
+      <div className="relative w-full sm:max-w-[520px] max-h-[90dvh] flex flex-col bg-white rounded-t-[28px] sm:rounded-[28px] shadow-float animate-sheet-up">
         <header className="relative flex items-center justify-center h-16 border-b border-[#EBEBEB] shrink-0">
           <button
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="absolute left-4 w-9 h-9 rounded-full flex items-center justify-center hover:bg-[#F3F3F3] transition-colors focus-ring"
+            className="absolute left-3 w-11 h-11 rounded-full flex items-center justify-center hover:bg-[#F3F3F3] transition-colors focus-ring"
           >
             <X className="w-[18px] h-[18px]" strokeWidth={2.2} />
           </button>
           <h2 id="mm-filters-title" className="text-[16px] font-semibold">Filters</h2>
         </header>
 
-        <div className="overflow-y-auto overscroll-contain px-6">
+        <div className="overflow-y-auto overscroll-contain px-5 sm:px-6">
           {subcategories.length > 1 && (
             <section className="py-6 border-b border-[#EBEBEB]">
               <h3 className="text-[18px] font-semibold tracking-[-0.01em] text-[#222222] mb-4">Category</h3>
@@ -180,12 +181,12 @@ const FilterSheet = ({ initial, subcategories = [], countFor, onApply, onClose }
           </section>
         </div>
 
-        <footer className="flex items-center justify-between gap-4 px-6 py-4 border-t border-[#EBEBEB] shrink-0">
+        <footer className="flex items-center justify-between gap-4 px-5 sm:px-6 pt-4 safe-pb border-t border-[#EBEBEB] shrink-0">
           <button
             type="button"
             onClick={() => setDraft(DEFAULT_FILTERS)}
             disabled={countActive(draft) === 0}
-            className="h-10 px-4 -ml-4 rounded-full text-[15px] font-semibold text-[#222222] hover:bg-[#F7F7F7] transition-colors focus-ring disabled:text-[#B0B0B0] disabled:hover:bg-transparent"
+            className="h-11 px-4 -ml-4 rounded-full text-[15px] font-semibold text-[#222222] hover:bg-[#F7F7F7] transition-colors focus-ring disabled:text-[#B0B0B0] disabled:hover:bg-transparent"
           >
             Clear all
           </button>
@@ -198,12 +199,13 @@ const FilterSheet = ({ initial, subcategories = [], countFor, onApply, onClose }
           </button>
         </footer>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
 
 const FULL_GRID =
-  'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3.5 sm:gap-4 lg:gap-5';
+  'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 lg:gap-5';
 
 /* ───────────────────────── Horizontal Arrow Carousel ───────────────────────── */
 
@@ -290,7 +292,7 @@ const AisleCarousel = ({
                 <button
                   type="button"
                   onClick={onAction}
-                  className="group inline-flex items-center gap-0.5 rounded-md focus-ring text-left"
+                  className="group inline-flex items-center min-h-[44px] py-1 gap-0.5 rounded-md focus-ring text-left"
                 >
                   {heading}
                 </button>
@@ -313,7 +315,7 @@ const AisleCarousel = ({
 
       <div
         ref={scroller}
-        className="mt-5 -mx-1 px-1 flex gap-3.5 sm:gap-4 overflow-x-auto scrollbar-none snap-x scroll-smooth pb-2"
+        className="mt-3.5 sm:mt-5 -mx-4 px-4 scroll-px-4 sm:-mx-1 sm:px-1 flex gap-3 sm:gap-4 overflow-x-auto scrollbar-none snap-x scroll-smooth pb-2"
       >
         {children}
       </div>
@@ -749,10 +751,10 @@ const MinuteManHome = () => {
     : 'Choose your hostel';
 
   return (
-    <div className="min-h-screen bg-white text-[#1F1B18] pb-28 sm:pb-32">
-      {/* Title, search, address and filters — one quiet row */}
-      <header className="container-wide pt-8 sm:pt-12 pb-6 sm:pb-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+    <div className="min-h-screen bg-white text-[#1F1B18] pb-16 sm:pb-24">
+      {/* Title, search, address and filters — stacked cleanly on mobile, one row on desktop */}
+      <header className="container-wide pt-5 sm:pt-12 pb-5 sm:pb-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-5">
           <div className="min-w-0">
             {inAisle ? (
               <div className="flex items-center gap-3 sm:gap-3.5 min-w-0">
@@ -761,19 +763,19 @@ const MinuteManHome = () => {
                   onClick={backToAisles}
                   aria-label="Back to all aisles"
                   title="Back to aisles"
-                  className="group shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#E6E6E6] bg-white text-[#222222] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_2px_8px_rgba(0,0,0,0.04)] hover:border-[#222222]/25 hover:bg-[#FAFAFA] hover:shadow-[0_4px_14px_rgba(0,0,0,0.09)] active:scale-[0.94] active:bg-[#F4F4F4] active:shadow-[0_1px_2px_rgba(0,0,0,0.05)] flex items-center justify-center transition-all duration-200 ease-out focus-ring"
+                  className="group shrink-0 w-11 h-11 sm:w-10 sm:h-10 rounded-full border border-[#E6E6E6] bg-white text-[#222222] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_2px_8px_rgba(0,0,0,0.04)] hover:border-[#222222]/25 hover:bg-[#FAFAFA] hover:shadow-[0_4px_14px_rgba(0,0,0,0.09)] active:scale-[0.94] active:bg-[#F4F4F4] active:shadow-[0_1px_2px_rgba(0,0,0,0.05)] flex items-center justify-center transition-all duration-200 ease-out focus-ring"
                 >
                   <ArrowLeft
                     className="w-[18px] h-[18px] sm:w-[19px] sm:h-[19px] transition-transform duration-200 ease-out group-hover:-translate-x-0.5"
                     strokeWidth={2.2}
                   />
                 </button>
-                <h1 className="text-[28px] sm:text-[36px] font-bold tracking-[-0.035em] leading-[1.1] text-[#222222] truncate">
+                <h1 className="text-[24px] sm:text-[36px] font-bold tracking-[-0.035em] leading-[1.1] text-[#222222] truncate">
                   {activeCategoryObj.name}
                 </h1>
               </div>
             ) : (
-              <h1 className="text-[28px] sm:text-[36px] font-bold tracking-[-0.035em] leading-[1.1] text-[#222222]">
+              <h1 className="text-[26px] min-[390px]:text-[28px] sm:text-[36px] font-bold tracking-[-0.035em] leading-[1.1] text-[#222222]">
                 Fresh groceries, <span className="text-[#E23744] whitespace-nowrap">in minutes.</span>
               </h1>
             )}
@@ -796,7 +798,7 @@ const MinuteManHome = () => {
                   setSearchQuery(val);
                   syncUrl(selectedCategory, selectedSubcategory, val);
                 }}
-                className="w-full h-10 pl-11 pr-10 bg-[#F7F7F7] hover:bg-[#F2F2F2] focus:bg-white border border-transparent focus:border-[#222222] rounded-full text-[14px] text-[#222222] placeholder-[#8C8C8C] focus:outline-none transition-colors [&::-webkit-search-cancel-button]:hidden"
+                className="w-full h-11 sm:h-10 pl-11 pr-11 bg-[#F7F7F7] hover:bg-[#F2F2F2] focus:bg-white border border-transparent focus:border-[#222222] rounded-full text-[16px] sm:text-[14px] text-[#222222] placeholder-[#8C8C8C] focus:outline-none transition-colors [&::-webkit-search-cancel-button]:hidden"
               />
               {searchQuery && (
                 <button
@@ -807,7 +809,7 @@ const MinuteManHome = () => {
                     syncUrl(selectedCategory, selectedSubcategory, '');
                   }}
                   aria-label="Clear search"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full hover:bg-[#EBEBEB] flex items-center justify-center text-[#6A6A6A]"
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full hover:bg-[#EBEBEB] flex items-center justify-center text-[#6A6A6A]"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -818,7 +820,7 @@ const MinuteManHome = () => {
               type="button"
               onClick={() => setIsDestinationModalOpen(true)}
               aria-label={`Delivering to ${destinationLabel}. Change address`}
-              className="inline-flex items-center gap-2 h-10 pl-3.5 pr-3 flex-1 md:flex-none md:w-auto md:max-w-[240px] min-w-0 rounded-full border border-[#DDDDDD] bg-white hover:border-[#222222] text-[14px] text-[#222222] transition-colors focus-ring"
+              className="inline-flex items-center gap-2 h-11 sm:h-10 pl-3.5 pr-3 flex-1 md:flex-none md:w-auto md:max-w-[240px] min-w-0 rounded-full border border-[#DDDDDD] bg-white hover:border-[#222222] text-[14px] text-[#222222] transition-colors focus-ring"
             >
               <MapPin className="w-4 h-4 text-[#E23744] shrink-0" strokeWidth={2.4} />
               {!destinationReady && !destination ? (
@@ -833,14 +835,14 @@ const MinuteManHome = () => {
               type="button"
               onClick={() => setSheetOpen(true)}
               aria-label={activeFilterCount > 0 ? `Filters, ${activeFilterCount} active` : 'Filters'}
-              className={`relative shrink-0 inline-flex items-center gap-2 h-10 px-3 sm:pl-3.5 sm:pr-4 rounded-full border text-[14px] font-medium transition-colors focus-ring ${
+              className={`relative shrink-0 inline-flex items-center gap-2 h-11 sm:h-10 px-4 rounded-full border text-[14px] font-medium transition-colors focus-ring ${
                 activeFilterCount > 0
                   ? 'border-[#222222] bg-[#F7F7F7] text-[#222222]'
                   : 'border-[#DDDDDD] bg-white text-[#222222] hover:border-[#222222]'
               }`}
             >
               <SlidersHorizontal className="w-4 h-4" strokeWidth={2.2} />
-              <span className="hidden sm:inline">Filters</span>
+              <span>Filters</span>
               {activeFilterCount > 0 && (
                 <span className="min-w-[20px] h-5 px-1 rounded-full bg-[#222222] text-white text-[11px] font-bold flex items-center justify-center tabular-nums">
                   {activeFilterCount}
@@ -902,7 +904,7 @@ const MinuteManHome = () => {
                 </h2>
               </div>
 
-              <div className="mt-6 grid grid-cols-4 sm:grid-cols-4 md:grid-cols-8 gap-x-3 sm:gap-x-4 gap-y-6 sm:gap-y-7">
+              <div className="mt-4 sm:mt-6 grid grid-cols-4 sm:grid-cols-4 md:grid-cols-8 gap-x-2.5 sm:gap-x-4 gap-y-5 sm:gap-y-7">
                 {categoryTiles.map(({ category, cover, isStudioCutout, items, theme }) => (
                   <button
                     key={category._id}
@@ -912,7 +914,7 @@ const MinuteManHome = () => {
                   >
                     <span
                       style={{ backgroundColor: theme.bg }}
-                      className="relative block w-full aspect-[1/1.02] rounded-[18px] overflow-hidden transition-all duration-300 ease-airy group-hover:-translate-y-0.5 group-hover:shadow-[0_10px_22px_-10px_rgba(31,27,24,0.16)]"
+                      className="relative block w-full aspect-[1/1.02] rounded-[16px] sm:rounded-[18px] overflow-hidden transition-all duration-300 ease-airy group-hover:-translate-y-0.5 group-hover:shadow-[0_10px_22px_-10px_rgba(31,27,24,0.16)]"
                     >
                       <img
                         src={cover}
@@ -921,7 +923,7 @@ const MinuteManHome = () => {
                         decoding="async"
                         className={
                           isStudioCutout
-                            ? 'w-full h-full object-contain p-2 sm:p-2.5 transition-transform duration-300 ease-airy group-hover:scale-[1.08]'
+                            ? 'w-full h-full object-contain p-1.5 sm:p-2.5 transition-transform duration-300 ease-airy group-hover:scale-[1.08]'
                             : 'w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.05]'
                         }
                         onError={(e) => {
@@ -930,7 +932,7 @@ const MinuteManHome = () => {
                         }}
                       />
                     </span>
-                    <span className="mt-2.5 block px-0.5 text-[12px] sm:text-[13px] font-medium leading-[1.25] tracking-[-0.01em] text-[#222222] group-hover:text-[#E23744] transition-colors line-clamp-2">
+                    <span className="mt-2 sm:mt-2.5 block px-0.5 text-[11.5px] min-[390px]:text-[12px] sm:text-[13px] font-medium leading-[1.25] tracking-[-0.01em] text-[#222222] group-hover:text-[#E23744] transition-colors line-clamp-2">
                       {category.name}
                     </span>
                   </button>
@@ -951,7 +953,7 @@ const MinuteManHome = () => {
                 {items.slice(0, 12).map((prod, prodIdx) => (
                   <div
                     key={prod._id}
-                    className="shrink-0 w-[46%] sm:w-[205px] lg:w-[218px] snap-start"
+                    className="shrink-0 w-[47%] min-[410px]:w-[45%] sm:w-[205px] lg:w-[218px] snap-start"
                   >
                     <GroceryProductCard
                       prod={prod}
@@ -1032,7 +1034,7 @@ const MinuteManHome = () => {
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="shrink-0 h-8 px-3.5 rounded-full bg-[#F5F2EC] hover:bg-[#EAE5DD] text-[13px] font-semibold text-[#1F1B18] focus-ring transition-colors"
+                  className="shrink-0 h-10 sm:h-8 px-4 sm:px-3.5 rounded-full bg-[#F5F2EC] hover:bg-[#EAE5DD] text-[13.5px] sm:text-[13px] font-semibold text-[#1F1B18] focus-ring transition-colors"
                 >
                   Clear all
                 </button>
@@ -1079,7 +1081,7 @@ const MinuteManHome = () => {
 
       {/* ─── Floating bag ─── */}
       {cartCount > 0 && (
-        <div className="fixed bottom-5 sm:bottom-7 inset-x-0 z-40 px-4 flex justify-center pointer-events-none animate-rise-in">
+        <div className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] sm:bottom-7 inset-x-0 z-40 px-4 flex justify-center pointer-events-none animate-rise-in">
           <Link
             to="/minuteman/cart"
             aria-label={`View bag, ${cartCount} item${cartCount !== 1 ? 's' : ''}, ₹${formatRupeeClean(cartSubtotalPaise)}`}

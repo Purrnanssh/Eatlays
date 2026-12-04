@@ -149,17 +149,17 @@ const Checkout = () => {
   const prevStep = () => setStep((s) => Math.max(s - 1, 1));
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#222222] py-10 sm:py-14">
-      <div className="max-w-4xl mx-auto px-5 sm:px-8 space-y-8">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#222222] py-6 sm:py-14">
+      <div className="max-w-4xl mx-auto px-4 sm:px-8 space-y-6 sm:space-y-8">
         {/* Stepper Header */}
-        <div className="pb-6 border-b border-[#EBEBEB]">
+        <div className="pb-5 sm:pb-6 border-b border-[#EBEBEB]">
           <Link
             to="/student/cart"
-            className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#6A6A6A] hover:text-[#222222] mb-3 transition-colors"
+            className="inline-flex items-center min-h-[44px] gap-1.5 text-[14px] font-medium text-[#6A6A6A] hover:text-[#222222] mb-1 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" /> Back to tray
           </Link>
-          <h1 className="font-display font-bold text-[32px] sm:text-[38px] text-[#222222] tracking-[-0.03em]">
+          <h1 className="font-display font-bold text-[28px] sm:text-[38px] text-[#222222] tracking-[-0.03em] leading-tight">
             Checkout
           </h1>
 
@@ -271,7 +271,7 @@ const Checkout = () => {
                     </div>
 
                     <div className="pt-2 flex justify-end">
-                      <button type="button" onClick={nextStep} className="btn-primary px-6 py-3 text-[14px]">
+                      <button type="button" onClick={nextStep} className="btn-primary w-full sm:w-auto px-6 py-3 text-[14px]">
                         Continue to payment
                         <ArrowRight className="w-4 h-4" />
                       </button>
@@ -299,22 +299,22 @@ const Checkout = () => {
                           <button
                             type="button"
                             onClick={() => setPaymentMethod('DEMO_UPI')}
-                            className={`w-full p-4 rounded-2xl border text-left flex items-center justify-between transition-all ${
+                            className={`w-full p-4 rounded-2xl border text-left flex items-center justify-between gap-3 transition-all ${
                               paymentMethod === 'DEMO_UPI'
                                 ? 'border-[#E23744] bg-[#FFF1F2]/60'
                                 : 'border-[#EBEBEB] bg-[#FFFFFF] hover:bg-[#F7F7F7]'
                             }`}
                           >
-                            <div className="flex items-center gap-3.5">
-                              <div className="w-10 h-10 rounded-xl bg-[#F7F7F7] flex items-center justify-center text-[#E23744] border border-[#EBEBEB]">
+                            <div className="flex items-center gap-3 min-w-0">
+                              <div className="w-10 h-10 rounded-xl bg-[#F7F7F7] flex items-center justify-center text-[#E23744] border border-[#EBEBEB] shrink-0">
                                 <Smartphone className="w-5 h-5" />
                               </div>
-                              <div>
+                              <div className="min-w-0">
                                 <p className="font-semibold text-[14px] text-[#222222]">Student Demo UPI</p>
                                 <p className="text-[12px] text-[#6A6A6A]">Simulated prototype — no real charge</p>
                               </div>
                             </div>
-                            <span className="text-[11px] font-semibold text-[#E23744] bg-[#FFF1F2] border border-[#FFE1E4] px-2.5 py-0.5 rounded-full">
+                            <span className="shrink-0 text-[11px] font-semibold text-[#E23744] bg-[#FFF1F2] border border-[#FFE1E4] px-2.5 py-0.5 rounded-full">
                               Demo
                             </span>
                           </button>
@@ -322,22 +322,22 @@ const Checkout = () => {
                           <button
                             type="button"
                             onClick={() => setPaymentMethod('DEMO_CARD')}
-                            className={`w-full p-4 rounded-2xl border text-left flex items-center justify-between transition-all ${
+                            className={`w-full p-4 rounded-2xl border text-left flex items-center justify-between gap-3 transition-all ${
                               paymentMethod === 'DEMO_CARD'
                                 ? 'border-[#E23744] bg-[#FFF1F2]/60'
                                 : 'border-[#EBEBEB] bg-[#FFFFFF] hover:bg-[#F7F7F7]'
                             }`}
                           >
-                            <div className="flex items-center gap-3.5">
-                              <div className="w-10 h-10 rounded-xl bg-[#F7F7F7] flex items-center justify-center text-[#E23744] border border-[#EBEBEB]">
+                            <div className="flex items-center gap-3 min-w-0">
+                              <div className="w-10 h-10 rounded-xl bg-[#F7F7F7] flex items-center justify-center text-[#E23744] border border-[#EBEBEB] shrink-0">
                                 <CreditCard className="w-5 h-5" />
                               </div>
-                              <div>
+                              <div className="min-w-0">
                                 <p className="font-semibold text-[14px] text-[#222222]">Student Demo Card</p>
                                 <p className="text-[12px] text-[#6A6A6A]">Instant simulated outcome — no real card needed</p>
                               </div>
                             </div>
-                            <span className="text-[11px] font-semibold text-[#E23744] bg-[#FFF1F2] border border-[#FFE1E4] px-2.5 py-0.5 rounded-full">
+                            <span className="shrink-0 text-[11px] font-semibold text-[#E23744] bg-[#FFF1F2] border border-[#FFE1E4] px-2.5 py-0.5 rounded-full">
                               Demo
                             </span>
                           </button>
@@ -383,11 +383,11 @@ const Checkout = () => {
                       </button>
                     </div>
 
-                    <div className="pt-4 border-t border-[#EBEBEB] flex justify-between">
-                      <button type="button" onClick={prevStep} className="btn-secondary px-5 py-2.5 text-[14px]">
+                    <div className="pt-4 border-t border-[#EBEBEB] flex flex-col-reverse sm:flex-row sm:justify-between gap-3">
+                      <button type="button" onClick={prevStep} className="btn-secondary w-full sm:w-auto px-5 py-2.5 text-[14px]">
                         Back
                       </button>
-                      <button type="button" onClick={nextStep} className="btn-primary px-6 py-2.5 text-[14px]">
+                      <button type="button" onClick={nextStep} className="btn-primary w-full sm:w-auto px-6 py-2.5 text-[14px]">
                         Review order
                         <ArrowRight className="w-4 h-4" />
                       </button>
@@ -436,8 +436,8 @@ const Checkout = () => {
                       </div>
                     </div>
 
-                    <div className="pt-4 border-t border-[#EBEBEB] flex justify-between gap-3">
-                      <button type="button" onClick={prevStep} className="btn-secondary px-5 py-3 text-[14px]">
+                    <div className="pt-4 border-t border-[#EBEBEB] flex flex-col-reverse sm:flex-row sm:justify-between gap-3">
+                      <button type="button" onClick={prevStep} className="btn-secondary w-full sm:w-auto px-5 py-3 text-[14px]">
                         Back
                       </button>
 
@@ -445,7 +445,7 @@ const Checkout = () => {
                         type="button"
                         onClick={handleSimulatedPayment}
                         disabled={loading || isProcessingPayment || paymentCapabilityStatus === 'loading'}
-                        className="btn-primary px-7 py-3 text-[14px]"
+                        className="btn-primary w-full sm:w-auto px-7 py-3 text-[14px]"
                       >
                         {isProcessingPayment
                           ? 'Processing demo payment...'

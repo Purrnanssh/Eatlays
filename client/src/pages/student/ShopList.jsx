@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useSearchParams } from 'react-router-dom';
 import axios from 'axios';
 import { Search, Package, ArrowRight, X, SlidersHorizontal } from 'lucide-react';
@@ -204,24 +205,24 @@ const FilterSheet = ({ initial, countFor, onApply, onClose }) => {
     };
   }, [onClose]);
 
-  return (
-    <div className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center sm:p-6" role="dialog" aria-modal="true" aria-labelledby="filters-title">
+  return createPortal(
+    <div className="fixed inset-0 z-[75] flex items-end sm:items-center justify-center sm:p-6" role="dialog" aria-modal="true" aria-labelledby="filters-title">
       <button type="button" aria-label="Close filters" onClick={onClose} className="absolute inset-0 bg-black/40 animate-fade-in cursor-default" />
 
-      <div className="relative w-full sm:max-w-[560px] max-h-[88vh] flex flex-col bg-white rounded-t-[28px] sm:rounded-[28px] shadow-float animate-sheet-up">
+      <div className="relative w-full sm:max-w-[560px] max-h-[90dvh] flex flex-col bg-white rounded-t-[28px] sm:rounded-[28px] shadow-float animate-sheet-up">
         <header className="relative flex items-center justify-center h-16 border-b border-[#EBEBEB] shrink-0">
           <button
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="absolute left-4 w-9 h-9 rounded-full flex items-center justify-center hover:bg-[#F3F3F3] transition-colors focus-ring"
+            className="absolute left-3 w-11 h-11 rounded-full flex items-center justify-center hover:bg-[#F3F3F3] transition-colors focus-ring"
           >
             <X className="w-[18px] h-[18px]" strokeWidth={2.2} />
           </button>
           <h2 id="filters-title" className="text-[16px] font-semibold">Filters</h2>
         </header>
 
-        <div className="overflow-y-auto overscroll-contain px-6">
+        <div className="overflow-y-auto overscroll-contain px-5 sm:px-6">
           <SheetSection title="Sort by">
             <div className="flex flex-wrap gap-2">
               {SORT_OPTIONS.map((o) => (
@@ -253,12 +254,12 @@ const FilterSheet = ({ initial, countFor, onApply, onClose }) => {
           </SheetSection>
         </div>
 
-        <footer className="flex items-center justify-between gap-4 px-6 py-4 border-t border-[#EBEBEB] shrink-0">
+        <footer className="flex items-center justify-between gap-4 px-5 sm:px-6 pt-4 safe-pb border-t border-[#EBEBEB] shrink-0">
           <button
             type="button"
             onClick={() => setDraft(DEFAULT_FILTERS)}
             disabled={countActive(draft) === 0}
-            className="h-10 px-4 -ml-4 rounded-full text-[15px] font-semibold text-[#222222] hover:bg-[#F7F7F7] transition-colors focus-ring disabled:text-[#B0B0B0] disabled:hover:bg-transparent"
+            className="h-11 px-4 -ml-4 rounded-full text-[15px] font-semibold text-[#222222] hover:bg-[#F7F7F7] transition-colors focus-ring disabled:text-[#B0B0B0] disabled:hover:bg-transparent"
           >
             Clear all
           </button>
@@ -271,7 +272,8 @@ const FilterSheet = ({ initial, countFor, onApply, onClose }) => {
           </button>
         </footer>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
 
@@ -445,26 +447,26 @@ const ShopList = () => {
         />
       ) : (
         <>
-      {/* Title, search and controls — one quiet row */}
-      <div className="container-wide pt-8 sm:pt-12 pb-6 sm:pb-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+      {/* Title, search and controls — stacked cleanly on mobile, one row on desktop */}
+      <div className="container-wide pt-6 sm:pt-12 pb-5 sm:pb-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-5">
           <div className="min-w-0">
-            <h1 className="text-[28px] sm:text-[36px] font-bold tracking-[-0.035em] leading-[1.1] text-[#222222]">
+            <h1 className="text-[26px] sm:text-[36px] font-bold tracking-[-0.035em] leading-[1.1] text-[#222222]">
               Campus kitchens
             </h1>
-            <p className="mt-2 text-[15px] text-[#6A6A6A] truncate">
+            <p className="mt-1.5 sm:mt-2 text-[14.5px] sm:text-[15px] text-[#6A6A6A] truncate">
               Order ahead, skip the queue
             </p>
           </div>
 
-          <div className="flex items-center gap-2 w-full lg:w-auto">
-            <label className="relative flex-1 min-w-0 lg:flex-none lg:w-[300px]">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-2 w-full lg:w-auto">
+            <label className="relative w-full sm:flex-1 min-w-0 lg:flex-none lg:w-[300px]">
               <span className="sr-only">Search kitchens or dishes</span>
               <Search className="w-4 h-4 text-[#6A6A6A] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" strokeWidth={2.4} />
               <input
                 type="search"
                 data-page-search
-                className="w-full h-10 pl-11 pr-10 bg-[#F7F7F7] hover:bg-[#F2F2F2] focus:bg-white border border-transparent focus:border-[#222222] rounded-full text-[14px] text-[#222222] placeholder-[#8C8C8C] focus:outline-none transition-colors [&::-webkit-search-cancel-button]:hidden"
+                className="w-full h-11 sm:h-10 pl-11 pr-11 bg-[#F7F7F7] hover:bg-[#F2F2F2] focus:bg-white border border-transparent focus:border-[#222222] rounded-full text-[16px] sm:text-[14px] text-[#222222] placeholder-[#8C8C8C] focus:outline-none transition-colors [&::-webkit-search-cancel-button]:hidden"
                 placeholder="Search kitchens or dishes"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -474,45 +476,49 @@ const ShopList = () => {
                   type="button"
                   onClick={clearSearch}
                   aria-label="Clear search"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full hover:bg-[#EBEBEB] flex items-center justify-center text-[#6A6A6A]"
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full hover:bg-[#EBEBEB] flex items-center justify-center text-[#6A6A6A]"
                 >
                   <X className="w-4 h-4" />
                 </button>
               )}
             </label>
-            <PillMenu
-              label="Kitchen type"
-              value={court}
-              options={[{ value: 'All', label: 'All kitchens' }, ...courts.map((c) => ({ value: c, label: c }))]}
-              onChange={selectCourt}
-            />
-            <button
-              type="button"
-              onClick={() => setSheetOpen(true)}
-              aria-label={activeFilterCount > 0 ? `Filters, ${activeFilterCount} active` : 'Filters'}
-              className={`relative shrink-0 inline-flex items-center gap-2 h-10 px-3 sm:pl-3.5 sm:pr-4 rounded-full border text-[14px] font-medium transition-colors focus-ring ${
-                activeFilterCount > 0
-                  ? 'border-[#222222] bg-[#F7F7F7] text-[#222222]'
-                  : 'border-[#DDDDDD] bg-white text-[#222222] hover:border-[#222222]'
-              }`}
-            >
-              <SlidersHorizontal className="w-4 h-4" strokeWidth={2.2} />
-              <span className="hidden sm:inline">Filters</span>
-              {activeFilterCount > 0 && (
-                <span className="min-w-[20px] h-5 px-1 rounded-full bg-[#222222] text-white text-[11px] font-bold flex items-center justify-center tabular-nums">
-                  {activeFilterCount}
-                </span>
-              )}
-            </button>
-            {anythingActive && (
+            <div className="flex items-center gap-2 w-full sm:w-auto">
+              <PillMenu
+                label="Kitchen type"
+                align="responsive"
+                className="flex-1 sm:flex-none"
+                value={court}
+                options={[{ value: 'All', label: 'All kitchens' }, ...courts.map((c) => ({ value: c, label: c }))]}
+                onChange={selectCourt}
+              />
               <button
                 type="button"
-                onClick={resetAll}
-                className="hidden sm:inline-flex shrink-0 items-center h-10 px-4 rounded-full text-[14px] font-medium text-[#6A6A6A] hover:text-[#222222] hover:bg-[#F7F7F7] transition-colors focus-ring"
+                onClick={() => setSheetOpen(true)}
+                aria-label={activeFilterCount > 0 ? `Filters, ${activeFilterCount} active` : 'Filters'}
+                className={`relative shrink-0 inline-flex items-center gap-2 h-11 sm:h-10 px-4 rounded-full border text-[14px] font-medium transition-colors focus-ring ${
+                  activeFilterCount > 0
+                    ? 'border-[#222222] bg-[#F7F7F7] text-[#222222]'
+                    : 'border-[#DDDDDD] bg-white text-[#222222] hover:border-[#222222]'
+                }`}
               >
-                Clear all
+                <SlidersHorizontal className="w-4 h-4" strokeWidth={2.2} />
+                <span>Filters</span>
+                {activeFilterCount > 0 && (
+                  <span className="min-w-[20px] h-5 px-1 rounded-full bg-[#222222] text-white text-[11px] font-bold flex items-center justify-center tabular-nums">
+                    {activeFilterCount}
+                  </span>
+                )}
               </button>
-            )}
+              {anythingActive && (
+                <button
+                  type="button"
+                  onClick={resetAll}
+                  className="inline-flex shrink-0 items-center h-11 sm:h-10 px-3.5 rounded-full text-[14px] font-medium text-[#6A6A6A] hover:text-[#222222] hover:bg-[#F7F7F7] transition-colors focus-ring"
+                >
+                  Clear
+                </button>
+              )}
+            </div>
           </div>
         </div>
 
@@ -571,7 +577,7 @@ const ShopList = () => {
           to="/minuteman"
           className="group mt-16 sm:mt-24 grid grid-cols-1 md:grid-cols-12 rounded-[28px] overflow-hidden bg-[#F7F7F7] text-[#222222] transition-shadow duration-300 hover:shadow-card-hover focus-ring"
         >
-          <div className="md:col-span-7 p-7 sm:p-10 flex flex-col justify-center">
+          <div className="md:col-span-7 p-6 sm:p-10 flex flex-col justify-center">
             <div className="flex items-center gap-3">
               <MinuteManIcon size={44} />
               <p className="text-[14px] font-semibold text-[#222222]">Minute Man · delivered to your room</p>

@@ -55,7 +55,7 @@ const DishQuickViewModal = ({
         className="absolute inset-0 bg-black/45 backdrop-blur-[2px] animate-fade-in cursor-default"
       />
 
-      <div className="relative w-full sm:max-w-[500px] max-h-[90vh] flex flex-col bg-white rounded-t-[28px] sm:rounded-[28px] shadow-float overflow-hidden animate-sheet-up">
+      <div className="relative w-full sm:max-w-[500px] max-h-[92dvh] flex flex-col bg-white rounded-t-[28px] sm:rounded-[28px] shadow-float overflow-hidden animate-sheet-up">
         {/* Hero Photo */}
         <div className="relative aspect-[16/10] w-full bg-[#F4F2EF] shrink-0 overflow-hidden">
           <img
@@ -76,7 +76,7 @@ const DishQuickViewModal = ({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="absolute top-3.5 left-3.5 w-9 h-9 rounded-full bg-white/95 hover:bg-white text-[#222222] shadow-[0_2px_10px_rgba(0,0,0,0.16)] flex items-center justify-center transition-transform active:scale-95 focus-ring"
+            className="absolute top-3 left-3 w-11 h-11 sm:w-9 sm:h-9 rounded-full bg-white/95 hover:bg-white text-[#222222] shadow-[0_2px_10px_rgba(0,0,0,0.16)] flex items-center justify-center transition-transform active:scale-95 focus-ring"
           >
             <X className="w-[18px] h-[18px]" strokeWidth={2.4} />
           </button>
@@ -191,7 +191,7 @@ const DishQuickViewModal = ({
         </div>
 
         {/* Sticky Footer Action */}
-        <footer className="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 border-t border-[#EBEBEB] bg-white shrink-0">
+        <footer className="flex items-center justify-between gap-3 sm:gap-4 px-5 sm:px-6 pt-4 safe-pb border-t border-[#EBEBEB] bg-white shrink-0">
           <div>
             <span className="block text-[12px] font-medium text-[#8C8580]">Price</span>
             <span className="text-[22px] font-bold tracking-[-0.02em] text-[#222222] tabular-nums">
@@ -246,10 +246,10 @@ const DishQuickViewModal = ({
             <Link
               to={`/student/shop/${shop._id}`}
               onClick={onClose}
-              className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full bg-[#222222] hover:bg-black text-white text-[14.5px] font-semibold transition-colors focus-ring"
+              className="inline-flex items-center justify-center gap-2 h-12 px-5 sm:px-6 max-w-[230px] rounded-full bg-[#222222] hover:bg-black text-white text-[14.5px] font-semibold transition-colors focus-ring"
             >
-              Visit {shop.name}
-              <ArrowRight className="w-4 h-4" />
+              <span className="truncate">Visit {shop.name}</span>
+              <ArrowRight className="w-4 h-4 shrink-0" />
             </Link>
           )}
         </footer>

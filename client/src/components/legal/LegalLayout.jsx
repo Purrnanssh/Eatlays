@@ -1,7 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import {
   Shield, FileText, RefreshCw, Cookie, ArrowLeft,
-  Calendar, ChevronRight,
+  Calendar, ChevronRight, ChevronDown,
 } from 'lucide-react';
 import InfoNotice from './InfoNotice';
 
@@ -23,27 +23,27 @@ const LegalLayout = ({
   ];
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#222222] pb-20">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#222222] pb-16 sm:pb-20">
       {/* Header */}
-      <header className="bg-[#F7F7F7] border-b border-[#EBEBEB] py-12 sm:py-16">
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
+      <header className="bg-[#F7F7F7] border-b border-[#EBEBEB] py-8 sm:py-16">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-8">
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#6A6A6A] hover:text-[#222222] mb-6 transition-colors"
+            className="inline-flex items-center min-h-[44px] gap-1.5 text-[14px] font-medium text-[#6A6A6A] hover:text-[#222222] mb-3 sm:mb-6 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" /> Back to EatLays
           </Link>
 
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6">
             <div>
-              <p className="text-[13px] font-semibold text-[#E23744] mb-2">
+              <p className="text-[13px] font-semibold text-[#E23744] mb-1.5 sm:mb-2">
                 Legal & privacy · {version}
               </p>
-              <h1 className="font-display font-bold text-[34px] sm:text-[44px] text-[#222222] tracking-[-0.03em] leading-tight">
+              <h1 className="font-display font-bold text-[28px] sm:text-[44px] text-[#222222] tracking-[-0.03em] leading-tight">
                 {title}
               </h1>
               {subtitle && (
-                <p className="text-[15px] sm:text-[16px] text-[#6A6A6A] mt-3 max-w-2xl leading-relaxed">
+                <p className="text-[14.5px] sm:text-[16px] text-[#6A6A6A] mt-2.5 sm:mt-3 max-w-2xl leading-relaxed">
                   {subtitle}
                 </p>
               )}
@@ -58,7 +58,7 @@ const LegalLayout = ({
         </div>
       </header>
 
-      <div className="max-w-[1200px] mx-auto px-5 sm:px-8 mt-8">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-8 mt-6 sm:mt-8">
         <InfoNotice type="prototype" title="Academic & Prototype Status Disclosure">
           <p>
             <strong>EatLays</strong> is an independent campus food pre-ordering prototype currently active in a university testbed environment (Lovely Professional University campus canteens).
@@ -68,9 +68,53 @@ const LegalLayout = ({
         </InfoNotice>
       </div>
 
-      <div className="max-w-[1200px] mx-auto px-5 sm:px-8 mt-10">
+      {/* Mobile compact document switcher + collapsible TOC */}
+      <div className="lg:hidden max-w-[1200px] mx-auto px-4 sm:px-8 mt-5 space-y-3">
+        <nav aria-label="Legal documents" className="flex gap-2 overflow-x-auto scrollbar-none -mx-4 px-4 pb-1">
+          {navLinks.map((item) => {
+            const isActive = location.pathname === item.path;
+            return (
+              <Link
+                key={item.path}
+                to={item.path}
+                className={`shrink-0 inline-flex items-center gap-2 h-10 px-4 rounded-full text-[13.5px] whitespace-nowrap border transition-colors ${
+                  isActive
+                    ? 'bg-[#222222] border-[#222222] text-white font-semibold'
+                    : 'bg-[#F7F7F7] border-[#EBEBEB] text-[#484848] font-medium'
+                }`}
+              >
+                <span className={isActive ? 'text-white' : 'text-[#E23744]'}>{item.icon}</span>
+                <span>{item.name}</span>
+              </Link>
+            );
+          })}
+        </nav>
+
+        {tableOfContents.length > 0 && (
+          <details className="group bg-[#F7F7F7] border border-[#EBEBEB] rounded-2xl overflow-hidden">
+            <summary className="list-none cursor-pointer min-h-[44px] px-4 py-3 flex items-center justify-between text-[13.5px] font-semibold text-[#222222]">
+              <span>On this page ({tableOfContents.length} sections)</span>
+              <ChevronDown className="w-4 h-4 text-[#6A6A6A] transition-transform group-open:rotate-180" />
+            </summary>
+            <ul className="px-3 pb-3 pt-1 border-t border-[#EBEBEB] space-y-0.5 text-[13.5px] text-[#484848]">
+              {tableOfContents.map((section, idx) => (
+                <li key={idx}>
+                  <a
+                    href={`#${section.id}`}
+                    className="flex items-center min-h-[40px] px-2 rounded-lg hover:bg-white hover:text-[#E23744] transition-colors"
+                  >
+                    {section.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+      </div>
+
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-8 mt-6 lg:mt-10">
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-          <aside className="lg:col-span-1">
+          <aside className="hidden lg:block lg:col-span-1">
             <div className="bg-[#F7F7F7] border border-[#EBEBEB] rounded-[24px] p-5 sticky top-24 space-y-5">
               <div>
                 <h3 className="font-display font-semibold text-[13px] text-[#6A6A6A] mb-3 px-2">
@@ -105,10 +149,10 @@ const LegalLayout = ({
                   <h4 className="font-display font-semibold text-[12px] text-[#8C8C8C] mb-2.5 px-2">
                     On this page
                   </h4>
-                  <ul className="space-y-1.5 text-[13px] text-[#6A6A6A] px-2">
+                  <ul className="space-y-1 text-[13px] text-[#6A6A6A] px-2">
                     {tableOfContents.map((section, idx) => (
                       <li key={idx}>
-                        <a href={`#${section.id}`} className="hover:text-[#E23744] transition-colors block py-0.5 line-clamp-1">
+                        <a href={`#${section.id}`} className="hover:text-[#E23744] transition-colors flex items-center min-h-[36px] py-1 line-clamp-1">
                           {section.title}
                         </a>
                       </li>
@@ -125,14 +169,14 @@ const LegalLayout = ({
           </aside>
 
           <main className="lg:col-span-3">
-            <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-[24px] p-6 sm:p-10 space-y-8">
+            <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-[24px] p-5 sm:p-10 space-y-8">
               {children}
 
-              <div className="mt-12 pt-8 border-t border-[#EBEBEB] flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-[#6A6A6A]">
+              <div className="mt-10 sm:mt-12 pt-6 sm:pt-8 border-t border-[#EBEBEB] flex flex-col sm:flex-row items-center justify-between gap-3 text-[13px] text-[#6A6A6A]">
                 <p>EatLays Campus Prototype · Ref: {version}</p>
                 <a
                   href="#top"
-                  className="text-[#E23744] hover:text-[#B71C2B] font-semibold transition-colors"
+                  className="inline-flex items-center min-h-[40px] px-3 rounded-full text-[#E23744] hover:bg-[#FFF1F2] font-semibold transition-colors"
                   onClick={(e) => {
                     e.preventDefault();
                     window.scrollTo({ top: 0, behavior: 'smooth' });

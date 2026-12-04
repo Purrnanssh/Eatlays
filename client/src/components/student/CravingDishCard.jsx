@@ -81,13 +81,13 @@ const CravingDishCard = ({
             <div
               onClick={(e) => e.stopPropagation()}
               onKeyDown={(e) => e.stopPropagation()}
-              className="absolute bottom-3 right-3 inline-flex items-center h-9 rounded-full bg-[#222222] text-white shadow-[0_4px_12px_rgba(0,0,0,0.22)]"
+              className="absolute bottom-3 right-3 inline-flex items-center h-10 sm:h-9 rounded-full bg-[#222222] text-white shadow-[0_4px_12px_rgba(0,0,0,0.22)]"
             >
               <button
                 type="button"
                 onClick={() => onDecrement?.(dish)}
                 aria-label={`Remove one ${dish.name}`}
-                className="w-8 h-9 rounded-l-full hover:bg-white/15 flex items-center justify-center transition-colors focus-ring"
+                className="w-9 h-10 sm:w-8 sm:h-9 rounded-l-full hover:bg-white/15 flex items-center justify-center transition-colors focus-ring"
               >
                 <Minus className="w-3.5 h-3.5" strokeWidth={2.5} />
               </button>
@@ -101,7 +101,7 @@ const CravingDishCard = ({
                 type="button"
                 onClick={() => onIncrement?.(dish)}
                 aria-label={`Add one more ${dish.name}`}
-                className="w-8 h-9 rounded-r-full hover:bg-white/15 flex items-center justify-center transition-colors focus-ring"
+                className="w-9 h-10 sm:w-8 sm:h-9 rounded-r-full hover:bg-white/15 flex items-center justify-center transition-colors focus-ring"
               >
                 <Plus className="w-3.5 h-3.5" strokeWidth={2.5} />
               </button>
@@ -115,7 +115,7 @@ const CravingDishCard = ({
               }}
               onKeyDown={(e) => e.stopPropagation()}
               aria-label={`Add ${dish.name} from ${shop.name}`}
-              className="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-white/95 backdrop-blur-sm text-[#222222] shadow-[0_2px_8px_rgba(0,0,0,0.16)] ring-1 ring-black/[0.06] flex items-center justify-center hover:bg-white hover:shadow-[0_3px_10px_rgba(0,0,0,0.2)] active:scale-95 transition-[background-color,box-shadow,transform] duration-150 focus-ring"
+              className="absolute bottom-3 right-3 w-11 h-11 sm:w-9 sm:h-9 rounded-full bg-white/95 backdrop-blur-sm text-[#222222] shadow-[0_2px_8px_rgba(0,0,0,0.16)] ring-1 ring-black/[0.06] flex items-center justify-center hover:bg-white hover:shadow-[0_3px_10px_rgba(0,0,0,0.2)] active:scale-95 transition-[background-color,box-shadow,transform] duration-150 focus-ring"
             >
               <Plus className="w-4 h-4" strokeWidth={2.4} />
             </button>

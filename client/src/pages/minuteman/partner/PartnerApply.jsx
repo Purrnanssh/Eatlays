@@ -101,7 +101,7 @@ const PartnerApply = () => {
   }
 
   return (
-    <div className="max-w-3xl mx-auto px-4 py-12 text-[#222222]">
+    <div className="max-w-3xl mx-auto px-4 py-8 sm:py-12 text-[#222222]">
       {/* Header */}
       <div className="text-center space-y-3 mb-10">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F7F7F7] border border-[#FFE1E4] text-[#E23744] text-xs font-bold uppercase tracking-wider">
@@ -188,7 +188,7 @@ const PartnerApply = () => {
         /* Application Form */
         <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl p-6 sm:p-10 shadow-card">
           <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
               {/* Student Registration / ID */}
               <div>
                 <label className="block text-xs font-bold text-[#6A6A6A] mb-2 uppercase tracking-wider">
@@ -200,7 +200,7 @@ const PartnerApply = () => {
                   onChange={(e) => setStudentId(e.target.value)}
                   placeholder="e.g. 12325606"
                   required
-                  className="w-full bg-[#F7F7F7] border border-[#EBEBEB] focus:border-[#E23744] rounded-xl px-4 py-3 text-sm text-[#222222] outline-none transition"
+                  className="input-field bg-[#F7F7F7]"
                 />
               </div>
 
@@ -210,20 +210,21 @@ const PartnerApply = () => {
                   WhatsApp / Phone Number
                 </label>
                 <div className="relative">
-                  <Phone className="w-4 h-4 text-[#6A6A6A] absolute left-4 top-3.5" />
+                  <Phone className="w-4 h-4 text-[#6A6A6A] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="tel"
+                    inputMode="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+91 98765 43210"
                     required
-                    className="w-full bg-[#F7F7F7] border border-[#EBEBEB] focus:border-[#E23744] rounded-xl pl-11 pr-4 py-3 text-sm text-[#222222] outline-none transition"
+                    className="input-field bg-[#F7F7F7] pl-11"
                   />
                 </div>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
               {/* Hostel Selector */}
               <div>
                 <label className="block text-xs font-bold text-[#6A6A6A] mb-2 uppercase tracking-wider">
@@ -233,7 +234,7 @@ const PartnerApply = () => {
                   value={selectedHostelId}
                   onChange={(e) => handleHostelChange(e.target.value)}
                   required
-                  className="w-full bg-[#F7F7F7] border border-[#EBEBEB] focus:border-[#E23744] rounded-xl px-4 py-3 text-sm text-[#222222] outline-none transition"
+                  className="input-field bg-[#F7F7F7]"
                 >
                   <option value="">Select your hostel...</option>
                   {hostels.map((h) => (
@@ -254,7 +255,7 @@ const PartnerApply = () => {
                   onChange={(e) => setSelectedBlockId(e.target.value)}
                   required
                   disabled={!selectedHostelId}
-                  className="w-full bg-[#F7F7F7] border border-[#EBEBEB] focus:border-[#E23744] rounded-xl px-4 py-3 text-sm text-[#222222] outline-none transition disabled:opacity-50"
+                  className="input-field bg-[#F7F7F7] disabled:opacity-50"
                 >
                   <option value="">
                     {selectedHostelId ? 'Select your block...' : 'Select hostel first...'}

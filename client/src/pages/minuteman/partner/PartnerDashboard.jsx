@@ -272,13 +272,13 @@ const PartnerDashboard = () => {
           </p>
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3 w-full md:w-auto">
           <button
             onClick={handleToggleOnline}
             disabled={togglingOnline}
-            className={`px-6 py-3 rounded-2xl font-black text-sm flex items-center gap-2.5 transition-all shadow-lg ${
+            className={`flex-1 md:flex-none justify-center px-6 py-3 min-h-[48px] rounded-2xl font-black text-sm flex items-center gap-2.5 transition-all shadow-lg ${
               partner.isOnline
-                ? 'bg-[#F7F7F7] text-[#E23744] border border-[#FFE1E4] hover:bg-[#C81E2E]'
+                ? 'bg-[#F7F7F7] text-[#E23744] border border-[#FFE1E4] hover:bg-[#FFF1F2]'
                 : 'btn-lime'
             }`}
           >
@@ -288,8 +288,9 @@ const PartnerDashboard = () => {
 
           <button
             onClick={fetchPartnerData}
-            className="p-3 rounded-2xl bg-[#F7F7F7] border border-[#EBEBEB] text-[#6A6A6A] hover:text-[#E23744] transition"
+            className="w-12 h-12 shrink-0 flex items-center justify-center rounded-2xl bg-[#F7F7F7] border border-[#EBEBEB] text-[#6A6A6A] hover:text-[#E23744] transition"
             title="Refresh"
+            aria-label="Refresh partner console"
           >
             <RotateCw className="w-4 h-4" />
           </button>
@@ -378,10 +379,10 @@ const PartnerDashboard = () => {
 
       {/* Tabs */}
       <div>
-        <nav className="flex flex-wrap gap-2 text-sm font-semibold">
+        <nav className="flex gap-2 overflow-x-auto scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0 pb-1 text-sm font-semibold">
           <button
             onClick={() => setActiveTab('active')}
-            className={`h-10 px-4 rounded-full transition-colors ${
+            className={`shrink-0 h-11 sm:h-10 px-4 rounded-full whitespace-nowrap transition-colors ${
               activeTab === 'active'
                 ? 'bg-[#222222] text-white'
                 : 'bg-[#F3F3F3] text-[#484848] hover:bg-[#EBEBEB]'
@@ -391,7 +392,7 @@ const PartnerDashboard = () => {
           </button>
           <button
             onClick={() => setActiveTab('history')}
-            className={`h-10 px-4 rounded-full transition-colors ${
+            className={`shrink-0 h-11 sm:h-10 px-4 rounded-full whitespace-nowrap transition-colors ${
               activeTab === 'history'
                 ? 'bg-[#222222] text-white'
                 : 'bg-[#F3F3F3] text-[#484848] hover:bg-[#EBEBEB]'
@@ -401,7 +402,7 @@ const PartnerDashboard = () => {
           </button>
           <button
             onClick={() => setActiveTab('settlements')}
-            className={`h-10 px-4 rounded-full transition-colors ${
+            className={`shrink-0 h-11 sm:h-10 px-4 rounded-full whitespace-nowrap transition-colors ${
               activeTab === 'settlements'
                 ? 'bg-[#222222] text-white'
                 : 'bg-[#F3F3F3] text-[#484848] hover:bg-[#EBEBEB]'
@@ -711,16 +712,18 @@ const PartnerDashboard = () => {
 
       {/* DELIVERY OTP VERIFICATION MODAL */}
       {otpModalOpen && selectedOrderForOtp && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#222222]/45 backdrop-blur-sm">
-          <div className="bg-[#FFFFFF] border border-[#FFE1E4] rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-card space-y-6">
+        <div className="fixed inset-0 z-[75] flex items-end sm:items-center justify-center sm:p-4 bg-[#222222]/45 backdrop-blur-sm">
+          <div className="bg-[#FFFFFF] border border-[#FFE1E4] rounded-t-[28px] sm:rounded-3xl p-5 sm:p-8 safe-pb max-w-md w-full shadow-card space-y-6 animate-sheet-up">
             <div className="flex items-center justify-between pb-3 border-b border-[#EBEBEB]">
               <div className="flex items-center gap-2 text-[#E23744]">
                 <KeyRound className="w-5 h-5" />
                 <h3 className="font-display font-black text-lg text-[#222222]">Verify Handover OTP</h3>
               </div>
               <button
+                type="button"
                 onClick={() => setOtpModalOpen(false)}
-                className="p-1 text-[#6A6A6A] hover:text-[#222222]"
+                aria-label="Close OTP dialog"
+                className="w-10 h-10 flex items-center justify-center rounded-full text-[#6A6A6A] hover:text-[#222222] hover:bg-[#F7F7F7]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -737,6 +740,8 @@ const PartnerDashboard = () => {
                 </label>
                 <input
                   type="text"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
                   maxLength={4}
                   value={enteredOtp}
                   onChange={(e) => setEnteredOtp(e.target.value.replace(/\D/g, ''))}

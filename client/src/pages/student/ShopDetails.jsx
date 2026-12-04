@@ -406,10 +406,10 @@ const ShopDetails = () => {
   return (
     <div className="min-h-screen bg-[#FBFAF8] text-[#1F1B18] pb-28 lg:pb-24">
       <div className="container-wide">
-        <div className="pt-5 sm:pt-6">
+        <div className="pt-3 sm:pt-6">
           <Link
             to="/student/shops"
-            className="group inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[#7A736D] hover:text-[#1F1B18] transition-colors"
+            className="group inline-flex items-center min-h-[44px] gap-1.5 text-[14px] font-medium text-[#7A736D] hover:text-[#1F1B18] transition-colors"
           >
             <ArrowLeft className="w-4 h-4 transition-transform duration-300 group-hover:-translate-x-0.5" />
             All kitchens
@@ -417,7 +417,7 @@ const ShopDetails = () => {
         </div>
 
         {/* Hero */}
-        <header className="relative mt-4 h-[250px] sm:h-[290px] lg:h-[330px] rounded-[28px] overflow-hidden bg-[#2A2420] isolate animate-fade-in">
+        <header className="relative mt-2 sm:mt-4 min-h-[240px] sm:min-h-[290px] lg:h-[330px] rounded-[24px] sm:rounded-[28px] overflow-hidden bg-[#2A2420] isolate animate-fade-in flex flex-col justify-end">
           <img
             src={visual.src}
             alt=""
@@ -437,14 +437,14 @@ const ShopDetails = () => {
             aria-hidden="true"
           />
 
-          <div className="h-full flex flex-col justify-end p-5 sm:p-8 lg:p-10">
+          <div className="w-full p-5 sm:p-8 lg:p-10">
             <div className="flex items-end justify-between gap-6">
               <div className="min-w-0 max-w-2xl text-white">
-                <p className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold uppercase tracking-[0.14em] text-white/70">
+                <p className="inline-flex items-center gap-1.5 text-[12px] sm:text-[12.5px] font-semibold uppercase tracking-[0.14em] text-white/75">
                   <MapPin className="w-3.5 h-3.5" strokeWidth={2.2} />
                   {placeName}
                 </p>
-                <h1 className="mt-2 font-display font-extrabold text-white text-[34px] sm:text-[46px] lg:text-[56px] leading-[0.98] tracking-[-0.035em]">
+                <h1 className="mt-1.5 sm:mt-2 font-display font-extrabold text-white text-[28px] min-[390px]:text-[34px] sm:text-[46px] lg:text-[56px] leading-[1.02] tracking-[-0.035em]">
                   {shop.name}
                 </h1>
                 {shop.description && (
@@ -492,21 +492,21 @@ const ShopDetails = () => {
           {/* Menu */}
           <div className="flex-1 min-w-0">
             {/* Sticky menu bar */}
-            <div className="sticky top-[68px] md:top-[76px] z-30 -mx-5 px-5 sm:-mx-2 sm:px-2 bg-[#FBFAF8]/90 backdrop-blur-xl">
-              <div className="flex items-center gap-2.5 sm:gap-3 py-3.5">
+            <div className="sticky top-[60px] md:top-[76px] z-30 -mx-4 px-4 sm:-mx-2 sm:px-2 bg-[#FBFAF8]/95 backdrop-blur-xl">
+              <div className="flex items-center gap-2 sm:gap-3 py-3">
                 <div ref={menuWrapRef} className="relative shrink-0">
                   <button
                     type="button"
                     onClick={() => setMenuOpen((o) => !o)}
                     aria-haspopup="menu"
                     aria-expanded={menuOpen}
-                    className={`group inline-flex items-center gap-2.5 h-11 pl-4 pr-3.5 rounded-full text-[14px] font-semibold transition-all duration-200 focus-ring active:scale-[0.98] ${
+                    className={`group inline-flex items-center gap-1.5 sm:gap-2.5 h-11 px-3 sm:pl-4 sm:pr-3.5 rounded-full text-[14px] font-semibold transition-all duration-200 focus-ring active:scale-[0.98] ${
                       menuOpen
                         ? 'bg-[#1F1B18] text-white shadow-[0_6px_16px_-6px_rgba(0,0,0,0.45)]'
                         : 'bg-white text-[#1F1B18] ring-1 ring-[#EFECE8] hover:ring-[#E2DDD8]'
                     }`}
                   >
-                    <BookOpen className="w-4 h-4" strokeWidth={2} />
+                    <BookOpen className="w-4 h-4 shrink-0" strokeWidth={2} />
                     <span>Menu</span>
                     {activeSection && (
                       <span
@@ -519,7 +519,7 @@ const ShopDetails = () => {
                       </span>
                     )}
                     <ChevronDown
-                      className={`w-4 h-4 transition-transform duration-200 ${menuOpen ? 'rotate-180 text-white/70' : 'text-[#A39B94]'}`}
+                      className={`w-4 h-4 shrink-0 transition-transform duration-200 ${menuOpen ? 'rotate-180 text-white/70' : 'text-[#A39B94]'}`}
                       strokeWidth={2.2}
                     />
                   </button>
@@ -527,7 +527,7 @@ const ShopDetails = () => {
                   <div
                     role="menu"
                     aria-label="Menu sections"
-                    className={`absolute left-0 top-[calc(100%+8px)] w-[272px] origin-top-left rounded-[20px] bg-white ring-1 ring-[#EFECE8] shadow-[0_24px_48px_-16px_rgba(31,27,24,0.22)] transition-all duration-200 ease-out ${
+                    className={`absolute left-0 top-[calc(100%+8px)] w-[272px] max-w-[calc(100vw-2rem)] origin-top-left rounded-[20px] bg-white ring-1 ring-[#EFECE8] shadow-[0_24px_48px_-16px_rgba(31,27,24,0.22)] transition-all duration-200 ease-out ${
                       menuOpen
                         ? 'opacity-100 scale-100 translate-y-0'
                         : 'opacity-0 scale-[0.97] -translate-y-1 pointer-events-none'
@@ -577,12 +577,12 @@ const ShopDetails = () => {
                 </div>
 
                 <div className="relative flex-1 min-w-0">
-                  <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#A39B94] w-4 h-4" />
+                  <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#A39B94] w-4 h-4 pointer-events-none" />
                   <input
-                    type="text"
+                    type="search"
                     placeholder="Search dishes"
                     aria-label={`Search in ${shop.name}`}
-                    className="w-full h-11 pl-10 pr-9 bg-white rounded-full ring-1 ring-[#EFECE8] focus:ring-2 focus:ring-[#1F1B18] text-[14px] placeholder-[#A39B94] focus:outline-none transition-shadow"
+                    className="w-full h-11 pl-9 sm:pl-10 pr-9 bg-white rounded-full ring-1 ring-[#EFECE8] focus:ring-2 focus:ring-[#1F1B18] text-[16px] sm:text-[14px] placeholder-[#A39B94] focus:outline-none transition-shadow [&::-webkit-search-cancel-button]:hidden"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                   />
@@ -590,16 +590,16 @@ const ShopDetails = () => {
                     <button
                       type="button"
                       onClick={() => setSearchQuery('')}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full flex items-center justify-center text-[#7A736D] hover:bg-[#F4F2EF]"
+                      className="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full flex items-center justify-center text-[#7A736D] hover:bg-[#F4F2EF]"
                       aria-label="Clear dish search"
                     >
-                      <X className="w-3.5 h-3.5" />
+                      <X className="w-4 h-4" />
                     </button>
                   )}
                 </div>
 
                 <span
-                  className="inline-flex items-center justify-center gap-2 h-11 w-11 sm:w-auto sm:px-4 rounded-full bg-[#ECFDF3] ring-1 ring-[#BBF7D0] text-[13.5px] font-semibold text-[#15803D] shrink-0"
+                  className="inline-flex items-center justify-center gap-2 h-11 w-10 sm:w-auto sm:px-4 rounded-full bg-[#ECFDF3] ring-1 ring-[#BBF7D0] text-[13.5px] font-semibold text-[#15803D] shrink-0"
                   title="Pure vegetarian kitchen"
                 >
                   <VegMark />
@@ -760,7 +760,7 @@ const ShopDetails = () => {
 
         {/* Mobile tray bar */}
         {cartItemCount > 0 && (
-          <div className="lg:hidden fixed bottom-4 inset-x-4 z-40 bg-[#1F1B18] text-white rounded-full pl-6 pr-2 py-2 shadow-[0_18px_40px_-10px_rgba(0,0,0,0.45)] flex items-center justify-between animate-sheet-up">
+          <div className="lg:hidden fixed bottom-[max(1rem,env(safe-area-inset-bottom))] inset-x-4 z-40 bg-[#1F1B18] text-white rounded-full pl-5 pr-2 py-2 shadow-[0_18px_40px_-10px_rgba(0,0,0,0.45)] flex items-center justify-between gap-3 animate-sheet-up">
             <div className="leading-tight">
               <p className="font-display font-extrabold text-[17px] tabular-nums">₹{cartTotal}</p>
               <p className="text-[12px] text-white/60">

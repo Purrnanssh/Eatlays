@@ -135,7 +135,7 @@ const Register = () => {
   ];
 
   return (
-    <div className="min-h-[85vh] py-14 px-5 bg-[#F7F7F7] text-[#222222]">
+    <div className="min-h-[85vh] py-8 sm:py-14 px-4 sm:px-5 bg-[#F7F7F7] text-[#222222]">
       <div className="max-w-4xl mx-auto">
         <AnimatePresence mode="wait">
           {step === 1 && (
@@ -147,45 +147,47 @@ const Register = () => {
               transition={{ duration: 0.2 }}
               className="text-center"
             >
-              <div className="flex justify-center mb-4">
-                <Link to="/" className="group inline-flex">
+              <div className="flex justify-center mb-3 sm:mb-4">
+                <Link to="/" className="group inline-flex min-h-[44px] items-center">
                   <BrandMark size="lg" />
                 </Link>
               </div>
-              <p className="text-[12.5px] font-bold uppercase tracking-[0.1em] text-[#E23744] mb-2">
+              <p className="text-[12.5px] font-bold uppercase tracking-[0.1em] text-[#E23744] mb-1.5 sm:mb-2">
                 Create an account
               </p>
-              <h1 className="font-display font-extrabold text-[34px] sm:text-[42px] text-[#222222] tracking-[-0.03em] mb-3">
+              <h1 className="font-display font-extrabold text-[30px] sm:text-[42px] text-[#222222] tracking-[-0.03em] mb-2.5 sm:mb-3">
                 Tell us who you are.
               </h1>
-              <p className="text-[#6A6A6A] text-[15px] sm:text-[16px] mb-12 max-w-lg mx-auto">
+              <p className="text-[#6A6A6A] text-[14.5px] sm:text-[16px] mb-7 sm:mb-12 max-w-lg mx-auto">
                 Choose your campus role so we can tailor EatLays for you.
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
                 {roleCards.map((card) => (
                   <button
                     type="button"
                     key={card.id}
                     onClick={() => handleRoleSelect(card.id)}
-                    className="bg-[#FFFFFF] border border-[#EBEBEB] hover:border-[#E23744] rounded-[24px] p-6 cursor-pointer hover:shadow-[0_18px_40px_-14px_rgba(20,20,20,0.14)] hover:-translate-y-1 transition-all flex flex-col items-center text-center group"
+                    className="bg-[#FFFFFF] border border-[#EBEBEB] hover:border-[#E23744] rounded-[20px] sm:rounded-[24px] p-4 sm:p-6 cursor-pointer hover:shadow-[0_18px_40px_-14px_rgba(20,20,20,0.14)] hover:-translate-y-1 active:scale-[0.99] transition-all flex flex-row sm:flex-col items-center text-left sm:text-center gap-4 sm:gap-0 group"
                   >
-                    <div className="w-14 h-14 bg-[#F7F7F7] group-hover:bg-[#FFF1F2] rounded-2xl flex items-center justify-center text-[#222222] group-hover:text-[#E23744] transition-colors mb-4">
+                    <div className="w-12 h-12 sm:w-14 sm:h-14 shrink-0 bg-[#F7F7F7] group-hover:bg-[#FFF1F2] rounded-2xl flex items-center justify-center text-[#222222] group-hover:text-[#E23744] transition-colors sm:mb-4">
                       {card.icon}
                     </div>
-                    <h3 className="font-display text-[17px] font-bold text-[#222222] mb-1.5 group-hover:text-[#E23744] transition-colors">
-                      {card.title}
-                    </h3>
-                    <p className="text-[#6A6A6A] text-[13px] leading-relaxed">
-                      {card.description}
-                    </p>
+                    <div className="min-w-0">
+                      <h3 className="font-display text-[16.5px] sm:text-[17px] font-bold text-[#222222] mb-0.5 sm:mb-1.5 group-hover:text-[#E23744] transition-colors">
+                        {card.title}
+                      </h3>
+                      <p className="text-[#6A6A6A] text-[13px] leading-relaxed">
+                        {card.description}
+                      </p>
+                    </div>
                   </button>
                 ))}
               </div>
 
-              <div className="mt-12 text-center text-[14px] text-[#6A6A6A]">
+              <div className="mt-8 sm:mt-12 text-center text-[14px] text-[#6A6A6A]">
                 Already have an account?{' '}
-                <Link to="/login" className="text-[#E23744] font-bold hover:text-[#B71C2B] transition-colors">
+                <Link to="/login" className="inline-flex items-center min-h-[40px] px-1 text-[#E23744] font-bold hover:text-[#B71C2B] transition-colors">
                   Sign in
                 </Link>
               </div>
@@ -202,13 +204,14 @@ const Register = () => {
               className="max-w-xl mx-auto"
             >
               <button
+                type="button"
                 onClick={() => setStep(1)}
-                className="mb-6 inline-flex items-center gap-1.5 text-[14px] font-medium text-[#6A6A6A] hover:text-[#222222] transition-colors"
+                className="mb-4 sm:mb-6 inline-flex items-center min-h-[44px] gap-1.5 text-[14px] font-medium text-[#6A6A6A] hover:text-[#222222] transition-colors"
               >
                 <ArrowLeft className="w-4 h-4" /> Back to roles
               </button>
 
-              <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-[24px] p-7 sm:p-10 shadow-[0_4px_24px_rgba(0,0,0,0.04)]">
+              <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-[24px] p-5 sm:p-10 shadow-[0_4px_24px_rgba(0,0,0,0.04)]">
                 <p className="text-[13px] font-semibold text-[#E23744] mb-1">
                   {role === 'STUDENT'
                     ? 'Student registration'

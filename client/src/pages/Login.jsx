@@ -76,25 +76,25 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-[85vh] flex items-center justify-center py-14 px-5 bg-[#F7F7F7] text-[#222222]">
-      <div className="w-full max-w-[440px] space-y-7">
+    <div className="min-h-[85vh] flex items-center justify-center py-8 sm:py-14 px-4 sm:px-5 bg-[#F7F7F7] text-[#222222]">
+      <div className="w-full max-w-[440px] space-y-6 sm:space-y-7">
         {/* Welcome Header with Pure Cursive Logo */}
-        <div className="text-center space-y-3">
+        <div className="text-center space-y-2.5 sm:space-y-3">
           <div className="flex justify-center">
-            <Link to="/" className="group inline-flex">
+            <Link to="/" className="group inline-flex min-h-[44px] items-center">
               <BrandMark size="lg" />
             </Link>
           </div>
-          <h1 className="font-display font-extrabold text-[30px] text-[#222222] tracking-[-0.03em]">
+          <h1 className="font-display font-extrabold text-[28px] sm:text-[30px] text-[#222222] tracking-[-0.03em]">
             Welcome back
           </h1>
-          <p className="text-[15px] text-[#6A6A6A]">
+          <p className="text-[14.5px] sm:text-[15px] text-[#6A6A6A]">
             Sign in to order fresh campus meals & hostel essentials
           </p>
         </div>
 
         {/* Clean White Card */}
-        <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-[26px] p-7 sm:p-9 shadow-[0_12px_36px_-12px_rgba(20,20,20,0.08)]">
+        <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-[24px] sm:rounded-[26px] p-5 sm:p-9 shadow-[0_12px_36px_-12px_rgba(20,20,20,0.08)]">
           {error && (
             <div className="mb-5 p-3.5 rounded-xl bg-[#FFF1F2] border border-[#FFE1E4] text-[#C81E2E] text-[13px] font-semibold">
               {error}
@@ -140,9 +140,9 @@ const Login = () => {
             </button>
           </form>
 
-          <div className="mt-6 text-center text-[14px] text-[#6A6A6A]">
+          <div className="mt-5 text-center text-[14px] text-[#6A6A6A]">
             New to EatLays?{' '}
-            <Link to="/register" className="text-[#E23744] font-bold hover:text-[#B71C2B] transition-colors">
+            <Link to="/register" className="inline-flex items-center min-h-[40px] px-1 text-[#E23744] font-bold hover:text-[#B71C2B] transition-colors">
               Create an account
             </Link>
           </div>

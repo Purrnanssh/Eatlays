@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
+import { Link } from 'react-router-dom';
 import axios from 'axios';
 import { useAuth } from '../hooks/useAuth';
 import {
@@ -304,10 +305,10 @@ const Profile = () => {
     currentProfile.role === 'DELIVERY_PARTNER';
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#222222] py-10 sm:py-14">
-      <div className="max-w-[1160px] mx-auto px-5 sm:px-8 space-y-8">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#222222] py-6 sm:py-14">
+      <div className="max-w-[1160px] mx-auto px-4 sm:px-8 space-y-6 sm:space-y-8">
         {/* Clean Light Profile Header */}
-        <div className="bg-[#F7F7F7] border border-[#EBEBEB] rounded-[28px] p-6 sm:p-9">
+        <div className="bg-[#F7F7F7] border border-[#EBEBEB] rounded-[24px] sm:rounded-[28px] p-5 sm:p-9">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="flex flex-col sm:flex-row items-center sm:items-center gap-5">
               {/* Avatar */}
@@ -349,11 +350,13 @@ const Profile = () => {
                 </div>
 
                 <button
+                  type="button"
                   onClick={() => fileInputRef.current?.click()}
                   title="Upload profile photo"
-                  className="absolute bottom-0 right-0 bg-[#FFFFFF] hover:bg-[#FFF1F2] text-[#222222] hover:text-[#E23744] p-2 rounded-full shadow-md border border-[#EBEBEB] transition-colors"
+                  aria-label="Upload profile photo"
+                  className="absolute bottom-0 right-0 w-10 h-10 bg-[#FFFFFF] hover:bg-[#FFF1F2] text-[#222222] hover:text-[#E23744] flex items-center justify-center rounded-full shadow-md border border-[#EBEBEB] transition-colors"
                 >
-                  <Camera className="w-3.5 h-3.5" />
+                  <Camera className="w-4 h-4" />
                 </button>
 
                 <input
@@ -524,8 +527,10 @@ const Profile = () => {
                         </p>
                       </div>
                       <button
+                        type="button"
                         onClick={() => setIsEditing(false)}
-                        className="p-2 rounded-full hover:bg-[#F7F7F7] text-[#6A6A6A]"
+                        aria-label="Close edit form"
+                        className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-[#F7F7F7] text-[#6A6A6A] shrink-0"
                       >
                         <X className="w-4 h-4" />
                       </button>
@@ -680,8 +685,9 @@ const Profile = () => {
                           <button
                             type="button"
                             onClick={() => handleRemoveFood(food)}
-                            className="text-[#8C8C8C] hover:text-[#E23744] transition-colors"
+                            className="w-7 h-7 -mr-1.5 rounded-full flex items-center justify-center text-[#8C8C8C] hover:text-[#E23744] hover:bg-[#FFF1F2] transition-colors"
                             title={`Remove ${food}`}
+                            aria-label={`Remove ${food}`}
                           >
                             <X className="w-3.5 h-3.5" />
                           </button>
@@ -699,11 +705,11 @@ const Profile = () => {
                     <input
                       type="text"
                       placeholder="e.g. Paneer Makhani Sandwich, Cold Coffee..."
-                      className="input-field py-2.5 text-[14px]"
+                      className="input-field py-2.5"
                       value={foodInput}
                       onChange={(e) => setFoodInput(e.target.value)}
                     />
-                    <button type="submit" className="btn-primary px-5 text-[13px] shrink-0">
+                    <button type="submit" className="btn-primary px-5 text-[14px] shrink-0">
                       <Plus className="w-4 h-4" /> Add
                     </button>
                   </form>
@@ -723,9 +729,9 @@ const Profile = () => {
                   Pre-order from Campus Café and Apartment Food Courts.
                 </p>
               </div>
-              <a href="/student/shops" className="btn-primary px-5 py-2.5 text-[13px] shrink-0">
+              <Link to="/student/shops" className="btn-primary w-full sm:w-auto px-5 py-2.5 text-[13.5px] shrink-0">
                 Browse canteens <ArrowRight className="w-4 h-4" />
-              </a>
+              </Link>
             </div>
           </div>
         </div>

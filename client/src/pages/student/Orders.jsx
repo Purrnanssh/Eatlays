@@ -51,17 +51,17 @@ const Orders = () => {
   const pastOrders = orders.filter((o) => !['PENDING', 'ACCEPTED', 'PREPARING', 'READY'].includes(o.status));
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#222222] py-10 sm:py-14">
-      <div className="max-w-4xl mx-auto px-5 sm:px-8 space-y-10">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#222222] py-6 sm:py-14">
+      <div className="max-w-4xl mx-auto px-4 sm:px-8 space-y-8 sm:space-y-10">
         {/* Header */}
-        <div className="pb-6 border-b border-[#EBEBEB]">
+        <div className="pb-5 sm:pb-6 border-b border-[#EBEBEB]">
           <Link
             to="/student/shops"
-            className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#6A6A6A] hover:text-[#222222] mb-2.5 transition-colors"
+            className="inline-flex items-center min-h-[44px] gap-1.5 text-[14px] font-medium text-[#6A6A6A] hover:text-[#222222] mb-1 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" /> Back to campus canteens
           </Link>
-          <h1 className="font-display font-bold text-[32px] sm:text-[38px] text-[#222222] tracking-[-0.03em]">
+          <h1 className="font-display font-bold text-[28px] sm:text-[38px] text-[#222222] tracking-[-0.03em] leading-tight">
             My pre-orders
           </h1>
           <p className="text-[15px] text-[#6A6A6A] mt-1">

@@ -141,17 +141,17 @@ const MinuteManCheckout = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#222222] py-10 sm:py-14">
-      <div className="max-w-5xl mx-auto px-5 sm:px-8 space-y-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#EBEBEB]">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#222222] py-6 sm:py-14">
+      <div className="max-w-5xl mx-auto px-4 sm:px-8 space-y-6 sm:space-y-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 sm:pb-6 border-b border-[#EBEBEB]">
           <div>
             <Link
               to="/minuteman/cart"
-              className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#6A6A6A] hover:text-[#222222] mb-2.5 transition-colors"
+              className="inline-flex items-center min-h-[44px] gap-1.5 text-[14px] font-medium text-[#6A6A6A] hover:text-[#222222] mb-1 transition-colors"
             >
               <ArrowLeft className="w-4 h-4" /> Back to Minute Bag
             </Link>
-            <h1 className="font-display font-bold text-[32px] sm:text-[38px] text-[#222222] tracking-[-0.03em]">
+            <h1 className="font-display font-bold text-[28px] sm:text-[38px] text-[#222222] tracking-[-0.03em] leading-tight">
               Confirm room delivery
             </h1>
           </div>
@@ -209,17 +209,18 @@ const MinuteManCheckout = () => {
                         onChange={(e) => setRoomNumber(e.target.value)}
                         placeholder="e.g. 204"
                         required
-                        className="input-field py-2 text-[13px]"
+                        className="input-field py-2.5"
                       />
                     </div>
                     <div>
                       <label className="text-[12px] font-medium text-[#222222] block mb-1">Phone</label>
                       <input
                         type="tel"
+                        inputMode="tel"
                         value={deliveryContact}
                         onChange={(e) => setDeliveryContact(e.target.value)}
                         placeholder="Contact number"
-                        className="input-field py-2 text-[13px]"
+                        className="input-field py-2.5"
                       />
                     </div>
                   </div>

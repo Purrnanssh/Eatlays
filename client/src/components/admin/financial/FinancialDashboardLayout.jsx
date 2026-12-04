@@ -53,8 +53,33 @@ export default function FinancialDashboardLayout({
       </div>
 
       <div className="flex-1 flex flex-col md:flex-row">
-        {/* Sidebar */}
-        <aside className="w-full md:w-64 lg:w-72 bg-[#F7F7F7] border-r border-[#EBEBEB] p-5 flex flex-col justify-between shrink-0">
+        {/* Mobile Horizontal Module Picker */}
+        <div className="md:hidden bg-[#FFFFFF] border-b border-[#EBEBEB] px-4 py-3">
+          <nav aria-label="Financial modules" className="flex gap-2 overflow-x-auto scrollbar-none -mx-4 px-4 pb-0.5">
+            {SECTIONS.map((section) => {
+              const Icon = section.icon;
+              const isCurrent = activeTab === section.id;
+              return (
+                <button
+                  key={section.id}
+                  type="button"
+                  onClick={() => onSelectTab(section.id)}
+                  className={`shrink-0 inline-flex items-center gap-2 h-10 px-3.5 rounded-full text-[13px] whitespace-nowrap border transition-colors ${
+                    isCurrent
+                      ? 'bg-[#222222] border-[#222222] text-white font-semibold'
+                      : 'bg-[#F7F7F7] border-[#EBEBEB] text-[#484848] font-medium'
+                  }`}
+                >
+                  <Icon className={`w-3.5 h-3.5 shrink-0 ${isCurrent ? 'text-white' : 'text-[#E23744]'}`} />
+                  <span>{section.label}</span>
+                </button>
+              );
+            })}
+          </nav>
+        </div>
+
+        {/* Desktop Sidebar */}
+        <aside className="hidden md:flex w-64 lg:w-72 bg-[#F7F7F7] border-r border-[#EBEBEB] p-5 flex-col justify-between shrink-0">
           <div className="space-y-6">
             <div>
               <div className="flex items-center gap-2.5">
@@ -123,7 +148,7 @@ export default function FinancialDashboardLayout({
           </div>
         </aside>
 
-        <main className="flex-1 p-5 sm:p-8 overflow-y-auto bg-[#FFFFFF]">
+        <main className="flex-1 min-w-0 p-4 sm:p-8 overflow-y-auto bg-[#FFFFFF]">
           {children}
         </main>
       </div>

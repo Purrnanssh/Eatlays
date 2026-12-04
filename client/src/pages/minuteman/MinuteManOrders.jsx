@@ -25,17 +25,17 @@ const MinuteManOrders = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#222222] py-10 sm:py-14">
-      <div className="max-w-4xl mx-auto px-5 sm:px-8 space-y-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#EBEBEB]">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#222222] py-6 sm:py-14">
+      <div className="max-w-4xl mx-auto px-4 sm:px-8 space-y-6 sm:space-y-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 sm:pb-6 border-b border-[#EBEBEB]">
           <div>
             <Link
               to="/minuteman"
-              className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#6A6A6A] hover:text-[#222222] mb-2.5 transition-colors"
+              className="inline-flex items-center min-h-[44px] gap-1.5 text-[14px] font-medium text-[#6A6A6A] hover:text-[#222222] mb-1 transition-colors"
             >
               <ArrowLeft className="w-4 h-4" /> Back to Minute Man store
             </Link>
-            <h1 className="font-display font-bold text-[32px] sm:text-[38px] text-[#222222] tracking-[-0.03em]">
+            <h1 className="font-display font-bold text-[28px] sm:text-[38px] text-[#222222] tracking-[-0.03em] leading-tight">
               Minute Man orders
             </h1>
             <p className="text-[14px] text-[#6A6A6A] mt-1">
@@ -109,7 +109,7 @@ const MinuteManOrders = () => {
                     </p>
                   </div>
 
-                  <Link to={`/minuteman/order/${ord._id}`} className="btn-primary px-5 py-2.5 text-[13px]">
+                  <Link to={`/minuteman/order/${ord._id}`} className="btn-primary w-full sm:w-auto px-5 py-2.5 text-[13.5px]">
                     Track delivery <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>

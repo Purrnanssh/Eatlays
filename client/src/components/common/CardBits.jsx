@@ -41,7 +41,7 @@ export const SaveHeart = ({ saved, onToggle, label = 'Save', className = '' }) =
         setPop((n) => n + 1);
       }}
       onKeyDown={(e) => e.stopPropagation()}
-      className={`group/heart w-9 h-9 -m-1.5 flex items-center justify-center rounded-full focus-ring ${className}`}
+      className={`group/heart w-11 h-11 -m-2 flex items-center justify-center rounded-full focus-ring ${className}`}
     >
       <span key={pop} className={`inline-flex transition-transform duration-200 group-hover/heart:scale-110 ${pop ? 'animate-heart-pop' : ''}`}>
         <Heart

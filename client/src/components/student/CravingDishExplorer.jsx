@@ -203,13 +203,13 @@ const DishFilterSheet = ({ initial, kitchens, totalCount, isPureVegSection = fal
         className="absolute inset-0 bg-black/40 animate-fade-in cursor-default"
       />
 
-      <div className="relative w-full sm:max-w-[560px] max-h-[88vh] flex flex-col bg-white rounded-t-[28px] sm:rounded-[28px] shadow-float animate-sheet-up">
+      <div className="relative w-full sm:max-w-[560px] max-h-[90dvh] flex flex-col bg-white rounded-t-[28px] sm:rounded-[28px] shadow-float animate-sheet-up">
         <header className="relative flex items-center justify-center h-16 border-b border-[#EBEBEB] shrink-0">
           <button
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="absolute left-4 w-9 h-9 rounded-full flex items-center justify-center hover:bg-[#F3F3F3] transition-colors focus-ring"
+            className="absolute left-3 w-11 h-11 rounded-full flex items-center justify-center hover:bg-[#F3F3F3] transition-colors focus-ring"
           >
             <X className="w-[18px] h-[18px]" strokeWidth={2.2} />
           </button>
@@ -340,7 +340,7 @@ const DishFilterSheet = ({ initial, kitchens, totalCount, isPureVegSection = fal
           </section>
         </div>
 
-        <footer className="flex items-center justify-between gap-4 px-6 py-4 border-t border-[#EBEBEB] shrink-0">
+        <footer className="flex items-center justify-between gap-4 px-5 sm:px-6 pt-4 safe-pb border-t border-[#EBEBEB] shrink-0">
           <button
             type="button"
             onClick={() => setDraft(DEFAULT_DISH_FILTERS)}
@@ -522,24 +522,24 @@ const CravingDishExplorer = ({
 
   return (
     <div className="animate-fade-in">
-      {/* Header & Controls — one quiet row */}
-      <div className="container-wide pt-7 sm:pt-10 pb-6 sm:pb-8">
+      {/* Header & Controls — stacked cleanly on mobile, one row on desktop */}
+      <div className="container-wide pt-5 sm:pt-10 pb-5 sm:pb-8">
         <button
           type="button"
           onClick={onBackToKitchens}
-          className="group inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[#6A6A6A] hover:text-[#222222] transition-colors focus-ring rounded-full py-0.5 pr-2"
+          className="group inline-flex items-center min-h-[44px] gap-1.5 text-[14px] font-medium text-[#6A6A6A] hover:text-[#222222] transition-colors focus-ring rounded-full py-1 pr-3"
         >
-          <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" strokeWidth={2.2} />
+          <ArrowLeft className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-0.5" strokeWidth={2.2} />
           All kitchens
         </button>
 
-        <div className="mt-2.5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <h1 className="text-[28px] sm:text-[34px] font-bold tracking-[-0.035em] leading-[1.1] text-[#222222] min-w-0">
+        <div className="mt-1 sm:mt-2 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <h1 className="text-[26px] sm:text-[34px] font-bold tracking-[-0.035em] leading-[1.1] text-[#222222] min-w-0">
             {craving.label} across campus
           </h1>
 
-          <div className="flex items-center gap-2 w-full lg:w-auto">
-            <label className="relative flex-1 min-w-0 lg:flex-none lg:w-[280px]">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-2 w-full lg:w-auto">
+            <label className="relative w-full sm:flex-1 min-w-0 lg:flex-none lg:w-[280px]">
               <span className="sr-only">Filter {craving.label} dishes</span>
               <Search
                 className="w-4 h-4 text-[#6A6A6A] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
@@ -548,7 +548,7 @@ const CravingDishExplorer = ({
               <input
                 type="search"
                 data-page-search
-                className="w-full h-10 pl-11 pr-10 bg-[#F7F7F7] hover:bg-[#F2F2F2] focus:bg-white border border-transparent focus:border-[#222222] rounded-full text-[14px] text-[#222222] placeholder-[#8C8C8C] focus:outline-none transition-colors [&::-webkit-search-cancel-button]:hidden"
+                className="w-full h-11 sm:h-10 pl-11 pr-11 bg-[#F7F7F7] hover:bg-[#F2F2F2] focus:bg-white border border-transparent focus:border-[#222222] rounded-full text-[16px] sm:text-[14px] text-[#222222] placeholder-[#8C8C8C] focus:outline-none transition-colors [&::-webkit-search-cancel-button]:hidden"
                 placeholder={
                   CRAVING_PLACEHOLDERS[craving.query] ||
                   `Filter ${craving.label.toLowerCase()} dishes...`
@@ -561,48 +561,52 @@ const CravingDishExplorer = ({
                   type="button"
                   onClick={() => setRefineQuery('')}
                   aria-label="Clear dish filter"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full hover:bg-[#EBEBEB] flex items-center justify-center text-[#6A6A6A]"
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full hover:bg-[#EBEBEB] flex items-center justify-center text-[#6A6A6A]"
                 >
                   <X className="w-4 h-4" />
                 </button>
               )}
             </label>
 
-            <PillMenu
-              label="Sort dishes"
-              value={filters.sort}
-              options={SORT_OPTIONS}
-              onChange={(val) => setFilters((f) => ({ ...f, sort: val }))}
-            />
+            <div className="flex items-center gap-2 w-full sm:w-auto">
+              <PillMenu
+                label="Sort dishes"
+                align="responsive"
+                className="flex-1 sm:flex-none"
+                value={filters.sort}
+                options={SORT_OPTIONS}
+                onChange={(val) => setFilters((f) => ({ ...f, sort: val }))}
+              />
 
-            <button
-              type="button"
-              onClick={() => setSheetOpen(true)}
-              aria-label={activeSheetCount > 0 ? `Filters, ${activeSheetCount} active` : 'Filters'}
-              className={`relative shrink-0 inline-flex items-center gap-2 h-10 px-3 sm:pl-3.5 sm:pr-4 rounded-full border text-[14px] font-medium transition-colors focus-ring ${
-                activeSheetCount > 0
-                  ? 'border-[#222222] bg-[#F7F7F7] text-[#222222]'
-                  : 'border-[#DDDDDD] bg-white text-[#222222] hover:border-[#222222]'
-              }`}
-            >
-              <SlidersHorizontal className="w-4 h-4" strokeWidth={2.2} />
-              <span className="hidden sm:inline">Filters</span>
-              {activeSheetCount > 0 && (
-                <span className="min-w-[20px] h-5 px-1 rounded-full bg-[#222222] text-white text-[11px] font-bold flex items-center justify-center tabular-nums">
-                  {activeSheetCount}
-                </span>
-              )}
-            </button>
-
-            {anySubFilterActive && (
               <button
                 type="button"
-                onClick={resetDishFilters}
-                className="hidden sm:inline-flex shrink-0 items-center h-10 px-3.5 rounded-full text-[14px] font-medium text-[#6A6A6A] hover:text-[#222222] hover:bg-[#F7F7F7] transition-colors focus-ring"
+                onClick={() => setSheetOpen(true)}
+                aria-label={activeSheetCount > 0 ? `Filters, ${activeSheetCount} active` : 'Filters'}
+                className={`relative shrink-0 inline-flex items-center gap-2 h-11 sm:h-10 px-4 rounded-full border text-[14px] font-medium transition-colors focus-ring ${
+                  activeSheetCount > 0
+                    ? 'border-[#222222] bg-[#F7F7F7] text-[#222222]'
+                    : 'border-[#DDDDDD] bg-white text-[#222222] hover:border-[#222222]'
+                }`}
               >
-                Clear all
+                <SlidersHorizontal className="w-4 h-4" strokeWidth={2.2} />
+                <span>Filters</span>
+                {activeSheetCount > 0 && (
+                  <span className="min-w-[20px] h-5 px-1 rounded-full bg-[#222222] text-white text-[11px] font-bold flex items-center justify-center tabular-nums">
+                    {activeSheetCount}
+                  </span>
+                )}
               </button>
-            )}
+
+              {anySubFilterActive && (
+                <button
+                  type="button"
+                  onClick={resetDishFilters}
+                  className="inline-flex shrink-0 items-center h-11 sm:h-10 px-3.5 rounded-full text-[14px] font-medium text-[#6A6A6A] hover:text-[#222222] hover:bg-[#F7F7F7] transition-colors focus-ring"
+                >
+                  Clear
+                </button>
+              )}
+            </div>
           </div>
         </div>
       </div>
@@ -713,8 +717,8 @@ const CravingDishExplorer = ({
 
       {/* Floating Pre-order Tray Bar (mobile/tablet only — desktop shows tray in navbar) */}
       {cartCount > 0 && (
-        <div className="lg:hidden fixed bottom-5 inset-x-0 z-40 pointer-events-none flex justify-center px-4">
-          <div className="pointer-events-auto w-full max-w-[440px] sm:w-auto sm:min-w-[400px] bg-[#1F1B18] text-white rounded-full pl-5 pr-2 py-2 shadow-[0_18px_40px_-10px_rgba(0,0,0,0.45)] flex items-center justify-between gap-4 animate-sheet-up">
+        <div className="lg:hidden fixed bottom-[max(1rem,env(safe-area-inset-bottom))] inset-x-0 z-40 pointer-events-none flex justify-center px-4">
+          <div className="pointer-events-auto w-full max-w-[440px] sm:w-auto sm:min-w-[400px] bg-[#1F1B18] text-white rounded-full pl-4 sm:pl-5 pr-2 py-2 shadow-[0_18px_40px_-10px_rgba(0,0,0,0.45)] flex items-center justify-between gap-3 sm:gap-4 animate-sheet-up">
             <div className="flex items-center gap-3 min-w-0">
               <span className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center shrink-0">
                 <ShoppingBag className="w-4 h-4 text-white" strokeWidth={2} />
@@ -730,7 +734,7 @@ const CravingDishExplorer = ({
             </div>
             <Link
               to="/student/cart"
-              className="shrink-0 inline-flex items-center gap-1.5 h-10 px-5 rounded-full bg-[#E23744] hover:bg-[#C81E2E] text-[14px] font-semibold transition-colors focus-ring"
+              className="shrink-0 inline-flex items-center gap-1.5 h-11 px-5 rounded-full bg-[#E23744] hover:bg-[#C81E2E] text-[14px] font-semibold transition-colors focus-ring"
             >
               View tray
               <ChevronRight className="w-4 h-4" />

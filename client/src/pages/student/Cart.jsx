@@ -29,25 +29,26 @@ const Cart = () => {
   const totalItemCount = cart.items.reduce((s, i) => s + i.quantity, 0);
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#222222] py-10 sm:py-14">
-      <div className="max-w-5xl mx-auto px-5 sm:px-8 space-y-8">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#222222] py-6 sm:py-14">
+      <div className="max-w-5xl mx-auto px-4 sm:px-8 space-y-6 sm:space-y-8">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#EBEBEB]">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 sm:pb-6 border-b border-[#EBEBEB]">
           <div>
             <Link
               to="/student/shops"
-              className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#6A6A6A] hover:text-[#222222] mb-2.5 transition-colors"
+              className="inline-flex items-center min-h-[44px] gap-1.5 text-[14px] font-medium text-[#6A6A6A] hover:text-[#222222] mb-1 transition-colors"
             >
               <ArrowLeft className="w-4 h-4" /> Continue browsing menus
             </Link>
-            <h1 className="font-display font-bold text-[32px] sm:text-[38px] text-[#222222] tracking-[-0.03em]">
+            <h1 className="font-display font-bold text-[28px] sm:text-[38px] text-[#222222] tracking-[-0.03em] leading-tight">
               Review your pre-order
             </h1>
           </div>
 
           <button
+            type="button"
             onClick={clearCart}
-            className="self-start sm:self-auto text-[13px] text-[#6A6A6A] hover:text-[#E23744] font-medium flex items-center gap-1.5 bg-[#F7F7F7] hover:bg-[#FFF1F2] border border-[#EBEBEB] px-4 py-2 rounded-full transition-colors"
+            className="self-start sm:self-auto min-h-[40px] text-[13.5px] text-[#6A6A6A] hover:text-[#E23744] font-medium flex items-center gap-1.5 bg-[#F7F7F7] hover:bg-[#FFF1F2] border border-[#EBEBEB] px-4 py-2 rounded-full transition-colors"
           >
             <Trash2 className="w-3.5 h-3.5" /> Clear tray
           </button>
@@ -81,35 +82,41 @@ const Cart = () => {
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between sm:justify-end gap-5 w-full sm:w-auto">
+                    <div className="flex items-center justify-between sm:justify-end gap-3 sm:gap-5 w-full sm:w-auto">
                       <div className="flex items-center bg-[#F7F7F7] rounded-full p-1 border border-[#EBEBEB]">
                         <button
+                          type="button"
                           onClick={() => updateQuantity(item.menuItemId, -1)}
-                          className="w-7 h-7 bg-[#FFFFFF] rounded-full flex items-center justify-center text-[#222222] hover:text-[#E23744] transition-colors"
+                          aria-label={`Decrease ${item.name}`}
+                          className="w-10 h-10 sm:w-8 sm:h-8 bg-[#FFFFFF] rounded-full flex items-center justify-center text-[#222222] hover:text-[#E23744] transition-colors"
                         >
-                          <Minus className="w-3.5 h-3.5" />
+                          <Minus className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
                         </button>
-                        <span className="w-9 text-center font-semibold text-[14px] text-[#222222] tabular-nums">
+                        <span className="w-9 text-center font-semibold text-[15px] sm:text-[14px] text-[#222222] tabular-nums">
                           {item.quantity}
                         </span>
                         <button
+                          type="button"
                           onClick={() => updateQuantity(item.menuItemId, 1)}
-                          className="w-7 h-7 bg-[#FFFFFF] rounded-full flex items-center justify-center text-[#222222] hover:text-[#E23744] transition-colors"
+                          aria-label={`Increase ${item.name}`}
+                          className="w-10 h-10 sm:w-8 sm:h-8 bg-[#FFFFFF] rounded-full flex items-center justify-center text-[#222222] hover:text-[#E23744] transition-colors"
                         >
-                          <Plus className="w-3.5 h-3.5" />
+                          <Plus className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
                         </button>
                       </div>
 
-                      <div className="text-right w-20">
+                      <div className="text-right min-w-[68px] sm:w-20">
                         <div className="font-display font-bold text-[16px] text-[#222222] tabular-nums">
                           ₹{item.subtotal}
                         </div>
                       </div>
 
                       <button
+                        type="button"
                         onClick={() => removeFromCart(item.menuItemId)}
-                        className="text-[#8C8C8C] hover:text-[#E23744] p-1.5 rounded-full hover:bg-[#FFF1F2] transition-colors"
+                        className="w-10 h-10 flex items-center justify-center text-[#8C8C8C] hover:text-[#E23744] rounded-full hover:bg-[#FFF1F2] transition-colors shrink-0"
                         title="Remove dish"
+                        aria-label={`Remove ${item.name}`}
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>

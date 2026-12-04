@@ -174,11 +174,11 @@ const PartnerProfile = () => {
           <button
             onClick={handleToggleOnline}
             disabled={togglingOnline || isSuspended || !isApproved || !partner.isActive}
-            className={`px-6 py-3.5 rounded-2xl font-black text-sm flex items-center gap-3 transition shadow-lg ${
+            className={`w-full sm:w-auto justify-center px-6 py-3.5 min-h-[48px] rounded-2xl font-black text-sm flex items-center gap-3 transition shadow-lg ${
               isSuspended || !isApproved || !partner.isActive
                 ? 'bg-[#F7F7F7] text-[#6A6A6A] border border-[#EBEBEB] cursor-not-allowed opacity-60'
                 : partner.isOnline
-                ? 'bg-[#F7F7F7] text-[#E23744] border border-[#FFE1E4] hover:bg-[#C81E2E]'
+                ? 'bg-[#F7F7F7] text-[#E23744] border border-[#FFE1E4] hover:bg-[#FFF1F2]'
                 : 'bg-[#E23744] text-[#FFFFFF] hover:brightness-110 shadow-subtle'
             }`}
           >
@@ -270,8 +270,8 @@ const PartnerProfile = () => {
 
       {/* Deactivation Modal */}
       {showDeactivateModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#FFFFFF] backdrop-blur-sm">
-          <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl p-6 max-w-md w-full shadow-card">
+        <div className="fixed inset-0 z-[75] flex items-end sm:items-center justify-center sm:p-4 bg-[#222222]/45 backdrop-blur-sm">
+          <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-t-[28px] sm:rounded-3xl p-5 sm:p-6 safe-pb max-w-md w-full shadow-card animate-sheet-up">
             <h3 className="font-bold text-lg text-[#222222] mb-2">Request Account Deactivation</h3>
             <p className="text-xs text-[#6A6A6A] mb-4">
               This will set your partner status offline and notify campus administration.
@@ -284,22 +284,22 @@ const PartnerProfile = () => {
                   onChange={(e) => setDeactivateReason(e.target.value)}
                   placeholder="e.g. Completed semester, relocated hostel, exam preparation"
                   rows={3}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F7F7] border border-[#EBEBEB] text-xs text-[#222222] focus:border-[#E23744] outline-none"
+                  className="input-field bg-[#F7F7F7]"
                   required
                 />
               </div>
-              <div className="flex justify-end gap-3 pt-2">
+              <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3 pt-2">
                 <button
                   type="button"
                   onClick={() => setShowDeactivateModal(false)}
-                  className="px-4 py-2 rounded-xl bg-[#F7F7F7] text-xs font-bold text-[#6A6A6A]"
+                  className="w-full sm:w-auto min-h-[44px] px-4 py-2 rounded-xl bg-[#F7F7F7] text-sm sm:text-xs font-bold text-[#6A6A6A]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={deactivating}
-                  className="px-4 py-2 rounded-xl bg-[#E23744] text-white text-xs font-bold"
+                  className="w-full sm:w-auto min-h-[44px] px-4 py-2 rounded-xl bg-[#E23744] text-white text-sm sm:text-xs font-bold"
                 >
                   {deactivating ? 'Submitting...' : 'Confirm Request'}
                 </button>

@@ -23,23 +23,49 @@
     background-color: #FFFFFF;
     color: #222222;
     scroll-behavior: smooth;
-    /* Always keep the vertical scrollbar track reserved so short pages
-       (e.g. empty cart) and long pages have identical width and never shift
-       sideways on navigation. `scrollbar-gutter: stable` alone does not
-       reserve custom `::-webkit-scrollbar` width in Chromium/WebKit on macOS. */
-    overflow-y: scroll;
-    scrollbar-gutter: stable;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (min-width: 768px) {
+    html {
+      /* Always keep the vertical scrollbar track reserved on desktop so short pages
+         (e.g. empty cart) and long pages have identical width and never shift
+         sideways on navigation. `scrollbar-gutter: stable` alone does not
+         reserve custom `::-webkit-scrollbar` width in Chromium/WebKit on macOS. */
+      overflow-y: scroll;
+      scrollbar-gutter: stable;
+    }
   }
 
   body {
     background-color: #FFFFFF;
     color: #222222;
+    overflow-x: clip;
     font-family: 'Figtree', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif;
     letter-spacing: 0;
     line-height: 1.5;
     text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea,
+  [role='button'] {
+    touch-action: manipulation;
+  }
+
+  @media (max-width: 767px) {
+    input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']),
+    select,
+    textarea {
+      font-size: 16px;
+    }
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -79,8 +105,8 @@
     max-width: 1440px;
     margin-left: auto;
     margin-right: auto;
-    padding-left: 1.25rem;
-    padding-right: 1.25rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
   }
   @media (min-width: 640px) {
     .container-wide { padding-left: 2rem; padding-right: 2rem; }
@@ -132,6 +158,7 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
+    min-height: 44px;
     font-weight: 600;
     background-color: #E23744;
     background-image: none;
@@ -197,6 +224,7 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
+    min-height: 44px;
     font-weight: 600;
     background-color: #FFFFFF;
     color: #222222;
@@ -288,14 +316,40 @@
   .input-field {
     display: block;
     width: 100%;
-    padding: 0.78rem 1rem;
+    min-height: 48px;
+    padding: 0.72rem 1rem;
     background-color: #FFFFFF;
     border: 1px solid #DDDDDD;
     border-radius: 0.9rem;
     color: #222222;
-    font-size: 0.9rem;
+    font-size: 1rem;
+    line-height: 1.4;
     font-weight: 500;
     transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+  }
+  @media (min-width: 640px) {
+    .input-field {
+      font-size: 0.9375rem;
+    }
+  }
+  select.input-field {
+    display: inline-block;
+    height: 48px;
+    line-height: 1.35;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236A6A6A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.9rem center;
+    background-size: 16px 16px;
+    padding-right: 2.5rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  select.input-field::picker-icon {
+    display: none;
   }
   .input-field::placeholder {
     color: #8C8C8C;
@@ -307,6 +361,10 @@
     outline: none;
     border-color: #222222;
     box-shadow: 0 0 0 1px #222222;
+  }
+
+  .safe-pb {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
   }
 
   /* Tactile Cards */

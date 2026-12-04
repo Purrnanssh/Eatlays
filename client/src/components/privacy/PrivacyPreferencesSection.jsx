@@ -229,14 +229,15 @@ const PrivacyPreferencesSection = ({ currentUser }) => {
             type="button"
             disabled={savingMarketing}
             onClick={() => handleMarketingToggle(!marketingConsent)}
-            className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ${
+            aria-label="Toggle campus food and menu updates"
+            className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ${
               marketingConsent ? 'bg-[#E23744]' : 'bg-[#DDDDDD]'
             }`}
             role="switch"
             aria-checked={marketingConsent}
           >
             <span
-              className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-[#FFFFFF] shadow-sm transition duration-200 ${
+              className={`pointer-events-none inline-block h-6 w-6 transform rounded-full bg-[#FFFFFF] shadow-sm transition duration-200 ${
                 marketingConsent ? 'translate-x-5' : 'translate-x-0'
               }`}
             />
@@ -288,7 +289,7 @@ const PrivacyPreferencesSection = ({ currentUser }) => {
       </div>
 
       {/* Policy Links */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+      <div className="grid grid-cols-1 min-[360px]:grid-cols-2 sm:grid-cols-4 gap-2.5">
         {[
           { label: 'Privacy Policy', href: '/privacy-policy' },
           { label: 'Terms of Service', href: '/terms' },
@@ -300,10 +301,10 @@ const PrivacyPreferencesSection = ({ currentUser }) => {
             href={item.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-3 bg-[#F7F7F7] hover:bg-[#EFEFEF] rounded-xl border border-[#EBEBEB] transition-colors text-[12px] font-semibold text-[#222222] flex items-center justify-between"
+            className="min-h-[44px] px-3 py-2.5 bg-[#F7F7F7] hover:bg-[#EFEFEF] rounded-xl border border-[#EBEBEB] transition-colors text-[12.5px] font-semibold text-[#222222] flex items-center justify-between gap-1.5"
           >
-            <span>{item.label}</span>
-            <ExternalLink className="w-3.5 h-3.5 text-[#8C8C8C]" />
+            <span className="truncate">{item.label}</span>
+            <ExternalLink className="w-3.5 h-3.5 text-[#8C8C8C] shrink-0" />
           </a>
         ))}
       </div>
@@ -360,7 +361,7 @@ const PrivacyPreferencesSection = ({ currentUser }) => {
         <button
           type="button"
           onClick={() => setShowHistory(!showHistory)}
-          className="w-full flex items-center justify-between text-[13px] font-semibold text-[#6A6A6A] hover:text-[#222222] transition-colors py-1"
+          className="w-full min-h-[44px] flex items-center justify-between text-[13.5px] font-semibold text-[#6A6A6A] hover:text-[#222222] transition-colors py-1"
         >
           <span className="flex items-center gap-2">
             <History className="w-4 h-4 text-[#E23744]" /> Consent audit trail ({consentHistory.length})

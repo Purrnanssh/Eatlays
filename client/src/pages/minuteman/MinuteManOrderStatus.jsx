@@ -127,18 +127,18 @@ const MinuteManOrderStatus = () => {
   const orderTotalFormatted = order.totalRupees || formatPrice(order.total);
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#222222] py-10 sm:py-14">
-      <div className="max-w-4xl mx-auto px-5 sm:px-8 space-y-8">
-        <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 pb-6 border-b border-[#EBEBEB]">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#222222] py-6 sm:py-14">
+      <div className="max-w-4xl mx-auto px-4 sm:px-8 space-y-6 sm:space-y-8">
+        <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 pb-5 sm:pb-6 border-b border-[#EBEBEB]">
           <div>
             <Link
               to="/minuteman/orders"
-              className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#6A6A6A] hover:text-[#222222] mb-2.5 transition-colors"
+              className="inline-flex items-center min-h-[44px] gap-1.5 text-[14px] font-medium text-[#6A6A6A] hover:text-[#222222] mb-1 transition-colors"
             >
               <ArrowLeft className="w-4 h-4" /> My Minute Man orders
             </Link>
             <div className="flex flex-wrap items-center gap-3">
-              <h1 className="font-display font-bold text-[28px] sm:text-[34px] text-[#222222] tracking-[-0.03em] tabular-nums">
+              <h1 className="font-display font-bold text-[26px] sm:text-[34px] text-[#222222] tracking-[-0.03em] tabular-nums">
                 {order.orderNumber}
               </h1>
               <span className="px-3 py-1 rounded-full text-[12px] font-semibold bg-[#FFF1F2] text-[#E23744] border border-[#FFE1E4]">
@@ -157,11 +157,11 @@ const MinuteManOrderStatus = () => {
 
         {/* 4-Digit Delivery OTP */}
         {order.deliveryOtp && !['DELIVERED', 'COMPLETED', 'CANCELLED'].includes(order.orderStatus) && (
-          <div className="bg-[#F7F7F7] border border-[#EBEBEB] rounded-[24px] p-7 sm:p-8 text-center space-y-3">
+          <div className="bg-[#F7F7F7] border border-[#EBEBEB] rounded-[24px] p-5 sm:p-8 text-center space-y-3">
             <div className="inline-flex items-center gap-1.5 text-[#E23744] text-[13px] font-semibold">
               <KeyRound className="w-4 h-4" /> Your 4-digit delivery OTP
             </div>
-            <div className="inline-block bg-[#FFFFFF] border border-[#EBEBEB] rounded-2xl px-8 py-3 font-display font-bold text-[42px] sm:text-[48px] tracking-[0.2em] text-[#222222] tabular-nums">
+            <div className="inline-block bg-[#FFFFFF] border border-[#EBEBEB] rounded-2xl px-6 sm:px-8 py-3 font-display font-bold text-[36px] sm:text-[48px] tracking-[0.2em] text-[#222222] tabular-nums">
               {order.deliveryOtp}
             </div>
             <p className="text-[13px] text-[#6A6A6A] max-w-md mx-auto">
@@ -186,7 +186,7 @@ const MinuteManOrderStatus = () => {
                 ? 'Your order has arrived! Complete simulated online payment below.'
                 : 'Use our simulated Demo UPI or Demo Card gateway (no real money charged).'}
             </p>
-            <button onClick={() => setDemoModalOpen(true)} className="btn-primary px-6 py-3 text-[13px]">
+            <button onClick={() => setDemoModalOpen(true)} className="btn-primary w-full sm:w-auto px-6 py-3 text-[13.5px]">
               Complete simulated payment (₹{orderTotalFormatted})
             </button>
           </div>
@@ -243,7 +243,7 @@ const MinuteManOrderStatus = () => {
             </div>
 
             {order.assignedPartnerId.phone && (
-              <a href={`tel:${order.assignedPartnerId.phone}`} className="btn-secondary px-5 py-2.5 text-[13px]">
+              <a href={`tel:${order.assignedPartnerId.phone}`} className="btn-secondary w-full sm:w-auto px-5 py-2.5 text-[13.5px]">
                 <Phone className="w-3.5 h-3.5 text-[#E23744]" /> Call partner
               </a>
             )}
@@ -287,7 +287,7 @@ const MinuteManOrderStatus = () => {
             <button
               onClick={handleCancelOrder}
               disabled={cancelling}
-              className="h-9 px-4 rounded-full text-[13px] font-semibold text-[#E23744] hover:bg-[#FFF1F2] transition-colors"
+              className="min-h-[44px] px-5 rounded-full text-[13.5px] font-semibold text-[#E23744] hover:bg-[#FFF1F2] transition-colors"
             >
               {cancelling ? 'Cancelling order...' : 'Cancel order & restore stock'}
             </button>

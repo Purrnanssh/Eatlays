@@ -5,7 +5,17 @@ import { ChevronDown, Check } from 'lucide-react';
  * Compact pill that tucks a single choice behind a popover.
  * `options` is [{ value, label }]; the first option is treated as the unfiltered default.
  */
-const PillMenu = ({ value, options, onChange, label, icon: Icon, highlightWhenSet = true, iconOnlyOnMobile = false }) => {
+const PillMenu = ({
+  value,
+  options,
+  onChange,
+  label,
+  icon: Icon,
+  highlightWhenSet = true,
+  iconOnlyOnMobile = false,
+  align = 'right',
+  className = '',
+}) => {
   const [open, setOpen] = useState(false);
   const rootRef = useRef(null);
   const itemsRef = useRef([]);
@@ -43,15 +53,22 @@ const PillMenu = ({ value, options, onChange, label, icon: Icon, highlightWhenSe
     }
   };
 
+  const menuAlignClass =
+    align === 'left'
+      ? 'left-0'
+      : align === 'responsive'
+      ? 'left-0 sm:left-auto sm:right-0'
+      : 'right-0';
+
   return (
-    <div ref={rootRef} className="relative">
+    <div ref={rootRef} className={`relative ${className}`}>
       <button
         type="button"
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label={label ? `${label}: ${current?.label}` : undefined}
         onClick={() => setOpen((o) => !o)}
-        className={`inline-flex items-center gap-2 h-10 ${Icon ? 'pl-3.5' : 'pl-4'} pr-3 rounded-full border text-[14px] font-medium transition-colors focus-ring ${
+        className={`w-full sm:w-auto inline-flex items-center justify-between sm:justify-start gap-2 h-11 sm:h-10 ${Icon ? 'pl-3.5' : 'pl-4'} pr-3 rounded-full border text-[14px] font-medium transition-colors focus-ring ${
           isSet || open
             ? 'border-[#222222] bg-[#F7F7F7] text-[#222222]'
             : 'border-[#DDDDDD] bg-white text-[#222222] hover:border-[#222222]'
@@ -70,7 +87,7 @@ const PillMenu = ({ value, options, onChange, label, icon: Icon, highlightWhenSe
           role="menu"
           aria-label={label}
           onKeyDown={onListKey}
-          className="absolute right-0 top-[calc(100%+8px)] z-40 min-w-[240px] max-h-[min(360px,60vh)] overflow-y-auto overscroll-contain p-1.5 bg-white rounded-2xl border border-[#EBEBEB] shadow-[0_8px_28px_rgba(0,0,0,0.12)] animate-fade-in"
+          className={`absolute ${menuAlignClass} top-[calc(100%+8px)] z-40 min-w-[220px] sm:min-w-[240px] max-w-[calc(100vw-2rem)] max-h-[min(360px,60vh)] overflow-y-auto overscroll-contain p-1.5 bg-white rounded-2xl border border-[#EBEBEB] shadow-[0_8px_28px_rgba(0,0,0,0.12)] animate-fade-in`}
         >
           {options.map((o, i) => {
             const selected = o.value === value;

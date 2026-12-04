@@ -1,6 +1,8 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import axios from 'axios';
 import toast from 'react-hot-toast';
+import { lockScroll } from '../../utils/scrollLock';
 import {
   ShieldAlert,
   Smartphone,
@@ -31,6 +33,12 @@ const UnifiedDemoPaymentModal = ({
   const [processing, setProcessing] = useState(false);
   const [failureMessage, setFailureMessage] = useState('');
   const [resultRef, setResultRef] = useState('');
+
+  useEffect(() => {
+    if (!isOpen || !orderId) return undefined;
+    const unlock = lockScroll();
+    return () => unlock();
+  }, [isOpen, orderId]);
 
   if (!isOpen || !orderId) return null;
 
@@ -71,16 +79,16 @@ const UnifiedDemoPaymentModal = ({
     }
   };
 
-  return (
-    <div className="fixed inset-0 z-50 bg-[#222222]/45 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-[24px] w-full max-w-md p-6 sm:p-7 space-y-5 shadow-[0_24px_60px_rgba(0,0,0,0.16)] text-[#222222]">
+  return createPortal(
+    <div className="fixed inset-0 z-[80] bg-[#222222]/45 backdrop-blur-xs flex items-end sm:items-center justify-center sm:p-4" role="dialog" aria-modal="true">
+      <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-t-[28px] sm:rounded-[24px] w-full sm:max-w-md max-h-[92dvh] overflow-y-auto overscroll-contain p-5 sm:p-7 safe-pb space-y-5 shadow-[0_24px_60px_rgba(0,0,0,0.16)] text-[#222222] animate-sheet-up">
         {/* Header */}
         <div className="flex items-start justify-between gap-3">
           <div>
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FFF1F2] border border-[#FFE1E4] text-[#E23744] text-[11px] font-semibold">
               <ShieldAlert className="w-3 h-3" /> Demo sandbox
             </span>
-            <h3 className="font-display font-bold text-[22px] text-[#222222] mt-2">
+            <h3 className="font-display font-bold text-[20px] sm:text-[22px] text-[#222222] mt-2">
               Simulated Demo Payment
             </h3>
             <p className="text-[12px] font-medium text-[#E23744] mt-0.5">
@@ -93,10 +101,10 @@ const UnifiedDemoPaymentModal = ({
               type="button"
               onClick={onClose}
               disabled={processing}
-              className="p-2 rounded-full text-[#6A6A6A] hover:text-[#222222] hover:bg-[#F7F7F7] transition-colors"
+              className="w-10 h-10 shrink-0 rounded-full flex items-center justify-center text-[#6A6A6A] hover:text-[#222222] hover:bg-[#F7F7F7] transition-colors"
               aria-label="Close demo payment modal"
             >
-              <X className="w-4 h-4" />
+              <X className="w-[18px] h-[18px]" />
             </button>
           )}
         </div>
@@ -216,14 +224,15 @@ const UnifiedDemoPaymentModal = ({
               type="button"
               disabled={processing}
               onClick={onQuickUpiConfirm}
-              className="mt-1 h-8 px-3 rounded-full text-[12px] font-medium text-[#6A6A6A] hover:text-[#E23744] hover:bg-[#FFF1F2] transition-colors"
+              className="mt-1 min-h-[40px] px-3 rounded-full text-[12.5px] font-medium text-[#6A6A6A] hover:text-[#E23744] hover:bg-[#FFF1F2] transition-colors"
             >
               Use direct instant Demo UPI confirmation
             </button>
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
 

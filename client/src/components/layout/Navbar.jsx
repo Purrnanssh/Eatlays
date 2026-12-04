@@ -20,7 +20,7 @@ const getAvatarUrl = (img) => {
 /* ───────────────────────────── Account menu ───────────────────────────── */
 
 const MenuItem = ({ to, onClick, strong = false, children }) => {
-  const cls = `block w-full text-left px-4 py-2.5 text-[14px] text-[#222222] hover:bg-[#F7F7F7] transition-colors ${
+  const cls = `flex items-center w-full text-left px-4 min-h-[44px] py-2.5 text-[14.5px] text-[#222222] hover:bg-[#F7F7F7] active:bg-[#F0F0F0] transition-colors ${
     strong ? 'font-semibold' : 'font-normal'
   }`;
   return to ? (
@@ -68,7 +68,7 @@ const AccountMenu = ({ user, onLogout }) => {
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label={user ? 'Account menu' : 'Log in or sign up'}
-        className={`flex items-center justify-center w-[42px] h-[42px] rounded-full overflow-hidden bg-[#F3F3F3] transition-shadow duration-200 focus-ring ${
+        className={`flex items-center justify-center w-11 h-11 rounded-full overflow-hidden bg-[#F3F3F3] transition-shadow duration-200 focus-ring ${
           open ? 'ring-2 ring-[#222222] ring-offset-2' : 'hover:ring-2 hover:ring-[#EBEBEB] hover:ring-offset-1'
         }`}
       >
@@ -97,7 +97,7 @@ const AccountMenu = ({ user, onLogout }) => {
       {open && (
         <div
           role="menu"
-          className="absolute right-0 top-[calc(100%+10px)] w-[248px] bg-white rounded-2xl shadow-menu border border-[#EBEBEB]/60 py-2 z-[60] animate-rise-in origin-top-right"
+          className="absolute right-0 top-[calc(100%+10px)] w-[248px] max-w-[calc(100vw-2rem)] bg-white rounded-2xl shadow-menu border border-[#EBEBEB]/60 py-2 z-[60] animate-rise-in origin-top-right"
         >
           {!user && (
             <>
@@ -237,7 +237,7 @@ const Navbar = () => {
   const bagLabel = onMinuteMan ? 'Minute Man bag' : 'Pre-order tray';
 
   const iconButton =
-    'relative inline-flex items-center justify-center w-[42px] h-[42px] rounded-full text-[#222222] hover:bg-[#F3F3F3] transition-colors focus-ring';
+    'relative inline-flex items-center justify-center w-11 h-11 rounded-full text-[#222222] hover:bg-[#F3F3F3] transition-colors focus-ring';
 
   return (
     <>
@@ -245,9 +245,9 @@ const Navbar = () => {
           scrolled ? 'border-[#EBEBEB]' : 'border-transparent'
         }`}>
         <div className="container-wide">
-          <div className="flex items-center justify-between gap-3 h-[68px] md:h-[76px]">
+          <div className="flex items-center justify-between gap-3 h-[60px] md:h-[76px]">
             <div className="flex items-center md:flex-1 md:basis-0 min-w-0">
-              <Link to="/" aria-label="EatLays home" className="group inline-flex items-center rounded-lg focus-ring py-1">
+              <Link to="/" aria-label="EatLays home" className="group inline-flex items-center min-h-[44px] rounded-lg focus-ring py-1.5">
                 <BrandMark size="md" />
               </Link>
             </div>
@@ -267,7 +267,7 @@ const Navbar = () => {
                   title={bagLabel}
                   className={
                     bagCount > 0
-                      ? 'relative inline-flex items-center justify-center h-[42px] w-[42px] md:w-auto md:gap-2 md:px-4 rounded-full bg-[#222222] hover:bg-black text-white transition-colors focus-ring'
+                      ? 'relative inline-flex items-center justify-center h-11 w-11 md:w-auto md:gap-2 md:px-4 rounded-full bg-[#222222] hover:bg-black text-white transition-colors focus-ring'
                       : iconButton
                   }
                 >
@@ -291,7 +291,7 @@ const Navbar = () => {
           </div>
 
           {!isStaffArea && isBrowsePage && (
-            <div className="md:hidden pb-3">
+            <div className="md:hidden pb-2.5">
               <ServiceSwitch active={service} block />
             </div>
           )}

@@ -89,7 +89,8 @@ const MMCategoriesView = () => {
       </div>
 
       <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl overflow-hidden shadow-subtle">
-        <table className="w-full text-left text-xs">
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-xs">
           <thead className="bg-[#F7F7F7] border-b border-[#EBEBEB] text-[10px] uppercase font-bold text-[#6A6A6A] tracking-wider">
             <tr>
               <th className="py-3.5 px-6">Category Name</th>
@@ -139,6 +140,7 @@ const MMCategoriesView = () => {
             ))}
           </tbody>
         </table>
+        </div>
       </div>
 
       {/* CREATE MODAL */}

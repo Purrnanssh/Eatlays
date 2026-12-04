@@ -59,7 +59,7 @@ const ServiceSwitch = ({ active, block = false, className = '' }) => {
             onMouseEnter={() => warmService(service.key)}
             onFocus={() => warmService(service.key)}
             aria-current={isActive ? 'page' : undefined}
-            className={`group relative z-[1] flex items-center justify-center gap-2 h-10 pl-1.5 pr-4 rounded-full text-[14px] whitespace-nowrap transition-[color,background-color,box-shadow] duration-300 ease-airy focus-ring ${tone}`}
+            className={`group relative z-[1] flex items-center justify-center gap-1.5 sm:gap-2 h-11 md:h-10 px-2 sm:pl-1.5 sm:pr-4 rounded-full text-[14px] whitespace-nowrap transition-[color,background-color,box-shadow] duration-300 ease-airy focus-ring ${tone}`}
           >
             <service.Icon
               size={28}

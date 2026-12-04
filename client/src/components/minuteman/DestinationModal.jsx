@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import axios from 'axios';
 import { X, MapPin } from 'lucide-react';
 import toast from 'react-hot-toast';
@@ -135,9 +136,9 @@ const DestinationModal = ({ isOpen, onClose, currentDestination, onDestinationUp
 
   if (!isOpen) return null;
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center sm:p-6"
+      className="fixed inset-0 z-[75] flex items-end sm:items-center justify-center sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="destination-modal-title"
@@ -148,15 +149,15 @@ const DestinationModal = ({ isOpen, onClose, currentDestination, onDestinationUp
         className="absolute inset-0 bg-[#1F1B18]/45 backdrop-blur-[2px] animate-fade-in"
       />
       <div
-        className="relative bg-[#FFFFFF] border border-[#EBEBEB] rounded-t-[28px] sm:rounded-[28px] w-full sm:max-w-md overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.18)] text-[#222222] animate-sheet-up"
+        className="relative bg-[#FFFFFF] border border-[#EBEBEB] rounded-t-[28px] sm:rounded-[28px] w-full sm:max-w-md max-h-[92dvh] flex flex-col overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.18)] text-[#222222] animate-sheet-up"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="p-6 border-b border-[#EFECE8] flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#FFF1F2] border border-[#FFE1E4] flex items-center justify-center text-[#E23744]">
+        <div className="p-5 sm:p-6 border-b border-[#EFECE8] flex items-center justify-between gap-3 shrink-0">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-10 h-10 rounded-2xl bg-[#FFF1F2] border border-[#FFE1E4] flex items-center justify-center text-[#E23744] shrink-0">
               <MapPin className="w-5 h-5" />
             </div>
-            <div>
+            <div className="min-w-0">
               <h2 id="destination-modal-title" className="font-display font-bold text-[18px] text-[#222222]">
                 Delivery destination
               </h2>
@@ -167,14 +168,14 @@ const DestinationModal = ({ isOpen, onClose, currentDestination, onDestinationUp
           <button
             type="button"
             onClick={onClose}
-            className="w-9 h-9 rounded-full hover:bg-[#F7F7F7] text-[#6A6A6A] hover:text-[#222222] flex items-center justify-center transition-colors focus-ring"
+            className="w-11 h-11 sm:w-9 sm:h-9 shrink-0 rounded-full hover:bg-[#F7F7F7] text-[#6A6A6A] hover:text-[#222222] flex items-center justify-center transition-colors focus-ring"
             aria-label="Close"
           >
-            <X className="w-4 h-4" />
+            <X className="w-[18px] h-[18px] sm:w-4 sm:h-4" />
           </button>
         </div>
 
-        <form onSubmit={handleSave} className="p-6 space-y-4">
+        <form onSubmit={handleSave} className="p-5 sm:p-6 safe-pb space-y-4 overflow-y-auto overscroll-contain">
           {loading ? (
             <div className="py-10 flex justify-center items-center">
               <div className="animate-spin rounded-full h-8 w-8 border-2 border-[#EBEBEB] border-t-[#E23744]" />
@@ -238,14 +239,14 @@ const DestinationModal = ({ isOpen, onClose, currentDestination, onDestinationUp
                 Changing your hostel updates the store catalogue to show live inventory at your assigned fulfilment depot.
               </div>
 
-              <div className="pt-2 flex items-center justify-end gap-3">
-                <button type="button" onClick={onClose} className="btn-secondary px-5 py-2.5 text-[13px]">
+              <div className="pt-2 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5 sm:gap-3">
+                <button type="button" onClick={onClose} className="btn-secondary w-full sm:w-auto px-5 py-2.5 text-[14px]">
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving || !selectedHostelId || !selectedBlockId}
-                  className="btn-primary px-6 py-2.5 text-[13px]"
+                  className="btn-primary w-full sm:w-auto px-6 py-2.5 text-[14px]"
                 >
                   {saving ? 'Updating...' : 'Set destination'}
                 </button>
@@ -254,7 +255,8 @@ const DestinationModal = ({ isOpen, onClose, currentDestination, onDestinationUp
           )}
         </form>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
 

@@ -66,7 +66,7 @@ const ConsentCheckbox = ({
                   href={policyLinkHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#E23744] hover:text-[#B71C2B] font-semibold transition-colors"
+                  className="inline-block py-1 text-[#E23744] hover:text-[#B71C2B] font-semibold underline underline-offset-2 transition-colors"
                   onClick={(e) => e.stopPropagation()}
                 >
                   {policyLinkText}

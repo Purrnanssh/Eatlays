@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { useAuth } from './hooks/useAuth';
 import { Toaster } from 'react-hot-toast';
@@ -5,43 +6,50 @@ import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import ScrollToTop from './components/layout/ScrollToTop';
 import Home from './pages/Home';
-import Login from './pages/Login';
-import Register from './pages/Register';
-import Profile from './pages/Profile';
+
+const Login = lazy(() => import('./pages/Login'));
+const Register = lazy(() => import('./pages/Register'));
+const Profile = lazy(() => import('./pages/Profile'));
 
 // Student Pages
-import ShopList from './pages/student/ShopList';
-import ShopDetails from './pages/student/ShopDetails';
-import Cart from './pages/student/Cart';
-import Checkout from './pages/student/Checkout';
-import OrderStatus from './pages/student/OrderStatus';
-import Orders from './pages/student/Orders';
+const ShopList = lazy(() => import('./pages/student/ShopList'));
+const ShopDetails = lazy(() => import('./pages/student/ShopDetails'));
+const Cart = lazy(() => import('./pages/student/Cart'));
+const Checkout = lazy(() => import('./pages/student/Checkout'));
+const OrderStatus = lazy(() => import('./pages/student/OrderStatus'));
+const Orders = lazy(() => import('./pages/student/Orders'));
 
 // Vendor Pages
-import VendorDashboard from './pages/vendor/VendorDashboard';
+const VendorDashboard = lazy(() => import('./pages/vendor/VendorDashboard'));
 
 // Admin Pages
-import AdminDashboard from './pages/AdminDashboard';
-import FinancialDashboardPage from './pages/admin/FinancialDashboardPage';
+const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
+const FinancialDashboardPage = lazy(() => import('./pages/admin/FinancialDashboardPage'));
 
 // Legal & Privacy Pages
-import PrivacyPolicy from './pages/legal/PrivacyPolicy';
-import TermsOfService from './pages/legal/TermsOfService';
-import RefundPolicy from './pages/legal/RefundPolicy';
-import CookiePolicy from './pages/legal/CookiePolicy';
+const PrivacyPolicy = lazy(() => import('./pages/legal/PrivacyPolicy'));
+const TermsOfService = lazy(() => import('./pages/legal/TermsOfService'));
+const RefundPolicy = lazy(() => import('./pages/legal/RefundPolicy'));
+const CookiePolicy = lazy(() => import('./pages/legal/CookiePolicy'));
 
 // Minute Man Delivery Partner Pages
-import PartnerApply from './pages/minuteman/partner/PartnerApply';
-import PartnerApplicationStatus from './pages/minuteman/partner/PartnerApplicationStatus';
-import PartnerProfile from './pages/minuteman/partner/PartnerProfile';
-import PartnerDashboard from './pages/minuteman/partner/PartnerDashboard';
+const PartnerApply = lazy(() => import('./pages/minuteman/partner/PartnerApply'));
+const PartnerApplicationStatus = lazy(() => import('./pages/minuteman/partner/PartnerApplicationStatus'));
+const PartnerProfile = lazy(() => import('./pages/minuteman/partner/PartnerProfile'));
+const PartnerDashboard = lazy(() => import('./pages/minuteman/partner/PartnerDashboard'));
 
 // Minute Man Student Pages
-import MinuteManHome from './pages/minuteman/MinuteManHome';
-import MinuteManCart from './pages/minuteman/MinuteManCart';
-import MinuteManCheckout from './pages/minuteman/MinuteManCheckout';
-import MinuteManOrderStatus from './pages/minuteman/MinuteManOrderStatus';
-import MinuteManOrders from './pages/minuteman/MinuteManOrders';
+const MinuteManHome = lazy(() => import('./pages/minuteman/MinuteManHome'));
+const MinuteManCart = lazy(() => import('./pages/minuteman/MinuteManCart'));
+const MinuteManCheckout = lazy(() => import('./pages/minuteman/MinuteManCheckout'));
+const MinuteManOrderStatus = lazy(() => import('./pages/minuteman/MinuteManOrderStatus'));
+const MinuteManOrders = lazy(() => import('./pages/minuteman/MinuteManOrders'));
+
+const RouteLoader = () => (
+  <div className="p-16 flex justify-center items-center min-h-[60vh] bg-[#FFFFFF]">
+    <div className="animate-spin rounded-full h-9 w-9 border-2 border-[#EBEBEB] border-t-[#E23744]" />
+  </div>
+);
 
 // Protect routes using verified session user only (no client-side localStorage role bypass)
 const PrivateRoute = ({ children, role }) => {
@@ -72,7 +80,7 @@ function App() {
       <ScrollToTop />
       <Toaster
         position="top-center"
-        containerStyle={{ top: 86 }}
+        containerStyle={{ top: 72, left: 12, right: 12 }}
         toastOptions={{
           style: {
             background: '#FFFFFF',
@@ -83,6 +91,7 @@ function App() {
             borderRadius: '16px',
             fontSize: '14px',
             padding: '12px 16px',
+            maxWidth: 'calc(100vw - 24px)',
           },
           success: {
             iconTheme: {
@@ -101,7 +110,8 @@ function App() {
       <div className="flex flex-col min-h-screen bg-[#FFFFFF] text-[#222222]">
         <Navbar />
         <main className="flex-grow w-full">
-          <Routes>
+          <Suspense fallback={<RouteLoader />}>
+            <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
@@ -154,7 +164,8 @@ function App() {
 
             {/* Catch All */}
             <Route path="*" element={<Navigate to="/" />} />
-          </Routes>
+            </Routes>
+          </Suspense>
         </main>
         <Footer />
       </div>

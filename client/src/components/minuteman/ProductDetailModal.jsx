@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { X, Plus, Minus, ShoppingBag } from 'lucide-react';
 import { lockScroll } from '../../utils/scrollLock';
 import { VegMark, SaveHeart } from '../common/CardBits';
@@ -78,9 +79,9 @@ const ProductDetailModal = ({
     ? String(lineSubtotalRupees)
     : lineSubtotalRupees.toFixed(2);
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center sm:p-6"
+      className="fixed inset-0 z-[75] flex items-end sm:items-center justify-center sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="product-detail-title"
@@ -92,17 +93,17 @@ const ProductDetailModal = ({
       />
 
       <div
-        className="relative bg-white rounded-t-[28px] sm:rounded-[28px] w-full sm:max-w-[496px] overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.18)] ring-1 ring-black/[0.04] text-[#1A1816] max-h-[92vh] flex flex-col animate-sheet-up"
+        className="relative bg-white rounded-t-[28px] sm:rounded-[28px] w-full sm:max-w-[496px] overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.18)] ring-1 ring-black/[0.04] text-[#1A1816] max-h-[92dvh] flex flex-col animate-sheet-up"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Floating Close Button */}
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-white/90 backdrop-blur-md text-[#5C5650] hover:text-[#1A1816] hover:bg-white shadow-[0_2px_10px_rgba(0,0,0,0.08)] ring-1 ring-black/[0.05] flex items-center justify-center transition-all focus-ring"
+          className="absolute top-3.5 right-3.5 z-20 w-11 h-11 sm:w-9 sm:h-9 rounded-full bg-white/95 backdrop-blur-md text-[#5C5650] hover:text-[#1A1816] hover:bg-white shadow-[0_2px_10px_rgba(0,0,0,0.1)] ring-1 ring-black/[0.05] flex items-center justify-center transition-all focus-ring"
           aria-label="Close modal"
         >
-          <X className="w-4 h-4" strokeWidth={2.2} />
+          <X className="w-[18px] h-[18px] sm:w-4 sm:h-4" strokeWidth={2.2} />
         </button>
 
         <div className="overflow-y-auto overscroll-contain">
@@ -239,22 +240,22 @@ const ProductDetailModal = ({
                       type="button"
                       onClick={handleDecrement}
                       disabled={quantity <= 1}
-                      className="w-8 h-8 rounded-full bg-white flex items-center justify-center text-[#1A1816] hover:text-[#E23744] disabled:opacity-35 shadow-[0_1px_2px_rgba(0,0,0,0.06)] transition-colors focus-ring"
+                      className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#1A1816] hover:text-[#E23744] disabled:opacity-35 shadow-[0_1px_2px_rgba(0,0,0,0.06)] transition-colors focus-ring"
                       aria-label="Decrease quantity"
                     >
-                      <Minus className="w-3.5 h-3.5" strokeWidth={2.2} />
+                      <Minus className="w-4 h-4" strokeWidth={2.2} />
                     </button>
-                    <span className="font-semibold text-[14.5px] px-2 text-[#1A1816] min-w-[28px] text-center tabular-nums">
+                    <span className="font-semibold text-[15px] px-2 text-[#1A1816] min-w-[28px] text-center tabular-nums">
                       {quantity}
                     </span>
                     <button
                       type="button"
                       onClick={handleIncrement}
                       disabled={quantity >= maxAddable}
-                      className="w-8 h-8 rounded-full bg-white flex items-center justify-center text-[#1A1816] hover:text-[#E23744] disabled:opacity-35 shadow-[0_1px_2px_rgba(0,0,0,0.06)] transition-colors focus-ring"
+                      className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#1A1816] hover:text-[#E23744] disabled:opacity-35 shadow-[0_1px_2px_rgba(0,0,0,0.06)] transition-colors focus-ring"
                       aria-label="Increase quantity"
                     >
-                      <Plus className="w-3.5 h-3.5" strokeWidth={2.2} />
+                      <Plus className="w-4 h-4" strokeWidth={2.2} />
                     </button>
                   </div>
                 )
@@ -307,7 +308,7 @@ const ProductDetailModal = ({
         </div>
 
         {/* Sticky Modal Footer */}
-        <div className="px-6 sm:px-7 py-4 bg-white border-t border-[#F1EFEA] flex items-center justify-between gap-4 shrink-0">
+        <div className="px-5 sm:px-7 pt-4 safe-pb bg-white border-t border-[#F1EFEA] flex items-center justify-between gap-4 shrink-0">
           {inCartQty > 0 ? (
             <>
               <div>
@@ -352,7 +353,8 @@ const ProductDetailModal = ({
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
 

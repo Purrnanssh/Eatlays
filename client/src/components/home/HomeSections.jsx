@@ -18,34 +18,34 @@ const WAYS = [
 ];
 
 export const ServiceTrio = () => (
-  <section aria-labelledby="home-title" className="pt-10 sm:pt-16 pb-6 sm:pb-10">
+  <section aria-labelledby="home-title" className="pt-6 sm:pt-16 pb-4 sm:pb-10">
     <h1
       id="home-title"
-      className="text-[32px] sm:text-[44px] font-bold tracking-[-0.04em] leading-[1.05] text-[#222222] max-w-[620px] text-balance"
+      className="text-[28px] min-[390px]:text-[32px] sm:text-[44px] font-bold tracking-[-0.04em] leading-[1.06] text-[#222222] max-w-[620px] text-balance"
     >
       Dine in, take away, or get groceries delivered.
     </h1>
 
-    <div className="mt-8 sm:mt-12 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-5">
+    <div className="mt-6 sm:mt-12 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-5">
       {WAYS.map((way, i) => (
         <Link
           key={way.key}
           to={way.to}
           onClick={() => way.pref && setOrderPreference(way.pref)}
           style={{ backgroundColor: way.tint, animationDelay: `${i * 60}ms` }}
-          className="group rounded-[28px] focus-ring animate-rise-in transition-transform duration-300 ease-airy hover:-translate-y-0.5 flex items-center gap-4 p-4 pr-5 sm:flex-col sm:items-stretch sm:justify-between sm:gap-0 sm:p-7 sm:min-h-[248px]"
+          className="group rounded-[24px] sm:rounded-[28px] focus-ring animate-rise-in transition-transform duration-300 ease-airy hover:-translate-y-0.5 active:scale-[0.99] flex items-center gap-3.5 sm:gap-0 p-3.5 pr-4 sm:flex-col sm:items-stretch sm:justify-between sm:p-7 sm:min-h-[248px]"
         >
           <span className="shrink-0 transition-transform duration-500 ease-airy group-hover:scale-[1.06] group-hover:-rotate-3 sm:self-start">
-            <way.Icon size={60} className="sm:hidden" />
+            <way.Icon size={56} className="sm:hidden" />
             <way.Icon size={96} className="hidden sm:block" />
           </span>
 
           <span className="flex-1 sm:flex-none flex items-center sm:items-end justify-between gap-3 min-w-0">
             <span className="min-w-0">
-              <span className="block text-[18px] sm:text-[22px] font-bold tracking-[-0.02em] text-[#222222] leading-tight">
+              <span className="block text-[17.5px] sm:text-[22px] font-bold tracking-[-0.02em] text-[#222222] leading-tight">
                 {way.title}
               </span>
-              <span className="block mt-0.5 text-[14px] text-[#6A6A6A] truncate">{way.caption}</span>
+              <span className="block mt-0.5 text-[13.5px] sm:text-[14px] text-[#6A6A6A] truncate">{way.caption}</span>
             </span>
             <span className="shrink-0 w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#222222] shadow-[0_1px_2px_rgba(0,0,0,0.06)] transition-colors duration-500 ease-in-out group-hover:bg-[#222222] group-hover:text-white">
               <ArrowRight className="w-[18px] h-[18px] transition-transform duration-500 ease-in-out group-hover:translate-x-0.5" strokeWidth={2.2} />
@@ -72,7 +72,7 @@ const ArrowButton = ({ dir, disabled, onClick }) => (
 );
 
 const DEFAULT_ITEM_WIDTH =
-  'w-[64%] sm:w-[calc((100%-40px)/3)] lg:w-[calc((100%-72px)/4)] xl:w-[calc((100%-96px)/5)]';
+  'w-[68%] min-[400px]:w-[64%] sm:w-[calc((100%-40px)/3)] lg:w-[calc((100%-72px)/4)] xl:w-[calc((100%-96px)/5)]';
 
 export const Shelf = ({ title, to, children, itemClassName = DEFAULT_ITEM_WIDTH, id }) => {
   const scroller = useRef(null);
@@ -121,12 +121,12 @@ export const Shelf = ({ title, to, children, itemClassName = DEFAULT_ITEM_WIDTH,
   );
 
   return (
-    <section id={id} className="py-8 sm:py-12">
-      <div className="flex items-center justify-between gap-4 mb-5 sm:mb-6">
+    <section id={id} className="py-6 sm:py-12">
+      <div className="flex items-center justify-between gap-4 mb-3.5 sm:mb-6">
         <div className="min-w-0">
           <h2 className="text-[20px] sm:text-[22px] font-semibold tracking-[-0.02em] text-[#222222] leading-tight">
             {to ? (
-              <Link to={to} className="group inline-flex items-center gap-0.5 rounded-md focus-ring">
+              <Link to={to} className="group inline-flex items-center min-h-[44px] py-1 gap-0.5 rounded-md focus-ring">
                 {heading}
               </Link>
             ) : (
@@ -142,7 +142,7 @@ export const Shelf = ({ title, to, children, itemClassName = DEFAULT_ITEM_WIDTH,
 
       <div
         ref={scroller}
-        className="flex gap-4 sm:gap-5 lg:gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth scrollbar-none -mx-5 px-5 scroll-px-5 sm:-mx-8 sm:px-8 sm:scroll-px-8 lg:mx-0 lg:px-0 lg:scroll-px-0 pb-1"
+        className="flex gap-3.5 sm:gap-5 lg:gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth scrollbar-none -mx-4 px-4 scroll-px-4 sm:-mx-8 sm:px-8 sm:scroll-px-8 lg:mx-0 lg:px-0 lg:scroll-px-0 pb-1"
       >
         {Children.map(children, (child) =>
           child ? <div className={`snap-start shrink-0 ${itemClassName}`}>{child}</div> : null
@@ -215,7 +215,7 @@ export const GroceryCard = ({ product, inCartQty = 0, onOpen, onAdd, onUpdateQty
         </h3>
 
         <div className="mt-auto pt-3 flex items-center justify-between gap-2">
-          <div className="flex items-baseline gap-1.5 min-w-0">
+          <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 min-w-0">
             <span className="text-[15.5px] font-bold text-[#1F1B18] tabular-nums leading-none">
               ₹{pricing.priceFormatted}
             </span>
@@ -227,14 +227,14 @@ export const GroceryCard = ({ product, inCartQty = 0, onOpen, onAdd, onUpdateQty
           </div>
 
           {canAdd && (
-            <div onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
+            <div className="shrink-0" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
               {inCartQty > 0 ? (
-                <div className="inline-flex items-center h-8 rounded-full bg-[#E23744] text-white shadow-[0_4px_12px_rgba(226,55,68,0.26)]">
+                <div className="inline-flex items-center h-10 sm:h-9 rounded-full bg-[#E23744] text-white shadow-[0_4px_12px_rgba(226,55,68,0.26)]">
                   <button
                     type="button"
                     aria-label={`Remove one ${title}`}
                     onClick={() => onUpdateQty?.(product._id, inCartQty - 1)}
-                    className="w-7 h-8 rounded-l-full flex items-center justify-center hover:bg-black/10 transition-colors"
+                    className="w-8 h-10 sm:w-8 sm:h-9 rounded-l-full flex items-center justify-center hover:bg-black/10 transition-colors"
                   >
                     <Minus className="w-3.5 h-3.5" strokeWidth={2.6} />
                   </button>
@@ -245,7 +245,7 @@ export const GroceryCard = ({ product, inCartQty = 0, onOpen, onAdd, onUpdateQty
                     type="button"
                     aria-label={`Add one more ${title}`}
                     onClick={() => onUpdateQty?.(product._id, inCartQty + 1)}
-                    className="w-7 h-8 rounded-r-full flex items-center justify-center hover:bg-black/10 transition-colors"
+                    className="w-8 h-10 sm:w-8 sm:h-9 rounded-r-full flex items-center justify-center hover:bg-black/10 transition-colors"
                   >
                     <Plus className="w-3.5 h-3.5" strokeWidth={2.6} />
                   </button>
@@ -255,7 +255,7 @@ export const GroceryCard = ({ product, inCartQty = 0, onOpen, onAdd, onUpdateQty
                   type="button"
                   aria-label={`Add ${title} to Minute Man bag`}
                   onClick={() => onAdd(product, 1)}
-                  className="h-8 px-3.5 rounded-full border border-[#E23744]/30 bg-[#FFF5F5] text-[#E23744] hover:bg-[#FFECEE] hover:border-[#E23744]/50 text-[12.5px] font-bold tracking-[0.02em] active:scale-[0.97] transition-colors duration-200 focus-ring"
+                  className="h-10 sm:h-9 px-4 rounded-full border border-[#E23744]/30 bg-[#FFF5F5] text-[#E23744] hover:bg-[#FFECEE] hover:border-[#E23744]/50 text-[12.5px] font-bold tracking-[0.02em] active:scale-[0.97] transition-colors duration-200 focus-ring"
                 >
                   ADD
                 </button>

@@ -84,11 +84,11 @@ const GroceryProductCard = ({
           ) : null}
         </div>
 
-        {/* Top-right save heart */}
+        {/* Top-right save heart — always visible on touch/mobile, hover-reveal on desktop */}
         {onToggleSave && (
           <div
             className={`absolute top-2 right-2 transition-opacity duration-200 ${
-              isSaved ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 focus-within:opacity-100'
+              isSaved ? 'opacity-100' : 'opacity-90 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-within:opacity-100'
             }`}
           >
             <SaveHeart
@@ -108,7 +108,7 @@ const GroceryProductCard = ({
       </div>
 
       {/* Product Copy & Tactile Action Row */}
-      <div className="flex flex-col flex-1 p-3 sm:p-3.5">
+      <div className="flex flex-col flex-1 p-2.5 sm:p-3.5">
         <button
           type="button"
           onClick={() => onOpen?.(prod)}
@@ -124,13 +124,13 @@ const GroceryProductCard = ({
           </h3>
         </button>
 
-        <div className="mt-auto pt-3 flex items-center justify-between gap-2">
-          <div className="flex items-baseline gap-1.5 min-w-0">
-            <span className="text-[15.5px] sm:text-[16px] font-bold text-[#1F1B18] tabular-nums leading-none">
+        <div className="mt-auto pt-2.5 sm:pt-3 flex items-center justify-between gap-1.5 sm:gap-2">
+          <div className="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-1.5 min-w-0">
+            <span className="text-[15px] sm:text-[16px] font-bold text-[#1F1B18] tabular-nums leading-none">
               ₹{pricing.priceFormatted}
             </span>
             {pricing.hasDiscount && (
-              <span className="text-[12px] text-[#9A938C] line-through tabular-nums leading-none">
+              <span className="text-[11.5px] sm:text-[12px] text-[#9A938C] line-through tabular-nums leading-none">
                 ₹{pricing.mrpFormatted}
               </span>
             )}
@@ -139,19 +139,19 @@ const GroceryProductCard = ({
           {!isOutOfStock && onAdd && (
             <div className="shrink-0">
               {inCartQty > 0 ? (
-                <div className="inline-flex items-center h-8 rounded-full bg-[#E23744] text-white shadow-[0_4px_12px_rgba(226,55,68,0.26)]">
+                <div className="inline-flex items-center h-10 sm:h-9 rounded-full bg-[#E23744] text-white shadow-[0_4px_12px_rgba(226,55,68,0.26)]">
                   <button
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation();
                       onUpdateQty?.(prod._id, inCartQty - 1);
                     }}
-                    className="w-7 h-8 rounded-l-full flex items-center justify-center hover:bg-black/10 transition-colors focus-ring"
+                    className="w-8 h-10 sm:w-8 sm:h-9 rounded-l-full flex items-center justify-center hover:bg-black/10 transition-colors focus-ring"
                     aria-label={`Remove one ${title}`}
                   >
                     <Minus className="w-3.5 h-3.5" strokeWidth={2.6} />
                   </button>
-                  <span className="min-w-[18px] text-center text-[13px] font-bold tabular-nums">
+                  <span className="min-w-[16px] text-center text-[13px] font-bold tabular-nums">
                     {inCartQty}
                   </span>
                   <button
@@ -161,7 +161,7 @@ const GroceryProductCard = ({
                       e.stopPropagation();
                       onUpdateQty?.(prod._id, inCartQty + 1);
                     }}
-                    className="w-7 h-8 rounded-r-full flex items-center justify-center hover:bg-black/10 transition-colors disabled:opacity-40 focus-ring"
+                    className="w-8 h-10 sm:w-8 sm:h-9 rounded-r-full flex items-center justify-center hover:bg-black/10 transition-colors disabled:opacity-40 focus-ring"
                     aria-label={`Add one more ${title}`}
                   >
                     <Plus className="w-3.5 h-3.5" strokeWidth={2.6} />
@@ -175,7 +175,7 @@ const GroceryProductCard = ({
                     onAdd(prod, 1);
                   }}
                   aria-label={`Add ${title} to bag`}
-                  className="h-8 px-3.5 rounded-full border border-[#E23744]/30 bg-[#FFF5F5] text-[#E23744] hover:bg-[#FFECEE] hover:border-[#E23744]/50 text-[12.5px] font-bold tracking-[0.02em] active:scale-[0.97] transition-colors duration-200 focus-ring"
+                  className="h-10 sm:h-9 px-3.5 sm:px-4 rounded-full border border-[#E23744]/30 bg-[#FFF5F5] text-[#E23744] hover:bg-[#FFECEE] hover:border-[#E23744]/50 text-[12.5px] font-bold tracking-[0.02em] active:scale-[0.97] transition-colors duration-200 focus-ring"
                 >
                   ADD
                 </button>
