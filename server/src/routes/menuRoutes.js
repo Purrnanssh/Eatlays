@@ -1,7 +1,10 @@
 const express = require('express');
 const router = express.Router();
-const { addMenuItem, updateMenuItem, deleteMenuItem } = require('../controllers/menuController');
+const { getAllDishes, addMenuItem, updateMenuItem, deleteMenuItem } = require('../controllers/menuController');
 const { protect, authorizeVendor } = require('../middleware/authMiddleware');
+
+router.route('/dishes')
+  .get(getAllDishes);
 
 router.route('/')
   .post(protect, authorizeVendor, addMenuItem);

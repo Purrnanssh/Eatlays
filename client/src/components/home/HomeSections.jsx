@@ -173,7 +173,7 @@ export const GroceryCard = ({ product, inCartQty = 0, onOpen, onAdd, onUpdateQty
         }
       }}
       aria-label={`${title}, ₹${pricing.priceFormatted}`}
-      className="group cursor-pointer flex flex-col h-full rounded-[20px] bg-white border border-[#EFECE8] hover:border-[#DDD7CE] transition-all duration-300 ease-airy hover:shadow-[0_12px_28px_-10px_rgba(31,27,24,0.12)] overflow-hidden focus-ring"
+      className="group cursor-pointer flex flex-col h-full rounded-[20px] bg-white border border-[#F0EEEA] hover:border-[#E6E2DC] transition-colors duration-300 ease-airy overflow-hidden focus-ring"
     >
       <div className="relative aspect-[1/0.94] bg-gradient-to-b from-[#FBFAF8] to-[#F4F2ED] border-b border-[#F3F0EB] p-3.5 sm:p-4 overflow-hidden">
         <img
@@ -181,7 +181,7 @@ export const GroceryCard = ({ product, inCartQty = 0, onOpen, onAdd, onUpdateQty
           alt={title}
           loading="lazy"
           referrerPolicy="no-referrer"
-          className="w-full h-full rounded-[12px] object-contain mix-blend-multiply drop-shadow-[0_8px_14px_rgba(31,27,24,0.08)] transition-transform duration-500 ease-airy group-hover:scale-[1.07] group-hover:-translate-y-0.5"
+          className="w-full h-full rounded-[12px] object-contain mix-blend-multiply drop-shadow-[0_8px_14px_rgba(31,27,24,0.08)] transition-transform duration-700 ease-airy group-hover:scale-[1.025]"
           onError={(e) => {
             e.currentTarget.onerror = null;
             e.currentTarget.src = PACKSHOT_FALLBACK;
@@ -255,7 +255,7 @@ export const GroceryCard = ({ product, inCartQty = 0, onOpen, onAdd, onUpdateQty
                   type="button"
                   aria-label={`Add ${title} to Minute Man bag`}
                   onClick={() => onAdd(product, 1)}
-                  className="h-8 px-3.5 rounded-full border border-[#E23744]/30 bg-[#FFF5F5] text-[#E23744] hover:bg-[#E23744] hover:text-white hover:border-[#E23744] text-[12.5px] font-bold tracking-[0.02em] active:scale-95 transition-all"
+                  className="h-8 px-3.5 rounded-full border border-[#E23744]/30 bg-[#FFF5F5] text-[#E23744] hover:bg-[#FFECEE] hover:border-[#E23744]/50 text-[12.5px] font-bold tracking-[0.02em] active:scale-[0.97] transition-colors duration-200 focus-ring"
                 >
                   ADD
                 </button>

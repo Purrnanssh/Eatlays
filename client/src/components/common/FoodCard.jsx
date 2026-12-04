@@ -1,5 +1,5 @@
 import { Clock, Minus, Plus } from 'lucide-react';
-import { getDishFallbackImage, getOutletHighlights, upgradeFoodImageUrl } from '../../utils/foodVisuals';
+import { getDishVisual, getOutletHighlights } from '../../utils/foodVisuals';
 import { useSavedItems } from '../../hooks/useSavedItems';
 import { PhotoBadge, Rating, SaveHeart, VegMark } from './CardBits';
 
@@ -27,8 +27,9 @@ const FoodCard = ({
   eager = false,
 }) => {
   const isVeg = item.isVeg !== false;
-  const fallbackImg = getDishFallbackImage(item.category, item.name);
-  const imgSrc = upgradeFoodImageUrl(item.image || fallbackImg, variant === 'poster' ? 720 : 480);
+  const visual = getDishVisual(item, variant === 'poster' ? 720 : 480);
+  const fallbackImg = visual.fallback;
+  const imgSrc = visual.src;
   const description = cleanText(item.description);
   const itemId = item.id || item._id;
   const { isSaved, toggle } = useSavedItems('dishes');

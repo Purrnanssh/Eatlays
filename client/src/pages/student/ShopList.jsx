@@ -7,9 +7,11 @@ import PillMenu from '../../components/common/PillMenu';
 import { MinuteManIcon } from '../../components/brand/ServiceIcons';
 import { getOutletHighlights } from '../../utils/foodVisuals';
 import { fetchShops, getCachedShops } from '../../utils/shopsCache';
+import { fetchAllDishes, getCachedDishes } from '../../utils/dishesCache';
 import minutemanSnacksImg from '../../assets/minuteman-snacks.jpg';
 import { lockScroll } from '../../utils/scrollLock';
-import CravingRail from '../../components/student/CravingRail';
+import CravingRail, { findCraving } from '../../components/student/CravingRail';
+import CravingDishExplorer from '../../components/student/CravingDishExplorer';
 
 const DEFAULT_SHOPS = [
   {
@@ -281,17 +283,42 @@ const GRID =
 const ShopList = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [shops, setShops] = useState(() => getCachedShops());
+  const [allDishes, setAllDishes] = useState(() => getCachedDishes());
+  const [dishesLoading, setDishesLoading] = useState(false);
   const [activeOrders, setActiveOrders] = useState([]);
-  const [searchQuery, setSearchQuery] = useState(searchParams.get('q') || '');
+  const [cravingKey, setCravingKey] = useState(() => {
+    const c = searchParams.get('craving');
+    if (c) return c;
+    const qMatch = findCraving(searchParams.get('q'));
+    return qMatch ? qMatch.query : '';
+  });
+  const [searchQuery, setSearchQuery] = useState(() => {
+    const q = searchParams.get('q') || '';
+    return !searchParams.get('craving') && findCraving(q) ? '' : q;
+  });
   const [court, setCourt] = useState(searchParams.get('court') || 'All');
   const [filters, setFilters] = useState(DEFAULT_FILTERS);
   const [sheetOpen, setSheetOpen] = useState(false);
   const closeSheet = useCallback(() => setSheetOpen(false), []);
 
   useEffect(() => {
+    const cParam = searchParams.get('craving');
     const qParam = searchParams.get('q');
     const courtParam = searchParams.get('court');
-    if (qParam !== null) setSearchQuery(qParam);
+    if (cParam !== null) {
+      setCravingKey(cParam);
+    } else if (qParam !== null) {
+      const matched = findCraving(qParam);
+      if (matched) {
+        setCravingKey(matched.query);
+        setSearchQuery('');
+      } else {
+        setCravingKey('');
+        setSearchQuery(qParam);
+      }
+    } else {
+      setCravingKey('');
+    }
     if (courtParam !== null) setCourt(courtParam);
   }, [searchParams]);
 
@@ -299,7 +326,8 @@ const ShopList = () => {
     let isMounted = true;
 
     fetchShops().then((data) => {
-      if (isMounted) setShops(data || DEFAULT_SHOPS);
+      const resolved = data || DEFAULT_SHOPS;
+      if (isMounted) setShops(resolved);
     });
 
     if (localStorage.getItem('eatlays_token')) {
@@ -320,6 +348,38 @@ const ShopList = () => {
 
   const list = shops || [];
   const loading = shops === null;
+  const activeCraving = useMemo(() => findCraving(cravingKey), [cravingKey]);
+
+  // Load cross-kitchen dishes immediately when a craving is selected,
+  // and warm the cache gently in the background once shops have loaded so tapping Dosa is instant.
+  useEffect(() => {
+    if (allDishes !== null || shops === null) return undefined;
+    let cancelled = false;
+
+    const loadDishes = () => {
+      setDishesLoading(true);
+      fetchAllDishes(shops)
+        .then((data) => {
+          if (!cancelled) setAllDishes(data || []);
+        })
+        .finally(() => {
+          if (!cancelled) setDishesLoading(false);
+        });
+    };
+
+    if (activeCraving) {
+      loadDishes();
+      return () => {
+        cancelled = true;
+      };
+    }
+
+    const timer = setTimeout(loadDishes, 350);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [activeCraving, allDishes, shops]);
 
   const courts = useMemo(() => Array.from(new Set(list.map(courtOf))), [list]);
 
@@ -349,11 +409,21 @@ const ShopList = () => {
   };
 
   const pickCraving = (value) => {
-    setSearchQuery(value);
-    updateParam('q', value);
+    const next = new URLSearchParams(searchParams);
+    if (value) {
+      setCravingKey(value);
+      next.set('craving', value);
+      next.delete('q');
+    } else {
+      setCravingKey('');
+      next.delete('craving');
+      next.delete('q');
+    }
+    setSearchParams(next, { replace: true });
   };
 
   const resetAll = () => {
+    setCravingKey('');
     setSearchQuery('');
     setCourt('All');
     setFilters(DEFAULT_FILTERS);
@@ -361,9 +431,20 @@ const ShopList = () => {
   };
 
   return (
-    <div className="bg-white text-[#222222] pb-16 sm:pb-24">
-      <CravingRail active={searchQuery} onSelect={pickCraving} />
+    <div className="bg-white text-[#222222] pb-24 sm:pb-28">
+      <CravingRail active={activeCraving?.query || ''} onSelect={pickCraving} />
 
+      {activeCraving ? (
+        <CravingDishExplorer
+          key={activeCraving.query}
+          craving={activeCraving}
+          allDishes={allDishes}
+          loading={allDishes === null || dishesLoading}
+          shops={list}
+          onBackToKitchens={() => pickCraving('')}
+        />
+      ) : (
+        <>
       {/* Title, search and controls — one quiet row */}
       <div className="container-wide pt-8 sm:pt-12 pb-6 sm:pb-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
@@ -524,6 +605,8 @@ const ShopList = () => {
           }}
           onClose={closeSheet}
         />
+      )}
+        </>
       )}
     </div>
   );

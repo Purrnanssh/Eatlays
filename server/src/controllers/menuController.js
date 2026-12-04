@@ -35,9 +35,9 @@ const normalizeName = (str) => {
   return str.toLowerCase().replace(/[^a-z0-9]/g, '');
 };
 
-// Map shop slug or id to authentic menu key
-const findAuthenticMenu = (shopIdentifier, shopDoc) => {
-  if (!shopIdentifier && !shopDoc) return authenticMenus['NesCafe'];
+// Map shop slug or id to authentic menu key (strictMode avoids falling back to NesCafe for unmatched shops)
+const findAuthenticMenu = (shopIdentifier, shopDoc, { strict = false } = {}) => {
+  if (!shopIdentifier && !shopDoc) return strict ? [] : authenticMenus['NesCafe'];
 
   const targetName = shopDoc?.name || shopIdentifier;
   const norm = normalizeName(targetName);
@@ -69,7 +69,107 @@ const findAuthenticMenu = (shopIdentifier, shopDoc) => {
   if (norm.includes('lamba')) return authenticMenus['Lamba Juice Bar'];
   if (norm.includes('chaat')) return authenticMenus['Chaat Current'];
 
-  return authenticMenus['NesCafe'];
+  return strict ? [] : authenticMenus['NesCafe'];
+};
+
+// @desc    Get all dishes across all shops (optionally filtered by query)
+// @route   GET /api/menu/dishes
+// @access  Public
+const getAllDishes = async (req, res) => {
+  try {
+    const mongoose = require('mongoose');
+    const q = typeof req.query.q === 'string' ? req.query.q.trim().toLowerCase() : '';
+
+    const toShopSummary = (shop) => ({
+      _id: String(shop._id),
+      name: shop.name,
+      foodCourtId: shop.foodCourtId || { name: 'Campus Café' },
+      isOpen: shop.isOpen !== false,
+      estimatedPreparationTime: shop.estimatedPreparationTime || 10,
+      image: shop.image || '',
+      description: shop.description || '',
+    });
+
+    const dishes = [];
+
+    if (mongoose.connection.readyState === 1) {
+      try {
+        const shops = await Shop.find({ isActive: { $ne: false } })
+          .populate('foodCourtId', 'name status')
+          .lean();
+
+        if (shops.length > 0) {
+          const shopIds = shops.map((s) => s._id);
+          const allPersisted = await MenuItem.find({ shopId: { $in: shopIds } }).lean();
+          const byShop = new Map();
+          for (const item of allPersisted) {
+            const sid = String(item.shopId);
+            if (!byShop.has(sid)) byShop.set(sid, []);
+            byShop.get(sid).push(item);
+          }
+
+          for (const shop of shops) {
+            const sid = String(shop._id);
+            const shopSummary = toShopSummary(shop);
+            const persisted = byShop.get(sid);
+            if (persisted && persisted.length > 0) {
+              for (const item of persisted) {
+                const formatted = formatPersistedMenuItem(item, shop);
+                dishes.push({ ...formatted, shop: shopSummary });
+              }
+            } else {
+              const fallback = findAuthenticMenu(sid, shop, { strict: true });
+              for (const item of formatShowcaseMenuItems(fallback)) {
+                dishes.push({
+                  ...item,
+                  _id: `${sid}__${item._id || normalizeName(item.name)}`,
+                  shopId: sid,
+                  shop: shopSummary,
+                });
+              }
+            }
+          }
+        }
+      } catch (e) {
+        console.warn('DB getAllDishes failed, falling back to showcase menus:', e.message);
+      }
+    }
+
+    if (dishes.length === 0) {
+      for (const [outletName, items] of Object.entries(authenticMenus)) {
+        const sid = normalizeName(outletName);
+        const shopSummary = {
+          _id: sid,
+          name: outletName,
+          foodCourtId: { name: 'Campus Café' },
+          isOpen: true,
+          estimatedPreparationTime: 10,
+          image: '',
+          description: '',
+        };
+        for (const item of formatShowcaseMenuItems(items)) {
+          dishes.push({
+            ...item,
+            _id: `${sid}__${item._id || normalizeName(item.name)}`,
+            shopId: sid,
+            shop: shopSummary,
+          });
+        }
+      }
+    }
+
+    const filtered = q
+      ? dishes.filter((d) =>
+          `${d.name || ''} ${d.category || ''} ${d.description || ''} ${d.shop?.name || ''}`
+            .toLowerCase()
+            .includes(q)
+        )
+      : dishes;
+
+    return res.json(filtered);
+  } catch (error) {
+    return res.status(500).json({ message: error.message });
+  }
 };
 
 // @desc    Get menu for a specific shop
@@ -249,4 +349,4 @@ const deleteMenuItem = async (req, res) => {
   }
 };
 
-module.exports = { getMenuByShop, addMenuItem, updateMenuItem, deleteMenuItem };
+module.exports = { getAllDishes, getMenuByShop, addMenuItem, updateMenuItem, deleteMenuItem };

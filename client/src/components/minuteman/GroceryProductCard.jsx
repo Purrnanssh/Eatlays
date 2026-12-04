@@ -37,13 +37,13 @@ const GroceryProductCard = ({
     <article
       className={`group relative flex flex-col h-full rounded-[20px] bg-white border border-[#F0EEEA] hover:border-[#E6E2DC] transition-colors duration-300 ease-airy overflow-hidden ${className}`}
     >
-      {/* Studio Packshot Stage */}
-      <div className="relative aspect-[1/0.94] w-full bg-[#F8F7F5] overflow-hidden">
+      {/* Full-bleed Product Visual */}
+      <div className="relative aspect-square w-full bg-[#F8F7F5] overflow-hidden">
         <button
           type="button"
           onClick={() => onOpen?.(prod)}
           aria-label={`View ${title}`}
-          className="block w-full h-full p-3.5 sm:p-4 focus-ring cursor-pointer"
+          className="block w-full h-full focus-ring cursor-pointer"
         >
           <img
             src={prod.image || PACKSHOT_FALLBACK}
@@ -51,7 +51,7 @@ const GroceryProductCard = ({
             loading={eager ? 'eager' : 'lazy'}
             decoding="async"
             referrerPolicy="no-referrer"
-            className={`w-full h-full rounded-[12px] object-contain mix-blend-multiply drop-shadow-[0_8px_14px_rgba(31,27,24,0.08)] transition-transform duration-700 ease-airy group-hover:scale-[1.025] ${
+            className={`w-full h-full object-cover transition-transform duration-700 ease-airy group-hover:scale-[1.04] ${
               isOutOfStock ? 'grayscale opacity-50' : ''
             }`}
             onError={(e) => {

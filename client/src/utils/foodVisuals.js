@@ -10,6 +10,56 @@ export const FALLBACK_FRIES_IMAGE =
 export const FALLBACK_DOSA_IMAGE =
   'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&q=85&w=1000';
 
+// Verified South Indian dosa photography variants (visually audited) so multi-dosa grids feel editorial and appetizing
+const DOSA_PHOTO_VARIANTS = {
+  classic: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&q=85&w=900',
+  paper: 'https://images.unsplash.com/photo-1751560455942-f859f1215826?auto=format&fit=crop&q=85&w=900',
+  podi: 'https://images.pexels.com/photos/5560763/pexels-photo-5560763.jpeg?auto=compress&cs=tinysrgb&w=900',
+  roast: 'https://images.pexels.com/photos/20422123/pexels-photo-20422123.jpeg?auto=compress&cs=tinysrgb&w=900',
+  butter: 'https://images.pexels.com/photos/20422138/pexels-photo-20422138.jpeg?auto=compress&cs=tinysrgb&w=900',
+  platter: 'https://images.pexels.com/photos/9619560/pexels-photo-9619560.jpeg?auto=compress&cs=tinysrgb&w=900',
+  masala: 'https://images.pexels.com/photos/12392915/pexels-photo-12392915.jpeg?auto=compress&cs=tinysrgb&w=900',
+};
+
+// Generic salad photo that legacy seed scripts assigned as a catch-all placeholder to non-salad items (Dosa, Coffee, Chaap, Thali, etc.)
+const GENERIC_PLACEHOLDER_PHOTO_ID = 'photo-1546069901-ba9599a7e63c';
+
+const hashText = (str = '') => {
+  let h = 0;
+  for (let i = 0; i < str.length; i += 1) {
+    h = (h * 31 + str.charCodeAt(i)) >>> 0;
+  }
+  return h;
+};
+
+const pickDosaPhoto = (name = '') => {
+  const n = name.toLowerCase();
+  if (n.includes('paper')) return DOSA_PHOTO_VARIANTS.paper;
+  if (n.includes('podi')) return DOSA_PHOTO_VARIANTS.podi;
+  if (n.includes('butter') && !n.includes('masala')) return DOSA_PHOTO_VARIANTS.butter;
+  if (n.includes('butter') && n.includes('masala')) return DOSA_PHOTO_VARIANTS.butter;
+  if (n.includes('mysore') || n.includes('kadhai') || n.includes('schezwan') || n.includes('chilli')) {
+    return DOSA_PHOTO_VARIANTS.masala;
+  }
+  if (n.includes('masala') && n.includes('ghee')) return DOSA_PHOTO_VARIANTS.podi;
+  if (n.includes('masala')) return DOSA_PHOTO_VARIANTS.masala;
+  if (n.includes('plain') || n.includes('jain')) return DOSA_PHOTO_VARIANTS.roast;
+  if (n.includes('spl') || n.includes('special') || n.includes('onion')) return DOSA_PHOTO_VARIANTS.classic;
+  if (n.includes('uttapam') || n.includes('idli') || n.includes('vada')) return DOSA_PHOTO_VARIANTS.platter;
+  const pool = [
+    DOSA_PHOTO_VARIANTS.classic,
+    DOSA_PHOTO_VARIANTS.masala,
+    DOSA_PHOTO_VARIANTS.podi,
+    DOSA_PHOTO_VARIANTS.butter,
+    DOSA_PHOTO_VARIANTS.paper,
+    DOSA_PHOTO_VARIANTS.roast,
+  ];
+  return pool[hashText(n) % pool.length];
+};
+
+export const FALLBACK_VEG_BIRYANI_IMAGE =
+  'https://images.pexels.com/photos/37303308/pexels-photo-37303308.jpeg?auto=compress&cs=tinysrgb&w=900';
+
 export const FALLBACK_NOODLES_IMAGE =
   'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&q=85&w=1000';
 
@@ -123,11 +173,29 @@ const KITCHEN_VISUALS = {
 
 export const getDishFallbackImage = (category = '', name = '') => {
   const text = `${category} ${name}`.toLowerCase();
+  if (text.includes('dosa') || text.includes('idli') || text.includes('vada') || text.includes('uttapam')) {
+    return pickDosaPhoto(name || category);
+  }
+  if (text.includes('biryani') || String(name).toLowerCase().includes('pulao')) {
+    return FALLBACK_VEG_BIRYANI_IMAGE;
+  }
   if (text.includes('fries') || text.includes('onion ring') || text.includes('potato')) {
     return FALLBACK_FRIES_IMAGE;
   }
-  if (text.includes('dosa') || text.includes('idli') || text.includes('vada') || text.includes('uttapam')) {
-    return FALLBACK_DOSA_IMAGE;
+  if (text.includes('momo') || text.includes('dimsum')) {
+    return 'https://images.pexels.com/photos/33670191/pexels-photo-33670191/free-photo-of-artistic-presentation-of-momos-with-sauce.jpeg?auto=compress&cs=tinysrgb&w=900';
+  }
+  if (text.includes('thali') || text.includes('dal') || text.includes('paneer gravy') || text.includes('curry') || text.includes('sabzi')) {
+    return 'https://images.pexels.com/photos/8148149/pexels-photo-8148149.jpeg?auto=compress&cs=tinysrgb&w=900';
+  }
+  if (text.includes('chaap') || text.includes('tikka') || text.includes('tandoori')) {
+    return 'https://images.pexels.com/photos/3928854/pexels-photo-3928854.png?auto=compress&cs=tinysrgb&w=900';
+  }
+  if (text.includes('chaat') || text.includes('golgapp') || text.includes('papdi') || text.includes('bhel')) {
+    return 'https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&q=85&w=900';
+  }
+  if (text.includes('samosa') || text.includes('kulcha') || text.includes('bhature') || text.includes('parantha') || text.includes('paratha')) {
+    return 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&q=85&w=900';
   }
   if (text.includes('sandwich') || text.includes('sub') || text.includes('panini')) {
     return 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&q=85&w=900';
@@ -135,17 +203,23 @@ export const getDishFallbackImage = (category = '', name = '') => {
   if (text.includes('pizza') || text.includes('calzone') || text.includes('garlic bread')) {
     return 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&q=85&w=900';
   }
-  if (text.includes('coffee') || text.includes('frappe') || text.includes('krusher') || text.includes('shake')) {
+  if (text.includes('burger')) {
+    return 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&q=85&w=900';
+  }
+  if (text.includes('hot coffee') || text.includes('cappuccino') || text.includes('americano') || text.includes('hot chocolate') || text.includes('espresso')) {
+    return 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&q=85&w=900';
+  }
+  if (text.includes('coffee') || text.includes('latte') || text.includes('mocha') || text.includes('frappe') || text.includes('krusher') || text.includes('shake')) {
     return 'https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&q=85&w=900';
   }
-  if (text.includes('chai') || text.includes('tea')) {
-    return 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&q=85&w=900';
+  if (text.includes('chai') || /\btea\b/.test(text)) {
+    return 'https://images.pexels.com/photos/31141291/pexels-photo-31141291/free-photo-of-classic-indian-chai-on-wooden-table.jpeg?auto=compress&cs=tinysrgb&w=900';
   }
-  if (text.includes('maggi') || text.includes('noodle') || text.includes('pasta')) {
-    return 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&q=85&w=900';
+  if (text.includes('maggi') || text.includes('noodle') || text.includes('pasta') || text.includes('chowmein')) {
+    return FALLBACK_NOODLES_IMAGE;
   }
-  if (text.includes('roll') || text.includes('wrap') || text.includes('chaap')) {
-    return 'https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&q=85&w=900';
+  if (text.includes('roll') || text.includes('wrap')) {
+    return 'https://images.pexels.com/photos/29173104/pexels-photo-29173104/free-photo-of-delicious-indian-kathi-rolls-with-chutney.jpeg?auto=compress&cs=tinysrgb&w=900';
   }
   if (text.includes('waffle') || text.includes('cake') || text.includes('brownie')) {
     return 'https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&q=85&w=900';
@@ -156,7 +230,45 @@ export const getDishFallbackImage = (category = '', name = '') => {
   if (text.includes('ice cream') || text.includes('kulfi') || text.includes('sundae') || text.includes('falooda')) {
     return 'https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=85&w=900';
   }
+  if (text.includes('salad') || text.includes('bowl') || text.includes('sprout')) {
+    return 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=85&w=900';
+  }
   return FALLBACK_DISH_IMAGE;
+};
+
+/**
+ * Resolves the best appetizing image for a menu dish while preserving custom vendor uploads
+ * and replacing generic placeholder / dead seed URLs with authentic dish photography.
+ */
+export const getDishVisual = (item = {}, width = 720) => {
+  const rawImage = typeof item?.image === 'string' ? item.image.trim() : '';
+  const isCustomUpload =
+    rawImage &&
+    !rawImage.includes('images.unsplash.com') &&
+    !rawImage.includes('images.pexels.com');
+  if (isCustomUpload) {
+    return { src: rawImage, fallback: getDishFallbackImage(item.category, item.name) };
+  }
+
+  const text = `${item?.category || ''} ${item?.name || ''}`.toLowerCase();
+  const isSaladLike = text.includes('salad') || text.includes('sprout') || text.includes('protein bowl');
+  const isGenericPlaceholder = rawImage.includes(GENERIC_PLACEHOLDER_PHOTO_ID) && !isSaladLike;
+  const isDosaLike = text.includes('dosa') || text.includes('idli') || text.includes('vada') || text.includes('uttapam');
+  const isBiryaniLike = text.includes('biryani') || String(item?.name || '').toLowerCase().includes('pulao');
+
+  const fallback = getDishFallbackImage(item?.category, item?.name);
+
+  if (!rawImage || isGenericPlaceholder || isDosaLike || isBiryaniLike) {
+    return {
+      src: upgradeFoodImageUrl(fallback, width),
+      fallback: upgradeFoodImageUrl(fallback, width),
+    };
+  }
+
+  return {
+    src: upgradeFoodImageUrl(rawImage, width),
+    fallback: upgradeFoodImageUrl(fallback, width),
+  };
 };
 
 /**

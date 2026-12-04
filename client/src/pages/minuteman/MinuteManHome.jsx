@@ -34,6 +34,7 @@ import {
   ChevronRight,
   RefreshCw,
   Info,
+  ArrowLeft,
   ArrowRight,
   X,
   SlidersHorizontal,
@@ -56,8 +57,11 @@ const QUICK_FILTERS = [
   { id: 'saved', label: 'Saved' },
 ];
 
-const DEFAULT_FILTERS = { sort: 'featured', show: 'all' };
-const countActive = (f) => Number(f.sort !== DEFAULT_FILTERS.sort) + Number(f.show !== DEFAULT_FILTERS.show);
+const DEFAULT_FILTERS = { sort: 'featured', show: 'all', subcategory: '' };
+const countActive = (f) =>
+  Number(f.sort !== DEFAULT_FILTERS.sort) +
+  Number(f.show !== DEFAULT_FILTERS.show) +
+  Number(Boolean(f.subcategory));
 
 /** Pure product matcher shared by the grid and the filter sheet's live count. */
 const matchProducts = (products, { categoryId, subcategory, show, query, savedIds }) => {
@@ -102,7 +106,7 @@ const Chip = ({ active, onClick, children, size = 'md' }) => (
 );
 
 /** Same sheet language as Kitchens: bottom sheet on phones, centred dialog on larger screens. */
-const FilterSheet = ({ initial, countFor, onApply, onClose }) => {
+const FilterSheet = ({ initial, subcategories = [], countFor, onApply, onClose }) => {
   const [draft, setDraft] = useState(initial);
   const set = (patch) => setDraft((d) => ({ ...d, ...patch }));
   const resultCount = countFor(draft);
@@ -135,6 +139,25 @@ const FilterSheet = ({ initial, countFor, onApply, onClose }) => {
         </header>
 
         <div className="overflow-y-auto overscroll-contain px-6">
+          {subcategories.length > 1 && (
+            <section className="py-6 border-b border-[#EBEBEB]">
+              <h3 className="text-[18px] font-semibold tracking-[-0.01em] text-[#222222] mb-4">Category</h3>
+              <div className="flex flex-wrap gap-2">
+                <Chip active={!draft.subcategory} onClick={() => set({ subcategory: '' })}>
+                  All
+                </Chip>
+                {subcategories.map((sub) => (
+                  <Chip
+                    key={sub.name}
+                    active={draft.subcategory === sub.name}
+                    onClick={() => set({ subcategory: sub.name })}
+                  >
+                    {sub.name}
+                  </Chip>
+                ))}
+              </div>
+            </section>
+          )}
           <section className="py-6 border-b border-[#EBEBEB]">
             <h3 className="text-[18px] font-semibold tracking-[-0.01em] text-[#222222] mb-4">Sort by</h3>
             <div className="flex flex-wrap gap-2">
@@ -205,7 +228,6 @@ const AisleCarousel = ({
   title,
   subtitle,
   count,
-  actionLabel = 'See all',
   onAction,
   badge,
   children,
@@ -243,16 +265,38 @@ const AisleCarousel = ({
     el.scrollBy({ left: dir * (el.clientWidth * 0.85 + gap), behavior: 'smooth' });
   };
 
+  const heading = (
+    <>
+      {title}
+      {onAction && (
+        <ChevronRight
+          className="w-5 h-5 mt-[3px] transition-transform duration-300 group-hover:translate-x-0.5"
+          strokeWidth={2.6}
+        />
+      )}
+    </>
+  );
+
   return (
     <section aria-labelledby={id} className={className}>
-      <div className="flex items-end justify-between gap-4">
+      <div className="flex items-center justify-between gap-4">
         <div className="min-w-0">
           <div className="flex items-center gap-2.5 flex-wrap">
             <h2
               id={id}
               className="text-[20px] sm:text-[22px] font-bold tracking-[-0.025em] text-[#222222] leading-tight"
             >
-              {title}
+              {onAction ? (
+                <button
+                  type="button"
+                  onClick={onAction}
+                  className="group inline-flex items-center gap-0.5 rounded-md focus-ring text-left"
+                >
+                  {heading}
+                </button>
+              ) : (
+                heading
+              )}
             </h2>
             {badge}
           </div>
@@ -261,21 +305,9 @@ const AisleCarousel = ({
           )}
         </div>
 
-        <div className="flex items-center gap-3 shrink-0">
-          {onAction && (
-            <button
-              type="button"
-              onClick={onAction}
-              className="inline-flex items-center gap-0.5 text-[14px] font-medium text-[#222222] hover:underline underline-offset-4 rounded-md px-1 py-0.5 focus-ring"
-            >
-              {actionLabel}
-              <ChevronRight className="w-4 h-4" strokeWidth={2.5} />
-            </button>
-          )}
-          <div className="hidden md:flex items-center gap-1.5">
-            <ShelfArrow dir={-1} disabled={!edges.prev} onClick={() => page(-1)} />
-            <ShelfArrow dir={1} disabled={!edges.next} onClick={() => page(1)} />
-          </div>
+        <div className="hidden md:flex items-center gap-1.5 shrink-0">
+          <ShelfArrow dir={-1} disabled={!edges.prev} onClick={() => page(-1)} />
+          <ShelfArrow dir={1} disabled={!edges.next} onClick={() => page(1)} />
         </div>
       </div>
 
@@ -621,11 +653,6 @@ const MinuteManHome = () => {
     [categories, selectedCategory]
   );
 
-  const activeCategoryTheme = useMemo(
-    () => (activeCategoryObj ? getCategoryTheme(activeCategoryObj) : null),
-    [activeCategoryObj]
-  );
-
   const subcategoriesForActive = useMemo(() => {
     if (!selectedCategory) return [];
     const map = new Map();
@@ -666,12 +693,12 @@ const MinuteManHome = () => {
     [allProducts, selectedCategory, selectedSubcategory, quickFilter, debouncedQuery, savedIds, sortProducts]
   );
 
-  const activeFilters = { sort: sortBy, show: quickFilter };
+  const activeFilters = { sort: sortBy, show: quickFilter, subcategory: selectedSubcategory };
   const activeFilterCount = countActive(activeFilters);
   const countForDraft = (draft) =>
     matchProducts(allProducts, {
       categoryId: selectedCategory,
-      subcategory: selectedSubcategory,
+      subcategory: draft.subcategory,
       show: draft.show,
       query: debouncedQuery,
       savedIds,
@@ -723,30 +750,28 @@ const MinuteManHome = () => {
 
   return (
     <div className="min-h-screen bg-white text-[#1F1B18] pb-28 sm:pb-32">
-      {/* Title, address, search and filters — one quiet row */}
+      {/* Title, search, address and filters — one quiet row */}
       <header className="container-wide pt-8 sm:pt-12 pb-6 sm:pb-8">
-        {inAisle && (
-          <button
-            type="button"
-            onClick={backToAisles}
-            className="-ml-2.5 mb-4 inline-flex items-center gap-1 h-9 pl-1.5 pr-3.5 rounded-full text-[14px] font-medium text-[#6A6A6A] hover:text-[#222222] hover:bg-[#F7F7F7] transition-colors focus-ring"
-          >
-            <ChevronLeft className="w-[18px] h-[18px]" strokeWidth={2.2} />
-            Aisles
-          </button>
-        )}
-
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
           <div className="min-w-0">
             {inAisle ? (
-              <>
+              <div className="flex items-center gap-3 sm:gap-3.5 min-w-0">
+                <button
+                  type="button"
+                  onClick={backToAisles}
+                  aria-label="Back to all aisles"
+                  title="Back to aisles"
+                  className="group shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#E6E6E6] bg-white text-[#222222] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_2px_8px_rgba(0,0,0,0.04)] hover:border-[#222222]/25 hover:bg-[#FAFAFA] hover:shadow-[0_4px_14px_rgba(0,0,0,0.09)] active:scale-[0.94] active:bg-[#F4F4F4] active:shadow-[0_1px_2px_rgba(0,0,0,0.05)] flex items-center justify-center transition-all duration-200 ease-out focus-ring"
+                >
+                  <ArrowLeft
+                    className="w-[18px] h-[18px] sm:w-[19px] sm:h-[19px] transition-transform duration-200 ease-out group-hover:-translate-x-0.5"
+                    strokeWidth={2.2}
+                  />
+                </button>
                 <h1 className="text-[28px] sm:text-[36px] font-bold tracking-[-0.035em] leading-[1.1] text-[#222222] truncate">
                   {activeCategoryObj.name}
                 </h1>
-                {activeCategoryTheme?.tagline && (
-                  <p className="mt-2 text-[15px] text-[#6A6A6A] truncate">{activeCategoryTheme.tagline}</p>
-                )}
-              </>
+              </div>
             ) : (
               <h1 className="text-[28px] sm:text-[36px] font-bold tracking-[-0.035em] leading-[1.1] text-[#222222]">
                 Fresh groceries, <span className="text-[#E23744] whitespace-nowrap">in minutes.</span>
@@ -755,22 +780,7 @@ const MinuteManHome = () => {
           </div>
 
           <div className="flex flex-wrap md:flex-nowrap items-center gap-2 w-full lg:w-auto min-w-0">
-            <button
-              type="button"
-              onClick={() => setIsDestinationModalOpen(true)}
-              aria-label={`Delivering to ${destinationLabel}. Change address`}
-              className="inline-flex items-center gap-2 h-10 pl-3.5 pr-3 w-full md:w-auto md:max-w-[240px] min-w-0 rounded-full border border-[#DDDDDD] bg-white hover:border-[#222222] text-[14px] text-[#222222] transition-colors focus-ring"
-            >
-              <MapPin className="w-4 h-4 text-[#E23744] shrink-0" strokeWidth={2.4} />
-              {!destinationReady && !destination ? (
-                <span className="inline-block h-3.5 w-28 rounded-full bg-[#EBEBEB] animate-pulse" aria-hidden="true" />
-              ) : (
-                <span className="font-medium truncate">{destinationLabel}</span>
-              )}
-              <ChevronDown className="w-4 h-4 text-[#6A6A6A] shrink-0 ml-auto" />
-            </button>
-
-            <label className="relative flex-1 min-w-0 lg:flex-none lg:w-[280px]">
+            <label className="relative w-full md:w-auto md:flex-1 min-w-0 lg:flex-none lg:w-[280px]">
               <span className="sr-only">{inAisle ? `Search in ${activeCategoryObj.name}` : 'Search milk, bread, chips, maggi, paneer'}</span>
               <Search
                 className="w-4 h-4 text-[#6A6A6A] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
@@ -806,6 +816,21 @@ const MinuteManHome = () => {
 
             <button
               type="button"
+              onClick={() => setIsDestinationModalOpen(true)}
+              aria-label={`Delivering to ${destinationLabel}. Change address`}
+              className="inline-flex items-center gap-2 h-10 pl-3.5 pr-3 flex-1 md:flex-none md:w-auto md:max-w-[240px] min-w-0 rounded-full border border-[#DDDDDD] bg-white hover:border-[#222222] text-[14px] text-[#222222] transition-colors focus-ring"
+            >
+              <MapPin className="w-4 h-4 text-[#E23744] shrink-0" strokeWidth={2.4} />
+              {!destinationReady && !destination ? (
+                <span className="inline-block h-3.5 w-28 rounded-full bg-[#EBEBEB] animate-pulse" aria-hidden="true" />
+              ) : (
+                <span className="font-medium truncate">{destinationLabel}</span>
+              )}
+              <ChevronDown className="w-4 h-4 text-[#6A6A6A] shrink-0 ml-auto" />
+            </button>
+
+            <button
+              type="button"
               onClick={() => setSheetOpen(true)}
               aria-label={activeFilterCount > 0 ? `Filters, ${activeFilterCount} active` : 'Filters'}
               className={`relative shrink-0 inline-flex items-center gap-2 h-10 px-3 sm:pl-3.5 sm:pr-4 rounded-full border text-[14px] font-medium transition-colors focus-ring ${
@@ -824,25 +849,6 @@ const MinuteManHome = () => {
             </button>
           </div>
         </div>
-
-        {/* Subcategories — a single quiet row, only inside an aisle */}
-        {inAisle && subcategoriesForActive.length > 1 && (
-          <div className="mt-7 -mx-1 px-1 flex items-center gap-2 overflow-x-auto scrollbar-none">
-            <Chip size="sm" active={!selectedSubcategory} onClick={() => selectSubcategory('')}>
-              All
-            </Chip>
-            {subcategoriesForActive.map((sub) => (
-              <Chip
-                key={sub.name}
-                size="sm"
-                active={selectedSubcategory === sub.name}
-                onClick={() => selectSubcategory(sub.name)}
-              >
-                {sub.name}
-              </Chip>
-            ))}
-          </div>
-        )}
       </header>
 
       {/* ─── Main Storefront Body ─── */}
@@ -863,7 +869,7 @@ const MinuteManHome = () => {
             <div className={FULL_GRID}>
               {Array.from({ length: 10 }, (_, n) => (
                 <div key={n} className="rounded-[20px] border border-[#EFECE8] overflow-hidden animate-pulse">
-                  <div className="aspect-[1/0.94] bg-[#F5F2EC]" />
+                  <div className="aspect-square bg-[#F5F2EC]" />
                   <div className="p-3.5 space-y-2.5">
                     <div className="h-3 w-1/2 rounded bg-[#F3F0EA]" />
                     <div className="h-4 w-5/6 rounded bg-[#F3F0EA]" />
@@ -940,7 +946,6 @@ const MinuteManHome = () => {
                 id={`mm-cat-${category._id}`}
                 title={category.name}
                 count={items.length}
-                actionLabel="See all"
                 onAction={() => openCategory(category._id)}
               >
                 {items.slice(0, 12).map((prod, prodIdx) => (
@@ -1124,10 +1129,14 @@ const MinuteManHome = () => {
       {sheetOpen && (
         <FilterSheet
           initial={activeFilters}
+          subcategories={inAisle && subcategoriesForActive.length > 1 ? subcategoriesForActive : []}
           countFor={countForDraft}
           onApply={(next) => {
             setSortBy(next.sort);
             setQuickFilter(next.show);
+            if (next.subcategory !== selectedSubcategory) {
+              selectSubcategory(next.subcategory);
+            }
             setSheetOpen(false);
           }}
           onClose={closeSheet}

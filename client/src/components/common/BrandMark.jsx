@@ -1,10 +1,10 @@
 import { EatLaysSymbol } from '../brand/ServiceIcons';
 
 const SIZES = {
-  sm: { symbol: 26, text: 'text-[21px]', gap: 'gap-1.5' },
-  md: { symbol: 30, text: 'text-[24px]', gap: 'gap-1.5' },
-  lg: { symbol: 38, text: 'text-[30px]', gap: 'gap-2' },
-  xl: { symbol: 46, text: 'text-[37px]', gap: 'gap-2.5' },
+  sm: { symbol: 25, text: 'text-[21px]', gap: 'gap-1.5', symbolOffset: '-translate-y-[2.5px]', textOffset: '-translate-y-[0.5px]' },
+  md: { symbol: 29, text: 'text-[24px]', gap: 'gap-1.5', symbolOffset: '-translate-y-[3px]', textOffset: '-translate-y-[1px]' },
+  lg: { symbol: 36, text: 'text-[30px]', gap: 'gap-2', symbolOffset: '-translate-y-[3.5px]', textOffset: '-translate-y-[1px]' },
+  xl: { symbol: 44, text: 'text-[37px]', gap: 'gap-2.5', symbolOffset: '-translate-y-[4.5px]', textOffset: '-translate-y-[1.5px]' },
 };
 
 /**
@@ -18,17 +18,17 @@ const BrandMark = ({ size = 'md', theme = 'light', collapse = false, className =
 
   return (
     <span
-      className={`inline-flex items-center select-none leading-none ${s.gap} ${className}`}
+      className={`group/brand inline-flex items-center select-none leading-none ${s.gap} ${className}`}
       aria-label="EatLays"
       role="img"
     >
       <EatLaysSymbol
         size={s.symbol}
         color={color}
-        className="shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.2,0,0,1)] group-hover:-rotate-6 group-hover:scale-105"
+        className={`shrink-0 origin-center -rotate-6 ${s.symbolOffset} will-change-transform transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06] group-hover/brand:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover:scale-100 motion-reduce:group-hover/brand:scale-100`}
       />
       <span
-        className={`${collapse ? 'hidden sm:inline' : 'inline'} font-display font-extrabold ${s.text} tracking-[-0.05em] leading-none`}
+        className={`${collapse ? 'hidden sm:inline' : 'inline'} ${s.textOffset} font-display font-extrabold ${s.text} tracking-[-0.05em] leading-none`}
         style={{ color }}
       >
         eatlays
