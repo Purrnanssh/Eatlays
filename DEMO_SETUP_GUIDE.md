@@ -107,3 +107,37 @@ Verify API & DB health:
 ## 6. Resetting Local Demo Data Safely
 
 If you want to clear local dev collections **without touching Atlas**, ensure you are connected strictly to `mongodb://127.0.0.1:27017/eatlays_dev`, drop only that local database via `mongosh eatlays_dev --eval "db.dropDatabase()"`, and re-run `npm run seed:all`.
+
+---
+
+## 7. Production / Deployment Demo Student Bootstrap (`eatlays_deployment`)
+
+Local dev seeders (`seed:all`, `seed:demo-accounts`, `seed:skip-queue`, `seed:minute-man`) refuse remote Atlas clusters and only allow local development databases. To provision **one restricted `STUDENT` demo account** in the dedicated deployment database (`eatlays_deployment`), use the dedicated idempotent deployment bootstrap instead.
+
+### Guardrails
+- Requires explicit opt-in: `EATLAYS_DEPLOYMENT_BOOTSTRAP_ENABLED=true`.
+- Targets **strictly** the `eatlays_deployment` database (explicitly refuses `noqueue`, `prod`, or any other database name).
+- Provisions only a single `STUDENT` role account (never provisions `ADMIN`, `MASTER_ADMIN`, `VENDOR`, or `DELIVERY_PARTNER` accounts).
+- Hashes the secret password via the Mongoose `User` model (`bcrypt`) and logs zero secret values.
+
+### One-Time Provisioning Command
+Set these protected environment variables in Render (or run once against `eatlays_deployment` from a secure shell):
+
+```bash
+EATLAYS_DEPLOYMENT_BOOTSTRAP_ENABLED=true \
+EATLAYS_DEPLOY_DEMO_STUDENT_EMAIL=student@demo.com \
+EATLAYS_DEPLOY_DEMO_STUDENT_PASSWORD="<strong-secret-password-8plus-chars>" \
+EATLAYS_DEPLOY_DEMO_STUDENT_REGNO=DEMO202601 \
+MONGO_URI="mongodb+srv://<user>:<password>@<cluster>.mongodb.net/eatlays_deployment" \
+npm run bootstrap:deploy-student
+```
+
+To enable the Student Demo quick-fill button in Vercel production UI without storing passwords in source code, set matching frontend variables in Vercel:
+
+- `VITE_DEMO_STUDENT_EMAIL=student@demo.com`
+- `VITE_DEMO_STUDENT_PASSWORD=<same-secret-password>`
+
+If `VITE_DEMO_STUDENT_PASSWORD` is omitted in Vercel, clicking the Student Demo button pre-fills the email address cleanly and asks the user to enter the password manually.
+
+### Rotating the Deployment Demo Student Password
+To rotate the provisioned demo student password without creating duplicate accounts, set the new `EATLAYS_DEPLOY_DEMO_STUDENT_PASSWORD`, temporarily set `EATLAYS_DEPLOY_DEMO_STUDENT_ROTATE_PASSWORD=true`, run `npm run bootstrap:deploy-student` once, then reset `EATLAYS_DEPLOY_DEMO_STUDENT_ROTATE_PASSWORD=false` and update `VITE_DEMO_STUDENT_PASSWORD` in Vercel. Rotation updates the bcrypt hash and increments `tokenVersion` so previously issued JWT tokens are immediately invalidated.

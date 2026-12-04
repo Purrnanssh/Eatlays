@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
-import { UtensilsCrossed, GraduationCap, Store, Shield, Truck, ShieldAlert, ArrowRight } from 'lucide-react';
+import { UtensilsCrossed, GraduationCap, ArrowRight } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { formatAuthError } from '../utils/authErrors';
 
@@ -59,14 +59,14 @@ const Login = () => {
     }
   };
 
-  const fillDemo = (demoEmail, roleSpecificEnvVar) => {
-    const envPass = roleSpecificEnvVar || import.meta.env.VITE_DEMO_PASSWORD || '';
+  const fillDemo = (demoEmail, demoPass) => {
+    const envPass = demoPass || import.meta.env.VITE_DEMO_PASSWORD || '';
     setEmail(demoEmail);
     setPassword(envPass);
     setError('');
     if (!envPass) {
       setDemoNotice(
-        `Prefilled ${demoEmail}. Enter your local EATLAYS_DEMO_PASSWORD (or set VITE_DEMO_PASSWORD in client/.env for one-click autofill).`
+        `Prefilled ${demoEmail}. Enter the provisioned demo student password (or configure VITE_DEMO_STUDENT_PASSWORD in your deployment environment).`
       );
       setTimeout(() => passwordInputRef.current?.focus(), 0);
     } else {
@@ -147,59 +147,29 @@ const Login = () => {
           {/* Quick Demo Switcher */}
           <div className="mt-6 pt-5 border-t border-[#263323]">
             <p className="text-[10px] font-bold uppercase tracking-widest text-[#929B90] text-center mb-3">
-              Demo Account Quick-Fill
+              Student Demo Quick-Fill
             </p>
             {demoNotice && (
               <div className="mb-3 rounded-xl bg-[#151F15] border border-[#263323] px-3 py-2 text-[11px] text-[#929B90]">
                 {demoNotice}
               </div>
             )}
-            <div className="grid grid-cols-3 gap-2">
-              <button
-                type="button"
-                onClick={() => fillDemo('student@demo.com', import.meta.env.VITE_DEMO_STUDENT_PASSWORD)}
-                className="p-2.5 bg-[#151F15] hover:border-[#8FFF00] text-[#8FFF00] border border-[#263323] rounded-xl text-xs font-bold transition flex flex-col items-center gap-1.5"
-              >
-                <GraduationCap className="w-4 h-4 text-[#8FFF00]" />
-                <span>Student</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => fillDemo('vendor.nescafe@eatlays.local', import.meta.env.VITE_DEMO_VENDOR_PASSWORD)}
-                className="p-2.5 bg-[#151F15] hover:border-[#FFB547] text-[#FFB547] border border-[#263323] rounded-xl text-xs font-bold transition flex flex-col items-center gap-1.5"
-              >
-                <Store className="w-4 h-4 text-[#FFB547]" />
-                <span>Vendor</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => fillDemo('partner@demo.com', import.meta.env.VITE_DEMO_PARTNER_PASSWORD)}
-                className="p-2.5 bg-[#151F15] hover:border-[#8FFF00] text-[#C8E6A5] border border-[#263323] rounded-xl text-xs font-bold transition flex flex-col items-center gap-1.5"
-              >
-                <Truck className="w-4 h-4 text-[#8FFF00]" />
-                <span>Partner</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => fillDemo('admin@demo.com', import.meta.env.VITE_DEMO_ADMIN_PASSWORD)}
-                className="p-2.5 bg-[#151F15] hover:border-[#67A6C8] text-[#67A6C8] border border-[#263323] rounded-xl text-xs font-bold transition flex flex-col items-center gap-1.5 col-span-1"
-              >
-                <Shield className="w-4 h-4 text-[#67A6C8]" />
-                <span>Admin</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => fillDemo('masteradmin@demo.com', import.meta.env.VITE_DEMO_MASTER_ADMIN_PASSWORD)}
-                className="p-2.5 bg-[#151F15] hover:border-[#A78BFA] text-[#A78BFA] border border-[#263323] rounded-xl text-xs font-bold transition flex flex-col items-center gap-1.5 col-span-2"
-              >
-                <ShieldAlert className="w-4 h-4 text-[#A78BFA]" />
-                <span>Master Admin</span>
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() =>
+                fillDemo(
+                  (import.meta.env.VITE_DEMO_STUDENT_EMAIL || 'student@demo.com').trim(),
+                  import.meta.env.VITE_DEMO_STUDENT_PASSWORD
+                )
+              }
+              className="w-full p-3 bg-[#151F15] hover:border-[#8FFF00] text-[#8FFF00] border border-[#263323] rounded-xl text-xs font-bold transition flex items-center justify-center gap-2"
+            >
+              <GraduationCap className="w-4 h-4 text-[#8FFF00]" />
+              <span>Fill Provisioned Student Demo Account</span>
+            </button>
+            <p className="mt-2.5 text-[10px] text-[#929B90] text-center">
+              Vendor, partner, and administrator roles require provisioned credentials.
+            </p>
           </div>
         </div>
       </div>

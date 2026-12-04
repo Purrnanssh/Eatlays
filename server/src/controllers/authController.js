@@ -15,6 +15,8 @@ const ALLOWED_ROLES = [
 
 const PUBLIC_SELF_REGISTRATION_ROLES = ['STUDENT', 'TEACHER', 'VISITOR'];
 
+const ALLOWED_GENDERS = ['Male', 'Female', 'Non-binary', 'Prefer not to say'];
+
 const generateToken = (id, tokenVersion = 0) => {
   return jwt.sign({ id: id.toString(), tokenVersion }, process.env.JWT_SECRET, {
     expiresIn: '30d',
@@ -71,22 +73,50 @@ const registerUser = async (req, res) => {
       });
     }
 
+    const assignedRole = normalizedRequestedRole;
+
+    let validatedAge = undefined;
+    if (age !== undefined && age !== null && String(age).trim() !== '') {
+      const numericAge = Number(age);
+      if (!Number.isInteger(numericAge) || numericAge < 13 || numericAge > 120) {
+        return res.status(400).json({ message: 'Please enter a valid age between 13 and 120' });
+      }
+      validatedAge = numericAge;
+    }
+
+    const normalizedGender =
+      gender !== undefined && gender !== null && String(gender).trim() !== ''
+        ? String(gender).trim()
+        : undefined;
+    if (normalizedGender !== undefined && !ALLOWED_GENDERS.includes(normalizedGender)) {
+      return res.status(400).json({
+        message: `Invalid gender value. Allowed: ${ALLOWED_GENDERS.join(', ')}`,
+      });
+    }
+
+    const cleanRegNo =
+      registrationNumber !== undefined && registrationNumber !== null
+        ? String(registrationNumber).trim().toUpperCase()
+        : '';
+    const cleanTeacherUid =
+      teacherUID !== undefined && teacherUID !== null
+        ? String(teacherUID).trim().toUpperCase()
+        : '';
+
     const userExists = await User.findOne({ email: normalizedEmail });
     if (userExists) {
       return res.status(409).json({ message: 'An account already exists with this email' });
     }
 
-    const assignedRole = normalizedRequestedRole;
-
-    if (registrationNumber) {
-      const existingStudent = await User.findOne({ registrationNumber: String(registrationNumber).trim() });
+    if (cleanRegNo) {
+      const existingStudent = await User.findOne({ registrationNumber: cleanRegNo });
       if (existingStudent) {
         return res.status(409).json({ message: 'Registration number is already in use' });
       }
     }
 
-    if (teacherUID) {
-      const existingTeacher = await User.findOne({ teacherUID: String(teacherUID).trim() });
+    if (cleanTeacherUid) {
+      const existingTeacher = await User.findOne({ teacherUID: cleanTeacherUid });
       if (existingTeacher) {
         return res.status(409).json({ message: 'Teacher UID is already in use' });
       }
@@ -103,9 +133,9 @@ const registerUser = async (req, res) => {
       isActive: true,
       tokenVersion: 0,
       collegeId: collegeId || null,
-      college: college || 'Lovely Professional University',
-      age: age ? Number(age) : undefined,
-      gender,
+      college: (college && String(college).trim()) || 'Lovely Professional University',
+      ...(validatedAge !== undefined ? { age: validatedAge } : {}),
+      ...(normalizedGender !== undefined ? { gender: normalizedGender } : {}),
       privacyPreferences: {
         marketingConsent: hasMarketingConsent,
         marketingConsentUpdatedAt: new Date(),
@@ -115,11 +145,11 @@ const registerUser = async (req, res) => {
       },
     };
 
-    if (registrationNumber) {
-      userData.registrationNumber = String(registrationNumber).trim();
+    if (cleanRegNo) {
+      userData.registrationNumber = cleanRegNo;
     }
-    if (teacherUID) {
-      userData.teacherUID = String(teacherUID).trim();
+    if (cleanTeacherUid) {
+      userData.teacherUID = cleanTeacherUid;
     }
 
     const user = await User.create(userData);
@@ -128,7 +158,7 @@ const registerUser = async (req, res) => {
       const clientIp = req.headers['x-forwarded-for']?.split(',')[0].trim() || req.ip || req.socket?.remoteAddress || null;
       const clientUserAgent = req.headers['user-agent'] || null;
 
-      // Create consent audit records
+      // Persist mandatory initial consent audit records; roll back user if consent persistence fails
       try {
         await ConsentRecord.create([
           {
@@ -163,24 +193,33 @@ const registerUser = async (req, res) => {
           },
         ]);
       } catch (consentErr) {
-        console.warn('Failed to record initial consent audit records:', consentErr.message);
+        if (typeof User.deleteOne === 'function') {
+          await User.deleteOne({ _id: user._id }).catch(() => {});
+        }
+        consentErr.isConsentPersistenceError = true;
+        throw consentErr;
       }
 
       const newUser = user.toObject();
       delete newUser.password;
-      
-      res.status(201).json({
+
+      return res.status(201).json({
         ...newUser,
         token: generateToken(user._id, user.tokenVersion || 0),
       });
     } else {
-      res.status(400).json({ message: 'Invalid user data' });
+      return res.status(400).json({ message: 'Invalid user data' });
     }
   } catch (error) {
     if (error?.code === 11000) {
-      return res.status(409).json({
-        message: 'An account already exists with this email or campus identifier.',
-      });
+      const dupField = Object.keys(error?.keyPattern || error?.keyValue || {})[0];
+      const msg =
+        dupField === 'registrationNumber'
+          ? 'Registration number is already in use'
+          : dupField === 'teacherUID'
+            ? 'Teacher UID is already in use'
+            : 'An account already exists with this email';
+      return res.status(409).json({ message: msg });
     }
     if (error?.name === 'ValidationError') {
       return res.status(400).json({
@@ -194,6 +233,11 @@ const registerUser = async (req, res) => {
     ) {
       return res.status(503).json({
         message: 'Registration service temporarily unavailable. Database connection required.',
+      });
+    }
+    if (error?.isConsentPersistenceError) {
+      return res.status(500).json({
+        message: 'Registration could not be completed while saving consent records. Please try again.',
       });
     }
     return res.status(500).json({ message: 'Registration failed. Please verify submitted fields.' });

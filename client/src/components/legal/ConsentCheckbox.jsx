@@ -30,9 +30,9 @@ const ConsentCheckbox = ({
             name={name}
             checked={checked}
             onChange={(e) => onChange(e.target.checked)}
-            required={required}
+            aria-required={required}
             disabled={disabled}
-            className="sr-only peer"
+            className="peer sr-only"
           />
           <div className={`w-5 h-5 rounded-lg border flex items-center justify-center transition-all ${
             checked 

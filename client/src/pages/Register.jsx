@@ -46,6 +46,11 @@ const Register = () => {
     e.preventDefault();
     const trimmedName = String(formData.name || '').trim();
     const trimmedEmail = String(formData.email || '').trim().toLowerCase();
+    const cleanRegNo = String(formData.registrationNumber || '').trim().toUpperCase();
+    const cleanTeacherUid = String(formData.teacherUID || '').trim().toUpperCase();
+    const parsedAge = formData.age !== '' && formData.age !== null && formData.age !== undefined
+      ? Number(formData.age)
+      : undefined;
 
     if (!trimmedName || !trimmedEmail || !formData.password) {
       return setError('Name, email, and password are required');
@@ -60,11 +65,15 @@ const Register = () => {
       return setError('Passwords do not match');
     }
 
+    if ((role === 'STUDENT' || role === 'TEACHER') && (parsedAge === undefined || !Number.isInteger(parsedAge) || parsedAge < 16 || parsedAge > 100)) {
+      return setError('Please enter a valid age between 16 and 100');
+    }
+
     // Additional validations
-    if (role === 'STUDENT' && !String(formData.registrationNumber || '').trim()) {
+    if (role === 'STUDENT' && !cleanRegNo) {
       return setError('Registration Number is required for students');
     }
-    if (role === 'TEACHER' && !String(formData.teacherUID || '').trim()) {
+    if (role === 'TEACHER' && !cleanTeacherUid) {
       return setError('Teacher UID is required for faculty');
     }
 
@@ -79,18 +88,24 @@ const Register = () => {
     setLoading(true);
     setError('');
 
+    const payload = {
+      name: trimmedName,
+      email: trimmedEmail,
+      password: formData.password,
+      role,
+      gender: formData.gender || 'Prefer not to say',
+      college: String(formData.college || '').trim() || 'Lovely Professional University',
+      ...(parsedAge !== undefined ? { age: parsedAge } : {}),
+      ...(role === 'STUDENT' ? { registrationNumber: cleanRegNo } : {}),
+      ...(role === 'TEACHER' ? { teacherUID: cleanTeacherUid } : {}),
+      termsAccepted: true,
+      privacyPolicyAcknowledged: true,
+      marketingConsent: Boolean(marketingConsent),
+      policyVersion: 'v1.0-draft',
+    };
+
     try {
-      const user = await register({
-        ...formData,
-        name: trimmedName,
-        email: trimmedEmail,
-        role,
-        age: formData.age ? Number(formData.age) : undefined,
-        termsAccepted,
-        privacyPolicyAcknowledged,
-        marketingConsent,
-        policyVersion: 'v1.0-draft',
-      });
+      const user = await register(payload);
 
       if (user.role === 'STUDENT' || user.role === 'TEACHER' || user.role === 'VISITOR') {
         navigate('/student/shops');
@@ -217,7 +232,7 @@ const Register = () => {
                 </div>
               )}
               
-              <form onSubmit={handleSubmit} className="space-y-4">
+              <form onSubmit={handleSubmit} noValidate className="space-y-4">
                 {/* Common Fields */}
                 <div>
                   <label className="block text-xs font-bold uppercase tracking-wider text-[#B1B9AF] mb-1.5">Full Name</label>

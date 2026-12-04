@@ -11,7 +11,8 @@
     "seed:demo-accounts": "node server/src/seed/provisionDemoAccounts.js",
     "seed:skip-queue": "node server/src/seed/skipTheQueueSeed.js",
     "seed:minuteman": "node server/src/seed/seedMinuteManProducts.js",
-    "seed:all": "npm run seed:demo-accounts && npm run seed:skip-queue && npm run seed:minuteman"
+    "seed:all": "npm run seed:demo-accounts && npm run seed:skip-queue && npm run seed:minuteman",
+    "bootstrap:deploy-student": "node server/src/seed/bootstrapDeploymentDemoStudent.js"
   },
   "keywords": [],
   "author": "",
