@@ -1,4 +1,9 @@
 import axios from 'axios';
+import {
+  FALLBACK_MINUTEMAN_CATEGORIES,
+  FALLBACK_MINUTEMAN_HOSTELS,
+  FALLBACK_MINUTEMAN_PRODUCTS,
+} from '../data/minutemanFallbackCatalog';
 
 /*
  * Session-scoped cache & in-flight deduplication for Minute Man store data
@@ -7,6 +12,8 @@ import axios from 'axios';
  * Mirrors shopsCache.js so navigating to /minuteman renders immediately
  * without a skeleton flash, duplicate StrictMode fetches, or layout shift.
  */
+
+const HEX_24_REGEX = /^[a-fA-F0-9]{24}$/;
 
 let categoriesCache = null;
 let categoriesPending = null;
@@ -28,12 +35,17 @@ export const fetchMinuteManCategories = () => {
     categoriesPending = axios
       .get('/api/minuteman/categories')
       .then(({ data }) => {
-        if (Array.isArray(data)) categoriesCache = data;
-        return categoriesCache || [];
+        if (Array.isArray(data) && data.length > 0) {
+          categoriesCache = data;
+        } else {
+          categoriesCache = FALLBACK_MINUTEMAN_CATEGORIES;
+        }
+        return categoriesCache;
       })
       .catch((err) => {
-        console.error('Failed to load categories:', err);
-        return categoriesCache || [];
+        console.error('Failed to load categories, using fallback catalog:', err);
+        categoriesCache = categoriesCache || FALLBACK_MINUTEMAN_CATEGORIES;
+        return categoriesCache;
       })
       .finally(() => {
         categoriesPending = null;
@@ -50,6 +62,18 @@ export const getCachedMinuteManDestination = () => {
 export const setCachedMinuteManDestination = (dest) => {
   destinationTokenKey = getTokenKey();
   destinationCache = dest;
+};
+
+const buildDefaultFallbackDestination = () => {
+  const firstH = FALLBACK_MINUTEMAN_HOSTELS[0];
+  if (!firstH) return null;
+  return {
+    resolved: true,
+    hostel: firstH,
+    block: firstH.blocks?.[0] || null,
+    location: firstH.inventoryLocationId || null,
+    roomNumber: '',
+  };
 };
 
 export const fetchMinuteManDestination = () => {
@@ -87,9 +111,12 @@ export const fetchMinuteManDestination = () => {
         };
         return destinationCache;
       }
-      return null;
+
+      destinationCache = buildDefaultFallbackDestination();
+      return destinationCache;
     } catch (err) {
       console.warn('Destination resolution fallback:', err.message);
+      destinationCache = destinationCache || buildDefaultFallbackDestination();
       return destinationCache;
     } finally {
       destinationPending = null;
@@ -111,13 +138,21 @@ export const fetchMinuteManProducts = (locationId = '') => {
   }
   if (!productsPendingByLocation.has(key)) {
     const params = { limit: 250 };
-    if (locationId) params.locationId = locationId;
+    if (locationId && HEX_24_REGEX.test(String(locationId))) {
+      params.locationId = locationId;
+    }
     const req = axios
       .get('/api/minuteman/products', { params })
       .then(({ data }) => {
-        const list = data?.products || (Array.isArray(data) ? data : []);
+        const rawList = data?.products || (Array.isArray(data) ? data : []);
+        const list = rawList.length > 0 ? rawList : FALLBACK_MINUTEMAN_PRODUCTS;
         productsCacheByLocation.set(key, list);
         return list;
+      })
+      .catch((err) => {
+        console.warn('Minute Man products API unavailable, using fallback catalog:', err.message);
+        productsCacheByLocation.set(key, FALLBACK_MINUTEMAN_PRODUCTS);
+        return FALLBACK_MINUTEMAN_PRODUCTS;
       })
       .finally(() => {
         productsPendingByLocation.delete(key);

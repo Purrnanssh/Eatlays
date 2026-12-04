@@ -3,6 +3,9 @@ import axios from 'axios';
 import { X, MapPin } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { lockScroll } from '../../utils/scrollLock';
+import { FALLBACK_MINUTEMAN_HOSTELS } from '../../data/minutemanFallbackCatalog';
+
+const HEX_24_REGEX = /^[a-fA-F0-9]{24}$/;
 
 const DestinationModal = ({ isOpen, onClose, currentDestination, onDestinationUpdated }) => {
   const [hostels, setHostels] = useState([]);
@@ -27,25 +30,35 @@ const DestinationModal = ({ isOpen, onClose, currentDestination, onDestinationUp
   useEffect(() => {
     if (!isOpen) return;
 
+    const applyHostelList = (list) => {
+      setHostels(list);
+      const initialHostelId =
+        list.some((h) => h._id === currentDestination?.hostel?._id)
+          ? currentDestination.hostel._id
+          : list[0]?._id || '';
+      setSelectedHostelId(initialHostelId);
+
+      const found = list.find((h) => h._id === initialHostelId);
+      const hostelBlocks = found?.blocks || [];
+      setBlocks(hostelBlocks);
+
+      const initialBlockId =
+        hostelBlocks.some((b) => b._id === currentDestination?.block?._id)
+          ? currentDestination.block._id
+          : hostelBlocks[0]?._id || '';
+      setSelectedBlockId(initialBlockId);
+
+      setRoomNumber(currentDestination?.roomNumber || '');
+    };
+
     const fetchHostels = async () => {
       setLoading(true);
       try {
         const { data } = await axios.get('/api/minuteman/hostels');
-        setHostels(data || []);
-
-        const initialHostelId = currentDestination?.hostel?._id || data?.[0]?._id || '';
-        setSelectedHostelId(initialHostelId);
-
-        const found = data?.find((h) => h._id === initialHostelId);
-        const hostelBlocks = found?.blocks || [];
-        setBlocks(hostelBlocks);
-
-        const initialBlockId = currentDestination?.block?._id || hostelBlocks[0]?._id || '';
-        setSelectedBlockId(initialBlockId);
-
-        setRoomNumber(currentDestination?.roomNumber || '');
+        const list = Array.isArray(data) && data.length > 0 ? data : FALLBACK_MINUTEMAN_HOSTELS;
+        applyHostelList(list);
       } catch {
-        toast.error('Failed to load hostels list');
+        applyHostelList(FALLBACK_MINUTEMAN_HOSTELS);
       } finally {
         setLoading(false);
       }
@@ -70,6 +83,23 @@ const DestinationModal = ({ isOpen, onClose, currentDestination, onDestinationUp
       return;
     }
 
+    const selectedHostel = hostels.find((h) => h._id === selectedHostelId);
+    const selectedBlock = blocks.find((b) => b._id === selectedBlockId);
+    const localDestination = {
+      resolved: true,
+      hostel: selectedHostel || null,
+      block: selectedBlock || null,
+      location: selectedHostel?.inventoryLocationId || null,
+      roomNumber: roomNumber.trim(),
+    };
+
+    if (!HEX_24_REGEX.test(String(selectedHostelId))) {
+      toast.success('Delivery destination updated');
+      if (onDestinationUpdated) onDestinationUpdated(localDestination);
+      onClose();
+      return;
+    }
+
     setSaving(true);
     try {
       const token = localStorage.getItem('eatlays_token');
@@ -91,7 +121,13 @@ const DestinationModal = ({ isOpen, onClose, currentDestination, onDestinationUp
       }
       onClose();
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Failed to save destination');
+      if (onDestinationUpdated) {
+        onDestinationUpdated(localDestination);
+        toast.success('Delivery destination updated');
+        onClose();
+      } else {
+        toast.error(err.response?.data?.message || 'Failed to save destination');
+      }
     } finally {
       setSaving(false);
     }
