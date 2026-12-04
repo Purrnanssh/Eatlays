@@ -1,358 +1,302 @@
-import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { ShoppingBag, UserRound } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth';
 import { useCart } from '../../hooks/useCart';
-import { ShoppingBag, LogOut, UtensilsCrossed, Menu, X, Shield, ChefHat } from 'lucide-react';
-import { useState } from 'react';
+import { useMinuteManCart } from '../../context/MinuteManCartContext';
+import BrandMark from '../common/BrandMark';
+import ServiceSwitch from '../search/ServiceSwitch';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+const ADMIN_ROLES = ['ADMIN', 'MASTER_ADMIN'];
+
+const getAvatarUrl = (img) => {
+  if (!img) return null;
+  if (/^(https?:|data:)/.test(img)) return img;
+  return `${API_URL}${img.startsWith('/') ? '' : '/'}${img}`;
+};
+
+/* ───────────────────────────── Account menu ───────────────────────────── */
+
+const MenuItem = ({ to, onClick, strong = false, children }) => {
+  const cls = `block w-full text-left px-4 py-2.5 text-[14px] text-[#222222] hover:bg-[#F7F7F7] transition-colors ${
+    strong ? 'font-semibold' : 'font-normal'
+  }`;
+  return to ? (
+    <Link to={to} className={cls} role="menuitem">
+      {children}
+    </Link>
+  ) : (
+    <button type="button" onClick={onClick} className={cls} role="menuitem">
+      {children}
+    </button>
+  );
+};
+
+const Divider = () => <div className="my-2 h-px bg-[#EBEBEB]" role="separator" />;
+
+const AccountMenu = ({ user, onLogout }) => {
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+  const location = useLocation();
+
+  useEffect(() => setOpen(false), [location.pathname, location.search]);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onPointer = (e) => ref.current && !ref.current.contains(e.target) && setOpen(false);
+    const onKey = (e) => e.key === 'Escape' && setOpen(false);
+    document.addEventListener('mousedown', onPointer);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onPointer);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+  const isAdmin = ADMIN_ROLES.includes(user?.role);
+  const isVendor = user?.role === 'VENDOR';
+  const isStudentFacing = user && !isAdmin && !isVendor;
+  const avatar = getAvatarUrl(user?.profileImage);
+
+  return (
+    <div ref={ref} className="relative">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-label={user ? 'Account menu' : 'Log in or sign up'}
+        className={`flex items-center justify-center w-[42px] h-[42px] rounded-full overflow-hidden bg-[#F3F3F3] transition-shadow duration-200 focus-ring ${
+          open ? 'ring-2 ring-[#222222] ring-offset-2' : 'hover:ring-2 hover:ring-[#EBEBEB] hover:ring-offset-1'
+        }`}
+      >
+        {user ? (
+          avatar ? (
+            <img
+              src={avatar}
+              alt=""
+              className="w-full h-full object-cover"
+              onError={(e) => {
+                e.currentTarget.style.display = 'none';
+              }}
+            />
+          ) : (
+            <span className="w-full h-full bg-[#222222] text-white flex items-center justify-center text-[15px] font-semibold">
+              {(user.name || 'U').charAt(0).toUpperCase()}
+            </span>
+          )
+        ) : (
+          <span className="w-full h-full bg-[#F3F3F3] text-[#222222] flex items-center justify-center">
+            <UserRound className="w-[19px] h-[19px]" strokeWidth={2} />
+          </span>
+        )}
+      </button>
+
+      {open && (
+        <div
+          role="menu"
+          className="absolute right-0 top-[calc(100%+10px)] w-[248px] bg-white rounded-2xl shadow-menu border border-[#EBEBEB]/60 py-2 z-[60] animate-rise-in origin-top-right"
+        >
+          {!user && (
+            <>
+              <MenuItem to="/register" strong>
+                Sign up
+              </MenuItem>
+              <MenuItem to="/login">Log in</MenuItem>
+              <Divider />
+              <MenuItem to="/minuteman/partner/apply">Deliver with Minute Man</MenuItem>
+              <MenuItem to="/login">Kitchen partner login</MenuItem>
+            </>
+          )}
+
+          {user && (
+            <>
+              <div className="px-4 pt-1.5 pb-2.5">
+                <p className="text-[14px] font-semibold text-[#222222] truncate">{user.name || 'Your account'}</p>
+                {user.email && <p className="text-[12.5px] text-[#6A6A6A] truncate">{user.email}</p>}
+              </div>
+              <Divider />
+
+              {isStudentFacing && (
+                <>
+                  <MenuItem to="/student/orders" strong>
+                    Kitchen orders
+                  </MenuItem>
+                  <MenuItem to="/minuteman/orders" strong>
+                    Minute Man orders
+                  </MenuItem>
+                  <MenuItem to="/student/cart">Pre-order tray</MenuItem>
+                  <Divider />
+                  <MenuItem to="/minuteman/partner/dashboard">Partner hub</MenuItem>
+                </>
+              )}
+
+              {isVendor && (
+                <MenuItem to="/vendor/dashboard" strong>
+                  Kitchen dashboard
+                </MenuItem>
+              )}
+
+              {isAdmin && (
+                <>
+                  <MenuItem to="/admin" strong>
+                    Admin console
+                  </MenuItem>
+                  {user.role === 'MASTER_ADMIN' && <MenuItem to="/admin/financial">Financial operations</MenuItem>}
+                </>
+              )}
+
+              <MenuItem to="/profile">Profile & privacy</MenuItem>
+              <Divider />
+              <MenuItem onClick={onLogout}>Log out</MenuItem>
+            </>
+          )}
+        </div>
+      )}
+    </div>
+  );
+};
+
+/* ───────────────────────────── Navbar ───────────────────────────── */
+
+/**
+ * Which service the current page belongs to. The homepage is the hub for both,
+ * so it belongs to neither and the switch shows no selection there.
+ */
+const resolveService = (pathname) => {
+  if (pathname.startsWith('/minuteman/partner')) return null;
+  if (pathname.startsWith('/minuteman')) return 'minuteman';
+  if (
+    pathname.startsWith('/student/shop') ||
+    pathname.startsWith('/student/cart') ||
+    pathname.startsWith('/student/checkout') ||
+    pathname.startsWith('/student/order')
+  ) {
+    return 'kitchens';
+  }
+  return null;
+};
+
+const isTypingTarget = (el) =>
+  el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable);
 
 const Navbar = () => {
   const { user, logout } = useAuth();
-  const { cartCount } = useCart();
+  const { cartCount, cartTotal } = useCart();
+  const { cartCount: mmCount, cartSubtotal: mmSubtotal } = useMinuteManCart();
   const navigate = useNavigate();
   const location = useLocation();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const getAvatarUrl = (img) => {
-    if (!img) return null;
-    if (img.startsWith('http://') || img.startsWith('https://') || img.startsWith('data:')) return img;
-    return `${API_URL}${img.startsWith('/') ? '' : '/'}${img}`;
-  };
+  const { pathname } = location;
+  const isHome = pathname === '/';
+  const service = resolveService(pathname);
+  const isStaffArea = pathname.startsWith('/admin') || pathname.startsWith('/vendor');
+  const isBrowsePage = isHome || pathname === '/student/shops' || pathname === '/minuteman';
+  // These pages carry their own search field.
+  const hasPageSearch = pathname === '/student/shops' || pathname === '/minuteman';
+  const [scrolled, setScrolled] = useState(false);
+
+  const isAdmin = ADMIN_ROLES.includes(user?.role);
+  const isVendor = user?.role === 'VENDOR';
+  const isStudentFacing = !isAdmin && !isVendor;
+
+  // "/" focuses the page's own search field where one exists.
+  useEffect(() => {
+    if (isStaffArea || !hasPageSearch) return undefined;
+    const onKey = (e) => {
+      if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey && !isTypingTarget(e.target)) {
+        e.preventDefault();
+        const pageField = document.querySelector('[data-page-search]');
+        if (pageField) pageField.focus();
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [isStaffArea, hasPageSearch]);
+
+  // Hairline under the header only once content scrolls beneath it.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 4);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const handleLogout = () => {
     logout();
     navigate('/');
   };
 
-  const isHome = location.pathname === '/';
-  const isAdminPage = location.pathname.startsWith('/admin');
-  const isVendorPage = location.pathname.startsWith('/vendor');
+  /* The bag reflects the store you are in */
+  const onMinuteMan = service === 'minuteman' && !isHome;
+  const bagCount = onMinuteMan ? mmCount : cartCount;
+  const bagTotal = onMinuteMan ? mmSubtotal : cartTotal;
+  const bagLink = onMinuteMan ? '/minuteman/cart' : '/student/cart';
+  const bagLabel = onMinuteMan ? 'Minute Man bag' : 'Pre-order tray';
+
+  const iconButton =
+    'relative inline-flex items-center justify-center w-[42px] h-[42px] rounded-full text-[#222222] hover:bg-[#F3F3F3] transition-colors focus-ring';
 
   return (
-    <header className="sticky top-0 z-50 bg-[#050705]/95 backdrop-blur-md border-b border-[#263323] text-[#F5F7F2] transition-all">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-        {/* Brand */}
-        <Link to="/" className="flex items-center gap-3 group">
-          <div className="w-10 h-10 rounded-xl bg-[#101710] border border-[#263323] flex items-center justify-center text-[#8FFF00] shadow-[0_0_15px_rgba(143,255,0,0.18)] group-hover:border-[#8FFF00] group-hover:shadow-[0_0_20px_rgba(143,255,0,0.3)] group-hover:scale-105 transition-all">
-            <UtensilsCrossed className="w-5 h-5 stroke-[2.4]" />
-          </div>
-          <div className="flex flex-col">
-            <div className="flex items-center gap-1.5">
-              <span className="font-display font-black text-2xl tracking-tight text-[#F5F7F2] group-hover:text-[#8FFF00] transition-colors">
-                Eat<span className="text-[#8FFF00]">Lays</span>
-              </span>
-              <span className="w-1.5 h-1.5 rounded-full bg-[#A3FF12] animate-pulse"></span>
-            </div>
-            <span className="text-[9px] font-bold tracking-[0.2em] text-[#929B90] uppercase leading-none">
-              Order Smart • Skip The Queue
-            </span>
-          </div>
-        </Link>
-
-        {/* Desktop Links */}
-        <nav className="hidden md:flex items-center gap-8 text-sm font-semibold text-[#B1B9AF]">
-          <Link 
-            to="/minuteman" 
-            className="hover:text-[#8FFF00] transition-colors py-1 flex items-center gap-1.5 font-bold text-[#F5F7F2]"
-          >
-            <span className="w-2 h-2 rounded-full bg-[#8FFF00] animate-pulse"></span>
-            Minute Man
-          </Link>
-
-          <Link 
-            to="/student/shops" 
-            className="hover:text-[#8FFF00] transition-colors py-1 flex items-center gap-1.5"
-          >
-            Campus Canteens
-          </Link>
-
-          {isHome ? (
-            <a 
-              href="#how-it-works" 
-              className="hover:text-[#8FFF00] transition-colors py-1"
-            >
-              How It Works
-            </a>
-          ) : (
-            <Link 
-              to="/#how-it-works" 
-              className="hover:text-[#8FFF00] transition-colors py-1"
-            >
-              How It Works
-            </Link>
-          )}
-
-          {isHome ? (
-            <a 
-              href="#about-us" 
-              className="hover:text-[#8FFF00] transition-colors py-1"
-            >
-              About Us
-            </a>
-          ) : (
-            <Link 
-              to="/#about-us" 
-              className="hover:text-[#8FFF00] transition-colors py-1"
-            >
-              About Us
-            </Link>
-          )}
-
-          {['ADMIN', 'MASTER_ADMIN'].includes(user?.role) && (
-            <Link 
-              to="/admin" 
-              className={`hover:text-[#8FFF00] transition-colors py-1 flex items-center gap-1.5 ${
-                isAdminPage ? 'text-[#8FFF00] font-bold' : ''
-              }`}
-            >
-              <Shield className="w-4 h-4 text-[#8FFF00]" />
-              Admin Console
-            </Link>
-          )}
-
-          {user?.role === 'MASTER_ADMIN' && (
-            <Link
-              to="/admin/financial"
-              className={`hover:text-[#A7D129] transition-colors py-1 flex items-center gap-1.5 ${
-                location.pathname.startsWith('/admin/financial') || location.pathname.startsWith('/admin/collections') || location.pathname.startsWith('/admin/payments') || location.pathname.startsWith('/admin/refunds') || location.pathname.startsWith('/admin/earnings') || location.pathname.startsWith('/admin/settlements') || location.pathname.startsWith('/admin/reconciliation')
-                  ? 'text-[#A7D129] font-bold'
-                  : ''
-              }`}
-            >
-              Financial Ops
-            </Link>
-          )}
-
-          {user?.role === 'VENDOR' && (
-            <Link 
-              to="/vendor/dashboard" 
-              className={`hover:text-[#8FFF00] transition-colors py-1 flex items-center gap-1.5 ${
-                isVendorPage ? 'text-[#8FFF00] font-bold' : ''
-              }`}
-            >
-              <ChefHat className="w-4 h-4 text-[#8FFF00]" />
-              Kitchen Dashboard
-            </Link>
-          )}
-
-          {user && user.role !== 'VENDOR' && !['ADMIN', 'MASTER_ADMIN'].includes(user.role) && (
-            <>
-              <Link 
-                to="/student/orders" 
-                className="hover:text-[#8FFF00] transition-colors py-1"
-              >
-                My Orders
-              </Link>
-              <Link 
-                to="/minuteman/partner/dashboard" 
-                className="hover:text-[#8FFF00] transition-colors py-1"
-              >
-                Partner Dashboard
-              </Link>
-            </>
-          )}
-        </nav>
-
-        {/* Right CTA / User Area */}
-        <div className="hidden md:flex items-center gap-4">
-          {/* Cart Icon */}
-          {user?.role !== 'VENDOR' && !['ADMIN', 'MASTER_ADMIN'].includes(user?.role) && (
-            <Link
-              to="/student/cart"
-              className="relative p-2.5 rounded-xl bg-[#101710] hover:bg-[#151F15] text-[#F5F7F2] transition border border-[#263323] hover:border-[#8FFF00]/40"
-              title="Pre-Order Cart"
-            >
-              <ShoppingBag className="w-5 h-5 text-[#B1B9AF] hover:text-[#8FFF00] transition-colors" />
-              {cartCount > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 bg-[#8FFF00] text-[#050705] text-[10px] font-black w-5 h-5 flex items-center justify-center rounded-full shadow-[0_0_10px_rgba(143,255,0,0.4)]">
-                  {cartCount}
-                </span>
-              )}
-            </Link>
-          )}
-
-          {!user ? (
-            <div className="flex items-center gap-3">
-              <Link
-                to="/login"
-                className="text-sm font-bold text-[#B1B9AF] hover:text-[#F5F7F2] transition-colors px-3 py-2"
-              >
-                Sign In
-              </Link>
-              <Link
-                to="/student/shops"
-                className="btn-lime text-sm px-5 py-2.5 rounded-xl font-bold"
-              >
-                Order Ahead
+    <>
+      <header className={`sticky top-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-b transition-colors duration-200 ${
+          scrolled ? 'border-[#EBEBEB]' : 'border-transparent'
+        }`}>
+        <div className="container-wide">
+          <div className="flex items-center justify-between gap-3 h-[68px] md:h-[76px]">
+            <div className="flex items-center md:flex-1 md:basis-0 min-w-0">
+              <Link to="/" aria-label="EatLays home" className="group inline-flex items-center rounded-lg focus-ring py-1">
+                <BrandMark size="md" />
               </Link>
             </div>
-          ) : (
-            <div className="flex items-center gap-3">
-              <Link
-                to="/profile"
-                className="flex items-center gap-2.5 bg-[#101710] hover:bg-[#151F15] px-3.5 py-2 rounded-xl border border-[#263323] hover:border-[#263323] transition-all"
-              >
-                <div className="w-8 h-8 rounded-lg bg-[#151F15] text-[#8FFF00] border border-[#263323] flex items-center justify-center text-xs font-bold overflow-hidden shrink-0">
-                  {user.profileImage ? (
-                    <img 
-                      src={getAvatarUrl(user.profileImage)} 
-                      alt={user.name} 
-                      className="w-full h-full object-cover" 
-                      onError={(e) => { e.currentTarget.style.display = 'none'; }}
-                    />
-                  ) : (
-                    <span>{user.name ? user.name.charAt(0).toUpperCase() : 'U'}</span>
-                  )}
-                </div>
-                <div className="text-left text-xs">
-                  <p className="font-bold text-[#F5F7F2] leading-none line-clamp-1 max-w-[110px]">{user.name}</p>
-                  <p className="text-[10px] text-[#8FFF00] font-semibold capitalize mt-0.5">{user.role?.toLowerCase()}</p>
-                </div>
-              </Link>
 
-              <button
-                onClick={handleLogout}
-                className="p-2.5 text-[#929B90] hover:text-[#FF5555] hover:bg-[#101710] border border-transparent hover:border-[#263323] rounded-xl transition-all"
-                title="Sign Out"
-              >
-                <LogOut className="w-4 h-4" />
-              </button>
-            </div>
-          )}
-        </div>
-
-        {/* Mobile Hamburger */}
-        <div className="md:hidden flex items-center gap-3">
-          {user?.role !== 'VENDOR' && !['ADMIN', 'MASTER_ADMIN'].includes(user?.role) && (
-            <Link
-              to="/student/cart"
-              className="relative p-2.5 rounded-xl bg-[#101710] border border-[#263323] text-[#F5F7F2]"
-            >
-              <ShoppingBag className="w-5 h-5 text-[#8FFF00]" />
-              {cartCount > 0 && (
-                <span className="absolute -top-1 -right-1 bg-[#8FFF00] text-[#050705] text-[10px] font-black w-4 h-4 flex items-center justify-center rounded-full shadow-[0_0_8px_rgba(143,255,0,0.3)]">
-                  {cartCount}
-                </span>
-              )}
-            </Link>
-          )}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2.5 text-[#F5F7F2] bg-[#101710] border border-[#263323] rounded-xl hover:border-[#1B261B] transition-colors"
-            aria-label="Toggle menu"
-          >
-            {mobileMenuOpen ? <X className="w-5 h-5 text-[#8FFF00]" /> : <Menu className="w-5 h-5" />}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Menu Dropdown */}
-      {mobileMenuOpen && (
-        <div className="md:hidden bg-[#101710] border-t border-[#263323] px-5 py-5 space-y-3.5 shadow-2xl">
-          <Link
-            to="/student/shops"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block text-sm font-semibold py-2 text-[#F5F7F2] hover:text-[#8FFF00] transition-colors"
-          >
-            Campus Canteens
-          </Link>
-          <a
-            href="#how-it-works"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block text-sm font-semibold py-2 text-[#B1B9AF] hover:text-[#8FFF00] transition-colors"
-          >
-            How It Works
-          </a>
-          <a
-            href="#about-us"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block text-sm font-semibold py-2 text-[#B1B9AF] hover:text-[#8FFF00] transition-colors"
-          >
-            About Us
-          </a>
-
-          {['ADMIN', 'MASTER_ADMIN'].includes(user?.role) && (
-            <Link
-              to="/admin"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-sm font-semibold py-2 text-[#8FFF00]"
-            >
-              Campus Admin Console
-            </Link>
-          )}
-
-          {user?.role === 'MASTER_ADMIN' && (
-            <Link
-              to="/admin/financial"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-sm font-semibold py-2 text-[#A7D129]"
-            >
-              Financial Operations Suite
-            </Link>
-          )}
-
-          {user?.role === 'VENDOR' && (
-            <Link
-              to="/vendor/dashboard"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-sm font-semibold py-2 text-[#8FFF00]"
-            >
-              Kitchen Dashboard
-            </Link>
-          )}
-
-          {user && (
-            <Link
-              to="/student/orders"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-sm font-semibold py-2 text-[#B1B9AF] hover:text-[#8FFF00] transition-colors"
-            >
-              My Orders
-            </Link>
-          )}
-
-          <div className="pt-4 border-t border-[#263323] flex flex-col gap-2.5">
-            {!user ? (
-              <>
-                <Link
-                  to="/login"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="btn-secondary w-full text-center py-2.5 text-sm"
-                >
-                  Sign In
-                </Link>
-                <Link
-                  to="/student/shops"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="btn-lime w-full text-center py-2.5 text-sm"
-                >
-                  Order Ahead
-                </Link>
-              </>
-            ) : (
-              <>
-                <Link
-                  to="/profile"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block text-sm font-semibold py-1.5 text-[#F5F7F2]"
-                >
-                  My Profile ({user.name})
-                </Link>
-                <button
-                  onClick={() => {
-                    handleLogout();
-                    setMobileMenuOpen(false);
-                  }}
-                  className="text-left text-sm font-bold text-[#FF5555] py-1.5"
-                >
-                  Sign Out
-                </button>
-              </>
+            {!isStaffArea && (
+              <div className="hidden md:flex justify-center">
+                <ServiceSwitch active={service} />
+              </div>
             )}
+
+            <div className="flex items-center justify-end gap-1 md:flex-1 md:basis-0">
+              {isStudentFacing && (
+                <Link
+                  key={onMinuteMan ? 'mm-bag' : 'kitchen-bag'}
+                  to={bagLink}
+                  aria-label={bagCount > 0 ? `${bagLabel}: ${bagCount} items` : bagLabel}
+                  title={bagLabel}
+                  className={
+                    bagCount > 0
+                      ? 'relative inline-flex items-center justify-center h-[42px] w-[42px] md:w-auto md:gap-2 md:px-4 rounded-full bg-[#222222] hover:bg-black text-white transition-colors focus-ring'
+                      : iconButton
+                  }
+                >
+                  <ShoppingBag className="w-[18px] h-[18px]" strokeWidth={2} />
+                  {bagCount > 0 && (
+                    <>
+                      <span className="hidden md:inline text-[13.5px] font-semibold tabular-nums whitespace-nowrap">
+                        {bagCount} · ₹{bagTotal}
+                      </span>
+                      <span className="md:hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#E23744] text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-white tabular-nums">
+                        {bagCount}
+                      </span>
+                    </>
+                  )}
+                </Link>
+              )}
+
+              <span className="w-1" aria-hidden="true" />
+              <AccountMenu user={user} onLogout={handleLogout} />
+            </div>
           </div>
+
+          {!isStaffArea && isBrowsePage && (
+            <div className="md:hidden pb-3">
+              <ServiceSwitch active={service} block />
+            </div>
+          )}
         </div>
-      )}
-    </header>
+      </header>
+    </>
   );
 };
 

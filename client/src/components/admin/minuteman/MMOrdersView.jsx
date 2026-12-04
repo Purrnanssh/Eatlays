@@ -101,12 +101,12 @@ const MMOrdersView = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-[#263323]">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-[#EBEBEB]">
         <div>
-          <h2 className="font-display font-black text-2xl text-[#F5F7F2] flex items-center gap-2">
-            <ShoppingBag className="w-6 h-6 text-[#8FFF00]" /> Minute Man Orders Audit
+          <h2 className="font-display font-black text-2xl text-[#222222] flex items-center gap-2">
+            <ShoppingBag className="w-6 h-6 text-[#E23744]" /> Minute Man Orders Audit
           </h2>
-          <p className="text-xs text-[#B1B9AF]">
+          <p className="text-xs text-[#6A6A6A]">
             Filter live hostel delivery orders, view allocation states, manually assign partners, and cancel orders
           </p>
         </div>
@@ -115,28 +115,28 @@ const MMOrdersView = () => {
           onClick={fetchOrders}
           className="btn-secondary px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2"
         >
-          <RotateCw className={`w-4 h-4 text-[#8FFF00] ${loading ? 'animate-spin' : ''}`} /> Refresh Orders
+          <RotateCw className={`w-4 h-4 text-[#E23744] ${loading ? 'animate-spin' : ''}`} /> Refresh Orders
         </button>
       </div>
 
       {/* Filter Bar */}
-      <div className="flex flex-col sm:flex-row items-center gap-4 bg-[#101710] p-4 rounded-2xl border border-[#263323]">
+      <div className="flex flex-col sm:flex-row items-center gap-4 bg-[#FFFFFF] p-4 rounded-2xl border border-[#EBEBEB]">
         <div className="relative flex-1 w-full">
-          <Search className="w-4 h-4 text-[#929B90] absolute left-3.5 top-3" />
+          <Search className="w-4 h-4 text-[#6A6A6A] absolute left-3.5 top-3" />
           <input
             type="text"
             placeholder="Search order #, room number..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && fetchOrders()}
-            className="w-full bg-[#151F15] border border-[#263323] focus:border-[#8FFF00] rounded-xl pl-10 pr-4 py-2 text-xs text-[#F5F7F2] outline-none"
+            className="w-full bg-[#F7F7F7] border border-[#EBEBEB] focus:border-[#E23744] rounded-xl pl-10 pr-4 py-2 text-xs text-[#222222] outline-none"
           />
         </div>
 
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="w-full sm:w-auto bg-[#151F15] border border-[#263323] rounded-xl px-4 py-2 text-xs text-[#F5F7F2] outline-none"
+          className="w-full sm:w-auto bg-[#F7F7F7] border border-[#EBEBEB] rounded-xl px-4 py-2 text-xs text-[#222222] outline-none"
         >
           <option value="">All Order Statuses</option>
           <option value="PLACED">PLACED (Pending Wave 1)</option>
@@ -154,7 +154,7 @@ const MMOrdersView = () => {
         <select
           value={paymentFilter}
           onChange={(e) => setPaymentFilter(e.target.value)}
-          className="w-full sm:w-auto bg-[#151F15] border border-[#263323] rounded-xl px-4 py-2 text-xs text-[#F5F7F2] outline-none"
+          className="w-full sm:w-auto bg-[#F7F7F7] border border-[#EBEBEB] rounded-xl px-4 py-2 text-xs text-[#222222] outline-none"
         >
           <option value="">All Payments</option>
           <option value="PAID">PAID</option>
@@ -164,10 +164,10 @@ const MMOrdersView = () => {
       </div>
 
       {/* Orders Table */}
-      <div className="bg-[#101710] border border-[#263323] rounded-3xl overflow-hidden shadow-xl">
+      <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl overflow-hidden shadow-subtle">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-[#151F15] border-b border-[#263323] text-[10px] uppercase font-bold text-[#929B90] tracking-wider">
+            <thead className="bg-[#F7F7F7] border-b border-[#EBEBEB] text-[10px] uppercase font-bold text-[#6A6A6A] tracking-wider">
               <tr>
                 <th className="py-3.5 px-6">Order #</th>
                 <th className="py-3.5 px-6">Diner / Student</th>
@@ -179,31 +179,31 @@ const MMOrdersView = () => {
                 <th className="py-3.5 px-6 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#263323]">
+            <tbody className="divide-y divide-[#EBEBEB]">
               {orders.map((ord) => (
-                <tr key={ord._id} className="hover:bg-[#151F15]/50 transition">
-                  <td className="py-3.5 px-6 font-mono font-bold text-[#8FFF00]">
+                <tr key={ord._id} className="hover:bg-[#F7F7F7] transition">
+                  <td className="py-3.5 px-6 font-mono font-bold text-[#E23744]">
                     {ord.orderNumber}
-                    <span className="block text-[10px] text-[#929B90] font-sans font-normal">
-                      OTP: <strong className="text-[#F5F7F2] font-mono">{ord.deliveryOtp}</strong>
+                    <span className="block text-[10px] text-[#6A6A6A] font-sans font-normal">
+                      OTP: <strong className="text-[#222222] font-mono">{ord.deliveryOtp}</strong>
                     </span>
                   </td>
                   <td className="py-3.5 px-6">
-                    <p className="font-bold text-[#F5F7F2]">{ord.studentId?.name || 'Student'}</p>
-                    <p className="text-[10px] text-[#929B90]">{ord.studentId?.email}</p>
+                    <p className="font-bold text-[#222222]">{ord.studentId?.name || 'Student'}</p>
+                    <p className="text-[10px] text-[#6A6A6A]">{ord.studentId?.email}</p>
                   </td>
                   <td className="py-3.5 px-6">
-                    <p className="font-medium text-[#F5F7F2]">{ord.hostelId?.name} • {ord.blockId?.name}</p>
-                    <p className="text-[10px] text-[#8FFF00] font-mono">Room {ord.roomNumber}</p>
+                    <p className="font-medium text-[#222222]">{ord.hostelId?.name} • {ord.blockId?.name}</p>
+                    <p className="text-[10px] text-[#E23744] font-mono">Room {ord.roomNumber}</p>
                   </td>
                   <td className="py-3.5 px-6">
                     {ord.assignedPartnerId ? (
                       <div>
-                        <p className="font-bold text-[#F5F7F2]">{ord.assignedPartnerId.userId?.name || 'Partner'}</p>
-                        <p className="text-[10px] text-[#929B90]">{ord.assignedPartnerId.phone}</p>
+                        <p className="font-bold text-[#222222]">{ord.assignedPartnerId.userId?.name || 'Partner'}</p>
+                        <p className="text-[10px] text-[#6A6A6A]">{ord.assignedPartnerId.phone}</p>
                       </div>
                     ) : (
-                      <span className="text-[10px] font-bold text-[#FFB547] bg-[#FFB547]/10 px-2 py-0.5 rounded-full border border-[#FFB547]/30">
+                      <span className="text-[10px] font-bold text-[#E23744] bg-[#FFF1F2] px-2 py-0.5 rounded-full border border-[#FFE1E4]">
                         Unassigned (In Wave)
                       </span>
                     )}
@@ -212,10 +212,10 @@ const MMOrdersView = () => {
                     <span
                       className={`px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase ${
                         ord.orderStatus === 'COMPLETED' || ord.orderStatus === 'DELIVERED'
-                          ? 'bg-[#151F15] text-[#8FFF00] border border-[#8FFF00]/40'
+                          ? 'bg-[#F7F7F7] text-[#E23744] border border-[#FFE1E4]'
                           : ord.orderStatus === 'CANCELLED'
-                          ? 'bg-[#151F15] text-[#FF5555] border border-[#FF5555]/30'
-                          : 'bg-[#151F15] text-[#FFB547] border border-[#FFB547]/30'
+                          ? 'bg-[#F7F7F7] text-[#E23744] border border-[#FFE1E4]'
+                          : 'bg-[#F7F7F7] text-[#E23744] border border-[#FFE1E4]'
                       }`}
                     >
                       {ord.orderStatus}
@@ -225,21 +225,21 @@ const MMOrdersView = () => {
                     <span
                       className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
                         ord.paymentStatus === 'PAID'
-                          ? 'bg-[#151F15] text-[#8FFF00] border border-[#8FFF00]/30'
-                          : 'bg-[#151F15] text-[#FFB547] border border-[#FFB547]/30'
+                          ? 'bg-[#F7F7F7] text-[#E23744] border border-[#FFE1E4]'
+                          : 'bg-[#F7F7F7] text-[#E23744] border border-[#FFE1E4]'
                       }`}
                     >
                       {ord.paymentMode} ({ord.paymentStatus})
                     </span>
                   </td>
-                  <td className="py-3.5 px-6 text-right font-mono font-bold text-sm text-[#8FFF00]">
+                  <td className="py-3.5 px-6 text-right font-mono font-bold text-sm text-[#E23744]">
                     ₹{ord.totalRupees || (ord.total >= 100 ? (ord.total / 100).toFixed(2) : Number(ord.total || 0).toFixed(2))}
                   </td>
                   <td className="py-3.5 px-6 text-right space-x-2">
                     {['PLACED', 'ASSIGNMENT_PENDING'].includes(ord.orderStatus) && (
                       <button
                         onClick={() => handleOpenAssignModal(ord)}
-                        className="px-2.5 py-1 rounded-lg bg-[#8FFF00] text-[#050705] font-black text-[10px]"
+                        className="px-2.5 py-1 rounded-lg bg-[#E23744] text-[#FFFFFF] font-black text-[10px]"
                       >
                         Assign Partner
                       </button>
@@ -247,7 +247,7 @@ const MMOrdersView = () => {
                     {['PLACED', 'ASSIGNMENT_PENDING', 'ACCEPTED', 'PARTNER_ASSIGNED'].includes(ord.orderStatus) && (
                       <button
                         onClick={() => handleCancelOrder(ord._id)}
-                        className="px-2 py-1 rounded-lg bg-[#151F15] text-[#FF5555] border border-[#FF5555]/40 font-bold text-[10px]"
+                        className="px-2 py-1 rounded-lg bg-[#F7F7F7] text-[#E23744] border border-[#FFE1E4] font-bold text-[10px]"
                       >
                         Cancel
                       </button>
@@ -257,7 +257,7 @@ const MMOrdersView = () => {
               ))}
               {orders.length === 0 && (
                 <tr>
-                  <td colSpan="8" className="py-8 text-center text-[#929B90]">
+                  <td colSpan="8" className="py-8 text-center text-[#6A6A6A]">
                     No Minute Man orders found.
                   </td>
                 </tr>
@@ -269,32 +269,32 @@ const MMOrdersView = () => {
 
       {/* MANUAL ASSIGN MODAL */}
       {assignModalOpen && targetOrder && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-          <div className="bg-[#101710] border border-[#263323] rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl space-y-6">
-            <div className="flex items-center justify-between pb-3 border-b border-[#263323]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#222222]/45 backdrop-blur-sm">
+          <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-card space-y-6">
+            <div className="flex items-center justify-between pb-3 border-b border-[#EBEBEB]">
               <div>
-                <h3 className="font-display font-black text-lg text-[#F5F7F2]">Manually Assign Partner</h3>
-                <p className="text-xs text-[#8FFF00] font-mono">{targetOrder.orderNumber}</p>
+                <h3 className="font-display font-black text-lg text-[#222222]">Manually Assign Partner</h3>
+                <p className="text-xs text-[#E23744] font-mono">{targetOrder.orderNumber}</p>
               </div>
-              <button onClick={() => setAssignModalOpen(false)} className="text-[#929B90] hover:text-[#F5F7F2]">
+              <button onClick={() => setAssignModalOpen(false)} className="text-[#6A6A6A] hover:text-[#222222]">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <p className="text-xs text-[#B1B9AF]">
+            <p className="text-xs text-[#6A6A6A]">
               Order belongs to <strong>{targetOrder.hostelId?.name} ({targetOrder.blockId?.name})</strong>. By campus safety rules, only verified partners living in this hostel can be assigned.
             </p>
 
             <form onSubmit={handleAssignSubmit} className="space-y-4">
               <div>
-                <label className="block text-[10px] font-bold uppercase text-[#929B90] mb-2 tracking-wider">
+                <label className="block text-[10px] font-bold uppercase text-[#6A6A6A] mb-2 tracking-wider">
                   Select Approved Partner from {targetOrder.hostelId?.name}
                 </label>
                 <select
                   value={selectedPartnerId}
                   onChange={(e) => setSelectedPartnerId(e.target.value)}
                   required
-                  className="w-full bg-[#151F15] border border-[#263323] focus:border-[#8FFF00] rounded-xl px-4 py-2.5 text-xs text-[#F5F7F2] outline-none"
+                  className="w-full bg-[#F7F7F7] border border-[#EBEBEB] focus:border-[#E23744] rounded-xl px-4 py-2.5 text-xs text-[#222222] outline-none"
                 >
                   <option value="">Choose partner...</option>
                   {eligiblePartners.map((p) => (
@@ -309,7 +309,7 @@ const MMOrdersView = () => {
                 <button
                   type="button"
                   onClick={() => setAssignModalOpen(false)}
-                  className="w-1/3 bg-[#151F15] text-[#B1B9AF] py-2.5 rounded-xl text-xs font-bold border border-[#263323]"
+                  className="w-1/3 bg-[#F7F7F7] text-[#6A6A6A] py-2.5 rounded-xl text-xs font-bold border border-[#EBEBEB]"
                 >
                   Cancel
                 </button>

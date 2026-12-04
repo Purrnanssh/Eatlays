@@ -1,22 +1,7 @@
 /**
  * EatLays Minute Man - Financial Operations Formatting Utilities
- * 
- * Strict deterministic formatting helpers for financial amounts, counts, and dates.
- * Preserves negative balances exactly as returned.
- * Never silences or clamps missing or invalid values to zero.
- * Avoids floating-point arithmetic errors by calculating directly from integer paise.
  */
 
-/**
- * Formats integer paise into a human-readable INR currency string.
- * Preserves negative balances (e.g. -5000 paise -> "-₹50.00").
- * Returns fallback (default "—") for null, undefined, non-number, or NaN values.
- * Never applies Math.max(0, ...) or artificial flooring.
- *
- * @param {number|null|undefined} paise - Monetary amount in integer paise
- * @param {string} fallback - Fallback string when value is null/undefined/invalid
- * @returns {string} Formatted currency string (e.g. "₹1,250.00", "-₹50.00", "—")
- */
 export function formatPaiseToINR(paise, fallback = '—') {
   if (
     paise === null ||
@@ -40,14 +25,6 @@ export function formatPaiseToINR(paise, fallback = '—') {
   return `${isNegative ? '-' : ''}₹${rupeesStr}.${formattedPaise}`;
 }
 
-/**
- * Formats a record count or quantity using Indian numerical format.
- * Returns fallback (default "—") for null, undefined, or NaN values.
- *
- * @param {number|null|undefined} count - Record count
- * @param {string} fallback - Fallback string when value is null/undefined/invalid
- * @returns {string} Formatted count string (e.g. "1,250", "0", "—")
- */
 export function formatCount(count, fallback = '—') {
   if (count === null || count === undefined || typeof count !== 'number' || isNaN(count)) {
     return fallback;
@@ -55,15 +32,6 @@ export function formatCount(count, fallback = '—') {
   return count.toLocaleString('en-IN');
 }
 
-/**
- * Formats an ISO 8601 date string to localized date/time representation.
- * Returns fallback for invalid or null dates.
- *
- * @param {string|null|undefined} isoString - ISO date string
- * @param {boolean} includeTime - Whether to include time
- * @param {string} fallback - Fallback string
- * @returns {string} Formatted date string
- */
 export function formatFinancialDate(isoString, includeTime = true, fallback = '—') {
   if (!isoString) return fallback;
   const d = new Date(isoString);
@@ -82,75 +50,60 @@ export function formatFinancialDate(isoString, includeTime = true, fallback = '�
   });
 }
 
-/**
- * Standard accounting date formatter alias.
- */
 export function formatAccountingDate(isoString, includeTime = true, fallback = '—') {
   return formatFinancialDate(isoString, includeTime, fallback);
 }
 
-/**
- * Returns Tailwind CSS class mappings for net inflow calculation status.
- *
- * @param {string} status - Inflow calculation status
- * @returns {{ badgeClass: string, label: string, borderClass: string }} Styling and label
- */
 export function getInflowStatusMeta(status) {
   switch (status) {
     case 'VERIFIED':
       return {
-        badgeClass: 'bg-[#152415] text-[#8FFF00] border-[#8FFF00]/40',
-        borderClass: 'border-[#8FFF00]/30',
+        badgeClass: 'bg-[#F7F7F7] text-[#222222] border-[#EBEBEB]',
+        borderClass: 'border-[#EBEBEB]',
         label: 'Verified Inflow',
       };
     case 'PARTIAL':
       return {
-        badgeClass: 'bg-[#262115] text-[#FFB547] border-[#FFB547]/40',
-        borderClass: 'border-[#FFB547]/30',
+        badgeClass: 'bg-[#F7F7F7] text-[#6A6A6A] border-[#DDDDDD]',
+        borderClass: 'border-[#DDDDDD]',
         label: 'Partial (Fallback Timestamps)',
       };
     case 'PARTIAL_DATA_WARNING':
       return {
-        badgeClass: 'bg-[#262115] text-[#FFB547] border-[#FFB547]/40',
-        borderClass: 'border-[#FFB547]/30',
+        badgeClass: 'bg-[#FFF1F2] text-[#E23744] border-[#FFE1E4]',
+        borderClass: 'border-[#FFE1E4]',
         label: 'Partial Data Warning',
       };
     case 'REQUIRES_REVIEW':
       return {
-        badgeClass: 'bg-[#2E1818] text-[#FF7A7A] border-[#FF7A7A]/40',
-        borderClass: 'border-[#FF7A7A]/30',
+        badgeClass: 'bg-[#FFF1F2] text-[#E23744] border-[#FFE1E4]',
+        borderClass: 'border-[#FFE1E4]',
         label: 'Requires Administrative Review',
       };
     case 'DEFICIT_DISCREPANCY':
       return {
-        badgeClass: 'bg-[#3A1010] text-[#FF5555] border-[#FF5555]/60 animate-pulse',
-        borderClass: 'border-[#FF5555]/50',
+        badgeClass: 'bg-[#E23744] text-[#FFFFFF] border-[#E23744]',
+        borderClass: 'border-[#E23744]',
         label: 'Deficit Discrepancy Detected',
       };
     default:
       return {
-        badgeClass: 'bg-[#1E261E] text-[#B1B9AF] border-[#263323]',
-        borderClass: 'border-[#263323]',
+        badgeClass: 'bg-[#F7F7F7] text-[#6A6A6A] border-[#EBEBEB]',
+        borderClass: 'border-[#EBEBEB]',
         label: status || 'Unknown Status',
       };
   }
 }
 
-/**
- * Returns Tailwind CSS class mappings for action category severity.
- *
- * @param {string} severity - Severity level ('HIGH', 'MEDIUM', 'LOW')
- * @returns {string} Badge styling class
- */
 export function getSeverityBadgeClass(severity) {
   switch (severity) {
     case 'HIGH':
-      return 'bg-[#3A1010] text-[#FF5555] border border-[#FF5555]/50';
+      return 'bg-[#E23744] text-[#FFFFFF] border border-[#E23744]';
     case 'MEDIUM':
-      return 'bg-[#262115] text-[#FFB547] border border-[#FFB547]/40';
+      return 'bg-[#FFF1F2] text-[#E23744] border border-[#FFE1E4]';
     case 'LOW':
-      return 'bg-[#152415] text-[#8FFF00] border border-[#8FFF00]/40';
+      return 'bg-[#F7F7F7] text-[#222222] border border-[#EBEBEB]';
     default:
-      return 'bg-[#1E261E] text-[#B1B9AF] border border-[#263323]';
+      return 'bg-[#F7F7F7] text-[#6A6A6A] border border-[#EBEBEB]';
   }
 }

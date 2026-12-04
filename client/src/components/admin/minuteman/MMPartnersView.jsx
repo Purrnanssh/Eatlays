@@ -216,12 +216,12 @@ const MMPartnersView = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-[#263323]">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-[#EBEBEB]">
         <div>
-          <h2 className="font-display font-black text-2xl text-[#F5F7F2] flex items-center gap-2">
-            <Users className="w-6 h-6 text-[#8FFF00]" /> Student Delivery Partner Management
+          <h2 className="font-display font-black text-2xl text-[#222222] flex items-center gap-2">
+            <Users className="w-6 h-6 text-[#E23744]" /> Student Delivery Partner Management
           </h2>
-          <p className="text-xs text-[#B1B9AF]">
+          <p className="text-xs text-[#6A6A6A]">
             Review applications, verify residential eligibility, manage online availability, and set fixed payouts in integer paise
           </p>
         </div>
@@ -230,38 +230,38 @@ const MMPartnersView = () => {
           onClick={fetchPartners}
           className="btn-secondary px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2"
         >
-          <RotateCw className={`w-4 h-4 text-[#8FFF00] ${loading ? 'animate-spin' : ''}`} /> Refresh Roster
+          <RotateCw className={`w-4 h-4 text-[#E23744] ${loading ? 'animate-spin' : ''}`} /> Refresh Roster
         </button>
       </div>
 
       {/* Overview Stat Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-        <div className="bg-[#101710] border border-[#263323] p-4 rounded-2xl">
-          <p className="text-[10px] uppercase font-bold text-[#929B90] tracking-wider">Total Roster</p>
-          <p className="text-xl font-display font-black text-[#F5F7F2] mt-1">{stats.total}</p>
+        <div className="bg-[#FFFFFF] border border-[#EBEBEB] p-4 rounded-2xl">
+          <p className="text-[10px] uppercase font-bold text-[#6A6A6A] tracking-wider">Total Roster</p>
+          <p className="text-xl font-display font-black text-[#222222] mt-1">{stats.total}</p>
         </div>
-        <div className="bg-[#101710] border border-[#263323] p-4 rounded-2xl">
-          <p className="text-[10px] uppercase font-bold text-[#FFB547] tracking-wider">Pending Review</p>
-          <p className="text-xl font-display font-black text-[#FFB547] mt-1">{stats.pending}</p>
+        <div className="bg-[#FFFFFF] border border-[#EBEBEB] p-4 rounded-2xl">
+          <p className="text-[10px] uppercase font-bold text-[#E23744] tracking-wider">Pending Review</p>
+          <p className="text-xl font-display font-black text-[#E23744] mt-1">{stats.pending}</p>
         </div>
-        <div className="bg-[#101710] border border-[#263323] p-4 rounded-2xl">
-          <p className="text-[10px] uppercase font-bold text-[#8FFF00] tracking-wider">Approved</p>
-          <p className="text-xl font-display font-black text-[#8FFF00] mt-1">{stats.approved}</p>
+        <div className="bg-[#FFFFFF] border border-[#EBEBEB] p-4 rounded-2xl">
+          <p className="text-[10px] uppercase font-bold text-[#E23744] tracking-wider">Approved</p>
+          <p className="text-xl font-display font-black text-[#E23744] mt-1">{stats.approved}</p>
         </div>
-        <div className="bg-[#101710] border border-[#263323] p-4 rounded-2xl">
-          <p className="text-[10px] uppercase font-bold text-[#8FFF00] tracking-wider flex items-center gap-1">
-            <span className="w-2 h-2 rounded-full bg-[#8FFF00] animate-pulse" /> Online Now
+        <div className="bg-[#FFFFFF] border border-[#EBEBEB] p-4 rounded-2xl">
+          <p className="text-[10px] uppercase font-bold text-[#E23744] tracking-wider flex items-center gap-1">
+            <span className="w-2 h-2 rounded-full bg-[#E23744] animate-pulse" /> Online Now
           </p>
-          <p className="text-xl font-display font-black text-[#8FFF00] mt-1">{stats.online}</p>
+          <p className="text-xl font-display font-black text-[#E23744] mt-1">{stats.online}</p>
         </div>
-        <div className="bg-[#101710] border border-[#263323] p-4 rounded-2xl col-span-2 sm:col-span-1">
-          <p className="text-[10px] uppercase font-bold text-[#FF5555] tracking-wider">Suspended</p>
-          <p className="text-xl font-display font-black text-[#FF5555] mt-1">{stats.suspended}</p>
+        <div className="bg-[#FFFFFF] border border-[#EBEBEB] p-4 rounded-2xl col-span-2 sm:col-span-1">
+          <p className="text-[10px] uppercase font-bold text-[#E23744] tracking-wider">Suspended</p>
+          <p className="text-xl font-display font-black text-[#E23744] mt-1">{stats.suspended}</p>
         </div>
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-[#101710] border border-[#263323] p-4 rounded-2xl space-y-3">
+      <div className="bg-[#FFFFFF] border border-[#EBEBEB] p-4 rounded-2xl space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           {/* Status Tabs */}
           <div className="flex flex-wrap items-center gap-1.5">
@@ -271,8 +271,8 @@ const MMPartnersView = () => {
                 onClick={() => setFilterStatus(st)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
                   filterStatus === st
-                    ? 'bg-[#151F15] text-[#8FFF00] border-[#8FFF00]/40'
-                    : 'bg-[#050705] text-[#929B90] border-[#263323] hover:text-[#F5F7F2]'
+                    ? 'bg-[#F7F7F7] text-[#E23744] border-[#FFE1E4]'
+                    : 'bg-[#FFFFFF] text-[#6A6A6A] border-[#EBEBEB] hover:text-[#222222]'
                 }`}
               >
                 {st ? st : 'All Statuses'}
@@ -283,33 +283,33 @@ const MMPartnersView = () => {
           {/* Search Bar */}
           <form onSubmit={handleSearchSubmit} className="flex items-center gap-2">
             <div className="relative">
-              <Search className="w-3.5 h-3.5 text-[#929B90] absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-3.5 h-3.5 text-[#6A6A6A] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 placeholder="Search name, student ID..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-8 pr-3 py-1.5 rounded-xl bg-[#050705] border border-[#263323] text-xs text-[#F5F7F2] focus:border-[#8FFF00] outline-none w-48 sm:w-60"
+                className="pl-8 pr-3 py-1.5 rounded-xl bg-[#FFFFFF] border border-[#EBEBEB] text-xs text-[#222222] focus:border-[#E23744] outline-none w-48 sm:w-60"
               />
             </div>
-            <button type="submit" className="px-3 py-1.5 rounded-xl bg-[#151F15] text-xs font-bold text-[#8FFF00] border border-[#263323]">
+            <button type="submit" className="px-3 py-1.5 rounded-xl bg-[#F7F7F7] text-xs font-bold text-[#E23744] border border-[#EBEBEB]">
               Search
             </button>
           </form>
         </div>
 
         {/* Hostel and Block Dropdowns */}
-        <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-[#151F15] text-xs">
+        <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-[#EBEBEB] text-xs">
           <div className="flex items-center gap-2">
-            <Building className="w-3.5 h-3.5 text-[#8FFF00]" />
-            <span className="text-[#929B90]">Hostel:</span>
+            <Building className="w-3.5 h-3.5 text-[#E23744]" />
+            <span className="text-[#6A6A6A]">Hostel:</span>
             <select
               value={selectedHostel}
               onChange={(e) => {
                 setSelectedHostel(e.target.value);
                 setSelectedBlock('');
               }}
-              className="px-2.5 py-1 rounded-lg bg-[#050705] border border-[#263323] text-xs text-[#F5F7F2] outline-none"
+              className="px-2.5 py-1 rounded-lg bg-[#FFFFFF] border border-[#EBEBEB] text-xs text-[#222222] outline-none"
             >
               <option value="">All Hostels</option>
               {hostels.map((h) => (
@@ -322,12 +322,12 @@ const MMPartnersView = () => {
 
           {selectedHostel && (
             <div className="flex items-center gap-2">
-              <MapPin className="w-3.5 h-3.5 text-[#8FFF00]" />
-              <span className="text-[#929B90]">Block:</span>
+              <MapPin className="w-3.5 h-3.5 text-[#E23744]" />
+              <span className="text-[#6A6A6A]">Block:</span>
               <select
                 value={selectedBlock}
                 onChange={(e) => setSelectedBlock(e.target.value)}
-                className="px-2.5 py-1 rounded-lg bg-[#050705] border border-[#263323] text-xs text-[#F5F7F2] outline-none"
+                className="px-2.5 py-1 rounded-lg bg-[#FFFFFF] border border-[#EBEBEB] text-xs text-[#222222] outline-none"
               >
                 <option value="">All Blocks</option>
                 {currentHostelBlocks.map((b) => (
@@ -347,7 +347,7 @@ const MMPartnersView = () => {
                 setSearchQuery('');
                 setFilterStatus('');
               }}
-              className="text-[11px] text-[#FF5555] hover:underline ml-auto"
+              className="text-[11px] text-[#E23744] hover:underline ml-auto"
             >
               Reset Filters
             </button>
@@ -356,10 +356,10 @@ const MMPartnersView = () => {
       </div>
 
       {/* Partner Directory Table */}
-      <div className="bg-[#101710] border border-[#263323] rounded-3xl overflow-hidden shadow-xl">
+      <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl overflow-hidden shadow-subtle">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-[#151F15] border-b border-[#263323] text-[10px] uppercase font-bold text-[#929B90] tracking-wider">
+            <thead className="bg-[#F7F7F7] border-b border-[#EBEBEB] text-[10px] uppercase font-bold text-[#6A6A6A] tracking-wider">
               <tr>
                 <th className="py-3.5 px-6">Student Partner</th>
                 <th className="py-3.5 px-6">Hostel & Block</th>
@@ -371,33 +371,33 @@ const MMPartnersView = () => {
                 <th className="py-3.5 px-6 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#263323]">
+            <tbody className="divide-y divide-[#EBEBEB]">
               {partners.map((p) => {
                 const payoutRupees = (p.deliveryPayoutPaise ? p.deliveryPayoutPaise / 100 : 15).toFixed(2);
                 return (
-                  <tr key={p._id} className="hover:bg-[#151F15]/50 transition">
+                  <tr key={p._id} className="hover:bg-[#F7F7F7] transition">
                     <td className="py-3.5 px-6">
-                      <p className="font-bold text-[#F5F7F2]">{p.fullName || p.userId?.name || 'Student'}</p>
-                      <p className="text-[10px] text-[#929B90]">
-                        <span className="font-mono text-[#8FFF00]">{p.partnerId || 'MM-PTR'}</span> • Reg: {p.studentId}
+                      <p className="font-bold text-[#222222]">{p.fullName || p.userId?.name || 'Student'}</p>
+                      <p className="text-[10px] text-[#6A6A6A]">
+                        <span className="font-mono text-[#E23744]">{p.partnerId || 'MM-PTR'}</span> • Reg: {p.studentId}
                       </p>
                     </td>
 
                     <td className="py-3.5 px-6">
-                      <p className="font-medium text-[#F5F7F2]">{p.hostelId?.name || '—'}</p>
-                      <p className="text-[10px] text-[#8FFF00] font-mono">Block: {p.primaryBlockId?.name || '—'}</p>
+                      <p className="font-medium text-[#222222]">{p.hostelId?.name || '—'}</p>
+                      <p className="text-[10px] text-[#E23744] font-mono">Block: {p.primaryBlockId?.name || '—'}</p>
                     </td>
 
-                    <td className="py-3.5 px-6 font-mono text-[#B1B9AF]">{p.phone}</td>
+                    <td className="py-3.5 px-6 font-mono text-[#6A6A6A]">{p.phone}</td>
 
                     <td className="py-3.5 px-6 text-center">
                       <span
                         className={`px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${
                           p.verificationStatus === 'APPROVED'
-                            ? 'bg-[#151F15] text-[#8FFF00] border border-[#8FFF00]/40'
+                            ? 'bg-[#F7F7F7] text-[#E23744] border border-[#FFE1E4]'
                             : p.verificationStatus === 'PENDING'
-                            ? 'bg-[#151F15] text-[#FFB547] border border-[#FFB547]/40'
-                            : 'bg-[#151F15] text-[#FF5555] border border-[#FF5555]/40'
+                            ? 'bg-[#F7F7F7] text-[#E23744] border border-[#FFE1E4]'
+                            : 'bg-[#F7F7F7] text-[#E23744] border border-[#FFE1E4]'
                         }`}
                       >
                         {p.verificationStatus}
@@ -408,20 +408,20 @@ const MMPartnersView = () => {
                       <span
                         className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${
                           p.isOnline
-                            ? 'text-[#8FFF00] bg-[#8FFF00]/10 border border-[#8FFF00]/30'
-                            : 'text-[#929B90] bg-[#151F15] border border-[#263323]'
+                            ? 'text-[#E23744] bg-[#FFF1F2] border border-[#FFE1E4]'
+                            : 'text-[#6A6A6A] bg-[#F7F7F7] border border-[#EBEBEB]'
                         }`}
                       >
-                        <span className={`w-1.5 h-1.5 rounded-full ${p.isOnline ? 'bg-[#8FFF00]' : 'bg-[#929B90]'}`} />
+                        <span className={`w-1.5 h-1.5 rounded-full ${p.isOnline ? 'bg-[#E23744]' : 'bg-[#DDDDDD]'}`} />
                         {p.isOnline ? 'Online' : 'Offline'}
                       </span>
                     </td>
 
-                    <td className="py-3.5 px-6 text-center font-mono font-bold text-[#F5F7F2]">
+                    <td className="py-3.5 px-6 text-center font-mono font-bold text-[#222222]">
                       {p.currentActiveOrders || p.activeOrdersCount || 0} / {p.maxActiveOrders || 2}
                     </td>
 
-                    <td className="py-3.5 px-6 text-center font-mono font-bold text-[#8FFF00]">
+                    <td className="py-3.5 px-6 text-center font-mono font-bold text-[#E23744]">
                       ₹{payoutRupees}
                     </td>
 
@@ -429,7 +429,7 @@ const MMPartnersView = () => {
                       {/* View Details */}
                       <button
                         onClick={() => setDetailPartner(p)}
-                        className="p-1.5 rounded-lg bg-[#151F15] text-[#B1B9AF] hover:text-[#F5F7F2] border border-[#263323]"
+                        className="p-1.5 rounded-lg bg-[#F7F7F7] text-[#6A6A6A] hover:text-[#222222] border border-[#EBEBEB]"
                         title="View Full Profile"
                       >
                         <Eye className="w-3.5 h-3.5" />
@@ -447,13 +447,13 @@ const MMPartnersView = () => {
                                 maxOrders: p.maxActiveOrders || 2,
                               })
                             }
-                            className="px-2.5 py-1 rounded-lg bg-[#8FFF00] text-[#050705] font-black text-[10px]"
+                            className="px-2.5 py-1 rounded-lg bg-[#E23744] text-[#FFFFFF] font-black text-[10px]"
                           >
                             Approve
                           </button>
                           <button
                             onClick={() => setRejectModal({ open: true, partner: p, reason: '' })}
-                            className="px-2.5 py-1 rounded-lg bg-[#151F15] text-[#FF5555] border border-[#FF5555]/40 font-bold text-[10px]"
+                            className="px-2.5 py-1 rounded-lg bg-[#F7F7F7] text-[#E23744] border border-[#FFE1E4] font-bold text-[10px]"
                           >
                             Reject
                           </button>
@@ -464,7 +464,7 @@ const MMPartnersView = () => {
                       {p.verificationStatus === 'APPROVED' && (
                         <button
                           onClick={() => setSuspendModal({ open: true, partner: p, reason: '' })}
-                          className="px-2.5 py-1 rounded-lg bg-[#151F15] text-[#FFB547] border border-[#FFB547]/40 font-bold text-[10px]"
+                          className="px-2.5 py-1 rounded-lg bg-[#F7F7F7] text-[#E23744] border border-[#FFE1E4] font-bold text-[10px]"
                         >
                           Suspend
                         </button>
@@ -472,7 +472,7 @@ const MMPartnersView = () => {
                       {(p.verificationStatus === 'SUSPENDED' || p.isSuspended) && (
                         <button
                           onClick={() => handleReactivate(p)}
-                          className="px-2.5 py-1 rounded-lg bg-[#151F15] text-[#8FFF00] border border-[#8FFF00]/40 font-bold text-[10px]"
+                          className="px-2.5 py-1 rounded-lg bg-[#F7F7F7] text-[#E23744] border border-[#FFE1E4] font-bold text-[10px]"
                         >
                           Reactivate
                         </button>
@@ -488,7 +488,7 @@ const MMPartnersView = () => {
                             blockId: p.primaryBlockId?._id || p.primaryBlockId,
                           })
                         }
-                        className="p-1.5 rounded-lg bg-[#151F15] text-[#929B90] hover:text-[#8FFF00] border border-[#263323]"
+                        className="p-1.5 rounded-lg bg-[#F7F7F7] text-[#6A6A6A] hover:text-[#E23744] border border-[#EBEBEB]"
                         title="Change Hostel/Block Assignment"
                       >
                         <Building className="w-3.5 h-3.5" />
@@ -504,7 +504,7 @@ const MMPartnersView = () => {
                             isActive: p.isActive !== false,
                           })
                         }
-                        className="p-1.5 rounded-lg bg-[#151F15] text-[#929B90] hover:text-[#8FFF00] border border-[#263323]"
+                        className="p-1.5 rounded-lg bg-[#F7F7F7] text-[#6A6A6A] hover:text-[#E23744] border border-[#EBEBEB]"
                         title="Configure Payout & Limits"
                       >
                         <Sliders className="w-3.5 h-3.5" />
@@ -515,7 +515,7 @@ const MMPartnersView = () => {
               })}
               {partners.length === 0 && (
                 <tr>
-                  <td colSpan="8" className="py-12 text-center text-[#929B90]">
+                  <td colSpan="8" className="py-12 text-center text-[#6A6A6A]">
                     No delivery partners found matching current filters.
                   </td>
                 </tr>
@@ -527,74 +527,74 @@ const MMPartnersView = () => {
 
       {/* DETAIL MODAL */}
       {detailPartner && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#050705]/80 backdrop-blur-sm">
-          <div className="bg-[#101710] border border-[#263323] rounded-3xl p-6 max-w-lg w-full shadow-2xl space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-[#263323]">
-              <h3 className="font-bold text-lg text-[#F5F7F2] flex items-center gap-2">
-                <Users className="w-5 h-5 text-[#8FFF00]" /> Partner Profile Details
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#FFFFFF] backdrop-blur-sm">
+          <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl p-6 max-w-lg w-full shadow-card space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-[#EBEBEB]">
+              <h3 className="font-bold text-lg text-[#222222] flex items-center gap-2">
+                <Users className="w-5 h-5 text-[#E23744]" /> Partner Profile Details
               </h3>
-              <button onClick={() => setDetailPartner(null)} className="text-[#929B90] hover:text-[#F5F7F2]">
+              <button onClick={() => setDetailPartner(null)} className="text-[#6A6A6A] hover:text-[#222222]">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <div className="space-y-3 text-xs">
-              <div className="flex justify-between py-1 border-b border-[#151F15]">
-                <span className="text-[#929B90]">Partner ID</span>
-                <span className="font-mono font-bold text-[#8FFF00]">{detailPartner.partnerId || 'MM-PTR'}</span>
+              <div className="flex justify-between py-1 border-b border-[#EBEBEB]">
+                <span className="text-[#6A6A6A]">Partner ID</span>
+                <span className="font-mono font-bold text-[#E23744]">{detailPartner.partnerId || 'MM-PTR'}</span>
               </div>
-              <div className="flex justify-between py-1 border-b border-[#151F15]">
-                <span className="text-[#929B90]">Student Name</span>
-                <span className="font-bold text-[#F5F7F2]">{detailPartner.fullName || detailPartner.userId?.name}</span>
+              <div className="flex justify-between py-1 border-b border-[#EBEBEB]">
+                <span className="text-[#6A6A6A]">Student Name</span>
+                <span className="font-bold text-[#222222]">{detailPartner.fullName || detailPartner.userId?.name}</span>
               </div>
-              <div className="flex justify-between py-1 border-b border-[#151F15]">
-                <span className="text-[#929B90]">Registration / Student ID</span>
-                <span className="font-mono text-[#F5F7F2]">{detailPartner.studentId}</span>
+              <div className="flex justify-between py-1 border-b border-[#EBEBEB]">
+                <span className="text-[#6A6A6A]">Registration / Student ID</span>
+                <span className="font-mono text-[#222222]">{detailPartner.studentId}</span>
               </div>
-              <div className="flex justify-between py-1 border-b border-[#151F15]">
-                <span className="text-[#929B90]">Contact Phone</span>
-                <span className="font-mono text-[#F5F7F2]">{detailPartner.phone}</span>
+              <div className="flex justify-between py-1 border-b border-[#EBEBEB]">
+                <span className="text-[#6A6A6A]">Contact Phone</span>
+                <span className="font-mono text-[#222222]">{detailPartner.phone}</span>
               </div>
-              <div className="flex justify-between py-1 border-b border-[#151F15]">
-                <span className="text-[#929B90]">Hostel & Block</span>
-                <span className="font-bold text-[#F5F7F2]">
+              <div className="flex justify-between py-1 border-b border-[#EBEBEB]">
+                <span className="text-[#6A6A6A]">Hostel & Block</span>
+                <span className="font-bold text-[#222222]">
                   {detailPartner.hostelId?.name} • {detailPartner.primaryBlockId?.name}
                 </span>
               </div>
-              <div className="flex justify-between py-1 border-b border-[#151F15]">
-                <span className="text-[#929B90]">Fulfilment Depot</span>
-                <span className="text-[#F5F7F2]">{detailPartner.locationId?.name || 'Campus Central Hub'}</span>
+              <div className="flex justify-between py-1 border-b border-[#EBEBEB]">
+                <span className="text-[#6A6A6A]">Fulfilment Depot</span>
+                <span className="text-[#222222]">{detailPartner.locationId?.name || 'Campus Central Hub'}</span>
               </div>
-              <div className="flex justify-between py-1 border-b border-[#151F15]">
-                <span className="text-[#929B90]">Verification Status</span>
-                <span className="font-bold text-[#8FFF00]">{detailPartner.verificationStatus}</span>
+              <div className="flex justify-between py-1 border-b border-[#EBEBEB]">
+                <span className="text-[#6A6A6A]">Verification Status</span>
+                <span className="font-bold text-[#E23744]">{detailPartner.verificationStatus}</span>
               </div>
-              <div className="flex justify-between py-1 border-b border-[#151F15]">
-                <span className="text-[#929B90]">Live Availability</span>
-                <span className={detailPartner.isOnline ? 'text-[#8FFF00] font-bold' : 'text-[#929B90]'}>
+              <div className="flex justify-between py-1 border-b border-[#EBEBEB]">
+                <span className="text-[#6A6A6A]">Live Availability</span>
+                <span className={detailPartner.isOnline ? 'text-[#E23744] font-bold' : 'text-[#6A6A6A]'}>
                   {detailPartner.isOnline ? 'Online (Accepting Drops)' : 'Offline'}
                 </span>
               </div>
-              <div className="flex justify-between py-1 border-b border-[#151F15]">
-                <span className="text-[#929B90]">Delivery Payout</span>
-                <span className="font-bold text-[#8FFF00]">
+              <div className="flex justify-between py-1 border-b border-[#EBEBEB]">
+                <span className="text-[#6A6A6A]">Delivery Payout</span>
+                <span className="font-bold text-[#E23744]">
                   ₹{(detailPartner.deliveryPayoutPaise / 100).toFixed(2)} ({detailPartner.deliveryPayoutPaise} paise)
                 </span>
               </div>
-              <div className="flex justify-between py-1 border-b border-[#151F15]">
-                <span className="text-[#929B90]">Max Simultaneous Orders</span>
-                <span className="font-mono text-[#F5F7F2]">{detailPartner.maxActiveOrders || 2}</span>
+              <div className="flex justify-between py-1 border-b border-[#EBEBEB]">
+                <span className="text-[#6A6A6A]">Max Simultaneous Orders</span>
+                <span className="font-mono text-[#222222]">{detailPartner.maxActiveOrders || 2}</span>
               </div>
               {detailPartner.rejectionReason && (
-                <div className="p-3 rounded-xl bg-[#FF5555]/10 border border-[#FF5555]/30">
-                  <p className="text-[10px] font-bold text-[#FF5555] uppercase">Rejection Reason</p>
-                  <p className="text-xs text-[#F5F7F2] mt-0.5">{detailPartner.rejectionReason}</p>
+                <div className="p-3 rounded-xl bg-[#FFF1F2] border border-[#FFE1E4]">
+                  <p className="text-[10px] font-bold text-[#E23744] uppercase">Rejection Reason</p>
+                  <p className="text-xs text-[#222222] mt-0.5">{detailPartner.rejectionReason}</p>
                 </div>
               )}
               {detailPartner.suspensionReason && (
-                <div className="p-3 rounded-xl bg-[#FF5555]/10 border border-[#FF5555]/30">
-                  <p className="text-[10px] font-bold text-[#FF5555] uppercase">Suspension Reason</p>
-                  <p className="text-xs text-[#F5F7F2] mt-0.5">{detailPartner.suspensionReason}</p>
+                <div className="p-3 rounded-xl bg-[#FFF1F2] border border-[#FFE1E4]">
+                  <p className="text-[10px] font-bold text-[#E23744] uppercase">Suspension Reason</p>
+                  <p className="text-xs text-[#222222] mt-0.5">{detailPartner.suspensionReason}</p>
                 </div>
               )}
             </div>
@@ -610,39 +610,39 @@ const MMPartnersView = () => {
 
       {/* APPROVE MODAL */}
       {approveModal.open && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#050705]/80 backdrop-blur-sm">
-          <div className="bg-[#101710] border border-[#263323] rounded-3xl p-6 max-w-md w-full shadow-2xl">
-            <h3 className="font-bold text-lg text-[#F5F7F2] mb-1">Approve Delivery Partner</h3>
-            <p className="text-xs text-[#B1B9AF] mb-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#FFFFFF] backdrop-blur-sm">
+          <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl p-6 max-w-md w-full shadow-card">
+            <h3 className="font-bold text-lg text-[#222222] mb-1">Approve Delivery Partner</h3>
+            <p className="text-xs text-[#6A6A6A] mb-4">
               Grant delivery dispatch privileges to {approveModal.partner?.fullName || approveModal.partner?.studentId}.
             </p>
 
             <form onSubmit={handleApproveSubmit} className="space-y-4 text-xs">
               <div>
-                <label className="block font-bold text-[#929B90] mb-1">Per-Delivery Payout (in integer paise)</label>
+                <label className="block font-bold text-[#6A6A6A] mb-1">Per-Delivery Payout (in integer paise)</label>
                 <div className="flex items-center gap-2">
                   <input
                     type="number"
                     value={approveModal.payoutPaise}
                     onChange={(e) => setApproveModal({ ...approveModal, payoutPaise: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-[#151F15] border border-[#263323] text-xs text-[#F5F7F2] font-mono outline-none focus:border-[#8FFF00]"
+                    className="w-full px-3 py-2 rounded-xl bg-[#F7F7F7] border border-[#EBEBEB] text-xs text-[#222222] font-mono outline-none focus:border-[#E23744]"
                     required
                   />
-                  <span className="text-[#8FFF00] font-mono shrink-0 font-bold">
+                  <span className="text-[#E23744] font-mono shrink-0 font-bold">
                     = ₹{(approveModal.payoutPaise / 100).toFixed(2)}
                   </span>
                 </div>
               </div>
 
               <div>
-                <label className="block font-bold text-[#929B90] mb-1">Max Active Orders Limit</label>
+                <label className="block font-bold text-[#6A6A6A] mb-1">Max Active Orders Limit</label>
                 <input
                   type="number"
                   min="1"
                   max="10"
                   value={approveModal.maxOrders}
                   onChange={(e) => setApproveModal({ ...approveModal, maxOrders: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl bg-[#151F15] border border-[#263323] text-xs text-[#F5F7F2] font-mono outline-none focus:border-[#8FFF00]"
+                  className="w-full px-3 py-2 rounded-xl bg-[#F7F7F7] border border-[#EBEBEB] text-xs text-[#222222] font-mono outline-none focus:border-[#E23744]"
                   required
                 />
               </div>
@@ -651,14 +651,14 @@ const MMPartnersView = () => {
                 <button
                   type="button"
                   onClick={() => setApproveModal({ open: false, partner: null, payoutPaise: 1500, maxOrders: 2 })}
-                  className="px-4 py-2 rounded-xl bg-[#151F15] text-xs font-bold text-[#929B90]"
+                  className="px-4 py-2 rounded-xl bg-[#F7F7F7] text-xs font-bold text-[#6A6A6A]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submittingAction}
-                  className="px-5 py-2 rounded-xl bg-[#8FFF00] text-[#050705] font-black text-xs"
+                  className="px-5 py-2 rounded-xl bg-[#E23744] text-[#FFFFFF] font-black text-xs"
                 >
                   {submittingAction ? 'Approving...' : 'Confirm Approval'}
                 </button>
@@ -670,22 +670,22 @@ const MMPartnersView = () => {
 
       {/* REJECT MODAL */}
       {rejectModal.open && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#050705]/80 backdrop-blur-sm">
-          <div className="bg-[#101710] border border-[#263323] rounded-3xl p-6 max-w-md w-full shadow-2xl">
-            <h3 className="font-bold text-lg text-[#F5F7F2] mb-1">Reject Partner Application</h3>
-            <p className="text-xs text-[#B1B9AF] mb-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#FFFFFF] backdrop-blur-sm">
+          <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl p-6 max-w-md w-full shadow-card">
+            <h3 className="font-bold text-lg text-[#222222] mb-1">Reject Partner Application</h3>
+            <p className="text-xs text-[#6A6A6A] mb-4">
               State the reason for rejecting {rejectModal.partner?.fullName || rejectModal.partner?.studentId}.
             </p>
 
             <form onSubmit={handleRejectSubmit} className="space-y-4 text-xs">
               <div>
-                <label className="block font-bold text-[#929B90] mb-1">Mandatory Rejection Reason</label>
+                <label className="block font-bold text-[#6A6A6A] mb-1">Mandatory Rejection Reason</label>
                 <textarea
                   rows={3}
                   value={rejectModal.reason}
                   onChange={(e) => setRejectModal({ ...rejectModal, reason: e.target.value })}
                   placeholder="e.g. Ineligible residential wing, invalid hostel registration, quota full"
-                  className="w-full px-3 py-2 rounded-xl bg-[#151F15] border border-[#263323] text-xs text-[#F5F7F2] outline-none focus:border-[#FF5555]"
+                  className="w-full px-3 py-2 rounded-xl bg-[#F7F7F7] border border-[#EBEBEB] text-xs text-[#222222] outline-none focus:border-[#E23744]"
                   required
                 />
               </div>
@@ -694,14 +694,14 @@ const MMPartnersView = () => {
                 <button
                   type="button"
                   onClick={() => setRejectModal({ open: false, partner: null, reason: '' })}
-                  className="px-4 py-2 rounded-xl bg-[#151F15] text-xs font-bold text-[#929B90]"
+                  className="px-4 py-2 rounded-xl bg-[#F7F7F7] text-xs font-bold text-[#6A6A6A]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submittingAction}
-                  className="px-5 py-2 rounded-xl bg-[#FF5555] text-white font-bold text-xs"
+                  className="px-5 py-2 rounded-xl bg-[#E23744] text-white font-bold text-xs"
                 >
                   {submittingAction ? 'Rejecting...' : 'Confirm Rejection'}
                 </button>
@@ -713,22 +713,22 @@ const MMPartnersView = () => {
 
       {/* SUSPEND MODAL */}
       {suspendModal.open && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#050705]/80 backdrop-blur-sm">
-          <div className="bg-[#101710] border border-[#263323] rounded-3xl p-6 max-w-md w-full shadow-2xl">
-            <h3 className="font-bold text-lg text-[#F5F7F2] mb-1">Suspend Delivery Partner</h3>
-            <p className="text-xs text-[#B1B9AF] mb-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#FFFFFF] backdrop-blur-sm">
+          <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl p-6 max-w-md w-full shadow-card">
+            <h3 className="font-bold text-lg text-[#222222] mb-1">Suspend Delivery Partner</h3>
+            <p className="text-xs text-[#6A6A6A] mb-4">
               Suspending immediately takes the partner offline and blocks order allocation.
             </p>
 
             <form onSubmit={handleSuspendSubmit} className="space-y-4 text-xs">
               <div>
-                <label className="block font-bold text-[#929B90] mb-1">Suspension Reason</label>
+                <label className="block font-bold text-[#6A6A6A] mb-1">Suspension Reason</label>
                 <textarea
                   rows={3}
                   value={suspendModal.reason}
                   onChange={(e) => setSuspendModal({ ...suspendModal, reason: e.target.value })}
                   placeholder="e.g. Multiple delivery complaints, disciplinary infraction, unavailable"
-                  className="w-full px-3 py-2 rounded-xl bg-[#151F15] border border-[#263323] text-xs text-[#F5F7F2] outline-none focus:border-[#FFB547]"
+                  className="w-full px-3 py-2 rounded-xl bg-[#F7F7F7] border border-[#EBEBEB] text-xs text-[#222222] outline-none focus:border-[#E23744]"
                   required
                 />
               </div>
@@ -737,14 +737,14 @@ const MMPartnersView = () => {
                 <button
                   type="button"
                   onClick={() => setSuspendModal({ open: false, partner: null, reason: '' })}
-                  className="px-4 py-2 rounded-xl bg-[#151F15] text-xs font-bold text-[#929B90]"
+                  className="px-4 py-2 rounded-xl bg-[#F7F7F7] text-xs font-bold text-[#6A6A6A]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submittingAction}
-                  className="px-5 py-2 rounded-xl bg-[#FFB547] text-[#050705] font-black text-xs"
+                  className="px-5 py-2 rounded-xl bg-[#E23744] text-[#FFFFFF] font-black text-xs"
                 >
                   {submittingAction ? 'Suspending...' : 'Confirm Suspension'}
                 </button>
@@ -756,20 +756,20 @@ const MMPartnersView = () => {
 
       {/* ASSIGNMENT MODAL */}
       {assignModal.open && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#050705]/80 backdrop-blur-sm">
-          <div className="bg-[#101710] border border-[#263323] rounded-3xl p-6 max-w-md w-full shadow-2xl">
-            <h3 className="font-bold text-lg text-[#F5F7F2] mb-1">Update Residential Assignment</h3>
-            <p className="text-xs text-[#B1B9AF] mb-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#FFFFFF] backdrop-blur-sm">
+          <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl p-6 max-w-md w-full shadow-card">
+            <h3 className="font-bold text-lg text-[#222222] mb-1">Update Residential Assignment</h3>
+            <p className="text-xs text-[#6A6A6A] mb-4">
               Reassign partner to another verified campus hostel or block.
             </p>
 
             <form onSubmit={handleAssignSubmit} className="space-y-4 text-xs">
               <div>
-                <label className="block font-bold text-[#929B90] mb-1">Target Hostel</label>
+                <label className="block font-bold text-[#6A6A6A] mb-1">Target Hostel</label>
                 <select
                   value={assignModal.hostelId}
                   onChange={(e) => setAssignModal({ ...assignModal, hostelId: e.target.value, blockId: '' })}
-                  className="w-full px-3 py-2 rounded-xl bg-[#151F15] border border-[#263323] text-xs text-[#F5F7F2] outline-none focus:border-[#8FFF00]"
+                  className="w-full px-3 py-2 rounded-xl bg-[#F7F7F7] border border-[#EBEBEB] text-xs text-[#222222] outline-none focus:border-[#E23744]"
                   required
                 >
                   <option value="">Select Hostel</option>
@@ -782,11 +782,11 @@ const MMPartnersView = () => {
               </div>
 
               <div>
-                <label className="block font-bold text-[#929B90] mb-1">Target Block</label>
+                <label className="block font-bold text-[#6A6A6A] mb-1">Target Block</label>
                 <select
                   value={assignModal.blockId}
                   onChange={(e) => setAssignModal({ ...assignModal, blockId: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl bg-[#151F15] border border-[#263323] text-xs text-[#F5F7F2] outline-none focus:border-[#8FFF00]"
+                  className="w-full px-3 py-2 rounded-xl bg-[#F7F7F7] border border-[#EBEBEB] text-xs text-[#222222] outline-none focus:border-[#E23744]"
                   required
                 >
                   <option value="">Select Block</option>
@@ -802,14 +802,14 @@ const MMPartnersView = () => {
                 <button
                   type="button"
                   onClick={() => setAssignModal({ open: false, partner: null, hostelId: '', blockId: '' })}
-                  className="px-4 py-2 rounded-xl bg-[#151F15] text-xs font-bold text-[#929B90]"
+                  className="px-4 py-2 rounded-xl bg-[#F7F7F7] text-xs font-bold text-[#6A6A6A]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submittingAction}
-                  className="px-5 py-2 rounded-xl bg-[#8FFF00] text-[#050705] font-black text-xs"
+                  className="px-5 py-2 rounded-xl bg-[#E23744] text-[#FFFFFF] font-black text-xs"
                 >
                   {submittingAction ? 'Updating...' : 'Save Assignment'}
                 </button>
@@ -821,16 +821,16 @@ const MMPartnersView = () => {
 
       {/* CONFIG MODAL */}
       {configModal.open && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#050705]/80 backdrop-blur-sm">
-          <div className="bg-[#101710] border border-[#263323] rounded-3xl p-6 max-w-md w-full shadow-2xl">
-            <h3 className="font-bold text-lg text-[#F5F7F2] mb-1">Configure Operational Settings</h3>
-            <p className="text-xs text-[#B1B9AF] mb-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#FFFFFF] backdrop-blur-sm">
+          <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl p-6 max-w-md w-full shadow-card">
+            <h3 className="font-bold text-lg text-[#222222] mb-1">Configure Operational Settings</h3>
+            <p className="text-xs text-[#6A6A6A] mb-4">
               Set fixed delivery payout and simultaneous active order capacity for this partner.
             </p>
 
             <form onSubmit={handleConfigSubmit} className="space-y-4 text-xs">
               <div>
-                <label className="block font-bold text-[#929B90] mb-1">Delivery Payout (Integer Paise)</label>
+                <label className="block font-bold text-[#6A6A6A] mb-1">Delivery Payout (Integer Paise)</label>
                 <div className="flex items-center gap-2">
                   <input
                     type="number"
@@ -838,24 +838,24 @@ const MMPartnersView = () => {
                     step="50"
                     value={configModal.payoutPaise}
                     onChange={(e) => setConfigModal({ ...configModal, payoutPaise: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-[#151F15] border border-[#263323] text-xs text-[#F5F7F2] font-mono outline-none focus:border-[#8FFF00]"
+                    className="w-full px-3 py-2 rounded-xl bg-[#F7F7F7] border border-[#EBEBEB] text-xs text-[#222222] font-mono outline-none focus:border-[#E23744]"
                     required
                   />
-                  <span className="text-[#8FFF00] font-mono shrink-0 font-bold">
+                  <span className="text-[#E23744] font-mono shrink-0 font-bold">
                     = ₹{(configModal.payoutPaise / 100).toFixed(2)}
                   </span>
                 </div>
               </div>
 
               <div>
-                <label className="block font-bold text-[#929B90] mb-1">Max Active Orders Capacity</label>
+                <label className="block font-bold text-[#6A6A6A] mb-1">Max Active Orders Capacity</label>
                 <input
                   type="number"
                   min="1"
                   max="10"
                   value={configModal.maxOrders}
                   onChange={(e) => setConfigModal({ ...configModal, maxOrders: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl bg-[#151F15] border border-[#263323] text-xs text-[#F5F7F2] font-mono outline-none focus:border-[#8FFF00]"
+                  className="w-full px-3 py-2 rounded-xl bg-[#F7F7F7] border border-[#EBEBEB] text-xs text-[#222222] font-mono outline-none focus:border-[#E23744]"
                   required
                 />
               </div>
@@ -866,9 +866,9 @@ const MMPartnersView = () => {
                   id="partnerIsActive"
                   checked={configModal.isActive}
                   onChange={(e) => setConfigModal({ ...configModal, isActive: e.target.checked })}
-                  className="rounded border-[#263323] text-[#8FFF00] focus:ring-0"
+                  className="rounded border-[#EBEBEB] text-[#E23744] focus:ring-0"
                 />
-                <label htmlFor="partnerIsActive" className="font-bold text-[#F5F7F2]">
+                <label htmlFor="partnerIsActive" className="font-bold text-[#222222]">
                   Account Active Status (uncheck to deactivate)
                 </label>
               </div>
@@ -877,14 +877,14 @@ const MMPartnersView = () => {
                 <button
                   type="button"
                   onClick={() => setConfigModal({ open: false, partner: null, payoutPaise: 1500, maxOrders: 2, isActive: true })}
-                  className="px-4 py-2 rounded-xl bg-[#151F15] text-xs font-bold text-[#929B90]"
+                  className="px-4 py-2 rounded-xl bg-[#F7F7F7] text-xs font-bold text-[#6A6A6A]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submittingAction}
-                  className="px-5 py-2 rounded-xl bg-[#8FFF00] text-[#050705] font-black text-xs"
+                  className="px-5 py-2 rounded-xl bg-[#E23744] text-[#FFFFFF] font-black text-xs"
                 >
                   {submittingAction ? 'Saving...' : 'Save Settings'}
                 </button>

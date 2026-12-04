@@ -198,20 +198,20 @@ const AdminDashboard = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#050705] text-[#F5F7F2] flex flex-col md:flex-row">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#222222] flex flex-col md:flex-row">
       
       {/* SUPER ADMIN SIDEBAR */}
-      <aside className="w-full md:w-64 bg-[#101710] border-r border-[#263323] shrink-0 p-5 flex flex-col justify-between">
+      <aside className="w-full md:w-64 bg-[#FFFFFF] border-r border-[#EBEBEB] shrink-0 p-5 flex flex-col justify-between">
         <div className="space-y-6">
           {/* Platform Brand */}
-          <div className="flex items-center gap-3 pb-5 border-b border-[#263323]">
-            <div className="w-10 h-10 rounded-xl bg-[#151F15] border border-[#1B261B] flex items-center justify-center text-[#8FFF00] shadow-inner">
+          <div className="flex items-center gap-3 pb-5 border-b border-[#EBEBEB]">
+            <div className="w-10 h-10 rounded-xl bg-[#F7F7F7] border border-[#EBEBEB] flex items-center justify-center text-[#E23744] shadow-inner">
               <Shield className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="font-display font-black text-base text-[#F5F7F2] leading-none">EatLays Admin</h2>
-              <p className="text-[10px] text-[#8FFF00] font-bold uppercase tracking-wider mt-1 flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#8FFF00]"></span> Campus SaaS Suite
+              <h2 className="font-display font-black text-base text-[#222222] leading-none">EatLays Admin</h2>
+              <p className="text-[10px] text-[#E23744] font-bold uppercase tracking-wider mt-1 flex items-center gap-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#E23744]"></span> Campus SaaS Suite
               </p>
             </div>
           </div>
@@ -221,10 +221,10 @@ const AdminDashboard = () => {
             {/* MINUTE MAN MODULE SECTION */}
             <div className="space-y-1">
               <div className="px-3 pb-1 flex items-center justify-between">
-                <span className="text-[10px] font-black uppercase tracking-wider text-[#8FFF00] flex items-center gap-1.5">
-                  <Zap className="w-3.5 h-3.5 fill-[#8FFF00]" /> MINUTE MAN
+                <span className="text-[10px] font-black uppercase tracking-wider text-[#E23744] flex items-center gap-1.5">
+                  <Zap className="w-3.5 h-3.5 fill-[#E23744]" /> MINUTE MAN
                 </span>
-                <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-[#151F15] text-[#8FFF00] border border-[#8FFF00]/40">
+                <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-[#F7F7F7] text-[#E23744] border border-[#FFE1E4]">
                   NEW
                 </span>
               </div>
@@ -237,12 +237,12 @@ const AdminDashboard = () => {
                     onClick={() => setSidebarTab(item.id)}
                     className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold transition-all ${
                       isActive
-                        ? 'bg-[#151F15] text-[#8FFF00] border border-[#8FFF00]/40 shadow-[0_0_15px_rgba(143,255,0,0.15)]'
-                        : 'text-[#B1B9AF] hover:text-[#F5F7F2] hover:bg-[#151F15]/50'
+                        ? 'bg-[#F7F7F7] text-[#E23744] border border-[#FFE1E4] shadow-subtle'
+                        : 'text-[#6A6A6A] hover:text-[#222222] hover:bg-[#F7F7F7]'
                     }`}
                   >
                     <div className="flex items-center gap-2.5 truncate">
-                      <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-[#8FFF00]' : 'text-[#929B90]'}`} />
+                      <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-[#E23744]' : 'text-[#6A6A6A]'}`} />
                       <span className="truncate">{item.label}</span>
                     </div>
                   </button>
@@ -251,9 +251,9 @@ const AdminDashboard = () => {
             </div>
 
             {/* EATLAYS CANTEEN SUITE */}
-            <div className="space-y-1 pt-3 border-t border-[#263323]">
+            <div className="space-y-1 pt-3 border-t border-[#EBEBEB]">
               <div className="px-3 pb-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#929B90]">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#6A6A6A]">
                   CANTEEN SUITE
                 </span>
               </div>
@@ -271,12 +271,12 @@ const AdminDashboard = () => {
                     }}
                     className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold transition-all ${
                       isActive 
-                        ? 'bg-[#151F15] text-[#8FFF00] border border-[#1B261B] shadow-[0_0_15px_rgba(143,255,0,0.15)]' 
-                        : 'text-[#B1B9AF] hover:text-[#F5F7F2] hover:bg-[#151F15]/50'
+                        ? 'bg-[#F7F7F7] text-[#E23744] border border-[#EBEBEB] shadow-subtle' 
+                        : 'text-[#6A6A6A] hover:text-[#222222] hover:bg-[#F7F7F7]'
                     }`}
                   >
                     <div className="flex items-center gap-2.5 truncate">
-                      <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-[#8FFF00]' : 'text-[#929B90]'}`} />
+                      <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-[#E23744]' : 'text-[#6A6A6A]'}`} />
                       <span className="truncate">{item.label}</span>
                     </div>
                   </button>
@@ -287,18 +287,18 @@ const AdminDashboard = () => {
         </div>
 
         {/* Admin Authority Badge */}
-        <div className="pt-4 border-t border-[#263323] space-y-2">
+        <div className="pt-4 border-t border-[#EBEBEB] space-y-2">
           {isMasterAdmin && (
             <Link
               to="/admin/financial"
-              className="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-[#152415] text-[#A7D129] border border-[#A7D129]/40 hover:bg-[#1A2D1A] transition-colors"
+              className="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-[#FFF1F2] text-[#E23744] border border-[#FFE1E4] hover:bg-[#EFEFEF] transition-colors"
             >
               <IndianRupee className="w-3.5 h-3.5" /> Financial Operations Suite
             </Link>
           )}
-          <div className="bg-[#151F15] p-3 rounded-xl border border-[#263323] text-xs">
-            <span className="text-[#929B90] text-[10px] uppercase font-bold block">Authority Role</span>
-            <p className="font-bold text-[#F5F7F2] mt-0.5">
+          <div className="bg-[#F7F7F7] p-3 rounded-xl border border-[#EBEBEB] text-xs">
+            <span className="text-[#6A6A6A] text-[10px] uppercase font-bold block">Authority Role</span>
+            <p className="font-bold text-[#222222] mt-0.5">
               {isMasterAdmin ? 'Master Administrator' : 'Campus Operations Admin'}
             </p>
           </div>
@@ -320,10 +320,10 @@ const AdminDashboard = () => {
           isMasterAdmin ? (
             <MMEarningsView />
           ) : (
-            <div className="bg-[#101710] border border-[#FFB547]/40 rounded-2xl p-8 text-center max-w-xl mx-auto my-8 space-y-2">
-              <Shield className="w-8 h-8 text-[#FFB547] mx-auto" />
-              <h3 className="font-display font-bold text-lg text-[#F5F7F2]">Master Admin Authorization Required</h3>
-              <p className="text-xs text-[#B1B9AF]">
+            <div className="bg-[#FFFFFF] border border-[#FFE1E4] rounded-2xl p-8 text-center max-w-xl mx-auto my-8 space-y-2">
+              <Shield className="w-8 h-8 text-[#E23744] mx-auto" />
+              <h3 className="font-display font-bold text-lg text-[#222222]">Master Admin Authorization Required</h3>
+              <p className="text-xs text-[#6A6A6A]">
                 Partner earnings ledgers and settlement payouts are restricted strictly to MASTER_ADMIN accounts.
               </p>
             </div>
@@ -333,10 +333,10 @@ const AdminDashboard = () => {
           isMasterAdmin ? (
             <MMPaymentsView />
           ) : (
-            <div className="bg-[#101710] border border-[#FFB547]/40 rounded-2xl p-8 text-center max-w-xl mx-auto my-8 space-y-2">
-              <Shield className="w-8 h-8 text-[#FFB547] mx-auto" />
-              <h3 className="font-display font-bold text-lg text-[#F5F7F2]">Master Admin Authorization Required</h3>
-              <p className="text-xs text-[#B1B9AF]">
+            <div className="bg-[#FFFFFF] border border-[#FFE1E4] rounded-2xl p-8 text-center max-w-xl mx-auto my-8 space-y-2">
+              <Shield className="w-8 h-8 text-[#E23744] mx-auto" />
+              <h3 className="font-display font-bold text-lg text-[#222222]">Master Admin Authorization Required</h3>
+              <p className="text-xs text-[#6A6A6A]">
                 Payment ledgers and gateway transaction details are restricted strictly to MASTER_ADMIN accounts.
               </p>
             </div>
@@ -345,10 +345,10 @@ const AdminDashboard = () => {
         {sidebarTab === 'mm-settings' && <MMSettingsView />}
         {isMasterAdmin && sidebarTab === 'mm-financial' && <FinancialOverviewView />}
         {!isMasterAdmin && sidebarTab === 'mm-financial' && (
-          <div className="bg-[#101710] border border-[#FF5555]/40 rounded-2xl p-8 text-center max-w-xl mx-auto my-8 space-y-2">
-            <Shield className="w-8 h-8 text-[#FF5555] mx-auto" />
-            <h3 className="font-display font-bold text-lg text-[#F5F7F2]">Master Admin Authorization Required</h3>
-            <p className="text-xs text-[#B1B9AF]">
+          <div className="bg-[#FFFFFF] border border-[#FFE1E4] rounded-2xl p-8 text-center max-w-xl mx-auto my-8 space-y-2">
+            <Shield className="w-8 h-8 text-[#E23744] mx-auto" />
+            <h3 className="font-display font-bold text-lg text-[#222222]">Master Admin Authorization Required</h3>
+            <p className="text-xs text-[#6A6A6A]">
               Financial Operations require MASTER_ADMIN privileges.
             </p>
           </div>
@@ -358,15 +358,15 @@ const AdminDashboard = () => {
         {!sidebarTab.startsWith('mm-') && (
           <>
             {/* Header Row */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#263323]">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#EBEBEB]">
           <div className="space-y-1">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#101710] border border-[#8FFF00]/40 text-[#8FFF00] text-xs font-bold tracking-wider uppercase">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFFFFF] border border-[#FFE1E4] text-[#E23744] text-xs font-bold tracking-wider uppercase">
               <Shield className="w-3.5 h-3.5" /> Campus Authority Control
             </span>
-            <h1 className="font-display font-black text-2xl sm:text-3xl text-[#F5F7F2] tracking-tight">
+            <h1 className="font-display font-black text-2xl sm:text-3xl text-[#222222] tracking-tight">
               Enterprise Dining Administration
             </h1>
-            <p className="text-xs sm:text-sm text-[#B1B9AF] font-normal">
+            <p className="text-xs sm:text-sm text-[#6A6A6A] font-normal">
               Manage campus food court outlets, monitor live queue volumes and gross transactions
             </p>
           </div>
@@ -377,7 +377,7 @@ const AdminDashboard = () => {
               disabled={loading}
               className="btn-secondary px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2"
             >
-              <RotateCw className={`w-4 h-4 text-[#8FFF00] ${loading ? 'animate-spin' : ''}`} />
+              <RotateCw className={`w-4 h-4 text-[#E23744] ${loading ? 'animate-spin' : ''}`} />
               Refresh Analytics
             </button>
           </div>
@@ -386,61 +386,61 @@ const AdminDashboard = () => {
         {/* 6 MAIN DASHBOARD KPI METRIC CARDS */}
         <div className="grid grid-cols-2 lg:grid-cols-6 gap-4">
           {/* Total Outlets */}
-          <div className="bg-[#101710] border border-[#263323] rounded-2xl p-4 shadow-xl space-y-1">
-            <p className="text-[10px] font-bold uppercase tracking-wider text-[#929B90]">Total Outlets</p>
-            <p className="font-display font-black text-2xl text-[#F5F7F2]">{stats.outlets}</p>
-            <p className="text-[10px] text-[#8FFF00] font-semibold flex items-center gap-0.5">
+          <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-2xl p-4 shadow-subtle space-y-1">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-[#6A6A6A]">Total Outlets</p>
+            <p className="font-display font-black text-2xl text-[#222222]">{stats.outlets}</p>
+            <p className="text-[10px] text-[#E23744] font-semibold flex items-center gap-0.5">
               <ArrowUpRight className="w-3 h-3" /> 100% active
             </p>
           </div>
 
           {/* Registered Customers */}
-          <div className="bg-[#101710] border border-[#263323] rounded-2xl p-4 shadow-xl space-y-1">
-            <p className="text-[10px] font-bold uppercase tracking-wider text-[#929B90]">Registered Customers</p>
-            <p className="font-display font-black text-2xl text-[#F5F7F2]">{stats.customers}</p>
-            <p className="text-[10px] text-[#8FFF00] font-semibold flex items-center gap-0.5">
+          <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-2xl p-4 shadow-subtle space-y-1">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-[#6A6A6A]">Registered Customers</p>
+            <p className="font-display font-black text-2xl text-[#222222]">{stats.customers}</p>
+            <p className="text-[10px] text-[#E23744] font-semibold flex items-center gap-0.5">
               <ArrowUpRight className="w-3 h-3" /> +120 this week
             </p>
           </div>
 
           {/* Active Orders */}
-          <div className="bg-[#101710] border border-[#263323] rounded-2xl p-4 shadow-xl space-y-1">
-            <p className="text-[10px] font-bold uppercase tracking-wider text-[#FFB547]">Active Orders</p>
-            <p className="font-display font-black text-2xl text-[#FFB547]">{stats.activeQueue}</p>
-            <p className="text-[10px] text-[#929B90]">In preparation</p>
+          <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-2xl p-4 shadow-subtle space-y-1">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-[#E23744]">Active Orders</p>
+            <p className="font-display font-black text-2xl text-[#E23744]">{stats.activeQueue}</p>
+            <p className="text-[10px] text-[#6A6A6A]">In preparation</p>
           </div>
 
           {/* Total Orders */}
-          <div className="bg-[#101710] border border-[#263323] rounded-2xl p-4 shadow-xl space-y-1">
-            <p className="text-[10px] font-bold uppercase tracking-wider text-[#929B90]">Total Orders</p>
-            <p className="font-display font-black text-2xl text-[#67A6C8]">{stats.totalOrders}</p>
-            <p className="text-[10px] text-[#929B90]">Lifetime pre-orders</p>
+          <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-2xl p-4 shadow-subtle space-y-1">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-[#6A6A6A]">Total Orders</p>
+            <p className="font-display font-black text-2xl text-[#222222]">{stats.totalOrders}</p>
+            <p className="text-[10px] text-[#6A6A6A]">Lifetime pre-orders</p>
           </div>
 
           {/* Gross Transaction Value */}
-          <div className="bg-[#101710] border border-[#263323] rounded-2xl p-4 shadow-xl space-y-1">
-            <p className="text-[10px] font-bold uppercase tracking-wider text-[#929B90]">Gross Transaction Value</p>
-            <p className="font-display font-black text-2xl text-[#8FFF00]">₹{stats.grossValue.toLocaleString()}</p>
-            <p className="text-[10px] text-[#8FFF00] font-semibold">Total GMV</p>
+          <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-2xl p-4 shadow-subtle space-y-1">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-[#6A6A6A]">Gross Transaction Value</p>
+            <p className="font-display font-black text-2xl text-[#E23744]">₹{stats.grossValue.toLocaleString()}</p>
+            <p className="text-[10px] text-[#E23744] font-semibold">Total GMV</p>
           </div>
 
           {/* Platform Revenue */}
-          <div className="bg-[#101710] border border-[#263323] rounded-2xl p-4 shadow-xl space-y-1">
-            <p className="text-[10px] font-bold uppercase tracking-wider text-[#929B90]">Platform Revenue</p>
-            <p className="font-display font-black text-2xl text-[#8FFF00]">₹{stats.platformRevenue.toLocaleString()}</p>
-            <p className="text-[10px] text-[#929B90]">SaaS commission</p>
+          <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-2xl p-4 shadow-subtle space-y-1">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-[#6A6A6A]">Platform Revenue</p>
+            <p className="font-display font-black text-2xl text-[#E23744]">₹{stats.platformRevenue.toLocaleString()}</p>
+            <p className="text-[10px] text-[#6A6A6A]">SaaS commission</p>
           </div>
         </div>
 
         {/* Tab Navigation */}
-        <div className="border-b border-[#263323]">
+        <div className="border-b border-[#EBEBEB]">
           <nav className="flex space-x-8 text-sm font-bold">
             <button
               onClick={() => setActiveTab('orders')}
               className={`pb-3 transition-colors ${
                 activeTab === 'orders'
-                  ? 'border-b-2 border-[#8FFF00] text-[#8FFF00]'
-                  : 'text-[#929B90] hover:text-[#F5F7F2]'
+                  ? 'border-b-2 border-[#E23744] text-[#E23744]'
+                  : 'text-[#6A6A6A] hover:text-[#222222]'
               }`}
             >
               Global Order Audit ({orders.length})
@@ -450,8 +450,8 @@ const AdminDashboard = () => {
               onClick={() => setActiveTab('outlets')}
               className={`pb-3 transition-colors ${
                 activeTab === 'outlets'
-                  ? 'border-b-2 border-[#8FFF00] text-[#8FFF00]'
-                  : 'text-[#929B90] hover:text-[#F5F7F2]'
+                  ? 'border-b-2 border-[#E23744] text-[#E23744]'
+                  : 'text-[#6A6A6A] hover:text-[#222222]'
               }`}
             >
               Campus Outlets Roster ({outlets.length})
@@ -461,8 +461,8 @@ const AdminDashboard = () => {
               onClick={() => setActiveTab('users')}
               className={`pb-3 transition-colors ${
                 activeTab === 'users'
-                  ? 'border-b-2 border-[#8FFF00] text-[#8FFF00]'
-                  : 'text-[#929B90] hover:text-[#F5F7F2]'
+                  ? 'border-b-2 border-[#E23744] text-[#E23744]'
+                  : 'text-[#6A6A6A] hover:text-[#222222]'
               }`}
             >
               Users & Staff Accounts ({users.length})
@@ -474,17 +474,17 @@ const AdminDashboard = () => {
         {activeTab === 'orders' && (
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="font-display font-bold text-xl text-[#F5F7F2]">
+              <h2 className="font-display font-bold text-xl text-[#222222]">
                 Global Orders Audit Ledger
               </h2>
-              <span className="text-xs text-[#929B90]">Real-time campus order stream</span>
+              <span className="text-xs text-[#6A6A6A]">Real-time campus order stream</span>
             </div>
 
-            <div className="bg-[#101710] border border-[#263323] rounded-2xl shadow-xl overflow-hidden">
+            <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-2xl shadow-subtle overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-[#263323] bg-[#151F15] text-[10px] font-bold uppercase tracking-wider text-[#929B90]">
+                    <tr className="border-b border-[#EBEBEB] bg-[#F7F7F7] text-[10px] font-bold uppercase tracking-wider text-[#6A6A6A]">
                       <th className="py-3.5 px-6">Order #</th>
                       <th className="py-3.5 px-6">Token PIN</th>
                       <th className="py-3.5 px-6">Canteen Outlet</th>
@@ -495,43 +495,43 @@ const AdminDashboard = () => {
                       <th className="py-3.5 px-6">Timestamp</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#263323] text-xs font-medium text-[#F5F7F2]">
+                  <tbody className="divide-y divide-[#EBEBEB] text-xs font-medium text-[#222222]">
                     {orders.map((ord, idx) => (
-                      <tr key={idx} className="hover:bg-[#151F15]/50 transition-colors">
-                        <td className="py-4 px-6 font-mono font-bold text-[#929B90]">
+                      <tr key={idx} className="hover:bg-[#F7F7F7] transition-colors">
+                        <td className="py-4 px-6 font-mono font-bold text-[#6A6A6A]">
                           {ord.orderNumber}
                         </td>
-                        <td className="py-4 px-6 font-mono font-black text-sm text-[#8FFF00]">
+                        <td className="py-4 px-6 font-mono font-black text-sm text-[#E23744]">
                           PIN {ord.tokenPin}
                         </td>
-                        <td className="py-4 px-6 font-medium text-[#F5F7F2]">
+                        <td className="py-4 px-6 font-medium text-[#222222]">
                           {ord.canteen}
                         </td>
-                        <td className="py-4 px-6 text-[#B1B9AF]">
+                        <td className="py-4 px-6 text-[#6A6A6A]">
                           {ord.student}
                         </td>
                         <td className="py-4 px-6">
                           <span
                             className={`inline-flex px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
                               ord.status === 'COMPLETED'
-                                ? 'bg-[#151F15] text-[#8FFF00] border border-[#1B261B]'
+                                ? 'bg-[#F7F7F7] text-[#E23744] border border-[#EBEBEB]'
                                 : ord.status === 'PREPARING'
-                                ? 'bg-[#151F15] text-[#8FFF00] border border-[#8FFF00]/40'
+                                ? 'bg-[#F7F7F7] text-[#E23744] border border-[#FFE1E4]'
                                 : ord.status === 'READY'
-                                ? 'bg-[#8FFF00] text-[#050705] font-bold'
-                                : 'bg-[#151F15] text-[#FFB547] border border-[#FFB547]/30'
+                                ? 'bg-[#E23744] text-[#FFFFFF] font-bold'
+                                : 'bg-[#F7F7F7] text-[#E23744] border border-[#FFE1E4]'
                             }`}
                           >
                             {ord.status}
                           </span>
                         </td>
-                        <td className="py-4 px-6 text-center font-bold text-[#F5F7F2]">
+                        <td className="py-4 px-6 text-center font-bold text-[#222222]">
                           {ord.itemsCount}
                         </td>
-                        <td className="py-4 px-6 font-mono font-bold text-sm text-[#8FFF00]">
+                        <td className="py-4 px-6 font-mono font-bold text-sm text-[#E23744]">
                           ₹{ord.total.toFixed(2)}
                         </td>
-                        <td className="py-4 px-6 text-[#929B90]">
+                        <td className="py-4 px-6 text-[#6A6A6A]">
                           {ord.timestamp}
                         </td>
                       </tr>
@@ -546,24 +546,24 @@ const AdminDashboard = () => {
         {/* TAB 2: Campus Outlets */}
         {activeTab === 'outlets' && (
           <div className="space-y-4">
-            <h2 className="font-display font-bold text-xl text-[#F5F7F2]">
+            <h2 className="font-display font-bold text-xl text-[#222222]">
               Campus Outlets Roster
             </h2>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {outlets.map((shop) => (
-                <div key={shop.id} className="bg-[#101710] border border-[#263323] rounded-2xl p-5 shadow-xl flex items-center justify-between hover:border-[#8FFF00]/40 transition-all">
+                <div key={shop.id} className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-2xl p-5 shadow-subtle flex items-center justify-between hover:border-[#FFE1E4] transition-all">
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <h3 className="font-display font-bold text-base text-[#F5F7F2]">{shop.name}</h3>
+                      <h3 className="font-display font-bold text-base text-[#222222]">{shop.name}</h3>
                       <span className="badge-open text-[10px]">ACTIVE</span>
                     </div>
-                    <p className="text-xs text-[#B1B9AF]">{shop.location}</p>
-                    <p className="text-xs text-[#929B90]">Vendor: {shop.vendor}</p>
+                    <p className="text-xs text-[#6A6A6A]">{shop.location}</p>
+                    <p className="text-xs text-[#6A6A6A]">Vendor: {shop.vendor}</p>
                   </div>
                   <div className="text-right">
-                    <span className="text-sm font-bold text-[#8FFF00] block">{shop.items} Dishes</span>
-                    <span className="text-xs font-mono text-[#929B90]">{shop.volume} vol</span>
+                    <span className="text-sm font-bold text-[#E23744] block">{shop.items} Dishes</span>
+                    <span className="text-xs font-mono text-[#6A6A6A]">{shop.volume} vol</span>
                   </div>
                 </div>
               ))}
@@ -574,13 +574,13 @@ const AdminDashboard = () => {
         {/* TAB 3: Users & Staff */}
         {activeTab === 'users' && (
           <div className="space-y-4">
-            <h2 className="font-display font-bold text-xl text-[#F5F7F2]">
+            <h2 className="font-display font-bold text-xl text-[#222222]">
               Campus Registered Accounts
             </h2>
 
-            <div className="bg-[#101710] border border-[#263323] rounded-2xl shadow-xl overflow-hidden">
+            <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-2xl shadow-subtle overflow-hidden">
               <table className="w-full text-left text-xs font-medium">
-                <thead className="bg-[#151F15] border-b border-[#263323] text-[10px] uppercase tracking-wider text-[#929B90]">
+                <thead className="bg-[#F7F7F7] border-b border-[#EBEBEB] text-[10px] uppercase tracking-wider text-[#6A6A6A]">
                   <tr>
                     <th className="py-3.5 px-6">Name</th>
                     <th className="py-3.5 px-6">Email</th>
@@ -589,22 +589,22 @@ const AdminDashboard = () => {
                     <th className="py-3.5 px-6 text-right">Orders Placed</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#263323]">
+                <tbody className="divide-y divide-[#EBEBEB]">
                   {users.map((u, i) => (
-                    <tr key={i} className="hover:bg-[#151F15]/50 transition-colors">
-                      <td className="py-3.5 px-6 font-bold text-[#F5F7F2]">{u.name}</td>
-                      <td className="py-3.5 px-6 font-mono text-[#929B90]">{u.email}</td>
+                    <tr key={i} className="hover:bg-[#F7F7F7] transition-colors">
+                      <td className="py-3.5 px-6 font-bold text-[#222222]">{u.name}</td>
+                      <td className="py-3.5 px-6 font-mono text-[#6A6A6A]">{u.email}</td>
                       <td className="py-3.5 px-6">
                         <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${
-                          u.role === 'ADMIN' ? 'bg-[#151F15] text-[#FF5555] border border-[#FF5555]/30' :
-                          u.role === 'VENDOR' ? 'bg-[#151F15] text-[#FFB547] border border-[#FFB547]/30' :
-                          'bg-[#151F15] text-[#8FFF00] border border-[#1B261B]'
+                          u.role === 'ADMIN' ? 'bg-[#F7F7F7] text-[#E23744] border border-[#FFE1E4]' :
+                          u.role === 'VENDOR' ? 'bg-[#F7F7F7] text-[#E23744] border border-[#FFE1E4]' :
+                          'bg-[#F7F7F7] text-[#E23744] border border-[#EBEBEB]'
                         }`}>
                           {u.role}
                         </span>
                       </td>
-                      <td className="py-3.5 px-6 text-[#B1B9AF]">{u.dept}</td>
-                      <td className="py-3.5 px-6 text-right font-mono font-bold text-[#F5F7F2]">{u.orders}</td>
+                      <td className="py-3.5 px-6 text-[#6A6A6A]">{u.dept}</td>
+                      <td className="py-3.5 px-6 text-right font-mono font-bold text-[#222222]">{u.orders}</td>
                     </tr>
                   ))}
                 </tbody>

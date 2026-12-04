@@ -376,8 +376,8 @@ const VendorDashboard = () => {
 
   if (loading) {
     return (
-      <div className="flex justify-center items-center min-h-[70vh] bg-[#050705]">
-        <div className="animate-spin rounded-full h-12 w-12 border-4 border-[#8FFF00] border-t-transparent"></div>
+      <div className="flex justify-center items-center min-h-[70vh] bg-[#FFFFFF]">
+        <div className="animate-spin rounded-full h-12 w-12 border-2 border-[#EBEBEB] border-t-[#E23744]"></div>
       </div>
     );
   }
@@ -385,20 +385,20 @@ const VendorDashboard = () => {
   const getStatusBadge = (status) => {
     switch (status) {
       case 'PENDING':
-        return <span className="bg-[#151F15] text-[#FFB547] border border-[#FFB547]/30 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase">New Order</span>;
+        return <span className="bg-[#F7F7F7] text-[#E23744] border border-[#FFE1E4] px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase">New Order</span>;
       case 'ACCEPTED':
-        return <span className="bg-[#151F15] text-[#67A6C8] border border-[#67A6C8]/30 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase">Accepted</span>;
+        return <span className="bg-[#F7F7F7] text-[#222222] border border-[#EBEBEB] px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase">Accepted</span>;
       case 'PREPARING':
-        return <span className="bg-[#151F15] text-[#8FFF00] border border-[#8FFF00]/40 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase">Cooking</span>;
+        return <span className="bg-[#F7F7F7] text-[#E23744] border border-[#FFE1E4] px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase">Cooking</span>;
       case 'READY':
-        return <span className="bg-[#8FFF00] text-[#050705] px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase shadow-[0_0_10px_rgba(143, 255, 0,0.4)]">Ready for Pickup</span>;
+        return <span className="bg-[#E23744] text-[#FFFFFF] px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase shadow-subtle">Ready for Pickup</span>;
       case 'COMPLETED':
-        return <span className="bg-[#151F15] text-[#B1B9AF] border border-[#1B261B] px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase">Collected</span>;
+        return <span className="bg-[#F7F7F7] text-[#6A6A6A] border border-[#EBEBEB] px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase">Collected</span>;
       case 'REJECTED':
       case 'CANCELLED':
-        return <span className="bg-[#151F15] text-[#FF5555] border border-[#FF5555]/30 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase">{status}</span>;
+        return <span className="bg-[#F7F7F7] text-[#E23744] border border-[#FFE1E4] px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase">{status}</span>;
       default:
-        return <span className="bg-[#101710] text-[#B1B9AF] px-2.5 py-0.5 rounded-full text-[10px] font-bold">{status}</span>;
+        return <span className="bg-[#FFFFFF] text-[#6A6A6A] px-2.5 py-0.5 rounded-full text-[10px] font-bold">{status}</span>;
     }
   };
 
@@ -412,44 +412,44 @@ const VendorDashboard = () => {
     return (
       <div
         key={order._id}
-        className="bg-[#101710] border border-[#263323] rounded-2xl p-5 shadow-xl flex flex-col justify-between hover:border-[#8FFF00]/40 transition-all group"
+        className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-2xl p-5 shadow-subtle flex flex-col justify-between hover:border-[#FFE1E4] transition-all group"
       >
         <div className="space-y-3">
           <div className="flex justify-between items-start gap-2">
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-mono text-xs font-bold text-[#929B90]">#{order.orderNumber}</span>
+                <span className="font-mono text-xs font-bold text-[#6A6A6A]">#{order.orderNumber}</span>
                 <span className="badge-token py-0.5 text-xs">PIN {pin}</span>
               </div>
-              <h3 className="font-display font-bold text-base text-[#F5F7F2] mt-1">
+              <h3 className="font-display font-bold text-base text-[#222222] mt-1">
                 {order.studentId?.name || 'Campus Student'}
               </h3>
-              <p className="text-[11px] text-[#929B90] font-medium flex items-center gap-1">
-                <Store className="w-3 h-3 text-[#8FFF00]" /> {order.shopId?.name || selectedShop?.name || 'Outlet'}
+              <p className="text-[11px] text-[#6A6A6A] font-medium flex items-center gap-1">
+                <Store className="w-3 h-3 text-[#E23744]" /> {order.shopId?.name || selectedShop?.name || 'Outlet'}
               </p>
             </div>
             {getStatusBadge(order.status)}
           </div>
 
-          <div className="flex items-center justify-between text-[10px] font-bold px-2.5 py-1.5 rounded-lg bg-[#0B100B] border border-[#1B261B]">
-            <span className="text-[#929B90] uppercase">{order.paymentMethod || 'CASH_ON_PICKUP'}</span>
-            <span className={isPaid ? 'text-[#8FFF00]' : 'text-[#FFB547]'}>
+          <div className="flex items-center justify-between text-[10px] font-bold px-2.5 py-1.5 rounded-lg bg-[#F7F7F7] border border-[#EBEBEB]">
+            <span className="text-[#6A6A6A] uppercase">{order.paymentMethod || 'CASH_ON_PICKUP'}</span>
+            <span className={isPaid ? 'text-[#222222]' : 'text-[#E23744]'}>
               {order.paymentStatus || 'PENDING'}
             </span>
           </div>
 
-          <div className="bg-[#151F15] border border-[#263323] p-3 rounded-xl space-y-1.5 text-xs">
+          <div className="bg-[#F7F7F7] border border-[#EBEBEB] p-3 rounded-xl space-y-1.5 text-xs">
             {order.items?.map((item, idx) => (
               <div key={idx} className="flex justify-between font-medium">
-                <span className="text-[#F5F7F2]">{item.quantity}x {item.name}</span>
-                <span className="font-mono text-[#8FFF00]">₹{item.price * item.quantity}.00</span>
+                <span className="text-[#222222]">{item.quantity}x {item.name}</span>
+                <span className="font-mono text-[#E23744]">₹{item.price * item.quantity}.00</span>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="mt-4 pt-3 border-t border-[#263323] flex items-center justify-between gap-2 flex-wrap">
-          <div className="font-display font-black text-base text-[#8FFF00]">
+        <div className="mt-4 pt-3 border-t border-[#EBEBEB] flex items-center justify-between gap-2 flex-wrap">
+          <div className="font-display font-black text-base text-[#E23744]">
             ₹{order.total}.00
           </div>
 
@@ -459,14 +459,14 @@ const VendorDashboard = () => {
                 <button
                   onClick={() => updateStatus(order._id, 'REJECTED')}
                   disabled={isBusy}
-                  className="px-3 py-1.5 text-xs font-bold rounded-xl border border-[#FF5555]/40 text-[#FF5555] hover:bg-[#FF5555]/10"
+                  className="px-3 py-1.5 text-xs font-bold rounded-xl border border-[#FFE1E4] text-[#E23744] hover:bg-[#C81E2E]"
                 >
                   <Ban className="w-3 h-3 inline mr-1" />Reject
                 </button>
                 <button
                   onClick={() => updateStatus(order._id, 'ACCEPTED')}
                   disabled={isBusy}
-                  className="btn-lime px-3.5 py-1.5 text-xs font-bold rounded-xl shadow-[0_2px_8px_rgba(143, 255, 0,0.2)]"
+                  className="btn-lime px-3.5 py-1.5 text-xs font-bold rounded-xl shadow-subtle"
                 >
                   Accept Order
                 </button>
@@ -477,14 +477,14 @@ const VendorDashboard = () => {
                 <button
                   onClick={() => updateStatus(order._id, 'REJECTED')}
                   disabled={isBusy}
-                  className="px-3 py-1.5 text-xs font-bold rounded-xl border border-[#FF5555]/40 text-[#FF5555] hover:bg-[#FF5555]/10"
+                  className="px-3 py-1.5 text-xs font-bold rounded-xl border border-[#FFE1E4] text-[#E23744] hover:bg-[#C81E2E]"
                 >
                   Reject
                 </button>
                 <button
                   onClick={() => updateStatus(order._id, 'PREPARING')}
                   disabled={isBusy}
-                  className="btn-lime px-3.5 py-1.5 text-xs font-bold rounded-xl shadow-[0_2px_8px_rgba(143, 255, 0,0.2)]"
+                  className="btn-lime px-3.5 py-1.5 text-xs font-bold rounded-xl shadow-subtle"
                 >
                   Start Cooking
                 </button>
@@ -494,7 +494,7 @@ const VendorDashboard = () => {
               <button
                 onClick={() => updateStatus(order._id, 'READY')}
                 disabled={isBusy}
-                className="btn-lime px-3.5 py-1.5 text-xs font-black rounded-xl shadow-[0_2px_12px_rgba(143, 255, 0,0.3)]"
+                className="btn-lime px-3.5 py-1.5 text-xs font-bold rounded-xl"
               >
                 Mark as Ready
               </button>
@@ -506,8 +506,8 @@ const VendorDashboard = () => {
                 title={blocksCompletion ? 'Digital payment must be completed before handover' : 'Mark order completed'}
                 className={`btn-secondary px-3.5 py-1.5 text-xs font-bold rounded-xl border ${
                   blocksCompletion
-                    ? 'text-[#929B90] border-[#263323] opacity-60 cursor-not-allowed'
-                    : 'text-[#8FFF00] border-[#8FFF00]/40'
+                    ? 'text-[#6A6A6A] border-[#EBEBEB] opacity-60 cursor-not-allowed'
+                    : 'text-[#E23744] border-[#FFE1E4]'
                 }`}
               >
                 {blocksCompletion ? 'Awaiting Payment' : 'Verify & Hand Over'}
@@ -538,24 +538,24 @@ const VendorDashboard = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#050705] text-[#F5F7F2] flex flex-col md:flex-row">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#222222] flex flex-col md:flex-row">
       {/* SIDEBAR */}
-      <aside className="w-full md:w-64 bg-[#101710] border-r border-[#263323] shrink-0 p-5 flex flex-col justify-between">
+      <aside className="w-full md:w-64 bg-[#FFFFFF] border-r border-[#EBEBEB] shrink-0 p-5 flex flex-col justify-between">
         <div className="space-y-6">
           {/* Outlet Logo & Title */}
-          <div className="space-y-3 pb-5 border-b border-[#263323]">
+          <div className="space-y-3 pb-5 border-b border-[#EBEBEB]">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#151F15] border border-[#1B261B] flex items-center justify-center text-[#8FFF00] shadow-inner shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#F7F7F7] border border-[#EBEBEB] flex items-center justify-center text-[#E23744] shadow-inner shrink-0">
                 <ChefHat className="w-5 h-5 stroke-[2.4]" />
               </div>
               <div className="min-w-0">
-                <h2 className="font-display font-black text-base text-[#F5F7F2] leading-tight truncate">
+                <h2 className="font-display font-black text-base text-[#222222] leading-tight truncate">
                   {selectedShop?.name || 'No Outlet Assigned'}
                 </h2>
-                <p className="text-[10px] text-[#929B90] font-bold uppercase tracking-wider mt-1 flex items-center gap-1">
+                <p className="text-[10px] text-[#6A6A6A] font-bold uppercase tracking-wider mt-1 flex items-center gap-1">
                   <span
                     className={`w-1.5 h-1.5 rounded-full ${
-                      selectedShop?.isOpen ? 'bg-[#8FFF00]' : 'bg-[#FF5555]'
+                      selectedShop?.isOpen ? 'bg-[#E23744]' : 'bg-[#E23744]'
                     }`}
                   ></span>
                   {selectedShop ? (selectedShop.isOpen ? 'Open' : 'Closed') : 'Offline'}
@@ -565,13 +565,13 @@ const VendorDashboard = () => {
 
             {myShops.length > 1 && (
               <div>
-                <label className="block text-[10px] font-bold uppercase tracking-wider text-[#929B90] mb-1">
+                <label className="block text-[10px] font-bold uppercase tracking-wider text-[#6A6A6A] mb-1">
                   Active Outlet ({myShops.length})
                 </label>
                 <select
                   value={selectedShopId}
                   onChange={(e) => setSelectedShopId(e.target.value)}
-                  className="w-full bg-[#151F15] border border-[#263323] text-[#F5F7F2] text-xs font-bold rounded-xl px-3 py-2 focus:border-[#8FFF00] outline-none"
+                  className="w-full bg-[#F7F7F7] border border-[#EBEBEB] text-[#222222] text-xs font-bold rounded-xl px-3 py-2 focus:border-[#E23744] outline-none"
                 >
                   {myShops.map((shop) => (
                     <option key={shop._id} value={shop._id}>
@@ -594,21 +594,21 @@ const VendorDashboard = () => {
                   onClick={() => setActiveTab(item.id)}
                   className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all ${
                     isActive
-                      ? 'bg-[#151F15] text-[#8FFF00] border border-[#1B261B] shadow-[0_0_15px_rgba(143, 255, 0,0.15)]'
-                      : 'text-[#B1B9AF] hover:text-[#F5F7F2] hover:bg-[#151F15]/50'
+                      ? 'bg-[#F7F7F7] text-[#E23744] border border-[#EBEBEB] shadow-subtle'
+                      : 'text-[#6A6A6A] hover:text-[#222222] hover:bg-[#F7F7F7]'
                   }`}
                 >
                   <div className="flex items-center gap-3">
-                    <Icon className={`w-4 h-4 ${isActive ? 'text-[#8FFF00]' : 'text-[#929B90]'}`} />
+                    <Icon className={`w-4 h-4 ${isActive ? 'text-[#E23744]' : 'text-[#6A6A6A]'}`} />
                     <span>{item.label}</span>
                   </div>
                   {item.count !== undefined && item.count > 0 && (
-                    <span className="bg-[#8FFF00] text-[#050705] text-[10px] font-black px-2 py-0.2 rounded-full">
+                    <span className="bg-[#E23744] text-[#FFFFFF] text-[10px] font-black px-2 py-0.2 rounded-full">
                       {item.count}
                     </span>
                   )}
                   {item.badge && (
-                    <span className="bg-[#FFB547]/20 text-[#FFB547] text-[9px] font-bold px-2 py-0.5 rounded-full">
+                    <span className="bg-[#FFF1F2] text-[#E23744] text-[9px] font-bold px-2 py-0.5 rounded-full">
                       {item.badge}
                     </span>
                   )}
@@ -619,13 +619,13 @@ const VendorDashboard = () => {
         </div>
 
         {/* Canteen Status Footer */}
-        <div className="pt-6 border-t border-[#263323] mt-6">
-          <div className="bg-[#151F15] p-3 rounded-xl border border-[#263323] space-y-2.5">
+        <div className="pt-6 border-t border-[#EBEBEB] mt-6">
+          <div className="bg-[#F7F7F7] p-3 rounded-xl border border-[#EBEBEB] space-y-2.5">
             <div className="flex items-center justify-between text-xs">
-              <span className="text-[#929B90]">Canteen Status</span>
+              <span className="text-[#6A6A6A]">Canteen Status</span>
               <span
                 className={`font-bold uppercase text-[10px] ${
-                  selectedShop?.isOpen ? 'text-[#8FFF00]' : 'text-[#FF5555]'
+                  selectedShop?.isOpen ? 'text-[#E23744]' : 'text-[#E23744]'
                 }`}
               >
                 {selectedShop?.isOpen ? 'OPEN FOR ORDERS' : 'CLOSED'}
@@ -635,9 +635,9 @@ const VendorDashboard = () => {
               <button
                 onClick={toggleShopOpenState}
                 disabled={togglingShop}
-                className="w-full py-1.5 px-2 rounded-lg text-[11px] font-bold bg-[#101710] border border-[#263323] hover:border-[#8FFF00] text-[#F5F7F2] flex items-center justify-center gap-1.5 transition"
+                className="w-full py-1.5 px-2 rounded-lg text-[11px] font-bold bg-[#FFFFFF] border border-[#EBEBEB] hover:border-[#E23744] text-[#222222] flex items-center justify-center gap-1.5 transition"
               >
-                <Power className="w-3 h-3 text-[#8FFF00]" />
+                <Power className="w-3 h-3 text-[#E23744]" />
                 {togglingShop
                   ? 'Updating...'
                   : selectedShop.isOpen
@@ -652,19 +652,19 @@ const VendorDashboard = () => {
       {/* MAIN CONTENT AREA */}
       <main className="flex-1 p-6 sm:p-8 lg:p-10 space-y-8 overflow-y-auto">
         {apiError && (
-          <div className="bg-[#151F15] border border-[#FF5555]/40 text-[#FF5555] rounded-2xl p-4 flex items-center gap-3 text-xs font-bold">
+          <div className="bg-[#F7F7F7] border border-[#FFE1E4] text-[#E23744] rounded-2xl p-4 flex items-center gap-3 text-xs font-bold">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{apiError}</span>
           </div>
         )}
 
         {/* Top Header Row */}
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-6 border-b border-[#263323]">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-6 border-b border-[#EBEBEB]">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#8FFF00] uppercase tracking-wider mb-1">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E23744] uppercase tracking-wider mb-1">
               <Sparkles className="w-3.5 h-3.5" /> Outlet Management Suite
             </div>
-            <h1 className="font-display font-black text-2xl sm:text-3xl text-[#F5F7F2] tracking-tight">
+            <h1 className="font-display font-black text-2xl sm:text-3xl text-[#222222] tracking-tight">
               {activeTab === 'overview' && 'Kitchen Operations Overview'}
               {activeTab === 'orders' && 'Real-Time Order Kanban Board'}
               {activeTab === 'menu' && 'Menu & Availability Management'}
@@ -688,13 +688,13 @@ const VendorDashboard = () => {
               onClick={() => fetchDashboardData(true)}
               className="btn-secondary px-4 py-2 text-xs font-bold rounded-xl flex items-center gap-2"
             >
-              <RefreshCw className={`w-3.5 h-3.5 text-[#8FFF00] ${isRefreshing ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`w-3.5 h-3.5 text-[#E23744] ${isRefreshing ? 'animate-spin' : ''}`} />
               {isRefreshing ? 'Refreshing...' : 'Sync Live'}
             </button>
 
             <button
               onClick={() => setActiveTab('orders')}
-              className="btn-lime px-4 py-2 text-xs font-bold rounded-xl flex items-center gap-2 shadow-[0_2px_10px_rgba(143, 255, 0,0.25)]"
+              className="btn-lime px-4 py-2 text-xs font-bold rounded-xl flex items-center gap-2"
             >
               <ShoppingBag className="w-3.5 h-3.5" /> Live Queue ({pendingOrders.length + acceptedOrders.length + preparingOrders.length})
             </button>
@@ -705,53 +705,53 @@ const VendorDashboard = () => {
         {activeTab === 'overview' && (
           <div className="space-y-8">
             <div className="grid grid-cols-2 lg:grid-cols-6 gap-4">
-              <div className="bg-[#101710] border border-[#263323] rounded-2xl p-4 shadow-xl">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#929B90]">Live Orders</span>
-                <p className="font-display font-black text-2xl text-[#F5F7F2] mt-1">{totalOrdersCount}</p>
-                <span className="text-[10px] text-[#8FFF00] mt-1 block font-semibold">
+              <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-2xl p-4 shadow-subtle">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#6A6A6A]">Live Orders</span>
+                <p className="font-display font-black text-2xl text-[#222222] mt-1">{totalOrdersCount}</p>
+                <span className="text-[10px] text-[#E23744] mt-1 block font-semibold">
                   {completedOrders.length} completed
                 </span>
               </div>
 
-              <div className="bg-[#101710] border border-[#263323] rounded-2xl p-4 shadow-xl">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#FFB547]">Pending Approval</span>
-                <p className="font-display font-black text-2xl text-[#FFB547] mt-1">{pendingOrders.length}</p>
-                <span className="text-[10px] text-[#929B90] mt-1 block">Awaiting kitchen</span>
+              <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-2xl p-4 shadow-subtle">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#E23744]">Pending Approval</span>
+                <p className="font-display font-black text-2xl text-[#E23744] mt-1">{pendingOrders.length}</p>
+                <span className="text-[10px] text-[#6A6A6A] mt-1 block">Awaiting kitchen</span>
               </div>
 
-              <div className="bg-[#101710] border border-[#263323] rounded-2xl p-4 shadow-xl">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#8FFF00]">Preparing Orders</span>
-                <p className="font-display font-black text-2xl text-[#8FFF00] mt-1">{preparingOrders.length}</p>
-                <span className="text-[10px] text-[#929B90] mt-1 block">On active grills</span>
+              <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-2xl p-4 shadow-subtle">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#E23744]">Preparing Orders</span>
+                <p className="font-display font-black text-2xl text-[#E23744] mt-1">{preparingOrders.length}</p>
+                <span className="text-[10px] text-[#6A6A6A] mt-1 block">On active grills</span>
               </div>
 
-              <div className="bg-[#101710] border border-[#263323] rounded-2xl p-4 shadow-xl">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#67A6C8]">Ready for Pickup</span>
-                <p className="font-display font-black text-2xl text-[#67A6C8] mt-1">{readyOrders.length}</p>
-                <span className="text-[10px] text-[#929B90] mt-1 block">At fast counter</span>
+              <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-2xl p-4 shadow-subtle">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#222222]">Ready for Pickup</span>
+                <p className="font-display font-black text-2xl text-[#222222] mt-1">{readyOrders.length}</p>
+                <span className="text-[10px] text-[#6A6A6A] mt-1 block">At fast counter</span>
               </div>
 
-              <div className="bg-[#101710] border border-[#263323] rounded-2xl p-4 shadow-xl">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#929B90]">Order Revenue</span>
-                <p className="font-display font-black text-2xl text-[#8FFF00] mt-1">₹{todayRevenue}</p>
-                <span className="text-[10px] text-[#929B90] mt-1 block">Persisted orders total</span>
+              <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-2xl p-4 shadow-subtle">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#6A6A6A]">Order Revenue</span>
+                <p className="font-display font-black text-2xl text-[#E23744] mt-1">₹{todayRevenue}</p>
+                <span className="text-[10px] text-[#6A6A6A] mt-1 block">Persisted orders total</span>
               </div>
 
-              <div className="bg-[#101710] border border-[#263323] rounded-2xl p-4 shadow-xl">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#929B90]">Avg Order Value</span>
-                <p className="font-display font-black text-2xl text-[#F5F7F2] mt-1">₹{avgOrderValue}</p>
-                <span className="text-[10px] text-[#929B90] mt-1 block">Per ticket</span>
+              <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-2xl p-4 shadow-subtle">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#6A6A6A]">Avg Order Value</span>
+                <p className="font-display font-black text-2xl text-[#222222] mt-1">₹{avgOrderValue}</p>
+                <span className="text-[10px] text-[#6A6A6A] mt-1 block">Per ticket</span>
               </div>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-              <div className="lg:col-span-8 bg-[#101710] border border-[#263323] rounded-3xl p-6 shadow-xl space-y-5">
-                <div className="flex items-center justify-between pb-4 border-b border-[#263323]">
+              <div className="lg:col-span-8 bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl p-6 shadow-subtle space-y-5">
+                <div className="flex items-center justify-between pb-4 border-b border-[#EBEBEB]">
                   <div>
-                    <h3 className="font-display font-bold text-base text-[#F5F7F2]">Order Status Distribution</h3>
-                    <p className="text-xs text-[#929B90]">Real-time count by fulfillment stage</p>
+                    <h3 className="font-display font-bold text-base text-[#222222]">Order Status Distribution</h3>
+                    <p className="text-xs text-[#6A6A6A]">Real-time count by fulfillment stage</p>
                   </div>
-                  <span className="text-xs font-mono text-[#8FFF00]">
+                  <span className="text-xs font-mono text-[#E23744]">
                     Menu SKUs: {menuItems.length}
                   </span>
                 </div>
@@ -775,18 +775,18 @@ const VendorDashboard = () => {
                     const pct = stage.count === 0 ? 6 : Math.round((stage.count / maxCount) * 100);
                     return (
                       <div key={i} className="flex-1 flex flex-col items-center gap-2 group h-full justify-end">
-                        <div className="text-xs font-mono font-bold text-[#F5F7F2]">{stage.count}</div>
-                        <div className="w-full bg-[#151F15] rounded-t-lg h-full flex items-end overflow-hidden">
+                        <div className="text-xs font-mono font-bold text-[#222222]">{stage.count}</div>
+                        <div className="w-full bg-[#F7F7F7] rounded-t-lg h-full flex items-end overflow-hidden">
                           <div
                             className={`w-full rounded-t-lg transition-all duration-500 ${
                               stage.highlight
-                                ? 'bg-gradient-to-t from-[#70D900] to-[#8FFF00]'
-                                : 'bg-[#263323] group-hover:bg-[#8FFF00]/60'
+                                ? 'bg-[#E23744]'
+                                : 'bg-[#EBEBEB] group-hover:bg-[#E23744]'
                             }`}
                             style={{ height: `${pct}%` }}
                           ></div>
                         </div>
-                        <span className="text-[10px] font-semibold text-[#929B90] whitespace-nowrap">
+                        <span className="text-[10px] font-semibold text-[#6A6A6A] whitespace-nowrap">
                           {stage.label}
                         </span>
                       </div>
@@ -795,26 +795,26 @@ const VendorDashboard = () => {
                 </div>
               </div>
 
-              <div className="lg:col-span-4 bg-[#101710] border border-[#263323] rounded-3xl p-6 shadow-xl space-y-4">
-                <h3 className="font-display font-bold text-base text-[#F5F7F2]">Top Ordered Items</h3>
-                <p className="text-xs text-[#929B90]">Calculated from active outlet orders</p>
+              <div className="lg:col-span-4 bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl p-6 shadow-subtle space-y-4">
+                <h3 className="font-display font-bold text-base text-[#222222]">Top Ordered Items</h3>
+                <p className="text-xs text-[#6A6A6A]">Calculated from active outlet orders</p>
 
                 {topItems.length === 0 ? (
-                  <p className="text-xs text-[#929B90] py-8 text-center">
+                  <p className="text-xs text-[#6A6A6A] py-8 text-center">
                     No persisted orders yet for this outlet.
                   </p>
                 ) : (
                   <div className="space-y-3 pt-2">
                     {topItems.map((prod, i) => (
-                      <div key={i} className="p-3 bg-[#151F15] rounded-xl border border-[#263323] space-y-1.5">
+                      <div key={i} className="p-3 bg-[#F7F7F7] rounded-xl border border-[#EBEBEB] space-y-1.5">
                         <div className="flex justify-between items-center text-xs">
-                          <span className="font-bold text-[#F5F7F2] truncate pr-2">{prod.name}</span>
-                          <span className="font-mono text-[#8FFF00] font-bold">₹{prod.revenue}</span>
+                          <span className="font-bold text-[#222222] truncate pr-2">{prod.name}</span>
+                          <span className="font-mono text-[#E23744] font-bold">₹{prod.revenue}</span>
                         </div>
-                        <div className="w-full h-1.5 bg-[#101710] rounded-full overflow-hidden">
-                          <div className="bg-[#8FFF00] h-full rounded-full" style={{ width: prod.percent }}></div>
+                        <div className="w-full h-1.5 bg-[#FFFFFF] rounded-full overflow-hidden">
+                          <div className="bg-[#E23744] h-full rounded-full" style={{ width: prod.percent }}></div>
                         </div>
-                        <div className="flex justify-between text-[10px] text-[#929B90]">
+                        <div className="flex justify-between text-[10px] text-[#6A6A6A]">
                           <span>{prod.sold} units</span>
                           <span>Persisted Data</span>
                         </div>
@@ -827,19 +827,19 @@ const VendorDashboard = () => {
 
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="font-display font-bold text-lg text-[#F5F7F2] flex items-center gap-2">
-                  <Flame className="w-4 h-4 text-[#8FFF00]" /> Urgent Cooking Queue
+                <h3 className="font-display font-bold text-lg text-[#222222] flex items-center gap-2">
+                  <Flame className="w-4 h-4 text-[#E23744]" /> Urgent Cooking Queue
                 </h3>
                 <button
                   onClick={() => setActiveTab('orders')}
-                  className="text-xs font-bold text-[#8FFF00] hover:underline"
+                  className="text-xs font-bold text-[#E23744] hover:underline"
                 >
                   View Full Kanban Board →
                 </button>
               </div>
 
               {pendingOrders.length + acceptedOrders.length + preparingOrders.length === 0 ? (
-                <div className="bg-[#101710] border border-[#263323] rounded-2xl p-6 text-center text-xs text-[#929B90]">
+                <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-2xl p-6 text-center text-xs text-[#6A6A6A]">
                   No pending or preparing orders in queue right now.
                 </div>
               ) : (
@@ -861,8 +861,8 @@ const VendorDashboard = () => {
                   onClick={() => setOrderFilter(f)}
                   className={`px-4 py-2 rounded-xl text-xs font-bold border transition-all ${
                     orderFilter === f
-                      ? 'bg-[#8FFF00] text-[#050705] border-[#8FFF00] shadow-[0_0_12px_rgba(143, 255, 0,0.3)]'
-                      : 'bg-[#101710] text-[#B1B9AF] hover:text-[#F5F7F2] border-[#263323]'
+                      ? 'bg-[#E23744] text-[#FFFFFF] border-[#E23744] shadow-subtle'
+                      : 'bg-[#FFFFFF] text-[#6A6A6A] hover:text-[#222222] border-[#EBEBEB]'
                   }`}
                 >
                   {f === 'ALL' ? 'All Orders' : f}
@@ -872,16 +872,16 @@ const VendorDashboard = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {(orderFilter === 'ALL' || orderFilter === 'PENDING') && (
-                <div className="bg-[#101710]/60 border border-[#263323] rounded-2xl p-4 space-y-4 flex flex-col">
-                  <div className="flex items-center justify-between pb-3 border-b border-[#263323]">
-                    <h3 className="font-display font-bold text-xs uppercase tracking-wider text-[#FFB547] flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-[#FFB547]"></span>
+                <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-2xl p-4 space-y-4 flex flex-col">
+                  <div className="flex items-center justify-between pb-3 border-b border-[#EBEBEB]">
+                    <h3 className="font-display font-bold text-xs uppercase tracking-wider text-[#E23744] flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-[#E23744]"></span>
                       New Tickets ({pendingOrders.length})
                     </h3>
                   </div>
                   <div className="space-y-3 flex-1 overflow-y-auto">
                     {pendingOrders.length === 0 ? (
-                      <p className="text-xs text-[#929B90] text-center py-8">No new tickets</p>
+                      <p className="text-xs text-[#6A6A6A] text-center py-8">No new tickets</p>
                     ) : (
                       pendingOrders.map(renderOrderCard)
                     )}
@@ -890,16 +890,16 @@ const VendorDashboard = () => {
               )}
 
               {(orderFilter === 'ALL' || orderFilter === 'ACCEPTED') && (
-                <div className="bg-[#101710]/60 border border-[#263323] rounded-2xl p-4 space-y-4 flex flex-col">
-                  <div className="flex items-center justify-between pb-3 border-b border-[#263323]">
-                    <h3 className="font-display font-bold text-xs uppercase tracking-wider text-[#67A6C8] flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-[#67A6C8]"></span>
+                <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-2xl p-4 space-y-4 flex flex-col">
+                  <div className="flex items-center justify-between pb-3 border-b border-[#EBEBEB]">
+                    <h3 className="font-display font-bold text-xs uppercase tracking-wider text-[#222222] flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-[#222222]"></span>
                       Accepted ({acceptedOrders.length})
                     </h3>
                   </div>
                   <div className="space-y-3 flex-1 overflow-y-auto">
                     {acceptedOrders.length === 0 ? (
-                      <p className="text-xs text-[#929B90] text-center py-8">No accepted tickets</p>
+                      <p className="text-xs text-[#6A6A6A] text-center py-8">No accepted tickets</p>
                     ) : (
                       acceptedOrders.map(renderOrderCard)
                     )}
@@ -908,16 +908,16 @@ const VendorDashboard = () => {
               )}
 
               {(orderFilter === 'ALL' || orderFilter === 'PREPARING') && (
-                <div className="bg-[#101710]/60 border border-[#263323] rounded-2xl p-4 space-y-4 flex flex-col">
-                  <div className="flex items-center justify-between pb-3 border-b border-[#263323]">
-                    <h3 className="font-display font-bold text-xs uppercase tracking-wider text-[#8FFF00] flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-[#8FFF00] animate-ping"></span>
+                <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-2xl p-4 space-y-4 flex flex-col">
+                  <div className="flex items-center justify-between pb-3 border-b border-[#EBEBEB]">
+                    <h3 className="font-display font-bold text-xs uppercase tracking-wider text-[#E23744] flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-[#E23744] "></span>
                       Cooking Now ({preparingOrders.length})
                     </h3>
                   </div>
                   <div className="space-y-3 flex-1 overflow-y-auto">
                     {preparingOrders.length === 0 ? (
-                      <p className="text-xs text-[#929B90] text-center py-8">No tickets on grills</p>
+                      <p className="text-xs text-[#6A6A6A] text-center py-8">No tickets on grills</p>
                     ) : (
                       preparingOrders.map(renderOrderCard)
                     )}
@@ -926,16 +926,16 @@ const VendorDashboard = () => {
               )}
 
               {(orderFilter === 'ALL' || orderFilter === 'READY') && (
-                <div className="bg-[#101710]/60 border border-[#263323] rounded-2xl p-4 space-y-4 flex flex-col">
-                  <div className="flex items-center justify-between pb-3 border-b border-[#263323]">
-                    <h3 className="font-display font-bold text-xs uppercase tracking-wider text-[#F5F7F2] flex items-center gap-1.5">
-                      <PackageCheck className="w-3.5 h-3.5 text-[#8FFF00]" />
+                <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-2xl p-4 space-y-4 flex flex-col">
+                  <div className="flex items-center justify-between pb-3 border-b border-[#EBEBEB]">
+                    <h3 className="font-display font-bold text-xs uppercase tracking-wider text-[#222222] flex items-center gap-1.5">
+                      <PackageCheck className="w-3.5 h-3.5 text-[#E23744]" />
                       Ready for Pickup ({readyOrders.length})
                     </h3>
                   </div>
                   <div className="space-y-3 flex-1 overflow-y-auto">
                     {readyOrders.length === 0 ? (
-                      <p className="text-xs text-[#929B90] text-center py-8">No packed orders</p>
+                      <p className="text-xs text-[#6A6A6A] text-center py-8">No packed orders</p>
                     ) : (
                       readyOrders.map(renderOrderCard)
                     )}
@@ -944,12 +944,12 @@ const VendorDashboard = () => {
               )}
 
               {orderFilter === 'COMPLETED' && (
-                <div className="lg:col-span-4 bg-[#101710]/60 border border-[#263323] rounded-2xl p-4 space-y-4">
-                  <h3 className="font-display font-bold text-xs uppercase tracking-wider text-[#B1B9AF]">
+                <div className="lg:col-span-4 bg-[#FFFFFF] border border-[#EBEBEB] rounded-2xl p-4 space-y-4">
+                  <h3 className="font-display font-bold text-xs uppercase tracking-wider text-[#6A6A6A]">
                     Completed Orders ({completedOrders.length})
                   </h3>
                   {completedOrders.length === 0 ? (
-                    <p className="text-xs text-[#929B90] text-center py-8">No completed orders yet.</p>
+                    <p className="text-xs text-[#6A6A6A] text-center py-8">No completed orders yet.</p>
                   ) : (
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                       {completedOrders.map(renderOrderCard)}
@@ -965,56 +965,56 @@ const VendorDashboard = () => {
         {activeTab === 'inventory' && (
           <div className="space-y-8">
             <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
-              <div className="bg-[#101710] border border-[#263323] rounded-2xl p-4 shadow-xl">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#929B90]">Total Items</span>
-                <p className="font-display font-black text-2xl text-[#F5F7F2] mt-1">{inventoryList.length}</p>
-                <span className="text-[10px] text-[#929B90] mt-1 block">Kitchen ingredients</span>
+              <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-2xl p-4 shadow-subtle">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#6A6A6A]">Total Items</span>
+                <p className="font-display font-black text-2xl text-[#222222] mt-1">{inventoryList.length}</p>
+                <span className="text-[10px] text-[#6A6A6A] mt-1 block">Kitchen ingredients</span>
               </div>
 
-              <div className="bg-[#101710] border border-[#263323] rounded-2xl p-4 shadow-xl">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#8FFF00]">Available Stock</span>
-                <p className="font-display font-black text-2xl text-[#8FFF00] mt-1">
+              <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-2xl p-4 shadow-subtle">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#E23744]">Available Stock</span>
+                <p className="font-display font-black text-2xl text-[#E23744] mt-1">
                   {inventoryList.filter((i) => i.status === 'IN_STOCK').length}
                 </p>
-                <span className="text-[10px] text-[#8FFF00] mt-1 block">Optimal levels</span>
+                <span className="text-[10px] text-[#E23744] mt-1 block">Optimal levels</span>
               </div>
 
-              <div className="bg-[#101710] border border-[#263323] rounded-2xl p-4 shadow-xl">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#FFB547]">Low Stock</span>
-                <p className="font-display font-black text-2xl text-[#FFB547] mt-1">
+              <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-2xl p-4 shadow-subtle">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#E23744]">Low Stock</span>
+                <p className="font-display font-black text-2xl text-[#E23744] mt-1">
                   {inventoryList.filter((i) => i.status === 'LOW_STOCK').length}
                 </p>
-                <span className="text-[10px] text-[#FFB547] mt-1 block">Reorder suggested</span>
+                <span className="text-[10px] text-[#E23744] mt-1 block">Reorder suggested</span>
               </div>
 
-              <div className="bg-[#101710] border border-[#263323] rounded-2xl p-4 shadow-xl">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF5555]">Out of Stock</span>
-                <p className="font-display font-black text-2xl text-[#FF5555] mt-1">
+              <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-2xl p-4 shadow-subtle">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#E23744]">Out of Stock</span>
+                <p className="font-display font-black text-2xl text-[#E23744] mt-1">
                   {inventoryList.filter((i) => i.status === 'OUT_OF_STOCK').length}
                 </p>
-                <span className="text-[10px] text-[#FF5555] mt-1 block">Critical issue</span>
+                <span className="text-[10px] text-[#E23744] mt-1 block">Critical issue</span>
               </div>
 
-              <div className="bg-[#101710] border border-[#263323] rounded-2xl p-4 shadow-xl">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#929B90]">Active Menu SKUs</span>
-                <p className="font-display font-black text-2xl text-[#F5F7F2] mt-1">
+              <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-2xl p-4 shadow-subtle">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#6A6A6A]">Active Menu SKUs</span>
+                <p className="font-display font-black text-2xl text-[#222222] mt-1">
                   {menuItems.filter((m) => m.isAvailable !== false).length}
                 </p>
-                <span className="text-[10px] text-[#929B90] mt-1 block">Persisted in DB</span>
+                <span className="text-[10px] text-[#6A6A6A] mt-1 block">Persisted in DB</span>
               </div>
             </div>
 
-            <div className="bg-[#101710] border border-[#263323] rounded-3xl overflow-hidden shadow-2xl">
-              <div className="p-5 border-b border-[#263323] flex items-center justify-between">
+            <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl overflow-hidden shadow-card">
+              <div className="p-5 border-b border-[#EBEBEB] flex items-center justify-between">
                 <div>
-                  <h3 className="font-display font-bold text-base text-[#F5F7F2]">Stock & Ingredient Management</h3>
-                  <p className="text-xs text-[#929B90]">Kitchen prep ingredient checklist</p>
+                  <h3 className="font-display font-bold text-base text-[#222222]">Stock & Ingredient Management</h3>
+                  <p className="text-xs text-[#6A6A6A]">Kitchen prep ingredient checklist</p>
                 </div>
               </div>
 
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-[#151F15] text-[#929B90] uppercase font-bold text-[10px] tracking-wider border-b border-[#263323]">
+                  <thead className="bg-[#F7F7F7] text-[#6A6A6A] uppercase font-bold text-[10px] tracking-wider border-b border-[#EBEBEB]">
                     <tr>
                       <th className="py-3 px-5">Ingredient / Item</th>
                       <th className="py-3 px-5">Category</th>
@@ -1024,26 +1024,26 @@ const VendorDashboard = () => {
                       <th className="py-3 px-5 text-right">Quick Restock</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#263323]">
+                  <tbody className="divide-y divide-[#EBEBEB]">
                     {inventoryList.map((item) => (
-                      <tr key={item.id} className="hover:bg-[#151F15]/50 transition-colors">
-                        <td className="py-3.5 px-5 font-bold text-[#F5F7F2]">{item.name}</td>
-                        <td className="py-3.5 px-5 text-[#B1B9AF]">{item.category}</td>
-                        <td className="py-3.5 px-5 font-mono font-bold text-[#F5F7F2]">{item.stock} {item.unit}</td>
-                        <td className="py-3.5 px-5 text-[#929B90] font-mono">{item.minRequired} {item.unit}</td>
+                      <tr key={item.id} className="hover:bg-[#F7F7F7] transition-colors">
+                        <td className="py-3.5 px-5 font-bold text-[#222222]">{item.name}</td>
+                        <td className="py-3.5 px-5 text-[#6A6A6A]">{item.category}</td>
+                        <td className="py-3.5 px-5 font-mono font-bold text-[#222222]">{item.stock} {item.unit}</td>
+                        <td className="py-3.5 px-5 text-[#6A6A6A] font-mono">{item.minRequired} {item.unit}</td>
                         <td className="py-3.5 px-5">
                           {item.status === 'IN_STOCK' && (
-                            <span className="bg-[#151F15] text-[#8FFF00] border border-[#1B261B] px-2.5 py-0.5 rounded-full text-[10px] font-bold">
+                            <span className="bg-[#F7F7F7] text-[#E23744] border border-[#EBEBEB] px-2.5 py-0.5 rounded-full text-[10px] font-bold">
                               NORMAL
                             </span>
                           )}
                           {item.status === 'LOW_STOCK' && (
-                            <span className="bg-[#151F15] text-[#FFB547] border border-[#FFB547]/30 px-2.5 py-0.5 rounded-full text-[10px] font-bold">
+                            <span className="bg-[#F7F7F7] text-[#E23744] border border-[#FFE1E4] px-2.5 py-0.5 rounded-full text-[10px] font-bold">
                               LOW STOCK
                             </span>
                           )}
                           {item.status === 'OUT_OF_STOCK' && (
-                            <span className="bg-[#151F15] text-[#FF5555] border border-[#FF5555]/30 px-2.5 py-0.5 rounded-full text-[10px] font-bold">
+                            <span className="bg-[#F7F7F7] text-[#E23744] border border-[#FFE1E4] px-2.5 py-0.5 rounded-full text-[10px] font-bold">
                               OUT OF STOCK
                             </span>
                           )}
@@ -1051,7 +1051,7 @@ const VendorDashboard = () => {
                         <td className="py-3.5 px-5 text-right">
                           <button
                             onClick={() => restockInventoryItem(item.id)}
-                            className="btn-secondary px-3 py-1 rounded-lg text-xs font-bold text-[#8FFF00] hover:border-[#8FFF00]"
+                            className="btn-secondary px-3 py-1 rounded-lg text-xs font-bold text-[#E23744] hover:border-[#E23744]"
                           >
                             + Restock
                           </button>
@@ -1068,27 +1068,27 @@ const VendorDashboard = () => {
         {/* 4. MENU MANAGEMENT TAB */}
         {activeTab === 'menu' && (
           <div className="space-y-6">
-            <div className="bg-[#101710] border border-[#263323] rounded-3xl p-6 shadow-2xl space-y-5">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#263323] gap-4">
+            <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl p-6 shadow-card space-y-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#EBEBEB] gap-4">
                 <div>
-                  <h3 className="font-display font-bold text-base text-[#F5F7F2]">
+                  <h3 className="font-display font-bold text-base text-[#222222]">
                     Persisted Menu — {selectedShop?.name || 'No Outlet Selected'}
                   </h3>
-                  <p className="text-xs text-[#929B90]">
+                  <p className="text-xs text-[#6A6A6A]">
                     Add dishes, update prices, or toggle real-time availability
                   </p>
                 </div>
                 <button
                   onClick={openAddDishModal}
                   disabled={!selectedShopId}
-                  className="btn-lime px-4 py-2 text-xs font-bold rounded-xl shadow-[0_2px_8px_rgba(143, 255, 0,0.2)] flex items-center gap-1.5"
+                  className="btn-lime px-4 py-2 text-xs font-bold rounded-xl shadow-subtle flex items-center gap-1.5"
                 >
                   <Plus className="w-3.5 h-3.5" /> Add New Menu Item
                 </button>
               </div>
 
               {menuItems.length === 0 ? (
-                <div className="py-10 text-center text-xs text-[#929B90]">
+                <div className="py-10 text-center text-xs text-[#6A6A6A]">
                   No persisted menu items found for this outlet yet. Click "+ Add New Menu Item" to create one.
                 </div>
               ) : (
@@ -1099,35 +1099,35 @@ const VendorDashboard = () => {
                     return (
                       <div
                         key={dish._id}
-                        className="p-4 bg-[#151F15] border border-[#263323] rounded-2xl flex flex-col justify-between space-y-3 hover:border-[#1B261B] transition-all"
+                        className="p-4 bg-[#F7F7F7] border border-[#EBEBEB] rounded-2xl flex flex-col justify-between space-y-3 hover:border-[#EBEBEB] transition-all"
                       >
                         <div>
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-[10px] uppercase font-bold text-[#8FFF00] truncate">
+                            <span className="text-[10px] uppercase font-bold text-[#E23744] truncate">
                               {dish.category || 'Menu Item'}
                             </span>
                             <span
                               className={`px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${
                                 isAvailable
-                                  ? 'bg-[#8FFF00]/20 text-[#8FFF00]'
-                                  : 'bg-[#FF5555]/20 text-[#FF5555]'
+                                  ? 'bg-[#FFF1F2] text-[#E23744]'
+                                  : 'bg-[#FFF1F2] text-[#E23744]'
                               }`}
                             >
                               {isAvailable ? 'IN STOCK' : 'SOLD OUT'}
                             </span>
                           </div>
-                          <h4 className="font-display font-bold text-base text-[#F5F7F2] mt-1">{dish.name}</h4>
-                          <p className="font-display font-black text-lg text-[#F5F7F2] mt-1">₹{dish.price}</p>
-                          <p className="text-[11px] text-[#929B90] mt-0.5">{soldCount} ordered</p>
+                          <h4 className="font-display font-bold text-base text-[#222222] mt-1">{dish.name}</h4>
+                          <p className="font-display font-black text-lg text-[#222222] mt-1">₹{dish.price}</p>
+                          <p className="text-[11px] text-[#6A6A6A] mt-0.5">{soldCount} ordered</p>
                         </div>
 
-                        <div className="pt-3 border-t border-[#263323] flex items-center justify-between gap-2">
+                        <div className="pt-3 border-t border-[#EBEBEB] flex items-center justify-between gap-2">
                           <button
                             onClick={() => toggleMenuItemStock(dish)}
                             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
                               isAvailable
-                                ? 'bg-[#101710] text-[#FF5555] border border-[#FF5555]/40 hover:bg-[#FF5555]/10'
-                                : 'bg-[#8FFF00] text-[#050705] shadow-[0_0_10px_rgba(143, 255, 0,0.3)]'
+                                ? 'bg-[#FFFFFF] text-[#E23744] border border-[#FFE1E4] hover:bg-[#C81E2E]'
+                                : 'bg-[#E23744] text-[#FFFFFF] shadow-subtle'
                             }`}
                           >
                             {isAvailable ? 'Mark Sold Out' : 'Mark Available'}
@@ -1136,14 +1136,14 @@ const VendorDashboard = () => {
                           <div className="flex items-center gap-2">
                             <button
                               onClick={() => openEditDishModal(dish)}
-                              className="p-1.5 text-[#929B90] hover:text-[#F5F7F2] rounded-lg hover:bg-[#101710]"
+                              className="p-1.5 text-[#6A6A6A] hover:text-[#222222] rounded-lg hover:bg-[#FFFFFF]"
                               title="Edit dish"
                             >
                               <Edit3 className="w-3.5 h-3.5" />
                             </button>
                             <button
                               onClick={() => handleDeleteDish(dish)}
-                              className="p-1.5 text-[#929B90] hover:text-[#FF5555] rounded-lg hover:bg-[#101710]"
+                              className="p-1.5 text-[#6A6A6A] hover:text-[#E23744] rounded-lg hover:bg-[#FFFFFF]"
                               title="Delete dish"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -1161,13 +1161,13 @@ const VendorDashboard = () => {
 
         {/* 5. SETTINGS & OTHER CONSOLE TABS */}
         {activeTab === 'settings' && (
-          <div className="bg-[#101710] border border-[#263323] rounded-3xl p-6 sm:p-8 shadow-xl max-w-2xl space-y-6">
-            <div className="flex items-center justify-between border-b border-[#263323] pb-4">
+          <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl p-6 sm:p-8 shadow-subtle max-w-2xl space-y-6">
+            <div className="flex items-center justify-between border-b border-[#EBEBEB] pb-4">
               <div>
-                <h3 className="font-display font-bold text-xl text-[#F5F7F2]">
+                <h3 className="font-display font-bold text-xl text-[#222222]">
                   {selectedShop?.name || 'Outlet'} Settings
                 </h3>
-                <p className="text-xs text-[#929B90]">Configure prep time, description, and ordering availability</p>
+                <p className="text-xs text-[#6A6A6A]">Configure prep time, description, and ordering availability</p>
               </div>
               {selectedShop && (
                 <button
@@ -1175,8 +1175,8 @@ const VendorDashboard = () => {
                   disabled={togglingShop}
                   className={`px-4 py-2 rounded-xl text-xs font-bold ${
                     selectedShop.isOpen
-                      ? 'bg-[#8FFF00] text-[#050705]'
-                      : 'bg-[#FF5555]/20 text-[#FF5555] border border-[#FF5555]/40'
+                      ? 'bg-[#E23744] text-[#FFFFFF]'
+                      : 'bg-[#FFF1F2] text-[#E23744] border border-[#FFE1E4]'
                   }`}
                 >
                   {selectedShop.isOpen ? 'OPEN' : 'CLOSED'}
@@ -1187,7 +1187,7 @@ const VendorDashboard = () => {
             {selectedShop ? (
               <form onSubmit={saveShopSettings} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#B1B9AF] mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#6A6A6A] mb-1.5">
                     Estimated Preparation Time (Minutes)
                   </label>
                   <input
@@ -1200,7 +1200,7 @@ const VendorDashboard = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#B1B9AF] mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#6A6A6A] mb-1.5">
                     Outlet Description
                   </label>
                   <textarea
@@ -1219,18 +1219,18 @@ const VendorDashboard = () => {
                 </button>
               </form>
             ) : (
-              <p className="text-xs text-[#929B90]">No active outlet assigned to this vendor account.</p>
+              <p className="text-xs text-[#6A6A6A]">No active outlet assigned to this vendor account.</p>
             )}
           </div>
         )}
 
         {['analytics', 'recipes', 'suppliers', 'reports', 'staff'].includes(activeTab) && (
-          <div className="bg-[#101710] border border-[#263323] rounded-3xl p-8 text-center space-y-4 shadow-xl">
-            <div className="w-14 h-14 rounded-2xl bg-[#151F15] border border-[#1B261B] flex items-center justify-center text-[#8FFF00] mx-auto">
+          <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl p-8 text-center space-y-4 shadow-subtle">
+            <div className="w-14 h-14 rounded-2xl bg-[#F7F7F7] border border-[#EBEBEB] flex items-center justify-center text-[#E23744] mx-auto">
               <Sparkles className="w-7 h-7" />
             </div>
-            <h3 className="font-display font-bold text-xl text-[#F5F7F2] capitalize">{activeTab} Console Active</h3>
-            <p className="text-xs text-[#B1B9AF] max-w-md mx-auto">
+            <h3 className="font-display font-bold text-xl text-[#222222] capitalize">{activeTab} Console Active</h3>
+            <p className="text-xs text-[#6A6A6A] max-w-md mx-auto">
               {selectedShop?.name || 'Your outlet'} currently has {totalOrdersCount} synced orders (₹{todayRevenue} revenue) and {menuItems.length} persisted menu items.
             </p>
             <div className="pt-2">
@@ -1245,14 +1245,14 @@ const VendorDashboard = () => {
       {/* MENU ITEM ADD/EDIT MODAL */}
       {dishModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
-          <div className="bg-[#101710] border border-[#263323] rounded-3xl w-full max-w-md p-6 space-y-4 shadow-2xl">
-            <div className="flex items-center justify-between pb-3 border-b border-[#263323]">
-              <h3 className="font-display font-bold text-lg text-[#F5F7F2]">
+          <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl w-full max-w-md p-6 space-y-4 shadow-card">
+            <div className="flex items-center justify-between pb-3 border-b border-[#EBEBEB]">
+              <h3 className="font-display font-bold text-lg text-[#222222]">
                 {editingDishId ? 'Edit Menu Item' : 'Add New Menu Item'}
               </h3>
               <button
                 onClick={() => setDishModalOpen(false)}
-                className="p-1.5 text-[#929B90] hover:text-[#F5F7F2] rounded-lg"
+                className="p-1.5 text-[#6A6A6A] hover:text-[#222222] rounded-lg"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1260,7 +1260,7 @@ const VendorDashboard = () => {
 
             <form onSubmit={handleSaveDish} className="space-y-3.5">
               <div>
-                <label className="block text-[11px] font-bold uppercase text-[#B1B9AF] mb-1">Dish Name</label>
+                <label className="block text-[11px] font-bold uppercase text-[#6A6A6A] mb-1">Dish Name</label>
                 <input
                   type="text"
                   required
@@ -1273,7 +1273,7 @@ const VendorDashboard = () => {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold uppercase text-[#B1B9AF] mb-1">Price (₹)</label>
+                  <label className="block text-[11px] font-bold uppercase text-[#6A6A6A] mb-1">Price (₹)</label>
                   <input
                     type="number"
                     min="0"
@@ -1286,7 +1286,7 @@ const VendorDashboard = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold uppercase text-[#B1B9AF] mb-1">Category</label>
+                  <label className="block text-[11px] font-bold uppercase text-[#6A6A6A] mb-1">Category</label>
                   <input
                     type="text"
                     value={dishForm.category}
@@ -1298,7 +1298,7 @@ const VendorDashboard = () => {
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold uppercase text-[#B1B9AF] mb-1">Description</label>
+                <label className="block text-[11px] font-bold uppercase text-[#6A6A6A] mb-1">Description</label>
                 <textarea
                   rows={2}
                   value={dishForm.description}
@@ -1308,7 +1308,7 @@ const VendorDashboard = () => {
                 />
               </div>
 
-              <label className="flex items-center gap-2 text-xs font-bold text-[#B1B9AF]">
+              <label className="flex items-center gap-2 text-xs font-bold text-[#6A6A6A]">
                 <input
                   type="checkbox"
                   checked={dishForm.isAvailable}

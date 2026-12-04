@@ -1,8 +1,9 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
-import { UtensilsCrossed, GraduationCap, Store, Shield, Truck, ShieldAlert, ArrowRight } from 'lucide-react';
+import { GraduationCap, Store, Shield, Truck, ShieldAlert } from 'lucide-react';
 import toast from 'react-hot-toast';
+import BrandMark from '../components/common/BrandMark';
 
 const formatAuthError = (err) => {
   if (!err?.response) {
@@ -64,7 +65,7 @@ const Login = () => {
     setLoading(true);
     try {
       const user = await login(email, password);
-      toast.success(`Welcome back, ${user.name || 'User'}!`);
+      toast.success(`Welcome back, ${user.name || 'User'}`);
       handleLoginSuccess(user.role);
     } catch (err) {
       setError(formatAuthError(err));
@@ -89,38 +90,40 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-[85vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-[#050705] text-[#F5F7F2]">
-      <div className="w-full max-w-md space-y-6">
-        {/* Brand header */}
-        <div className="text-center space-y-2">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[#101710] border border-[#1B261B] text-[#8FFF00] shadow-[0_0_15px_rgba(143, 255, 0,0.2)] mb-1">
-            <UtensilsCrossed className="w-6 h-6 stroke-[2.4]" />
+    <div className="min-h-[85vh] flex items-center justify-center py-14 px-5 bg-[#F7F7F7] text-[#222222]">
+      <div className="w-full max-w-[440px] space-y-7">
+        {/* Welcome Header with Pure Cursive Logo */}
+        <div className="text-center space-y-3">
+          <div className="flex justify-center">
+            <Link to="/" className="group inline-flex">
+              <BrandMark size="lg" />
+            </Link>
           </div>
-          <h2 className="font-display font-black text-3xl text-[#F5F7F2] tracking-tight">
-            Sign In to Eat<span className="text-[#8FFF00]">Lays</span>
-          </h2>
-          <p className="text-xs text-[#B1B9AF] font-medium">
-            Campus food pre-ordering & queue management
+          <h1 className="font-display font-extrabold text-[30px] text-[#222222] tracking-[-0.03em]">
+            Welcome back
+          </h1>
+          <p className="text-[15px] text-[#6A6A6A]">
+            Sign in to order fresh campus meals & hostel essentials
           </p>
         </div>
 
-        {/* Login Card */}
-        <div className="bg-[#101710] border border-[#263323] rounded-3xl p-7 sm:p-8 shadow-2xl">
+        {/* Clean White Card */}
+        <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-[26px] p-7 sm:p-9 shadow-[0_12px_36px_-12px_rgba(20,20,20,0.08)]">
           {error && (
-            <div className="mb-5 p-3.5 rounded-xl bg-[#151F15] border border-[#FF5555]/40 text-[#FF5555] text-xs font-bold">
+            <div className="mb-5 p-3.5 rounded-xl bg-[#FFF1F2] border border-[#FFE1E4] text-[#C81E2E] text-[13px] font-semibold">
               {error}
             </div>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#B1B9AF] mb-1.5">
-                Campus Email
+              <label className="block text-[13px] font-bold text-[#222222] mb-1.5">
+                Campus email
               </label>
               <input
                 type="email"
                 required
-                placeholder="e.g. student@demo.com"
+                placeholder="student@demo.com"
                 className="input-field"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -128,14 +131,14 @@ const Login = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#B1B9AF] mb-1.5">
+              <label className="block text-[13px] font-bold text-[#222222] mb-1.5">
                 Password
               </label>
               <input
                 ref={passwordInputRef}
                 type="password"
                 required
-                placeholder="••••••••"
+                placeholder="Enter your password"
                 className="input-field"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -145,26 +148,26 @@ const Login = () => {
             <button
               type="submit"
               disabled={loading}
-              className="btn-lime w-full py-3 mt-3 font-bold text-sm shadow-[0_4px_16px_rgba(143, 255, 0,0.3)]"
+              className="btn-primary w-full py-3.5 mt-2 text-[15px]"
             >
-              {loading ? 'Signing in...' : 'Sign In →'}
+              {loading ? 'Signing in...' : 'Sign in'}
             </button>
           </form>
 
-          <div className="mt-6 text-center text-xs text-[#B1B9AF] font-normal">
-            Don't have an account?{' '}
-            <Link to="/register" className="text-[#8FFF00] font-bold hover:underline">
-              Create student account
+          <div className="mt-6 text-center text-[14px] text-[#6A6A6A]">
+            New to EatLays?{' '}
+            <Link to="/register" className="text-[#E23744] font-bold hover:text-[#B71C2B] transition-colors">
+              Create an account
             </Link>
           </div>
 
-          {/* Quick Demo Switcher */}
-          <div className="mt-6 pt-5 border-t border-[#263323]">
-            <p className="text-[10px] font-bold uppercase tracking-widest text-[#929B90] text-center mb-3">
-              Demo Account Quick-Fill
+          {/* Demo Account Quick-Fill */}
+          <div className="mt-7 pt-6 border-t border-[#EBEBEB]">
+            <p className="text-[12px] font-semibold text-[#6A6A6A] text-center mb-3.5">
+              Quick-fill a demo account
             </p>
             {demoNotice && (
-              <div className="mb-3 rounded-xl bg-[#151F15] border border-[#263323] px-3 py-2 text-[11px] text-[#929B90]">
+              <div className="mb-3 rounded-xl bg-[#F7F7F7] border border-[#EBEBEB] px-3.5 py-2.5 text-[12px] text-[#6A6A6A]">
                 {demoNotice}
               </div>
             )}
@@ -172,45 +175,45 @@ const Login = () => {
               <button
                 type="button"
                 onClick={() => fillDemo('student@demo.com', import.meta.env.VITE_DEMO_STUDENT_PASSWORD)}
-                className="p-2.5 bg-[#151F15] hover:border-[#8FFF00] text-[#8FFF00] border border-[#263323] rounded-xl text-xs font-bold transition flex flex-col items-center gap-1.5"
+                className="p-2.5 bg-[#F7F7F7] hover:bg-[#FFF1F2] hover:border-[#FFE1E4] text-[#222222] hover:text-[#E23744] border border-[#EBEBEB] rounded-xl text-[12px] font-semibold transition-colors flex flex-col items-center gap-1.5"
               >
-                <GraduationCap className="w-4 h-4 text-[#8FFF00]" />
+                <GraduationCap className="w-4 h-4 text-[#E23744]" />
                 <span>Student</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => fillDemo('vendor.nescafe@eatlays.local', import.meta.env.VITE_DEMO_VENDOR_PASSWORD)}
-                className="p-2.5 bg-[#151F15] hover:border-[#FFB547] text-[#FFB547] border border-[#263323] rounded-xl text-xs font-bold transition flex flex-col items-center gap-1.5"
+                className="p-2.5 bg-[#F7F7F7] hover:bg-[#FFF1F2] hover:border-[#FFE1E4] text-[#222222] hover:text-[#E23744] border border-[#EBEBEB] rounded-xl text-[12px] font-semibold transition-colors flex flex-col items-center gap-1.5"
               >
-                <Store className="w-4 h-4 text-[#FFB547]" />
+                <Store className="w-4 h-4 text-[#E23744]" />
                 <span>Vendor</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => fillDemo('partner@demo.com', import.meta.env.VITE_DEMO_PARTNER_PASSWORD)}
-                className="p-2.5 bg-[#151F15] hover:border-[#8FFF00] text-[#C8E6A5] border border-[#263323] rounded-xl text-xs font-bold transition flex flex-col items-center gap-1.5"
+                className="p-2.5 bg-[#F7F7F7] hover:bg-[#FFF1F2] hover:border-[#FFE1E4] text-[#222222] hover:text-[#E23744] border border-[#EBEBEB] rounded-xl text-[12px] font-semibold transition-colors flex flex-col items-center gap-1.5"
               >
-                <Truck className="w-4 h-4 text-[#8FFF00]" />
+                <Truck className="w-4 h-4 text-[#E23744]" />
                 <span>Partner</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => fillDemo('admin@demo.com', import.meta.env.VITE_DEMO_ADMIN_PASSWORD)}
-                className="p-2.5 bg-[#151F15] hover:border-[#67A6C8] text-[#67A6C8] border border-[#263323] rounded-xl text-xs font-bold transition flex flex-col items-center gap-1.5 col-span-1"
+                className="p-2.5 bg-[#F7F7F7] hover:bg-[#FFF1F2] hover:border-[#FFE1E4] text-[#222222] hover:text-[#E23744] border border-[#EBEBEB] rounded-xl text-[12px] font-semibold transition-colors flex flex-col items-center gap-1.5 col-span-1"
               >
-                <Shield className="w-4 h-4 text-[#67A6C8]" />
+                <Shield className="w-4 h-4 text-[#E23744]" />
                 <span>Admin</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => fillDemo('masteradmin@demo.com', import.meta.env.VITE_DEMO_MASTER_ADMIN_PASSWORD)}
-                className="p-2.5 bg-[#151F15] hover:border-[#A78BFA] text-[#A78BFA] border border-[#263323] rounded-xl text-xs font-bold transition flex flex-col items-center gap-1.5 col-span-2"
+                className="p-2.5 bg-[#F7F7F7] hover:bg-[#FFF1F2] hover:border-[#FFE1E4] text-[#222222] hover:text-[#E23744] border border-[#EBEBEB] rounded-xl text-[12px] font-semibold transition-colors flex flex-col items-center gap-1.5 col-span-2"
               >
-                <ShieldAlert className="w-4 h-4 text-[#A78BFA]" />
+                <ShieldAlert className="w-4 h-4 text-[#E23744]" />
                 <span>Master Admin</span>
               </button>
             </div>

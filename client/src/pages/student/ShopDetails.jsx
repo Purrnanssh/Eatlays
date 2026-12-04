@@ -1,10 +1,40 @@
-import { useState, useEffect } from 'react';
-import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
+import { useParams, Link } from 'react-router-dom';
 import axios from 'axios';
 import { useCart } from '../../hooks/useCart';
-import { Clock, Plus, Minus, Search, ChevronRight, MapPin, ShoppingBag, ArrowLeft, Star, Sparkles, Info } from 'lucide-react';
-import toast from 'react-hot-toast';
+import {
+  Plus,
+  Minus,
+  Search,
+  ChevronRight,
+  ShoppingBag,
+  ArrowLeft,
+  Info,
+  Star,
+  X,
+  Clock,
+  UtensilsCrossed,
+  MapPin,
+  ArrowRight,
+  BookOpen,
+  ChevronDown,
+} from 'lucide-react';
+import { getOrderPreference, setOrderPreference } from '../../utils/orderPreference';
 import { AUTHENTIC_MENUS } from '../../data/authenticMenus';
+import FoodCard from '../../components/common/FoodCard';
+import { VegMark } from '../../components/common/CardBits';
+import { FALLBACK_FOOD_IMAGE, getKitchenVisual, getOutletHighlights } from '../../utils/foodVisuals';
+
+const ORDER_TYPES = [
+  { value: 'DINE_IN', label: 'Dine in', Icon: UtensilsCrossed },
+  { value: 'TAKEAWAY', label: 'Takeaway', Icon: ShoppingBag },
+];
+
+// Navbar (76px) + sticky menu bar — sections land just below both.
+const SPY_OFFSET = 150;
+// A section becomes active once its heading reaches this far down the viewport,
+// so the rail reacts as soon as a new category comes into view (not after it hits the top).
+const SPY_TRIGGER_RATIO = 0.35;
 
 const HEX_24_REGEX = /^[a-fA-F0-9]{24}$/;
 const isShowcaseItem = (item) =>
@@ -13,7 +43,6 @@ const isShowcaseItem = (item) =>
 const markShowcaseItems = (items = []) =>
   items.map((item) => ({ ...item, isShowcaseOnly: true, isOrderable: false }));
 
-// Helper to resolve the user's authentic menu for any outlet
 const resolveAuthenticMenu = (shopIdentifier, shopName) => {
   const norm = (str) => (str || '').toLowerCase().replace(/[^a-z0-9]/g, '');
   const target = norm(shopName || shopIdentifier);
@@ -48,47 +77,58 @@ const resolveAuthenticMenu = (shopIdentifier, shopName) => {
 
 const ShopDetails = () => {
   const { shopId } = useParams();
-  const navigate = useNavigate();
-  const { addToCart, cart, cartTotal } = useCart();
+  const { addToCart, updateQuantity, removeFromCart, cart, cartTotal } = useCart();
   const [shop, setShop] = useState(null);
   const [menu, setMenu] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [activeCategory, setActiveCategory] = useState('All');
+  const [activeSection, setActiveSection] = useState(null);
+  const sectionRefs = useRef({});
+  const menuWrapRef = useRef(null);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-  const [quantities, setQuantities] = useState({});
+  // While a chip-initiated smooth scroll runs, scroll-spy is paused so the
+  // highlight doesn't flicker through every category in between.
+  const spyLockRef = useRef(false);
+  const spyUnlockTimer = useRef(0);
+  const [orderType, setOrderTypeState] = useState(() => getOrderPreference() || 'DINE_IN');
+
+  const setOrderType = (value) => {
+    setOrderTypeState(value);
+    setOrderPreference(value); // checkout preselects this
+  };
 
   useEffect(() => {
     const fetchShopAndMenu = async () => {
       try {
         const [shopRes, menuRes] = await Promise.all([
           axios.get(`/api/shops/${shopId}`).catch(() => null),
-          axios.get(`/api/shops/${shopId}/menu`).catch(() => null)
+          axios.get(`/api/shops/${shopId}/menu`).catch(() => null),
         ]);
 
         let currentShop = shopRes?.data;
         let menuItems = menuRes?.data;
 
-        // If shop data not found via API, create clean showcase outlet details
         if (!currentShop) {
           const { outletName } = resolveAuthenticMenu(shopId);
           currentShop = {
             _id: shopId,
             name: outletName,
             location: shopId.includes('apt') ? 'Apartment Food Courts' : 'Campus Café',
-            description: `Authentic ${outletName} canteen counter showcase. Browse dishes and prices.`,
-            image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&q=80&w=1200',
+            description: `Authentic ${outletName} canteen counter showcase.`,
+            image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&q=85&w=1200',
             estimatedPreparationTime: 10,
             rating: '4.8',
             isOpen: true,
             isShowcaseOnly: true,
             isOrderable: false,
-            foodCourtId: { name: shopId.includes('apt') ? 'Apartment Food Courts' : 'Campus Café' }
+            foodCourtId: { name: shopId.includes('apt') ? 'Apartment Food Courts' : 'Campus Café' },
           };
         }
 
-        // Strictly verify that menu items belong to this outlet and are not generic demo items
-        const isGenericDemo = Array.isArray(menuItems) && menuItems.some(i => i.name === 'Signature Veg Cheese Sandwich' && i._id === 'item-1');
-        
+        const isGenericDemo =
+          Array.isArray(menuItems) &&
+          menuItems.some((i) => i.name === 'Signature Veg Cheese Sandwich' && i._id === 'item-1');
+
         if (!menuItems || !Array.isArray(menuItems) || menuItems.length === 0 || isGenericDemo) {
           const { items } = resolveAuthenticMenu(shopId, currentShop.name);
           menuItems = markShowcaseItems(items);
@@ -96,13 +136,7 @@ const ShopDetails = () => {
 
         setShop(currentShop);
         setMenu(menuItems);
-        
-        const initialQuantities = {};
-        menuItems.forEach(item => {
-          initialQuantities[item._id] = 1;
-        });
-        setQuantities(initialQuantities);
-      } catch (error) {
+      } catch {
         const { outletName, items } = resolveAuthenticMenu(shopId);
         const showcaseItems = markShowcaseItems(items);
         setShop({
@@ -110,20 +144,15 @@ const ShopDetails = () => {
           name: outletName,
           location: 'Campus Dining Counter',
           description: `Authentic ${outletName} showcase menu.`,
-          image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&q=80&w=1200',
+          image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&q=85&w=1200',
           estimatedPreparationTime: 10,
           rating: '4.8',
           isOpen: true,
           isShowcaseOnly: true,
           isOrderable: false,
-          foodCourtId: { name: 'Campus Food Court' }
+          foodCourtId: { name: 'Campus Food Court' },
         });
         setMenu(showcaseItems);
-        const initialQuantities = {};
-        showcaseItems.forEach(item => {
-          initialQuantities[item._id] = 1;
-        });
-        setQuantities(initialQuantities);
       } finally {
         setLoading(false);
       }
@@ -131,315 +160,621 @@ const ShopDetails = () => {
     fetchShopAndMenu();
   }, [shopId]);
 
-  const handleQuantityChange = (itemId, delta) => {
-    setQuantities(prev => ({
-      ...prev,
-      [itemId]: Math.max(1, (prev[itemId] || 1) + delta)
-    }));
+  const getItemCartQty = (menuItemId) => {
+    const found = cart.items.find((i) => i.menuItemId === menuItemId);
+    return found ? found.quantity : 0;
   };
 
-  const handleAddToCart = (item) => {
-    if (shop?.isShowcaseOnly === true || isShowcaseItem(item)) {
-      toast.error('Browse-only showcase menu: live pre-ordering is not enabled for this outlet yet.');
-      return;
-    }
+  const handleAddDish = (item) => {
+    if (shop?.isShowcaseOnly === true || isShowcaseItem(item)) return;
+    if (!item.isAvailable || !shop?.isOpen) return;
+    addToCart(item, shopId);
+  };
 
-    const qty = quantities[item._id] || 1;
-    for (let i = 0; i < qty; i++) {
-      addToCart(item, shopId);
+  const handleIncrementDish = (item) => {
+    const current = getItemCartQty(item._id);
+    if (current === 0) {
+      handleAddDish(item);
+    } else {
+      updateQuantity(item._id, 1);
     }
-    
-    toast.success(`Added ${qty}x ${item.name} to tray!`, {
-      icon: '🛒'
+  };
+
+  const handleDecrementDish = (item) => {
+    const current = getItemCartQty(item._id);
+    if (current <= 1) {
+      removeFromCart(item._id);
+    } else {
+      updateQuantity(item._id, -1);
+    }
+  };
+
+  const filteredMenu = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return menu.filter((item) => {
+      const matchesSearch =
+        !q ||
+        item.name.toLowerCase().includes(q) ||
+        item.description?.toLowerCase().includes(q) ||
+        item.category?.toLowerCase().includes(q);
+      return matchesSearch;
     });
-    setQuantities(prev => ({ ...prev, [item._id]: 1 }));
-  };
+  }, [menu, searchQuery]);
 
-  if (loading) return (
-    <div className="flex justify-center items-center min-h-[60vh] bg-[#050705]">
-      <div className="animate-spin rounded-full h-12 w-12 border-4 border-[#8FFF00] border-t-transparent"></div>
-    </div>
+  // Dishes grouped under their category, in menu order.
+  const sections = useMemo(
+    () =>
+      Object.entries(
+        filteredMenu.reduce((acc, item) => {
+          const key = item.category || 'More';
+          (acc[key] ||= []).push(item);
+          return acc;
+        }, {})
+      ),
+    [filteredMenu]
   );
-  if (!shop) return <div className="p-16 text-center text-[#FF5555] font-black text-xl">Shop not found.</div>;
+  const sectionKey = sections.map(([t]) => t).join('|');
 
-  const categories = ['All', ...new Set(menu.map(item => item.category))];
+  // Scroll-spy: the last category whose heading has entered the upper part of the viewport is active.
+  useEffect(() => {
+    if (!sectionKey) return undefined;
+    const titles = sectionKey.split('|');
+    const compute = () => {
+      const trigger = Math.max(SPY_OFFSET + 12, window.innerHeight * SPY_TRIGGER_RATIO);
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (atBottom) return titles[titles.length - 1];
+      let current = titles[0];
+      for (const title of titles) {
+        const el = sectionRefs.current[title];
+        if (el && el.getBoundingClientRect().top <= trigger) current = title;
+      }
+      return current;
+    };
+    const apply = () => {
+      const next = compute();
+      setActiveSection((prev) => (prev === next ? prev : next));
+    };
+    const update = () => {
+      if (spyLockRef.current) {
+        // Release the lock once the programmatic scroll settles, then resync.
+        clearTimeout(spyUnlockTimer.current);
+        spyUnlockTimer.current = setTimeout(() => {
+          spyLockRef.current = false;
+          apply();
+        }, 120);
+        return;
+      }
+      // Scroll events are already frame-aligned; update in the same frame.
+      apply();
+    };
+    setActiveSection(compute());
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+      clearTimeout(spyUnlockTimer.current);
+    };
+  }, [sectionKey]);
+
+  // Close the section menu on outside click or Escape.
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onPointer = (e) => {
+      if (!menuWrapRef.current?.contains(e.target)) setMenuOpen(false);
+    };
+    const onKey = (e) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    document.addEventListener('pointerdown', onPointer);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('pointerdown', onPointer);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [menuOpen]);
+
+  const jumpTo = useCallback((title) => {
+    const el = sectionRefs.current[title];
+    if (!el) return;
+    // Highlight immediately — don't wait for the scroll to arrive.
+    setActiveSection(title);
+    spyLockRef.current = true;
+    clearTimeout(spyUnlockTimer.current);
+    spyUnlockTimer.current = setTimeout(() => {
+      spyLockRef.current = false;
+    }, 1200);
+    const top = el.getBoundingClientRect().top + window.scrollY - SPY_OFFSET + 4;
+    window.scrollTo({ top, behavior: 'smooth' });
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-[#FBFAF8]">
+        <div className="container-wide pt-6 animate-pulse">
+          <div className="h-4 w-24 rounded-full bg-[#EFECE8]" />
+          <div className="mt-5 h-[260px] md:h-[320px] rounded-[28px] bg-[#EFECE8]" />
+          <div className="mt-8 flex gap-2">
+            {[72, 96, 110, 84].map((w) => (
+              <div key={w} className="h-10 rounded-full bg-[#EFECE8]" style={{ width: w }} />
+            ))}
+          </div>
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4 max-w-[900px]">
+            {[0, 1, 2, 3].map((i) => (
+              <div key={i} className="h-[134px] rounded-[22px] bg-[#EFECE8]" />
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (!shop) {
+    return (
+      <div className="min-h-[60vh] flex flex-col items-center justify-center text-center px-6">
+        <p className="font-display font-bold text-[22px] tracking-[-0.02em]">Kitchen not found</p>
+        <Link to="/student/shops" className="mt-4 btn-secondary text-[14px]">
+          <ArrowLeft className="w-4 h-4" /> All kitchens
+        </Link>
+      </div>
+    );
+  }
+
   const isShowcaseMenu =
     Boolean(shop?.isShowcaseOnly) ||
     (menu.length > 0 && menu.every(isShowcaseItem)) ||
     menu.some((item) => item?.isShowcaseOnly === true);
-  
-  const filteredMenu = menu.filter(item => {
-    const matchesCategory = activeCategory === 'All' || item.category === activeCategory;
-    const matchesSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
-                          item.description?.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesCategory && matchesSearch;
-  });
 
+  const highlights = getOutletHighlights(shop.name, shop.description);
+  const displayRating = shop.rating || highlights.rating || '4.8';
   const cartItemCount = cart.items.reduce((s, i) => s + i.quantity, 0);
+  const prepTime = shop.estimatedPreparationTime || 10;
+  const visual = getKitchenVisual(shop, 1600);
+  const orderTypeLabel = orderType === 'DINE_IN' ? 'Dine in' : 'Takeaway';
+  const placeName = shop.foodCourtId?.name || shop.location || 'Campus Café';
+  const menuCountByCategory = menu.reduce((acc, item) => {
+    const key = item.category || 'More';
+    acc[key] = (acc[key] || 0) + 1;
+    return acc;
+  }, {});
+  const allCategories = Object.keys(menuCountByCategory);
+  const visibleCategories = new Set(sections.map(([t]) => t));
+
+  const renderCard = (item, idx) => {
+    const itemShowcaseOnly = Boolean(shop?.isShowcaseOnly) || isShowcaseItem(item);
+    const addDisabled = itemShowcaseOnly || !item.isAvailable || !shop.isOpen;
+    const disabledLabel = itemShowcaseOnly
+      ? 'Preview'
+      : !item.isAvailable
+      ? 'Sold out'
+      : !shop.isOpen
+      ? 'Closed'
+      : 'Unavailable';
+
+    return (
+      <FoodCard
+        key={item._id}
+        item={item}
+        variant="menu"
+        eager={idx < 6}
+        cartQuantity={getItemCartQty(item._id)}
+        onAction={handleAddDish}
+        onIncrement={handleIncrementDish}
+        onDecrement={handleDecrementDish}
+        disabled={addDisabled}
+        disabledLabel={disabledLabel}
+      />
+    );
+  };
+
+  const renderOrderToggle = (tone = 'light', className = '') => (
+    <div
+      role="radiogroup"
+      aria-label="How would you like your order?"
+      className={`inline-flex p-1 rounded-full ${
+        tone === 'glass'
+          ? 'bg-white/15 backdrop-blur-xl ring-1 ring-white/25'
+          : 'bg-[#F1EEEA]'
+      } ${className}`}
+    >
+      {ORDER_TYPES.map(({ value, label, Icon }) => {
+        const active = orderType === value;
+        return (
+          <button
+            key={value}
+            type="button"
+            role="radio"
+            aria-checked={active}
+            onClick={() => setOrderType(value)}
+            className={`flex-1 inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full text-[14px] font-semibold whitespace-nowrap transition-all duration-300 ease-airy focus-ring ${
+              active
+                ? 'bg-white text-[#1F1B18] shadow-[0_4px_14px_-4px_rgba(0,0,0,0.3)]'
+                : tone === 'glass'
+                ? 'text-white/85 hover:text-white'
+                : 'text-[#7A736D] hover:text-[#1F1B18]'
+            }`}
+          >
+            <Icon className="w-4 h-4" strokeWidth={2} />
+            {label}
+          </button>
+        );
+      })}
+    </div>
+  );
 
   return (
-    <div className="min-h-screen bg-[#050705] text-[#F5F7F2] py-8 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto space-y-8">
-        
-        {/* Back Link */}
-        <div>
+    <div className="min-h-screen bg-[#FBFAF8] text-[#1F1B18] pb-28 lg:pb-24">
+      <div className="container-wide">
+        <div className="pt-5 sm:pt-6">
           <Link
             to="/student/shops"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#8FFF00] hover:text-[#A3FF12] bg-[#101710] border border-[#263323] px-3.5 py-2 rounded-xl transition-all"
+            className="group inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[#7A736D] hover:text-[#1F1B18] transition-colors"
           >
-            <ArrowLeft className="w-3.5 h-3.5" /> Back to Campus Canteens
+            <ArrowLeft className="w-4 h-4 transition-transform duration-300 group-hover:-translate-x-0.5" />
+            All kitchens
           </Link>
         </div>
 
-        {/* Shop Hero Header */}
-        <div className="bg-[#101710] border border-[#263323] rounded-[28px] overflow-hidden shadow-[0_12px_40px_rgba(0,0,0,0.6)] relative">
-          <div className="h-64 sm:h-80 relative">
-            <img 
-              src={shop.image || 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&q=80&w=1200'} 
-              alt={shop.name} 
-              className="w-full h-full object-cover" 
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#050705] via-[#050705]/70 to-transparent"></div>
-            
-            <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-10 text-white w-full">
-              <div className="flex flex-wrap items-center gap-3 mb-3">
-                <span className={shop.isOpen ? "badge-open" : "inline-flex items-center gap-1 bg-[#FF5555]/15 text-[#FF5555] border border-[#FF5555]/40 text-xs font-bold px-2.5 py-0.5 rounded-full"}>
-                  {shop.isOpen ? "● OPEN" : "● CLOSED"}
-                </span>
-                <span className="flex items-center gap-1.5 bg-[#050705]/70 backdrop-blur-md px-3.5 py-1 rounded-full text-xs font-bold border border-[#263323] text-[#8FFF00]">
-                  <Clock className="w-3.5 h-3.5" /> ~{shop.estimatedPreparationTime || 10} min prep time
-                </span>
-              </div>
-              <h1 className="font-display font-black text-3xl sm:text-5xl text-[#F5F7F2] tracking-tight mb-2">
-                {shop.name}
-              </h1>
-              <div className="flex items-center text-[#B1B9AF] font-medium text-sm mb-2">
-                <MapPin className="w-4 h-4 mr-1 text-[#8FFF00]" /> {shop.foodCourtId?.name || 'Campus Café, Central Block'}
-              </div>
-              {shop.description && (
-                <p className="text-[#B1B9AF] max-w-2xl text-xs sm:text-sm font-normal line-clamp-2">
-                  {shop.description}
-                </p>
-              )}
-            </div>
-          </div>
-        </div>
+        {/* Hero */}
+        <header className="relative mt-4 h-[250px] sm:h-[290px] lg:h-[330px] rounded-[28px] overflow-hidden bg-[#2A2420] isolate animate-fade-in">
+          <img
+            src={visual.src}
+            alt=""
+            style={{ objectPosition: visual.objectPosition }}
+            className="absolute inset-0 -z-10 w-full h-full object-cover scale-[1.02]"
+            onError={(e) => {
+              e.currentTarget.onerror = null;
+              e.currentTarget.src = FALLBACK_FOOD_IMAGE;
+            }}
+          />
+          <div
+            className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,rgba(18,12,8,0.88)_0%,rgba(18,12,8,0.62)_38%,rgba(18,12,8,0.12)_72%,rgba(18,12,8,0)_100%)]"
+            aria-hidden="true"
+          />
+          <div
+            className="absolute inset-x-0 bottom-0 h-2/3 -z-10 bg-gradient-to-t from-[rgba(18,12,8,0.7)] to-transparent"
+            aria-hidden="true"
+          />
 
-        {/* Main Content Layout */}
-        <div className="flex flex-col lg:flex-row gap-8 relative items-start">
-          <div className="flex-1 min-w-0 w-full space-y-6">
-            {isShowcaseMenu && (
-              <div className="bg-[#101710] border border-[#8FFF00]/35 rounded-2xl p-4 sm:p-5 flex items-start gap-3 shadow-md">
-                <Info className="w-5 h-5 text-[#8FFF00] shrink-0 mt-0.5" />
-                <div className="text-xs space-y-1">
-                  <p className="font-bold text-[#F5F7F2] uppercase tracking-wide">
-                    Browse-Only Showcase Menu
+          <div className="h-full flex flex-col justify-end p-5 sm:p-8 lg:p-10">
+            <div className="flex items-end justify-between gap-6">
+              <div className="min-w-0 max-w-2xl text-white">
+                <p className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold uppercase tracking-[0.14em] text-white/70">
+                  <MapPin className="w-3.5 h-3.5" strokeWidth={2.2} />
+                  {placeName}
+                </p>
+                <h1 className="mt-2 font-display font-extrabold text-white text-[34px] sm:text-[46px] lg:text-[56px] leading-[0.98] tracking-[-0.035em]">
+                  {shop.name}
+                </h1>
+                {shop.description && (
+                  <p className="mt-3 text-[14.5px] sm:text-[15.5px] text-white/80 leading-relaxed line-clamp-2 max-w-xl">
+                    {shop.description}
                   </p>
-                  <p className="text-[#B1B9AF] leading-relaxed">
-                    You can explore dishes and counter prices here, while online tray ordering is disabled until this outlet&apos;s live menu is published in the database.
-                  </p>
-                </div>
-              </div>
-            )}
-            
-            {/* Search and Category Filter */}
-            <div className="bg-[#101710] border border-[#263323] rounded-2xl p-4 shadow-lg flex flex-col md:flex-row items-center justify-between gap-4">
-              {/* Category Pills */}
-              <div className="flex overflow-x-auto gap-2 w-full md:w-auto pb-1 md:pb-0 scrollbar-none">
-                {categories.map(cat => (
-                  <button
-                    key={cat}
-                    onClick={() => setActiveCategory(cat)}
-                    className={`whitespace-nowrap px-4 py-1.5 rounded-xl text-xs font-bold transition-all border ${
-                      activeCategory === cat 
-                        ? 'bg-[#8FFF00] text-[#050705] border-[#8FFF00] shadow-[0_0_12px_rgba(143, 255, 0,0.3)]' 
-                        : 'bg-[#151F15] text-[#B1B9AF] hover:text-[#F5F7F2] border-[#263323]'
+                )}
+
+                <div className="mt-4 sm:mt-5 flex flex-wrap items-center gap-2 text-[13px] font-semibold">
+                  <span
+                    className={`inline-flex items-center gap-1.5 h-8 px-3 rounded-full backdrop-blur-md ring-1 ${
+                      shop.isOpen
+                        ? 'bg-[#16A34A]/90 ring-white/20 text-white'
+                        : 'bg-white/15 ring-white/25 text-white'
                     }`}
                   >
-                    {cat}
-                  </button>
-                ))}
+                    <span className="relative flex w-1.5 h-1.5" aria-hidden="true">
+                      {shop.isOpen && (
+                        <span className="absolute inset-0 rounded-full bg-white animate-ping opacity-70" />
+                      )}
+                      <span className="relative w-1.5 h-1.5 rounded-full bg-white" />
+                    </span>
+                    {shop.isOpen ? 'Open now' : 'Closed'}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-white/15 backdrop-blur-md ring-1 ring-white/25 text-white tabular-nums">
+                    <Star className="w-3.5 h-3.5 fill-[#FFC24B] text-[#FFC24B]" />
+                    {displayRating}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-white/15 backdrop-blur-md ring-1 ring-white/25 text-white tabular-nums">
+                    <Clock className="w-3.5 h-3.5" strokeWidth={2.2} />
+                    Ready in ~{prepTime} min
+                  </span>
+                </div>
               </div>
 
-              {/* Search input */}
-              <div className="relative w-full md:w-64">
-                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#929B90] w-4 h-4" />
-                <input 
-                  type="text" 
-                  placeholder="Search dishes..." 
-                  className="w-full pl-9 pr-4 py-2 bg-[#151F15] rounded-xl border border-[#263323] text-xs font-medium text-[#F5F7F2] placeholder-[#929B90] focus:outline-none focus:border-[#8FFF00]"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                />
+              {renderOrderToggle('glass', 'hidden md:inline-flex shrink-0')}
+            </div>
+          </div>
+        </header>
+
+        {/* Mobile order toggle */}
+        <div className="mt-4 md:hidden">{renderOrderToggle('light', 'w-full')}</div>
+
+        <div className="mt-6 flex gap-8 xl:gap-12 items-start">
+          {/* Menu */}
+          <div className="flex-1 min-w-0">
+            {/* Sticky menu bar */}
+            <div className="sticky top-[68px] md:top-[76px] z-30 -mx-5 px-5 sm:-mx-2 sm:px-2 bg-[#FBFAF8]/90 backdrop-blur-xl">
+              <div className="flex items-center gap-2.5 sm:gap-3 py-3.5">
+                <div ref={menuWrapRef} className="relative shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setMenuOpen((o) => !o)}
+                    aria-haspopup="menu"
+                    aria-expanded={menuOpen}
+                    className={`group inline-flex items-center gap-2.5 h-11 pl-4 pr-3.5 rounded-full text-[14px] font-semibold transition-all duration-200 focus-ring active:scale-[0.98] ${
+                      menuOpen
+                        ? 'bg-[#1F1B18] text-white shadow-[0_6px_16px_-6px_rgba(0,0,0,0.45)]'
+                        : 'bg-white text-[#1F1B18] ring-1 ring-[#EFECE8] hover:ring-[#E2DDD8]'
+                    }`}
+                  >
+                    <BookOpen className="w-4 h-4" strokeWidth={2} />
+                    <span>Menu</span>
+                    {activeSection && (
+                      <span
+                        className={`hidden sm:inline-flex items-center gap-2 max-w-[140px] font-medium transition-colors ${
+                          menuOpen ? 'text-white/60' : 'text-[#A39B94]'
+                        }`}
+                      >
+                        <span className={`w-px h-3.5 ${menuOpen ? 'bg-white/20' : 'bg-[#E7E2DD]'}`} aria-hidden="true" />
+                        <span key={activeSection} className="truncate animate-fade-in">{activeSection}</span>
+                      </span>
+                    )}
+                    <ChevronDown
+                      className={`w-4 h-4 transition-transform duration-200 ${menuOpen ? 'rotate-180 text-white/70' : 'text-[#A39B94]'}`}
+                      strokeWidth={2.2}
+                    />
+                  </button>
+
+                  <div
+                    role="menu"
+                    aria-label="Menu sections"
+                    className={`absolute left-0 top-[calc(100%+8px)] w-[272px] origin-top-left rounded-[20px] bg-white ring-1 ring-[#EFECE8] shadow-[0_24px_48px_-16px_rgba(31,27,24,0.22)] transition-all duration-200 ease-out ${
+                      menuOpen
+                        ? 'opacity-100 scale-100 translate-y-0'
+                        : 'opacity-0 scale-[0.97] -translate-y-1 pointer-events-none'
+                    }`}
+                  >
+                    <div className="flex items-baseline justify-between px-4 pt-3.5 pb-2">
+                      <span className="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#A39B94]">Menu</span>
+                      <span className="text-[12px] text-[#A39B94] tabular-nums">{menu.length} dishes</span>
+                    </div>
+                    <div className="max-h-[min(60vh,420px)] overflow-y-auto scrollbar-none px-1.5 pb-1.5">
+                      {allCategories.map((cat) => {
+                        const active = activeSection === cat;
+                        const available = visibleCategories.has(cat);
+                        return (
+                          <button
+                            type="button"
+                            role="menuitem"
+                            key={cat}
+                            tabIndex={menuOpen ? 0 : -1}
+                            disabled={!available}
+                            aria-current={active ? 'true' : undefined}
+                            onClick={() => {
+                              setMenuOpen(false);
+                              jumpTo(cat);
+                            }}
+                            className={`w-full flex items-center gap-3 h-11 px-3 rounded-xl text-left text-[14px] transition-colors duration-150 focus:outline-none focus-visible:bg-[#F4F2EF] ${
+                              active
+                                ? 'bg-[#F4F2EF] text-[#1F1B18] font-semibold'
+                                : available
+                                ? 'text-[#4A443F] hover:bg-[#F8F6F4] hover:text-[#1F1B18]'
+                                : 'text-[#C9C3BD] cursor-not-allowed'
+                            }`}
+                          >
+                            <span
+                              className={`w-1.5 h-1.5 rounded-full shrink-0 transition-colors ${active ? 'bg-[#E23744]' : 'bg-transparent'}`}
+                              aria-hidden="true"
+                            />
+                            <span className="flex-1 truncate">{cat}</span>
+                            <span className="text-[12.5px] font-medium text-[#B0A8A1] tabular-nums">
+                              {menuCountByCategory[cat]}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="relative flex-1 min-w-0">
+                  <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#A39B94] w-4 h-4" />
+                  <input
+                    type="text"
+                    placeholder="Search dishes"
+                    aria-label={`Search in ${shop.name}`}
+                    className="w-full h-11 pl-10 pr-9 bg-white rounded-full ring-1 ring-[#EFECE8] focus:ring-2 focus:ring-[#1F1B18] text-[14px] placeholder-[#A39B94] focus:outline-none transition-shadow"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                  />
+                  {searchQuery && (
+                    <button
+                      type="button"
+                      onClick={() => setSearchQuery('')}
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full flex items-center justify-center text-[#7A736D] hover:bg-[#F4F2EF]"
+                      aria-label="Clear dish search"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                </div>
+
+                <span
+                  className="inline-flex items-center justify-center gap-2 h-11 w-11 sm:w-auto sm:px-4 rounded-full bg-[#ECFDF3] ring-1 ring-[#BBF7D0] text-[13.5px] font-semibold text-[#15803D] shrink-0"
+                  title="Pure vegetarian kitchen"
+                >
+                  <VegMark />
+                  <span className="hidden sm:inline">Veg</span>
+                </span>
               </div>
             </div>
 
-            {/* Menu Grid */}
+            {isShowcaseMenu && (
+              <div className="mt-3 flex items-center gap-3 rounded-2xl bg-[#FFF7E8] ring-1 ring-[#F6E3BC] px-4 py-3">
+                <span className="w-8 h-8 rounded-full bg-white flex items-center justify-center shrink-0">
+                  <Info className="w-4 h-4 text-[#B7791F]" />
+                </span>
+                <p className="text-[13.5px] text-[#7A5418] leading-snug">
+                  <span className="font-semibold">Preview menu.</span> Ordering opens once this kitchen goes live.
+                </p>
+              </div>
+            )}
+
             {filteredMenu.length === 0 ? (
-              <div className="text-center p-12 text-[#929B90] bg-[#101710] border border-[#263323] rounded-2xl shadow-lg">
-                <Search className="w-10 h-10 mx-auto text-[#929B90] mb-3" />
-                <p className="font-bold text-sm text-[#B1B9AF]">No items found matching your criteria.</p>
+              <div className="py-24 text-center">
+                <div className="mx-auto w-14 h-14 rounded-full bg-white ring-1 ring-[#EFECE8] flex items-center justify-center">
+                  <Search className="w-5 h-5 text-[#A39B94]" />
+                </div>
+                <p className="mt-4 font-display font-bold text-[18px]">No matching dishes</p>
+                <p className="mt-1 text-[14px] text-[#7A736D]">Try a different word.</p>
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                {filteredMenu.map((item) => (
-                  <div
-                    key={item._id}
-                    className="bg-[#101710] border border-[#263323] rounded-2xl p-4 sm:p-5 shadow-[0_4px_20px_rgba(0,0,0,0.3)] hover:border-[#8FFF00]/50 transition-all flex flex-col justify-between group"
+              <div className="space-y-12 pt-6">
+                {sections.map(([title, items]) => (
+                  <section
+                    key={title}
+                    ref={(el) => {
+                      sectionRefs.current[title] = el;
+                    }}
+                    aria-labelledby={`menu-${title}`}
                   >
-                    <div className="flex gap-4 items-start">
-                      {/* Fixed Dimension Dish Image */}
-                      <div className="relative w-24 h-24 sm:w-28 sm:h-28 shrink-0 rounded-xl overflow-hidden bg-[#151F15] border border-[#263323] shadow-inner">
-                        <img 
-                          src={item.image || 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&q=80&w=400'} 
-                          alt={item.name} 
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                          onError={(e) => {
-                            e.target.onerror = null;
-                            e.target.src = 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&q=80&w=400';
-                          }}
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#050705]/50 via-transparent to-transparent pointer-events-none"></div>
-                      </div>
-
-                      {/* Dish Details */}
-                      <div className="flex-1 min-w-0 flex flex-col justify-between self-stretch">
-                        <div className="space-y-1">
-                          <div className="flex items-center gap-2">
-                            {/* Veg / Non-Veg Indicator */}
-                            <div className={`w-3.5 h-3.5 border ${item.isVeg !== false ? 'border-[#8FFF00]' : 'border-[#FF5555]'} flex items-center justify-center p-0.5 shrink-0 rounded-[3px] bg-[#050705]`}>
-                              <div className={`w-1.5 h-1.5 ${item.isVeg !== false ? 'bg-[#8FFF00]' : 'bg-[#FF5555]'} rounded-full`}></div>
-                            </div>
-                            <h4 className="font-display font-bold text-sm sm:text-base text-[#F5F7F2] leading-snug group-hover:text-[#8FFF00] transition-colors truncate" title={item.name}>
-                              {item.name}
-                            </h4>
-                          </div>
-                          <p className="text-xs text-[#B1B9AF] line-clamp-2 font-normal leading-relaxed">
-                            {item.description || (item.category ? `Freshly prepared ${item.category} specialty at counter.` : 'Freshly prepared at the canteen counter.')}
-                          </p>
-                        </div>
-
-                        <div className="font-display font-black text-base sm:text-lg text-[#F5F7F2] pt-1">
-                          ₹{item.price}.00
-                        </div>
-                      </div>
+                    <div className="mb-5 flex items-center gap-4">
+                      <h2
+                        id={`menu-${title}`}
+                        className="font-display font-extrabold text-[22px] sm:text-[24px] tracking-[-0.025em] text-[#1F1B18]"
+                      >
+                        {title}
+                      </h2>
+                      <span className="text-[13px] font-semibold text-[#A39B94] tabular-nums">
+                        {items.length} {items.length === 1 ? 'dish' : 'dishes'}
+                      </span>
+                      <span className="flex-1 h-px bg-[#EFECE8]" aria-hidden="true" />
                     </div>
-
-                    {/* Bottom Action Row */}
-                    <div className="mt-4 pt-3 border-t border-[#263323] flex items-center justify-between gap-3">
-                      {/* Quantity Selector */}
-                      <div className="flex items-center bg-[#151F15] rounded-xl border border-[#263323] p-0.5">
-                        <button 
-                          onClick={() => handleQuantityChange(item._id, -1)}
-                          disabled={!item.isAvailable || (quantities[item._id] || 1) <= 1}
-                          className="w-7 h-7 rounded-lg bg-[#101710] flex items-center justify-center text-[#F5F7F2] disabled:opacity-30 hover:text-[#8FFF00] hover:bg-[#151F15] transition-colors"
-                          title="Decrease quantity"
-                        >
-                          <Minus className="w-3 h-3" />
-                        </button>
-                        <span className="w-8 text-center font-bold text-xs text-[#F5F7F2] font-mono">
-                          {quantities[item._id] || 1}
-                        </span>
-                        <button 
-                          onClick={() => handleQuantityChange(item._id, 1)}
-                          disabled={!item.isAvailable}
-                          className="w-7 h-7 rounded-lg bg-[#101710] flex items-center justify-center text-[#F5F7F2] disabled:opacity-30 hover:text-[#8FFF00] hover:bg-[#151F15] transition-colors"
-                          title="Increase quantity"
-                        >
-                          <Plus className="w-3 h-3" />
-                        </button>
-                      </div>
-
-                      {/* Add Button */}
-                      {(() => {
-                        const itemShowcaseOnly = Boolean(shop?.isShowcaseOnly) || isShowcaseItem(item);
-                        const addDisabled = itemShowcaseOnly || !item.isAvailable || !shop.isOpen;
-                        return (
-                          <button 
-                            onClick={() => handleAddToCart(item)}
-                            disabled={addDisabled}
-                            className="btn-lime px-4 py-2 text-xs font-bold rounded-xl shadow-[0_2px_8px_rgba(143, 255, 0,0.2)] hover:shadow-[0_4px_16px_rgba(143, 255, 0,0.35)] disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5 transition-all"
-                          >
-                            <Plus className="w-3.5 h-3.5" />
-                            {itemShowcaseOnly
-                              ? 'Browse Only'
-                              : !item.isAvailable
-                              ? 'Unavailable'
-                              : !shop.isOpen
-                              ? 'Closed'
-                              : 'Add to Tray'}
-                          </button>
-                        );
-                      })()}
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-4">
+                      {items.map(renderCard)}
                     </div>
-                  </div>
+                  </section>
                 ))}
               </div>
             )}
           </div>
 
-          {/* Sticky Cart Summary on Right (Desktop) */}
-          <div className="hidden lg:block w-80 shrink-0">
-            <div className="sticky top-24 bg-[#101710] border border-[#263323] rounded-3xl p-6 shadow-2xl space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-[#263323]">
-                <h3 className="font-display font-bold text-lg text-[#F5F7F2] flex items-center gap-2">
-                  <ShoppingBag className="w-5 h-5 text-[#8FFF00]" /> Pre-Order Tray
-                </h3>
-                <span className="bg-[#8FFF00] text-[#050705] text-xs font-black px-2.5 py-0.5 rounded-full shadow-sm">
-                  {cartItemCount}
-                </span>
+          {/* Pre-order tray — stays in view while scrolling */}
+          <aside className="hidden lg:block w-[340px] xl:w-[360px] shrink-0 sticky top-[96px] self-start pt-3.5">
+            <div className="rounded-[26px] bg-white ring-1 ring-[#EFECE8] overflow-hidden">
+              <div className="px-6 pt-6 pb-5 border-b border-[#F4F2EF]">
+                <div className="flex items-center justify-between">
+                  <h3 className="font-display font-extrabold text-[19px] tracking-[-0.02em]">Your tray</h3>
+                  {cartItemCount > 0 && (
+                    <span className="inline-flex items-center h-6 px-2.5 rounded-full bg-[#FFF1F2] text-[#E23744] text-[12px] font-bold tabular-nums">
+                      {cartItemCount} item{cartItemCount !== 1 ? 's' : ''}
+                    </span>
+                  )}
+                </div>
+                <p className="mt-1.5 inline-flex items-center gap-1.5 text-[13px] text-[#7A736D]">
+                  {orderType === 'DINE_IN' ? (
+                    <UtensilsCrossed className="w-3.5 h-3.5" />
+                  ) : (
+                    <ShoppingBag className="w-3.5 h-3.5" />
+                  )}
+                  {orderTypeLabel} · ready in ~{prepTime} min
+                </p>
               </div>
 
               {cart.items.length === 0 ? (
-                <div className="text-center py-8 text-[#929B90] space-y-2">
-                  <ShoppingBag className="w-8 h-8 mx-auto text-[#1B261B]" />
-                  <p className="text-xs font-semibold text-[#B1B9AF]">Your tray is empty</p>
-                  <p className="text-[11px] text-[#929B90]">Add dishes to pre-order ahead of break</p>
+                <div className="px-6 py-10 text-center">
+                  <div className="relative mx-auto w-[88px] h-[88px]">
+                    <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_30%_30%,#FFE9EB,#FFF6F0_70%)]" />
+                    <div className="absolute inset-[14px] rounded-full bg-white ring-1 ring-[#F4E4E5] flex items-center justify-center">
+                      <ShoppingBag className="w-6 h-6 text-[#E23744]" strokeWidth={1.8} />
+                    </div>
+                  </div>
+                  <p className="mt-5 font-display font-bold text-[16px]">Your tray is empty</p>
+                  <p className="mt-1.5 text-[13.5px] text-[#7A736D] leading-relaxed max-w-[230px] mx-auto">
+                    Pre-order now and skip the queue — it&apos;ll be hot when you walk in.
+                  </p>
                 </div>
               ) : (
-                <div className="space-y-4">
-                  <div className="space-y-2 max-h-60 overflow-y-auto pr-1">
+                <>
+                  <ul className="px-6 py-2 max-h-[calc(100vh-430px)] min-h-[64px] overflow-y-auto divide-y divide-[#F4F2EF]">
                     {cart.items.map((i) => (
-                      <div key={i.menuItemId} className="flex justify-between items-center text-xs py-1.5 border-b border-[#263323]/50">
-                        <span className="font-medium text-[#F5F7F2] line-clamp-1">{i.quantity}x {i.name}</span>
-                        <span className="font-bold text-[#8FFF00] font-mono shrink-0 ml-2">₹{i.subtotal}</span>
-                      </div>
+                      <li key={i.menuItemId} className="flex items-center justify-between gap-3 py-3.5 animate-rise-in">
+                        <div className="min-w-0 flex-1 flex items-start gap-2.5">
+                          <VegMark
+                            isVeg={menu.find((m) => m._id === i.menuItemId)?.isVeg !== false}
+                            className="mt-[4px]"
+                          />
+                          <div className="min-w-0">
+                            <p className="text-[14px] font-semibold leading-snug line-clamp-1">{i.name}</p>
+                            <p className="mt-0.5 text-[13px] text-[#7A736D] tabular-nums">₹{i.subtotal}</p>
+                          </div>
+                        </div>
+                        <div className="inline-flex items-center h-8 rounded-full bg-[#F4F2EF] shrink-0">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              i.quantity <= 1 ? removeFromCart(i.menuItemId) : updateQuantity(i.menuItemId, -1)
+                            }
+                            className="w-8 h-8 rounded-full hover:bg-white flex items-center justify-center transition-colors"
+                            aria-label={`Decrease ${i.name}`}
+                          >
+                            <Minus className="w-3 h-3" strokeWidth={2.75} />
+                          </button>
+                          <span className="min-w-[14px] text-center text-[13px] font-bold tabular-nums">
+                            {i.quantity}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => updateQuantity(i.menuItemId, 1)}
+                            className="w-8 h-8 rounded-full hover:bg-white flex items-center justify-center transition-colors"
+                            aria-label={`Increase ${i.name}`}
+                          >
+                            <Plus className="w-3 h-3" strokeWidth={2.75} />
+                          </button>
+                        </div>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
 
-                  <div className="pt-3 border-t border-[#263323] flex justify-between items-center">
-                    <span className="text-xs font-bold uppercase text-[#929B90]">Tray Total</span>
-                    <span className="font-display font-black text-xl text-[#F5F7F2]">₹{cartTotal}.00</span>
+                  <div className="px-6 pt-4 pb-6 bg-[#FBFAF8] border-t border-[#F4F2EF]">
+                    <div className="flex items-baseline justify-between">
+                      <span className="text-[14px] text-[#7A736D]">Subtotal</span>
+                      <span className="font-display font-extrabold text-[24px] tracking-[-0.02em] tabular-nums">
+                        ₹{cartTotal}
+                      </span>
+                    </div>
+                    <Link
+                      to="/student/cart"
+                      className="group mt-4 w-full h-[52px] inline-flex items-center justify-between pl-6 pr-2 rounded-full bg-[#E23744] hover:bg-[#C81E2E] text-white font-semibold text-[15px] transition-colors"
+                    >
+                      Checkout · {orderTypeLabel}
+                      <span className="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5">
+                        <ArrowRight className="w-4 h-4" />
+                      </span>
+                    </Link>
                   </div>
-
-                  <Link
-                    to="/student/cart"
-                    className="btn-lime w-full text-center block text-sm py-3 font-bold shadow-[0_2px_12px_rgba(143, 255, 0,0.3)]"
-                  >
-                    Review & Checkout →
-                  </Link>
-                </div>
+                </>
               )}
             </div>
-          </div>
+          </aside>
         </div>
 
-        {/* Mobile Sticky Bottom Bar when Tray has items */}
+        {/* Mobile tray bar */}
         {cartItemCount > 0 && (
-          <div className="lg:hidden fixed bottom-4 left-4 right-4 z-40 bg-[#101710] border border-[#1B261B] rounded-2xl p-4 shadow-[0_10px_30px_rgba(0,0,0,0.8)] flex items-center justify-between">
-            <div>
-              <p className="text-[10px] text-[#8FFF00] font-bold uppercase tracking-wider">{cartItemCount} Items Added</p>
-              <p className="font-display font-black text-lg text-[#F5F7F2]">₹{cartTotal}.00</p>
+          <div className="lg:hidden fixed bottom-4 inset-x-4 z-40 bg-[#1F1B18] text-white rounded-full pl-6 pr-2 py-2 shadow-[0_18px_40px_-10px_rgba(0,0,0,0.45)] flex items-center justify-between animate-sheet-up">
+            <div className="leading-tight">
+              <p className="font-display font-extrabold text-[17px] tabular-nums">₹{cartTotal}</p>
+              <p className="text-[12px] text-white/60">
+                {cartItemCount} item{cartItemCount !== 1 ? 's' : ''} · {orderTypeLabel}
+              </p>
             </div>
             <Link
               to="/student/cart"
-              className="btn-lime text-xs px-5 py-2.5 rounded-xl font-bold inline-flex items-center gap-1.5 shadow-[0_2px_10px_rgba(143, 255, 0,0.3)]"
+              className="inline-flex items-center gap-1.5 h-11 px-5 rounded-full bg-[#E23744] hover:bg-[#C81E2E] text-[14px] font-semibold transition-colors"
             >
-              View Tray <ChevronRight className="w-4 h-4" />
+              View tray <ChevronRight className="w-4 h-4" />
             </Link>
           </div>
         )}
-
       </div>
     </div>
   );

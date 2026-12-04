@@ -3,6 +3,7 @@ import { useAuth } from './hooks/useAuth';
 import { Toaster } from 'react-hot-toast';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
+import ScrollToTop from './components/layout/ScrollToTop';
 import Home from './pages/Home';
 import Login from './pages/Login';
 import Register from './pages/Register';
@@ -45,11 +46,11 @@ import MinuteManOrders from './pages/minuteman/MinuteManOrders';
 // Protect routes using verified session user only (no client-side localStorage role bypass)
 const PrivateRoute = ({ children, role }) => {
   const { user, loading } = useAuth();
-  
+
   if (loading) {
     return (
-      <div className="p-12 flex justify-center items-center min-h-[50vh] bg-[#050705]">
-        <div className="animate-spin rounded-full h-12 w-12 border-4 border-[#8FFF00] border-t-transparent"></div>
+      <div className="p-16 flex justify-center items-center min-h-[60vh] bg-[#FFFFFF]">
+        <div className="animate-spin rounded-full h-9 w-9 border-2 border-[#EBEBEB] border-t-[#E23744]"></div>
       </div>
     );
   }
@@ -68,33 +69,36 @@ const PrivateRoute = ({ children, role }) => {
 function App() {
   return (
     <Router>
-      <Toaster 
-        position="top-center" 
+      <ScrollToTop />
+      <Toaster
+        position="top-center"
+        containerStyle={{ top: 86 }}
         toastOptions={{
           style: {
-            background: '#101710',
-            color: '#F5F7F2',
-            border: '1px solid #8FFF00',
-            boxShadow: '0 8px 24px rgba(0, 0, 0, 0.8), 0 0 18px rgba(143, 255, 0, 0.25)',
+            background: '#FFFFFF',
+            color: '#222222',
+            border: '1px solid #EBEBEB',
+            boxShadow: '0 12px 34px rgba(20, 20, 20, 0.1)',
             fontWeight: 600,
-            borderRadius: '14px',
-            fontSize: '13px',
+            borderRadius: '16px',
+            fontSize: '14px',
+            padding: '12px 16px',
           },
           success: {
             iconTheme: {
-              primary: '#8FFF00',
-              secondary: '#050705',
+              primary: '#E23744',
+              secondary: '#FFFFFF',
             },
           },
           error: {
             iconTheme: {
-              primary: '#FF5555',
-              secondary: '#050705',
+              primary: '#C81E2E',
+              secondary: '#FFFFFF',
             },
-          }
+          },
         }}
       />
-      <div className="flex flex-col min-h-screen bg-[#050705] text-[#F5F7F2]">
+      <div className="flex flex-col min-h-screen bg-[#FFFFFF] text-[#222222]">
         <Navbar />
         <main className="flex-grow w-full">
           <Routes>
@@ -102,7 +106,7 @@ function App() {
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
             <Route path="/profile" element={<PrivateRoute><Profile /></PrivateRoute>} />
-            
+
             {/* Student/Teacher/Visitor Routes */}
             <Route path="/student/shops" element={<ShopList />} />
             <Route path="/student/shop/:shopId" element={<ShopDetails />} />
@@ -110,14 +114,15 @@ function App() {
             <Route path="/student/checkout" element={<Checkout />} />
             <Route path="/student/order/:orderId" element={<OrderStatus />} />
             <Route path="/student/orders" element={<PrivateRoute role={['STUDENT', 'TEACHER', 'VISITOR', 'DELIVERY_PARTNER', 'ADMIN', 'MASTER_ADMIN']}><Orders /></PrivateRoute>} />
-            
+
             {/* Vendor Routes */}
             <Route path="/vendor" element={<PrivateRoute role={['VENDOR']}><VendorDashboard /></PrivateRoute>} />
             <Route path="/vendor/dashboard" element={<PrivateRoute role={['VENDOR']}><VendorDashboard /></PrivateRoute>} />
-            
+
             {/* Campus Admin & Unified Master Admin Console */}
             <Route path="/admin" element={<PrivateRoute role={['ADMIN', 'MASTER_ADMIN']}><AdminDashboard /></PrivateRoute>} />
             <Route path="/admin/console" element={<PrivateRoute role={['ADMIN', 'MASTER_ADMIN']}><AdminDashboard /></PrivateRoute>} />
+
             {/* Master Admin Financial Operations Console */}
             <Route path="/admin/financial" element={<PrivateRoute role={['MASTER_ADMIN']}><FinancialDashboardPage /></PrivateRoute>} />
             <Route path="/admin/minuteman/financial" element={<PrivateRoute role={['MASTER_ADMIN']}><FinancialDashboardPage /></PrivateRoute>} />

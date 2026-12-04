@@ -13,10 +13,10 @@ import {
 
 const UnifiedDemoPaymentModal = ({
   isOpen,
-  module, // 'SKIP_THE_QUEUE' | 'MINUTE_MAN'
+  module,
   orderId,
   orderNumber,
-  method = 'DEMO_UPI', // 'DEMO_UPI' | 'DEMO_CARD'
+  method = 'DEMO_UPI',
   subtotalLabel,
   feeLabel = '₹0.00',
   totalLabel,
@@ -55,7 +55,7 @@ const UnifiedDemoPaymentModal = ({
       );
 
       setResultRef(data.reference || 'SIMULATED-PAID');
-      toast.success('Demo payment confirmed — no real money was charged!');
+      toast.success('Demo payment confirmed — no real money was charged');
       if (onSuccess) {
         await onSuccess(data);
       }
@@ -72,18 +72,18 @@ const UnifiedDemoPaymentModal = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-[#101710] border-2 border-[#8FFF00]/50 rounded-3xl w-full max-w-md p-6 space-y-5 shadow-[0_0_40px_rgba(143,255,0,0.18)] text-[#F5F7F2]">
+    <div className="fixed inset-0 z-50 bg-[#222222]/45 backdrop-blur-xs flex items-center justify-center p-4">
+      <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-[24px] w-full max-w-md p-6 sm:p-7 space-y-5 shadow-[0_24px_60px_rgba(0,0,0,0.16)] text-[#222222]">
         {/* Header */}
         <div className="flex items-start justify-between gap-3">
           <div>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FFB547]/15 border border-[#FFB547]/40 text-[#FFB547] text-[10px] font-black uppercase tracking-wider">
-              <ShieldAlert className="w-3 h-3" /> DEMO
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FFF1F2] border border-[#FFE1E4] text-[#E23744] text-[11px] font-semibold">
+              <ShieldAlert className="w-3 h-3" /> Demo sandbox
             </span>
-            <h3 className="font-display font-black text-xl mt-2">
+            <h3 className="font-display font-bold text-[22px] text-[#222222] mt-2">
               Simulated Demo Payment
             </h3>
-            <p className="text-[11px] font-bold text-[#FFB547] mt-0.5">
+            <p className="text-[12px] font-medium text-[#E23744] mt-0.5">
               DEMO PAYMENT — NO REAL MONEY WILL BE CHARGED
             </p>
           </div>
@@ -93,7 +93,7 @@ const UnifiedDemoPaymentModal = ({
               type="button"
               onClick={onClose}
               disabled={processing}
-              className="p-1.5 rounded-lg text-[#929B90] hover:text-[#F5F7F2] hover:bg-[#151F15]"
+              className="p-2 rounded-full text-[#6A6A6A] hover:text-[#222222] hover:bg-[#F7F7F7] transition-colors"
               aria-label="Close demo payment modal"
             >
               <X className="w-4 h-4" />
@@ -102,15 +102,15 @@ const UnifiedDemoPaymentModal = ({
         </div>
 
         {/* Method indicator */}
-        <div className="grid grid-cols-2 gap-2 text-xs">
+        <div className="grid grid-cols-2 gap-2.5 text-[13px]">
           <button
             type="button"
             disabled={processing}
             onClick={() => setSelectedMethod('DEMO_UPI')}
-            className={`p-3 rounded-xl border flex items-center gap-2 font-bold ${
+            className={`p-3 rounded-xl border flex items-center justify-center gap-2 font-semibold transition-colors ${
               activeMethod === 'DEMO_UPI'
-                ? 'bg-[#151F15] border-[#8FFF00] text-[#8FFF00]'
-                : 'bg-[#0B100B] border-[#263323] text-[#929B90]'
+                ? 'bg-[#FFF1F2] border-[#E23744] text-[#E23744]'
+                : 'bg-[#F7F7F7] border-[#EBEBEB] text-[#6A6A6A]'
             }`}
           >
             <Smartphone className="w-4 h-4" /> Demo UPI
@@ -119,64 +119,64 @@ const UnifiedDemoPaymentModal = ({
             type="button"
             disabled={processing}
             onClick={() => setSelectedMethod('DEMO_CARD')}
-            className={`p-3 rounded-xl border flex items-center gap-2 font-bold ${
+            className={`p-3 rounded-xl border flex items-center justify-center gap-2 font-semibold transition-colors ${
               activeMethod === 'DEMO_CARD'
-                ? 'bg-[#151F15] border-[#8FFF00] text-[#8FFF00]'
-                : 'bg-[#0B100B] border-[#263323] text-[#929B90]'
+                ? 'bg-[#FFF1F2] border-[#E23744] text-[#E23744]'
+                : 'bg-[#F7F7F7] border-[#EBEBEB] text-[#6A6A6A]'
             }`}
           >
             <CreditCard className="w-4 h-4" /> Demo Card
           </button>
         </div>
 
-        {/* Authoritative Order Summary */}
-        <div className="bg-[#151F15] border border-[#263323] rounded-2xl p-4 space-y-2 text-xs">
-          <div className="flex justify-between text-[#929B90]">
-            <span>Order Reference</span>
-            <span className="font-mono font-bold text-[#F5F7F2]">#{orderNumber || orderId.slice(-6)}</span>
+        {/* Order Summary */}
+        <div className="bg-[#F7F7F7] border border-[#EBEBEB] rounded-2xl p-4 space-y-2 text-[13px]">
+          <div className="flex justify-between text-[#6A6A6A]">
+            <span>Order reference</span>
+            <span className="font-semibold text-[#222222] tabular-nums">#{orderNumber || orderId.slice(-6)}</span>
           </div>
           {items.length > 0 && (
-            <div className="text-[11px] text-[#B1B9AF] border-t border-[#263323] pt-2 max-h-24 overflow-y-auto space-y-1">
+            <div className="text-[12px] text-[#6A6A6A] border-t border-[#EBEBEB] pt-2 max-h-24 overflow-y-auto space-y-1">
               {items.map((it, idx) => (
                 <div key={idx} className="flex justify-between">
-                  <span>{it.quantity}x {it.name}</span>
-                  <span>{it.priceLabel || ''}</span>
+                  <span>{it.quantity}× {it.name}</span>
+                  <span className="tabular-nums">{it.priceLabel || ''}</span>
                 </div>
               ))}
             </div>
           )}
-          <div className="border-t border-[#263323] pt-2 space-y-1">
+          <div className="border-t border-[#EBEBEB] pt-2 space-y-1">
             {subtotalLabel && (
-              <div className="flex justify-between text-[#B1B9AF]">
+              <div className="flex justify-between text-[#6A6A6A]">
                 <span>Subtotal</span>
-                <span className="font-mono">{subtotalLabel}</span>
+                <span className="tabular-nums">{subtotalLabel}</span>
               </div>
             )}
-            <div className="flex justify-between text-[#B1B9AF]">
-              <span>Delivery / Service Fee</span>
-              <span className="font-mono">{feeLabel}</span>
+            <div className="flex justify-between text-[#6A6A6A]">
+              <span>Delivery / service fee</span>
+              <span className="tabular-nums">{feeLabel}</span>
             </div>
-            <div className="flex justify-between font-black text-sm text-[#8FFF00] pt-1">
-              <span>Payable Total</span>
-              <span className="font-mono">{totalLabel}</span>
+            <div className="flex justify-between font-bold text-[15px] text-[#222222] pt-1">
+              <span>Payable total</span>
+              <span className="text-[#E23744] tabular-nums">{totalLabel}</span>
             </div>
           </div>
         </div>
 
-        <p className="text-[11px] text-[#929B90] leading-relaxed">
-          Prototype sandbox adapter — does not collect card numbers, CVVs, or UPI PINs. Choose a simulated gateway outcome below:
+        <p className="text-[12px] text-[#6A6A6A] leading-relaxed">
+          Prototype sandbox adapter — does not collect card numbers, CVVs, or UPI PINs. Choose a simulated outcome:
         </p>
 
         {failureMessage && (
-          <div className="bg-[#FF5555]/10 border border-[#FF5555]/40 rounded-xl p-3 text-xs text-[#FF5555] flex items-start gap-2">
+          <div className="bg-[#FFF1F2] border border-[#FFE1E4] rounded-xl p-3 text-[12px] text-[#C81E2E] flex items-start gap-2">
             <XCircle className="w-4 h-4 shrink-0 mt-0.5" />
             <span>{failureMessage}</span>
           </div>
         )}
 
         {resultRef && (
-          <div className="bg-[#8FFF00]/10 border border-[#8FFF00]/40 rounded-xl p-3 text-xs text-[#8FFF00] font-mono">
-            Confirmed Reference: {resultRef}
+          <div className="bg-[#F7F7F7] border border-[#EBEBEB] rounded-xl p-3 text-[12px] text-[#222222] font-medium tabular-nums">
+            Confirmed reference: {resultRef}
           </div>
         )}
 
@@ -185,19 +185,19 @@ const UnifiedDemoPaymentModal = ({
             type="button"
             disabled={processing}
             onClick={() => executeSimulation('SUCCESS')}
-            className="btn-lime w-full py-3 rounded-xl font-black text-xs flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(143,255,0,0.25)] disabled:opacity-50"
+            className="btn-primary w-full py-3 text-[14px]"
           >
             {processing ? (
               <>
-                <RotateCw className="w-4 h-4 animate-spin" /> Simulating Transaction...
+                <RotateCw className="w-4 h-4 animate-spin" /> Simulating transaction...
               </>
             ) : failureMessage ? (
               <>
-                <RotateCw className="w-4 h-4" /> Retry Demo Payment (Simulate Success)
+                <RotateCw className="w-4 h-4" /> Retry demo payment
               </>
             ) : (
               <>
-                <CheckCircle2 className="w-4 h-4" /> Simulate Payment Success ({totalLabel})
+                <CheckCircle2 className="w-4 h-4" /> Simulate payment success ({totalLabel})
               </>
             )}
           </button>
@@ -206,9 +206,9 @@ const UnifiedDemoPaymentModal = ({
             type="button"
             disabled={processing}
             onClick={() => executeSimulation('FAILURE')}
-            className="w-full py-2.5 rounded-xl font-bold text-xs border border-[#FF5555]/40 text-[#FF5555] bg-[#151F15] hover:bg-[#FF5555]/10 flex items-center justify-center gap-2 disabled:opacity-50"
+            className="btn-secondary w-full py-2.5 text-[13px]"
           >
-            <XCircle className="w-4 h-4" /> Simulate Payment Failure
+            <XCircle className="w-4 h-4 text-[#E23744]" /> Simulate payment failure
           </button>
 
           {onQuickUpiConfirm && (
@@ -216,9 +216,9 @@ const UnifiedDemoPaymentModal = ({
               type="button"
               disabled={processing}
               onClick={onQuickUpiConfirm}
-              className="text-[11px] font-bold text-[#929B90] hover:text-[#8FFF00] underline pt-1"
+              className="mt-1 h-8 px-3 rounded-full text-[12px] font-medium text-[#6A6A6A] hover:text-[#E23744] hover:bg-[#FFF1F2] transition-colors"
             >
-              Use Direct Instant Demo UPI Confirmation
+              Use direct instant Demo UPI confirmation
             </button>
           )}
         </div>

@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
-import { X, MapPin, Building, Home, Check, AlertCircle } from 'lucide-react';
+import { X, MapPin } from 'lucide-react';
 import toast from 'react-hot-toast';
+import { lockScroll } from '../../utils/scrollLock';
 
 const DestinationModal = ({ isOpen, onClose, currentDestination, onDestinationUpdated }) => {
   const [hostels, setHostels] = useState([]);
@@ -13,6 +14,17 @@ const DestinationModal = ({ isOpen, onClose, currentDestination, onDestinationUp
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
+    if (!isOpen) return undefined;
+    const onKey = (e) => e.key === 'Escape' && onClose();
+    const unlock = lockScroll();
+    document.addEventListener('keydown', onKey);
+    return () => {
+      unlock();
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [isOpen, onClose]);
+
+  useEffect(() => {
     if (!isOpen) return;
 
     const fetchHostels = async () => {
@@ -21,18 +33,18 @@ const DestinationModal = ({ isOpen, onClose, currentDestination, onDestinationUp
         const { data } = await axios.get('/api/minuteman/hostels');
         setHostels(data || []);
 
-        const initialHostelId = currentDestination?.hostel?._id || (data?.[0]?._id || '');
+        const initialHostelId = currentDestination?.hostel?._id || data?.[0]?._id || '';
         setSelectedHostelId(initialHostelId);
 
         const found = data?.find((h) => h._id === initialHostelId);
         const hostelBlocks = found?.blocks || [];
         setBlocks(hostelBlocks);
 
-        const initialBlockId = currentDestination?.block?._id || (hostelBlocks[0]?._id || '');
+        const initialBlockId = currentDestination?.block?._id || hostelBlocks[0]?._id || '';
         setSelectedBlockId(initialBlockId);
 
         setRoomNumber(currentDestination?.roomNumber || '');
-      } catch (err) {
+      } catch {
         toast.error('Failed to load hostels list');
       } finally {
         setLoading(false);
@@ -73,7 +85,7 @@ const DestinationModal = ({ isOpen, onClose, currentDestination, onDestinationUp
         { headers }
       );
 
-      toast.success('Residential delivery destination updated!');
+      toast.success('Delivery destination updated');
       if (onDestinationUpdated && data.data) {
         onDestinationUpdated(data.data);
       }
@@ -88,75 +100,84 @@ const DestinationModal = ({ isOpen, onClose, currentDestination, onDestinationUp
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
-      <div 
-        className="bg-[#101710] border border-[#263323] rounded-3xl w-full max-w-md overflow-hidden shadow-2xl relative text-[#F5F7F2]"
+    <div
+      className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center sm:p-6"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="destination-modal-title"
+    >
+      <div
+        aria-hidden="true"
+        onClick={onClose}
+        className="absolute inset-0 bg-[#1F1B18]/45 backdrop-blur-[2px] animate-fade-in"
+      />
+      <div
+        className="relative bg-[#FFFFFF] border border-[#EBEBEB] rounded-t-[28px] sm:rounded-[28px] w-full sm:max-w-md overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.18)] text-[#222222] animate-sheet-up"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
-        <div className="p-6 border-b border-[#263323] flex items-center justify-between">
+        <div className="p-6 border-b border-[#EFECE8] flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#151F15] border border-[#8FFF00]/30 flex items-center justify-center text-[#8FFF00]">
+            <div className="w-10 h-10 rounded-2xl bg-[#FFF1F2] border border-[#FFE1E4] flex items-center justify-center text-[#E23744]">
               <MapPin className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="font-display font-black text-lg text-[#F5F7F2]">Select Delivery Destination</h2>
-              <p className="text-xs text-[#929B90]">Packaged stock is tailored to your hostel hub</p>
+              <h2 id="destination-modal-title" className="font-display font-bold text-[18px] text-[#222222]">
+                Delivery destination
+              </h2>
+              <p className="text-[12px] text-[#6A6A6A]">Live stock reflects your nearest campus depot</p>
             </div>
           </div>
 
           <button
+            type="button"
             onClick={onClose}
-            className="p-2 rounded-full bg-[#151F15] hover:bg-[#202E20] text-[#929B90] hover:text-[#F5F7F2] transition"
+            className="w-9 h-9 rounded-full hover:bg-[#F7F7F7] text-[#6A6A6A] hover:text-[#222222] flex items-center justify-center transition-colors focus-ring"
             aria-label="Close"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Form */}
         <form onSubmit={handleSave} className="p-6 space-y-4">
           {loading ? (
-            <div className="py-8 flex justify-center items-center">
-              <div className="animate-spin rounded-full h-8 w-8 border-3 border-[#8FFF00] border-t-transparent"></div>
+            <div className="py-10 flex justify-center items-center">
+              <div className="animate-spin rounded-full h-8 w-8 border-2 border-[#EBEBEB] border-t-[#E23744]" />
             </div>
           ) : (
             <>
-              {/* Hostel dropdown */}
               <div>
-                <label className="block text-[10px] font-bold uppercase text-[#929B90] mb-2 tracking-wider">
+                <label className="block text-[13px] font-medium text-[#222222] mb-1.5">
                   Hostel / Residence
                 </label>
                 <select
                   value={selectedHostelId}
                   onChange={(e) => handleHostelChange(e.target.value)}
                   required
-                  className="w-full bg-[#151F15] border border-[#263323] focus:border-[#8FFF00] rounded-xl px-4 py-2.5 text-xs text-[#F5F7F2] outline-none"
+                  className="input-field"
                 >
                   {hostels.map((h) => (
-                    <option key={h._id} value={h._id} className="bg-[#101710] text-[#F5F7F2]">
-                      {h.name} ({h.category === 'BOYS' ? "Boys" : h.category === 'GIRLS' ? "Girls" : "Apartment"})
+                    <option key={h._id} value={h._id}>
+                      {h.name} ({h.category === 'BOYS' ? 'Boys' : h.category === 'GIRLS' ? 'Girls' : 'Apartment'})
                     </option>
                   ))}
                 </select>
               </div>
 
-              {/* Block dropdown */}
               <div>
-                <label className="block text-[10px] font-bold uppercase text-[#929B90] mb-2 tracking-wider">
-                  Hostel Block / Wing
+                <label className="block text-[13px] font-medium text-[#222222] mb-1.5">
+                  Block / Wing
                 </label>
                 <select
                   value={selectedBlockId}
                   onChange={(e) => setSelectedBlockId(e.target.value)}
                   required
-                  className="w-full bg-[#151F15] border border-[#263323] focus:border-[#8FFF00] rounded-xl px-4 py-2.5 text-xs text-[#F5F7F2] outline-none"
+                  className="input-field"
                 >
                   {blocks.length === 0 ? (
                     <option value="">No active blocks in this hostel</option>
                   ) : (
                     blocks.map((b) => (
-                      <option key={b._id} value={b._id} className="bg-[#101710] text-[#F5F7F2]">
+                      <option key={b._id} value={b._id}>
                         {b.name}
                       </option>
                     ))
@@ -164,40 +185,33 @@ const DestinationModal = ({ isOpen, onClose, currentDestination, onDestinationUp
                 </select>
               </div>
 
-              {/* Room number */}
               <div>
-                <label className="block text-[10px] font-bold uppercase text-[#929B90] mb-2 tracking-wider">
-                  Room Number (Optional)
+                <label className="block text-[13px] font-medium text-[#222222] mb-1.5">
+                  Room number (optional)
                 </label>
                 <input
                   type="text"
                   placeholder="e.g. 412, A-204"
                   value={roomNumber}
                   onChange={(e) => setRoomNumber(e.target.value)}
-                  className="w-full bg-[#151F15] border border-[#263323] focus:border-[#8FFF00] rounded-xl px-4 py-2.5 text-xs text-[#F5F7F2] outline-none"
+                  className="input-field"
                 />
               </div>
 
-              <div className="pt-2 text-[11px] text-[#B1B9AF] bg-[#151F15]/50 p-3 rounded-xl border border-[#263323]">
-                <p>
-                  Changing your hostel updates the product catalogue to reflect the stock at your newly assigned fulfilment depot.
-                </p>
+              <div className="text-[12.5px] text-[#6A6A6A] bg-[#FBFAF8] p-3.5 rounded-2xl border border-[#EFECE8]">
+                Changing your hostel updates the store catalogue to show live inventory at your assigned fulfilment depot.
               </div>
 
-              <div className="pt-4 flex items-center justify-end gap-3">
-                <button
-                  type="button"
-                  onClick={onClose}
-                  className="px-4 py-2 rounded-xl text-xs font-bold text-[#929B90] hover:text-[#F5F7F2] transition"
-                >
+              <div className="pt-2 flex items-center justify-end gap-3">
+                <button type="button" onClick={onClose} className="btn-secondary px-5 py-2.5 text-[13px]">
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving || !selectedHostelId || !selectedBlockId}
-                  className="btn-lime px-6 py-2.5 rounded-xl font-black text-xs flex items-center gap-2 disabled:opacity-40"
+                  className="btn-primary px-6 py-2.5 text-[13px]"
                 >
-                  {saving ? 'Updating...' : 'Set Destination'}
+                  {saving ? 'Updating...' : 'Set destination'}
                 </button>
               </div>
             </>

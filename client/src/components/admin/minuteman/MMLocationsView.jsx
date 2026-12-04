@@ -69,12 +69,12 @@ const MMLocationsView = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-[#263323]">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-[#EBEBEB]">
         <div>
-          <h2 className="font-display font-black text-2xl text-[#F5F7F2] flex items-center gap-2">
-            <MapPin className="w-6 h-6 text-[#8FFF00]" /> Inventory Fulfilment Hubs
+          <h2 className="font-display font-black text-2xl text-[#222222] flex items-center gap-2">
+            <MapPin className="w-6 h-6 text-[#E23744]" /> Inventory Fulfilment Hubs
           </h2>
-          <p className="text-xs text-[#B1B9AF]">
+          <p className="text-xs text-[#6A6A6A]">
             Physical campus warehouses and stock depots where student delivery partners pick up order parcels
           </p>
         </div>
@@ -91,15 +91,15 @@ const MMLocationsView = () => {
         {locations.map((loc) => (
           <div
             key={loc._id}
-            className={`bg-[#101710] border rounded-3xl p-6 space-y-4 shadow-xl transition ${
-              loc.isActive ? 'border-[#263323] hover:border-[#8FFF00]/40' : 'border-red-900/30 opacity-75'
+            className={`bg-[#FFFFFF] border rounded-3xl p-6 space-y-4 shadow-subtle transition ${
+              loc.isActive ? 'border-[#EBEBEB] hover:border-[#FFE1E4]' : 'border-[#FFE1E4] opacity-75'
             }`}
           >
             <div className="flex items-center justify-between">
-              <span className="font-mono font-bold text-xs text-[#8FFF00]">{loc.locationId}</span>
+              <span className="font-mono font-bold text-xs text-[#E23744]">{loc.locationId}</span>
               <div className="flex items-center gap-2">
                 {loc.isInventoryReady && (
-                  <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-[#151F15] text-[#8FFF00] border border-[#8FFF00]/30">
+                  <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-[#F7F7F7] text-[#E23744] border border-[#FFE1E4]">
                     INVENTORY READY
                   </span>
                 )}
@@ -108,8 +108,8 @@ const MMLocationsView = () => {
                   title={loc.isActive ? 'Click to deactivate' : 'Click to activate'}
                   className={`px-2 py-0.5 text-[9px] font-bold rounded-md uppercase border ${
                     loc.isActive
-                      ? 'bg-emerald-950/40 text-emerald-400 border-emerald-800/40'
-                      : 'bg-red-950/40 text-red-400 border-red-800/40'
+                      ? 'bg-[#F7F7F7] text-[#222222] border-[#EBEBEB]'
+                      : 'bg-[#FFF1F2] text-[#E23744] border-[#FFE1E4]'
                   }`}
                 >
                   {loc.isActive ? 'ACTIVE' : 'INACTIVE'}
@@ -118,22 +118,22 @@ const MMLocationsView = () => {
             </div>
 
             <div>
-              <h3 className="font-display font-bold text-lg text-[#F5F7F2]">{loc.name}</h3>
-              <p className="text-xs text-[#B1B9AF] mt-1 flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-[#8FFF00] shrink-0" />
+              <h3 className="font-display font-bold text-lg text-[#222222]">{loc.name}</h3>
+              <p className="text-xs text-[#6A6A6A] mt-1 flex items-center gap-1.5">
+                <MapPin className="w-3.5 h-3.5 text-[#E23744] shrink-0" />
                 {loc.address}
               </p>
             </div>
 
-            <p className="text-xs text-[#929B90] bg-[#151F15] p-3 rounded-2xl border border-[#263323]">
+            <p className="text-xs text-[#6A6A6A] bg-[#F7F7F7] p-3 rounded-2xl border border-[#EBEBEB]">
               {loc.description || 'Primary campus fulfillment depot serving designated blocks.'}
             </p>
 
-            <div className="pt-2 border-t border-[#263323] flex items-center justify-between text-[11px] text-[#B1B9AF]">
+            <div className="pt-2 border-t border-[#EBEBEB] flex items-center justify-between text-[11px] text-[#6A6A6A]">
               <span className="flex items-center gap-1">
-                <Building className="w-3.5 h-3.5 text-[#8FFF00]" /> Serving Hostels:
+                <Building className="w-3.5 h-3.5 text-[#E23744]" /> Serving Hostels:
               </span>
-              <span className="font-mono font-bold text-[#F5F7F2]">
+              <span className="font-mono font-bold text-[#222222]">
                 {loc.servingHostelIds?.length || 0} Hostels
               </span>
             </div>
@@ -142,18 +142,18 @@ const MMLocationsView = () => {
       </div>
 
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-          <div className="bg-[#101710] border border-[#263323] rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl space-y-6">
-            <div className="flex items-center justify-between pb-3 border-b border-[#263323]">
-              <h3 className="font-display font-black text-lg text-[#F5F7F2]">Add Fulfilment Hub</h3>
-              <button onClick={() => setModalOpen(false)} className="text-[#929B90] hover:text-[#F5F7F2]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#222222]/45 backdrop-blur-sm">
+          <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-card space-y-6">
+            <div className="flex items-center justify-between pb-3 border-b border-[#EBEBEB]">
+              <h3 className="font-display font-black text-lg text-[#222222]">Add Fulfilment Hub</h3>
+              <button onClick={() => setModalOpen(false)} className="text-[#6A6A6A] hover:text-[#222222]">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <form onSubmit={handleCreate} className="space-y-4">
               <div>
-                <label className="block text-[10px] font-bold uppercase text-[#929B90] mb-2 tracking-wider">
+                <label className="block text-[10px] font-bold uppercase text-[#6A6A6A] mb-2 tracking-wider">
                   Hub ID Code
                 </label>
                 <input
@@ -162,12 +162,12 @@ const MMLocationsView = () => {
                   value={locationId}
                   onChange={(e) => setLocationId(e.target.value.toUpperCase())}
                   required
-                  className="w-full bg-[#151F15] border border-[#263323] focus:border-[#8FFF00] rounded-xl px-4 py-2.5 text-xs text-[#F5F7F2] outline-none font-mono"
+                  className="w-full bg-[#F7F7F7] border border-[#EBEBEB] focus:border-[#E23744] rounded-xl px-4 py-2.5 text-xs text-[#222222] outline-none font-mono"
                 />
               </div>
 
               <div>
-                <label className="block text-[10px] font-bold uppercase text-[#929B90] mb-2 tracking-wider">
+                <label className="block text-[10px] font-bold uppercase text-[#6A6A6A] mb-2 tracking-wider">
                   Hub Name
                 </label>
                 <input
@@ -176,12 +176,12 @@ const MMLocationsView = () => {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   required
-                  className="w-full bg-[#151F15] border border-[#263323] focus:border-[#8FFF00] rounded-xl px-4 py-2.5 text-xs text-[#F5F7F2] outline-none"
+                  className="w-full bg-[#F7F7F7] border border-[#EBEBEB] focus:border-[#E23744] rounded-xl px-4 py-2.5 text-xs text-[#222222] outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-[10px] font-bold uppercase text-[#929B90] mb-2 tracking-wider">
+                <label className="block text-[10px] font-bold uppercase text-[#6A6A6A] mb-2 tracking-wider">
                   Physical Location / Address
                 </label>
                 <input
@@ -190,12 +190,12 @@ const MMLocationsView = () => {
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
                   required
-                  className="w-full bg-[#151F15] border border-[#263323] focus:border-[#8FFF00] rounded-xl px-4 py-2.5 text-xs text-[#F5F7F2] outline-none"
+                  className="w-full bg-[#F7F7F7] border border-[#EBEBEB] focus:border-[#E23744] rounded-xl px-4 py-2.5 text-xs text-[#222222] outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-[10px] font-bold uppercase text-[#929B90] mb-2 tracking-wider">
+                <label className="block text-[10px] font-bold uppercase text-[#6A6A6A] mb-2 tracking-wider">
                   Description
                 </label>
                 <textarea
@@ -203,19 +203,19 @@ const MMLocationsView = () => {
                   placeholder="e.g. Central distribution point for west residential wings"
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full bg-[#151F15] border border-[#263323] focus:border-[#8FFF00] rounded-xl p-3 text-xs text-[#F5F7F2] outline-none"
+                  className="w-full bg-[#F7F7F7] border border-[#EBEBEB] focus:border-[#E23744] rounded-xl p-3 text-xs text-[#222222] outline-none"
                 />
               </div>
 
-              <div className="flex items-center gap-3 p-3 bg-[#151F15] border border-[#263323] rounded-xl">
+              <div className="flex items-center gap-3 p-3 bg-[#F7F7F7] border border-[#EBEBEB] rounded-xl">
                 <input
                   type="checkbox"
                   id="inventoryReadyCheck"
                   checked={isInventoryReady}
                   onChange={(e) => setIsInventoryReady(e.target.checked)}
-                  className="w-4 h-4 accent-[#8FFF00] rounded"
+                  className="w-4 h-4 accent-[#E23744] rounded"
                 />
-                <label htmlFor="inventoryReadyCheck" className="text-xs text-[#F5F7F2] font-semibold cursor-pointer">
+                <label htmlFor="inventoryReadyCheck" className="text-xs text-[#222222] font-semibold cursor-pointer">
                   Inventory Management Ready
                 </label>
               </div>
@@ -224,7 +224,7 @@ const MMLocationsView = () => {
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="w-1/3 bg-[#151F15] text-[#B1B9AF] py-2.5 rounded-xl text-xs font-bold border border-[#263323]"
+                  className="w-1/3 bg-[#F7F7F7] text-[#6A6A6A] py-2.5 rounded-xl text-xs font-bold border border-[#EBEBEB]"
                 >
                   Cancel
                 </button>

@@ -27,7 +27,7 @@ const getCategories = async (req, res) => {
 // @access  Private/Admin
 const createCategory = async (req, res) => {
   try {
-    const { name, description, icon, displayOrder } = req.body;
+    const { name, description, icon, image, displayOrder } = req.body;
     if (!name || !name.trim()) {
       return res.status(400).json({ message: 'Category name is required' });
     }
@@ -42,6 +42,7 @@ const createCategory = async (req, res) => {
       name: trimmedName,
       description: description || '',
       icon: icon || 'ShoppingBag',
+      image: typeof image === 'string' ? image.trim() : '',
       displayOrder: Number(displayOrder) || 0,
       isActive: true,
     });
@@ -62,10 +63,11 @@ const updateCategory = async (req, res) => {
       return res.status(404).json({ message: 'Category not found' });
     }
 
-    const { name, description, icon, displayOrder, isActive } = req.body;
+    const { name, description, icon, image, displayOrder, isActive } = req.body;
     if (name !== undefined) category.name = name.trim();
     if (description !== undefined) category.description = description;
     if (icon !== undefined) category.icon = icon;
+    if (image !== undefined) category.image = typeof image === 'string' ? image.trim() : '';
     if (displayOrder !== undefined) category.displayOrder = Number(displayOrder);
     if (isActive !== undefined) category.isActive = Boolean(isActive);
 
@@ -112,15 +114,18 @@ const deleteCategory = async (req, res) => {
 // @access  Public
 const getProducts = async (req, res) => {
   try {
-    const { categoryId, search, locationId, page = 1, limit = 50, sort } = req.query;
+    const { categoryId, subcategory, search, locationId, page = 1, limit = 50, sort } = req.query;
     const filter = { isActive: true };
 
     if (categoryId) filter.categoryId = categoryId;
+    if (subcategory) filter.subcategory = subcategory;
     if (search) {
       filter.$or = [
         { name: { $regex: search, $options: 'i' } },
         { description: { $regex: search, $options: 'i' } },
         { brand: { $regex: search, $options: 'i' } },
+        { subcategory: { $regex: search, $options: 'i' } },
+        { tags: { $regex: search, $options: 'i' } },
         { productId: { $regex: search, $options: 'i' } },
       ];
     }
@@ -141,7 +146,7 @@ const getProducts = async (req, res) => {
     // Explicitly exclude purchaseCost from student projection
     const products = await MinuteManProduct.find(filter)
       .select('-purchaseCost')
-      .populate('categoryId', 'name icon slug')
+      .populate('categoryId', 'name icon slug image')
       .sort(sortOption)
       .skip(skip)
       .limit(Number(limit));
@@ -201,7 +206,7 @@ const getProductById = async (req, res) => {
 
     const product = await MinuteManProduct.findById(req.params.id)
       .select('-purchaseCost')
-      .populate('categoryId', 'name icon slug');
+      .populate('categoryId', 'name icon slug image');
 
     if (!product) {
       return res.status(404).json({ message: 'Product not found' });
@@ -250,7 +255,7 @@ const adminGetProducts = async (req, res) => {
 
     const skip = (Number(page) - 1) * Number(limit);
     const products = await MinuteManProduct.find(filter)
-      .populate('categoryId', 'name icon')
+      .populate('categoryId', 'name icon slug image')
       .sort({ createdAt: -1 })
       .skip(skip)
       .limit(Number(limit));
@@ -433,10 +438,15 @@ const updateProduct = async (req, res) => {
       description,
       categoryId,
       brand,
+      subcategory,
       sellingPrice,
+      mrp,
       purchaseCost,
       unit,
       packageSize,
+      deliveryEta,
+      isVeg,
+      tags,
       barcode,
       image,
       images,
@@ -444,6 +454,19 @@ const updateProduct = async (req, res) => {
       isActive,
       isFeatured,
     } = req.body;
+
+    if (name !== undefined && String(name).trim()) product.name = String(name).trim();
+    if (description !== undefined) product.description = String(description).trim();
+    if (categoryId !== undefined) product.categoryId = categoryId;
+    if (brand !== undefined) product.brand = String(brand).trim();
+    if (subcategory !== undefined) product.subcategory = String(subcategory).trim();
+    if (deliveryEta !== undefined) product.deliveryEta = String(deliveryEta).trim();
+    if (isVeg !== undefined) product.isVeg = isVeg === null ? null : Boolean(isVeg);
+    if (Array.isArray(tags)) product.tags = tags;
+    if (mrp !== undefined) {
+      const m = Number(mrp);
+      if (Number.isInteger(m) && m >= 0) product.mrp = m;
+    }
 
     if (sellingPrice !== undefined || req.body.sellingPricePaise !== undefined) {
       let finalSellingPrice;

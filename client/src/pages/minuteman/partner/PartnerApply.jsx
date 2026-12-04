@@ -94,56 +94,56 @@ const PartnerApply = () => {
 
   if (checkingExisting) {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center bg-[#050705]">
-        <div className="animate-spin rounded-full h-10 w-10 border-4 border-[#8FFF00] border-t-transparent"></div>
+      <div className="min-h-[60vh] flex items-center justify-center bg-[#FFFFFF]">
+        <div className="animate-spin rounded-full h-10 w-10 border-2 border-[#EBEBEB] border-t-[#E23744]"></div>
       </div>
     );
   }
 
   return (
-    <div className="max-w-3xl mx-auto px-4 py-12 text-[#F5F7F2]">
+    <div className="max-w-3xl mx-auto px-4 py-12 text-[#222222]">
       {/* Header */}
       <div className="text-center space-y-3 mb-10">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#151F15] border border-[#8FFF00]/30 text-[#8FFF00] text-xs font-bold uppercase tracking-wider">
-          <Zap className="w-3.5 h-3.5 fill-[#8FFF00]" /> Student Delivery Partner Program
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F7F7F7] border border-[#FFE1E4] text-[#E23744] text-xs font-bold uppercase tracking-wider">
+          <Zap className="w-3.5 h-3.5 fill-[#E23744]" /> Student Delivery Partner Program
         </div>
-        <h1 className="font-display font-black text-3xl sm:text-4xl text-[#F5F7F2]">
-          Deliver in your Hostel, <span className="text-[#8FFF00]">Earn on every drop</span>
+        <h1 className="font-display font-black text-3xl sm:text-4xl text-[#222222]">
+          Deliver in your Hostel, <span className="text-[#E23744]">Earn on every drop</span>
         </h1>
-        <p className="text-[#B1B9AF] text-sm max-w-xl mx-auto">
+        <p className="text-[#6A6A6A] text-sm max-w-xl mx-auto">
           Minute Man orders are fulfilled exclusively by campus residential students. Deliver packaged snacks and essentials within your assigned hostel block during your free time.
         </p>
       </div>
 
       {/* Existing application status */}
       {existingPartner ? (
-        <div className="bg-[#101710] border border-[#263323] rounded-3xl p-8 text-center space-y-6 shadow-2xl">
-          <div className="w-16 h-16 rounded-2xl bg-[#151F15] border border-[#263323] flex items-center justify-center mx-auto text-[#8FFF00]">
+        <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl p-8 text-center space-y-6 shadow-card">
+          <div className="w-16 h-16 rounded-2xl bg-[#F7F7F7] border border-[#EBEBEB] flex items-center justify-center mx-auto text-[#E23744]">
             {existingPartner.verificationStatus === 'APPROVED' ? (
-              <CheckCircle2 className="w-8 h-8 text-[#8FFF00]" />
+              <CheckCircle2 className="w-8 h-8 text-[#E23744]" />
             ) : existingPartner.verificationStatus === 'PENDING' ? (
-              <Clock className="w-8 h-8 text-[#FFB547]" />
+              <Clock className="w-8 h-8 text-[#E23744]" />
             ) : (
-              <AlertCircle className="w-8 h-8 text-[#FF5555]" />
+              <AlertCircle className="w-8 h-8 text-[#E23744]" />
             )}
           </div>
 
           <div className="space-y-2">
-            <h2 className="font-display font-bold text-2xl text-[#F5F7F2]">
+            <h2 className="font-display font-bold text-2xl text-[#222222]">
               Application Status:{' '}
               <span
                 className={
                   existingPartner.verificationStatus === 'APPROVED'
-                    ? 'text-[#8FFF00]'
+                    ? 'text-[#E23744]'
                     : existingPartner.verificationStatus === 'PENDING'
-                    ? 'text-[#FFB547]'
-                    : 'text-[#FF5555]'
+                    ? 'text-[#E23744]'
+                    : 'text-[#E23744]'
                 }
               >
                 {existingPartner.verificationStatus}
               </span>
             </h2>
-            <p className="text-xs text-[#B1B9AF] max-w-md mx-auto">
+            <p className="text-xs text-[#6A6A6A] max-w-md mx-auto">
               {existingPartner.verificationStatus === 'PENDING'
                 ? 'Your student delivery application is currently under review by the Campus Master Admin. Once verified, you will be able to turn on your availability and receive delivery requests.'
                 : existingPartner.verificationStatus === 'APPROVED'
@@ -152,18 +152,18 @@ const PartnerApply = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 max-w-md mx-auto text-left text-xs bg-[#151F15] p-4 rounded-2xl border border-[#263323]">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 max-w-md mx-auto text-left text-xs bg-[#F7F7F7] p-4 rounded-2xl border border-[#EBEBEB]">
             <div>
-              <span className="text-[#929B90] text-[10px] uppercase font-bold block">Hostel</span>
-              <span className="font-bold text-[#F5F7F2]">{existingPartner.hostelId?.name || 'Assigned'}</span>
+              <span className="text-[#6A6A6A] text-[10px] uppercase font-bold block">Hostel</span>
+              <span className="font-bold text-[#222222]">{existingPartner.hostelId?.name || 'Assigned'}</span>
             </div>
             <div>
-              <span className="text-[#929B90] text-[10px] uppercase font-bold block">Primary Block</span>
-              <span className="font-bold text-[#F5F7F2]">{existingPartner.primaryBlockId?.name || 'Assigned'}</span>
+              <span className="text-[#6A6A6A] text-[10px] uppercase font-bold block">Primary Block</span>
+              <span className="font-bold text-[#222222]">{existingPartner.primaryBlockId?.name || 'Assigned'}</span>
             </div>
             <div>
-              <span className="text-[#929B90] text-[10px] uppercase font-bold block">Payout per drop</span>
-              <span className="font-bold text-[#8FFF00]">₹{existingPartner.earningPerDelivery || 15}</span>
+              <span className="text-[#6A6A6A] text-[10px] uppercase font-bold block">Payout per drop</span>
+              <span className="font-bold text-[#E23744]">₹{existingPartner.earningPerDelivery || 15}</span>
             </div>
           </div>
 
@@ -186,12 +186,12 @@ const PartnerApply = () => {
         </div>
       ) : (
         /* Application Form */
-        <div className="bg-[#101710] border border-[#263323] rounded-3xl p-6 sm:p-10 shadow-2xl">
+        <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl p-6 sm:p-10 shadow-card">
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               {/* Student Registration / ID */}
               <div>
-                <label className="block text-xs font-bold text-[#B1B9AF] mb-2 uppercase tracking-wider">
+                <label className="block text-xs font-bold text-[#6A6A6A] mb-2 uppercase tracking-wider">
                   Student Registration #
                 </label>
                 <input
@@ -200,24 +200,24 @@ const PartnerApply = () => {
                   onChange={(e) => setStudentId(e.target.value)}
                   placeholder="e.g. 12325606"
                   required
-                  className="w-full bg-[#151F15] border border-[#263323] focus:border-[#8FFF00] rounded-xl px-4 py-3 text-sm text-[#F5F7F2] outline-none transition"
+                  className="w-full bg-[#F7F7F7] border border-[#EBEBEB] focus:border-[#E23744] rounded-xl px-4 py-3 text-sm text-[#222222] outline-none transition"
                 />
               </div>
 
               {/* Contact Phone */}
               <div>
-                <label className="block text-xs font-bold text-[#B1B9AF] mb-2 uppercase tracking-wider">
+                <label className="block text-xs font-bold text-[#6A6A6A] mb-2 uppercase tracking-wider">
                   WhatsApp / Phone Number
                 </label>
                 <div className="relative">
-                  <Phone className="w-4 h-4 text-[#929B90] absolute left-4 top-3.5" />
+                  <Phone className="w-4 h-4 text-[#6A6A6A] absolute left-4 top-3.5" />
                   <input
                     type="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+91 98765 43210"
                     required
-                    className="w-full bg-[#151F15] border border-[#263323] focus:border-[#8FFF00] rounded-xl pl-11 pr-4 py-3 text-sm text-[#F5F7F2] outline-none transition"
+                    className="w-full bg-[#F7F7F7] border border-[#EBEBEB] focus:border-[#E23744] rounded-xl pl-11 pr-4 py-3 text-sm text-[#222222] outline-none transition"
                   />
                 </div>
               </div>
@@ -226,14 +226,14 @@ const PartnerApply = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               {/* Hostel Selector */}
               <div>
-                <label className="block text-xs font-bold text-[#B1B9AF] mb-2 uppercase tracking-wider">
+                <label className="block text-xs font-bold text-[#6A6A6A] mb-2 uppercase tracking-wider">
                   Your Residential Hostel
                 </label>
                 <select
                   value={selectedHostelId}
                   onChange={(e) => handleHostelChange(e.target.value)}
                   required
-                  className="w-full bg-[#151F15] border border-[#263323] focus:border-[#8FFF00] rounded-xl px-4 py-3 text-sm text-[#F5F7F2] outline-none transition"
+                  className="w-full bg-[#F7F7F7] border border-[#EBEBEB] focus:border-[#E23744] rounded-xl px-4 py-3 text-sm text-[#222222] outline-none transition"
                 >
                   <option value="">Select your hostel...</option>
                   {hostels.map((h) => (
@@ -246,7 +246,7 @@ const PartnerApply = () => {
 
               {/* Block Selector */}
               <div>
-                <label className="block text-xs font-bold text-[#B1B9AF] mb-2 uppercase tracking-wider">
+                <label className="block text-xs font-bold text-[#6A6A6A] mb-2 uppercase tracking-wider">
                   Your Primary Block
                 </label>
                 <select
@@ -254,7 +254,7 @@ const PartnerApply = () => {
                   onChange={(e) => setSelectedBlockId(e.target.value)}
                   required
                   disabled={!selectedHostelId}
-                  className="w-full bg-[#151F15] border border-[#263323] focus:border-[#8FFF00] rounded-xl px-4 py-3 text-sm text-[#F5F7F2] outline-none transition disabled:opacity-50"
+                  className="w-full bg-[#F7F7F7] border border-[#EBEBEB] focus:border-[#E23744] rounded-xl px-4 py-3 text-sm text-[#222222] outline-none transition disabled:opacity-50"
                 >
                   <option value="">
                     {selectedHostelId ? 'Select your block...' : 'Select hostel first...'}
@@ -269,8 +269,8 @@ const PartnerApply = () => {
             </div>
 
             {/* Terms Notice */}
-            <div className="bg-[#151F15] p-4 rounded-2xl border border-[#263323] text-xs text-[#B1B9AF] space-y-2">
-              <div className="flex items-center gap-2 text-[#8FFF00] font-bold">
+            <div className="bg-[#F7F7F7] p-4 rounded-2xl border border-[#EBEBEB] text-xs text-[#6A6A6A] space-y-2">
+              <div className="flex items-center gap-2 text-[#E23744] font-bold">
                 <ShieldCheck className="w-4 h-4" /> Partner Code & Guidelines
               </div>
               <p>

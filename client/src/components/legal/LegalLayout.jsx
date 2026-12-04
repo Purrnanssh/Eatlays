@@ -1,17 +1,17 @@
 import { Link, useLocation } from 'react-router-dom';
-import { 
-  Shield, FileText, RefreshCw, Cookie, ArrowLeft, 
-  Calendar, AlertTriangle, ExternalLink, ChevronRight 
+import {
+  Shield, FileText, RefreshCw, Cookie, ArrowLeft,
+  Calendar, ChevronRight,
 } from 'lucide-react';
 import InfoNotice from './InfoNotice';
 
-const LegalLayout = ({ 
-  title, 
-  subtitle, 
-  lastUpdated = 'November 2026', 
+const LegalLayout = ({
+  title,
+  subtitle,
+  lastUpdated = 'November 2026',
   version = 'v1.0-draft',
   children,
-  tableOfContents = []
+  tableOfContents = [],
 }) => {
   const location = useLocation();
 
@@ -23,119 +23,92 @@ const LegalLayout = ({
   ];
 
   return (
-    <div className="min-h-screen bg-[#050705] text-[#F5F7F2] pb-20">
-      {/* Top Banner Notice */}
-      <div className="bg-[#101710] border-b border-[#263323] py-2.5 px-4 text-xs">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-[#8FFF00]">
-            <AlertTriangle className="w-4 h-4 shrink-0" />
-            <span className="font-bold uppercase tracking-wider text-[11px]">
-              Prototype Documentation – Pre-Launch Review Draft
-            </span>
-          </div>
-          <div className="flex items-center gap-4 text-[#929B90] text-[11px]">
-            <span>Version: <strong className="text-[#F5F7F2]">{version}</strong></span>
-            <span>•</span>
-            <span>Last Updated: <strong className="text-[#F5F7F2]">{lastUpdated}</strong></span>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Header */}
-      <header className="relative bg-gradient-to-b from-[#101710] to-[#050705] border-b border-[#263323] py-12 px-4 sm:px-6 lg:px-8 overflow-hidden">
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#8FFF00]/5 rounded-full blur-3xl pointer-events-none"></div>
-        
-        <div className="max-w-7xl mx-auto relative">
-          <Link 
-            to="/" 
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#8FFF00] hover:text-[#A3FF12] mb-6 transition-colors"
+    <div className="min-h-screen bg-[#FFFFFF] text-[#222222] pb-20">
+      {/* Header */}
+      <header className="bg-[#F7F7F7] border-b border-[#EBEBEB] py-12 sm:py-16">
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#6A6A6A] hover:text-[#222222] mb-6 transition-colors"
           >
-            <ArrowLeft className="w-3.5 h-3.5" /> Back to EatLays Campus Portal
+            <ArrowLeft className="w-4 h-4" /> Back to EatLays
           </Link>
 
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
-              <span className="inline-block px-3 py-1 rounded-full bg-[#151F15] border border-[#8FFF00]/30 text-[#8FFF00] text-xs font-bold uppercase tracking-wider mb-3">
-                Legal & Privacy Center
-              </span>
-              <h1 className="font-display font-black text-3xl sm:text-5xl text-[#F5F7F2] tracking-tight">
+              <p className="text-[13px] font-semibold text-[#E23744] mb-2">
+                Legal & privacy · {version}
+              </p>
+              <h1 className="font-display font-bold text-[34px] sm:text-[44px] text-[#222222] tracking-[-0.03em] leading-tight">
                 {title}
               </h1>
               {subtitle && (
-                <p className="text-sm sm:text-base text-[#B1B9AF] mt-3 max-w-3xl leading-relaxed">
+                <p className="text-[15px] sm:text-[16px] text-[#6A6A6A] mt-3 max-w-2xl leading-relaxed">
                   {subtitle}
                 </p>
               )}
             </div>
 
-            <div className="shrink-0 flex flex-wrap items-center gap-2">
-              <span className="px-3.5 py-1.5 rounded-xl bg-[#101710] border border-[#263323] text-xs font-bold text-[#8FFF00] flex items-center gap-1.5 shadow-sm">
-                <Calendar className="w-3.5 h-3.5" /> Effective: {lastUpdated}
+            <div className="shrink-0">
+              <span className="px-4 py-2 rounded-full bg-[#FFFFFF] border border-[#EBEBEB] text-[13px] font-medium text-[#6A6A6A] inline-flex items-center gap-1.5">
+                <Calendar className="w-3.5 h-3.5 text-[#E23744]" /> Updated {lastUpdated}
               </span>
             </div>
           </div>
         </div>
       </header>
 
-      {/* Prototype Status Callout */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+      <div className="max-w-[1200px] mx-auto px-5 sm:px-8 mt-8">
         <InfoNotice type="prototype" title="Academic & Prototype Status Disclosure">
           <p>
-            <strong>EatLays</strong> is an independent campus food pre-ordering prototype currently active in a closed university testbed environment (Lovely Professional University campus canteens). 
-            EatLays is <strong>not</strong> registered as a commercial company, partnership, or startup entity, does not possess a GSTIN registration, and does not claim official certification under the Digital Personal Data Protection Act, 2023. 
-            All food kiosk partners participate informally for prototype evaluation, and all in-app payments are currently simulated or handled via cash-on-counter pickup.
+            <strong>EatLays</strong> is an independent campus food pre-ordering prototype currently active in a university testbed environment (Lovely Professional University campus canteens).
+            EatLays is <strong>not</strong> registered as a commercial company, partnership, or startup entity, does not possess a GSTIN registration, and does not claim official certification under the Digital Personal Data Protection Act, 2023.
+            All in-app digital payments are simulated or handled via cash on pickup/delivery.
           </p>
         </InfoNotice>
       </div>
 
-      {/* Content Container with Sidebar Navigation */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
+      <div className="max-w-[1200px] mx-auto px-5 sm:px-8 mt-10">
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-          
-          {/* Sticky Sidebar Navigation */}
-          <aside className="lg:col-span-1 space-y-6">
-            <div className="bg-[#101710] border border-[#263323] rounded-3xl p-5 shadow-xl sticky top-24 space-y-5">
+          <aside className="lg:col-span-1">
+            <div className="bg-[#F7F7F7] border border-[#EBEBEB] rounded-[24px] p-5 sticky top-24 space-y-5">
               <div>
-                <h3 className="font-display font-bold text-xs uppercase tracking-wider text-[#8FFF00] mb-3">
-                  Legal Documents
+                <h3 className="font-display font-semibold text-[13px] text-[#6A6A6A] mb-3 px-2">
+                  Documents
                 </h3>
-                <nav className="space-y-1.5">
+                <nav className="space-y-1">
                   {navLinks.map((item) => {
                     const isActive = location.pathname === item.path;
                     return (
                       <Link
                         key={item.path}
                         to={item.path}
-                        className={`flex items-center justify-between p-2.5 rounded-xl text-xs font-bold transition-all ${
+                        className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-[13px] transition-colors ${
                           isActive
-                            ? 'bg-[#151F15] text-[#8FFF00] border border-[#8FFF00]/40 shadow-[0_0_12px_rgba(143,255,0,0.15)]'
-                            : 'text-[#B1B9AF] hover:text-[#F5F7F2] hover:bg-[#151F15]/50'
+                            ? 'bg-[#FFFFFF] text-[#222222] font-semibold border border-[#EBEBEB]'
+                            : 'text-[#6A6A6A] hover:text-[#222222] hover:bg-[#FFFFFF]/60 font-medium'
                         }`}
                       >
                         <div className="flex items-center gap-2.5">
-                          {item.icon}
+                          <span className={isActive ? 'text-[#E23744]' : 'text-[#8C8C8C]'}>{item.icon}</span>
                           <span>{item.name}</span>
                         </div>
-                        {isActive && <ChevronRight className="w-3.5 h-3.5 text-[#8FFF00]" />}
+                        {isActive && <ChevronRight className="w-3.5 h-3.5 text-[#E23744]" />}
                       </Link>
                     );
                   })}
                 </nav>
               </div>
 
-              {/* Table of Contents if provided */}
               {tableOfContents.length > 0 && (
-                <div className="pt-4 border-t border-[#263323]">
-                  <h4 className="font-display font-bold text-[11px] uppercase tracking-wider text-[#929B90] mb-2.5">
-                    On This Page
+                <div className="pt-4 border-t border-[#EBEBEB]">
+                  <h4 className="font-display font-semibold text-[12px] text-[#8C8C8C] mb-2.5 px-2">
+                    On this page
                   </h4>
-                  <ul className="space-y-1.5 text-xs text-[#B1B9AF]">
+                  <ul className="space-y-1.5 text-[13px] text-[#6A6A6A] px-2">
                     {tableOfContents.map((section, idx) => (
                       <li key={idx}>
-                        <a
-                          href={`#${section.id}`}
-                          className="hover:text-[#8FFF00] transition-colors block py-0.5 line-clamp-1"
-                        >
+                        <a href={`#${section.id}`} className="hover:text-[#E23744] transition-colors block py-0.5 line-clamp-1">
                           {section.title}
                         </a>
                       </li>
@@ -144,39 +117,32 @@ const LegalLayout = ({
                 </div>
               )}
 
-              {/* Contact Notice */}
-              <div className="pt-4 border-t border-[#263323] text-xs text-[#929B90] space-y-1">
-                <p className="font-bold text-[#F5F7F2]">Questions or Grievances?</p>
-                <p className="text-[11px]">
-                  Campus Dining Prototype Lead: <br />
-                  <span className="font-mono text-[#8FFF00]">[privacy@eatlays.campus]</span>
-                </p>
+              <div className="pt-4 border-t border-[#EBEBEB] text-[12px] text-[#6A6A6A] px-2 space-y-1">
+                <p className="font-semibold text-[#222222]">Questions?</p>
+                <p className="text-[#E23744] font-medium">privacy@eatlays.campus</p>
               </div>
             </div>
           </aside>
 
-          {/* Main Document Content */}
           <main className="lg:col-span-3">
-            <div className="bg-[#101710] border border-[#263323] rounded-3xl p-6 sm:p-10 shadow-2xl space-y-8">
+            <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-[24px] p-6 sm:p-10 space-y-8">
               {children}
 
-              {/* Document Signoff / Pre-Launch Notice */}
-              <div className="mt-12 pt-8 border-t border-[#263323] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#929B90]">
-                <p>EatLays Campus Pre-Order Initiative • Document Ref: {version}</p>
-                <a 
-                  href="#top" 
-                  className="text-[#8FFF00] hover:text-[#A3FF12] font-bold"
+              <div className="mt-12 pt-8 border-t border-[#EBEBEB] flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-[#6A6A6A]">
+                <p>EatLays Campus Prototype · Ref: {version}</p>
+                <a
+                  href="#top"
+                  className="text-[#E23744] hover:text-[#B71C2B] font-semibold transition-colors"
                   onClick={(e) => {
                     e.preventDefault();
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
                 >
-                  ↑ Return to Top
+                  Back to top
                 </a>
               </div>
             </div>
           </main>
-
         </div>
       </div>
     </div>
@@ -184,4 +150,3 @@ const LegalLayout = ({
 };
 
 export default LegalLayout;
-

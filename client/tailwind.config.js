@@ -17,72 +17,68 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Electric Neon Lime Brand Palette
-        'electric-lime': '#8FFF00',
-        'neon-highlight': '#A3FF12',
-        'lime-hover': '#70D900',
-        'neo-lime': '#8FFF00',
-        'bright-lime': '#A3FF12',
-        'deep-lime': '#70D900',
-        'soft-lime': '#A3FF12',
-        
-        // Pure Dark Backgrounds & Surfaces
-        'main-bg': '#050705',
-        'secondary-bg': '#090C09',
-        'dark-section': '#070A07',
-        'forest-black': '#050705',
-        'ink-black': '#090C09',
-        'surface-dark': '#101710',
-        'surface-elevated': '#151F15',
-        'surface-secondary': '#1B271B',
-        
-        // Borders
-        'border-dark': '#263323',
-        'border-subtle': '#1B261B',
-        'border-lime': 'rgba(143, 255, 0, 0.35)',
-        
-        // Typography Colors
-        'primary-white': '#F5F7F2',
-        'secondary-text': '#B1B9AF',
-        'muted-text': '#929B90',
-        
-        // Semantic / Status
-        success: '#8FFF00',
-        warning: '#FFB547',
-        error: '#FF5555',
-        info: '#67A6C8',
-
+        brand: {
+          DEFAULT: '#E23744',
+          hover: '#C81E2E',
+          dark: '#A51422',
+          soft: '#FFF1F2',
+          tint: '#FFE1E4',
+        },
+        rausch: '#E23744',
+        'rausch-dark': '#C81E2E',
+        canvas: '#FFFFFF',
+        offwhite: '#F7F7F7',
+        'offwhite-hover': '#EBEBEB',
+        ink: {
+          DEFAULT: '#222222',
+          secondary: '#6A6A6A',
+          muted: '#8C8C8C',
+        },
+        line: {
+          DEFAULT: '#EBEBEB',
+          strong: '#DDDDDD',
+        },
         primary: {
-          DEFAULT: '#8FFF00',
-          hover: '#A3FF12',
-          dark: '#70D900',
-          soft: '#A3FF12'
+          DEFAULT: '#E23744',
+          hover: '#C81E2E',
+          dark: '#A51422',
+          soft: '#FFF1F2',
         },
         accent: {
-          DEFAULT: '#8FFF00',
-          hover: '#A3FF12',
-          dark: '#70D900',
-          light: '#A3FF12'
+          DEFAULT: '#E23744',
+          hover: '#C81E2E',
+          dark: '#A51422',
+          light: '#FFF1F2',
         },
-        background: '#050705',
-        surface: '#101710',
-        'brand-dark': '#050705',
-        'text-primary': '#F5F7F2',
-        'text-secondary': '#B1B9AF',
-        'text-muted': '#929B90',
+        fresh: {
+          DEFAULT: '#16A34A',
+          dark: '#15803D',
+          soft: '#ECFDF3',
+        },
+        background: '#FFFFFF',
+        surface: '#F7F7F7',
+        'text-primary': '#222222',
+        'text-secondary': '#6A6A6A',
+        'text-muted': '#8C8C8C',
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-        display: ['Manrope', 'Inter', 'sans-serif'],
+        sans: ['Figtree', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', '"Helvetica Neue"', 'Arial', 'sans-serif'],
+        display: ['Figtree', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"Helvetica Neue"', 'Arial', 'sans-serif'],
+        cursive: ['Figtree', 'sans-serif'],
       },
       boxShadow: {
-        'lime-sm': '0 2px 8px rgba(143, 255, 0, 0.15)',
-        'lime-glow': '0 0 18px rgba(143, 255, 0, 0.16)',
-        'lime-glow-lg': '0 0 28px rgba(143, 255, 0, 0.32)',
-        'dark-card': '0 8px 30px rgba(0, 0, 0, 0.75)',
-        'dark-elevated': '0 12px 40px rgba(0, 0, 0, 0.85)',
-      }
+        subtle: '0 1px 2px rgba(0, 0, 0, 0.08)',
+        card: '0 2px 8px rgba(0, 0, 0, 0.08)',
+        'card-hover': '0 6px 16px rgba(0, 0, 0, 0.12)',
+        float: '0 6px 20px rgba(0, 0, 0, 0.2)',
+        search: '0 3px 12px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.08)',
+        'search-active': '0 6px 20px rgba(0, 0, 0, 0.2)',
+        menu: '0 2px 16px rgba(0, 0, 0, 0.12)',
+      },
+      transitionTimingFunction: {
+        airy: 'cubic-bezier(0.2, 0, 0, 1)',
+      },
     },
   },
   plugins: [],
-}
+};

@@ -116,12 +116,12 @@ const MMHostelsView = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-[#263323]">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-[#EBEBEB]">
         <div>
-          <h2 className="font-display font-black text-2xl text-[#F5F7F2] flex items-center gap-2">
-            <Building2 className="w-6 h-6 text-[#8FFF00]" /> Hostel & Block Management
+          <h2 className="font-display font-black text-2xl text-[#222222] flex items-center gap-2">
+            <Building2 className="w-6 h-6 text-[#E23744]" /> Hostel & Block Management
           </h2>
-          <p className="text-xs text-[#B1B9AF]">
+          <p className="text-xs text-[#6A6A6A]">
             Configured 13 boys hostels, 12 girls hostels, and university apartments with mapped fulfilment hubs
           </p>
         </div>
@@ -138,23 +138,23 @@ const MMHostelsView = () => {
         {hostels.map((h) => (
           <div
             key={h._id}
-            className={`bg-[#101710] border rounded-3xl p-5 space-y-4 shadow-xl transition ${
-              h.isActive ? 'border-[#263323] hover:border-[#8FFF00]/40' : 'border-red-900/30 opacity-75'
+            className={`bg-[#FFFFFF] border rounded-3xl p-5 space-y-4 shadow-subtle transition ${
+              h.isActive ? 'border-[#EBEBEB] hover:border-[#FFE1E4]' : 'border-[#FFE1E4] opacity-75'
             }`}
           >
             <div className="flex items-center justify-between">
               <div>
-                <span className="font-mono font-bold text-xs text-[#8FFF00]">{h.hostelId}</span>
-                <h3 className="font-display font-bold text-base text-[#F5F7F2]">{h.name}</h3>
+                <span className="font-mono font-bold text-xs text-[#E23744]">{h.hostelId}</span>
+                <h3 className="font-display font-bold text-base text-[#222222]">{h.name}</h3>
               </div>
               <div className="flex items-center gap-2">
                 <span
                   className={`px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase ${
                     h.category === 'BOYS'
-                      ? 'bg-[#151F15] text-[#67A6C8] border border-[#67A6C8]/40'
+                      ? 'bg-[#F7F7F7] text-[#222222] border border-[#EBEBEB]'
                       : h.category === 'GIRLS'
-                      ? 'bg-[#151F15] text-[#FF5555] border border-[#FF5555]/40'
-                      : 'bg-[#151F15] text-[#8FFF00] border border-[#8FFF00]/40'
+                      ? 'bg-[#F7F7F7] text-[#E23744] border border-[#FFE1E4]'
+                      : 'bg-[#F7F7F7] text-[#E23744] border border-[#FFE1E4]'
                   }`}
                 >
                   {h.category.replace('_', ' ')}
@@ -164,8 +164,8 @@ const MMHostelsView = () => {
                   title={h.isActive ? 'Click to deactivate' : 'Click to activate'}
                   className={`px-2 py-0.5 text-[9px] font-bold rounded-md uppercase border ${
                     h.isActive
-                      ? 'bg-emerald-950/40 text-emerald-400 border-emerald-800/40'
-                      : 'bg-red-950/40 text-red-400 border-red-800/40'
+                      ? 'bg-[#F7F7F7] text-[#222222] border-[#EBEBEB]'
+                      : 'bg-[#FFF1F2] text-[#E23744] border-[#FFE1E4]'
                   }`}
                 >
                   {h.isActive ? 'ACTIVE' : 'INACTIVE'}
@@ -174,23 +174,23 @@ const MMHostelsView = () => {
             </div>
 
             {/* Resident Types */}
-            <div className="flex items-center gap-2 text-[10px] text-[#929B90]">
+            <div className="flex items-center gap-2 text-[10px] text-[#6A6A6A]">
               <span className="font-bold uppercase">Residents:</span>
-              <span className="text-[#F5F7F2] font-semibold bg-[#151F15] px-2 py-0.5 rounded-md border border-[#263323]">
+              <span className="text-[#222222] font-semibold bg-[#F7F7F7] px-2 py-0.5 rounded-md border border-[#EBEBEB]">
                 {h.residentTypes?.join(' & ') || 'STUDENT'}
               </span>
             </div>
 
-            <div className="text-xs text-[#B1B9AF] space-y-1">
-              <span className="text-[10px] uppercase font-bold text-[#929B90] block">Assigned Fulfilment Hub</span>
-              <p className="font-medium text-[#F5F7F2]">
+            <div className="text-xs text-[#6A6A6A] space-y-1">
+              <span className="text-[10px] uppercase font-bold text-[#6A6A6A] block">Assigned Fulfilment Hub</span>
+              <p className="font-medium text-[#222222]">
                 {h.inventoryLocationId?.name || 'Default Central Hub'}
               </p>
             </div>
 
             {/* Blocks */}
-            <div className="space-y-1.5 pt-2 border-t border-[#263323]">
-              <div className="flex items-center justify-between text-[10px] font-bold uppercase text-[#929B90]">
+            <div className="space-y-1.5 pt-2 border-t border-[#EBEBEB]">
+              <div className="flex items-center justify-between text-[10px] font-bold uppercase text-[#6A6A6A]">
                 <span>Configured Blocks ({h.blocks?.length || 0})</span>
                 <button
                   onClick={() => {
@@ -200,7 +200,7 @@ const MMHostelsView = () => {
                     setIsDeliveryEligible(true);
                     setBlockModalOpen(true);
                   }}
-                  className="text-[#8FFF00] hover:underline"
+                  className="text-[#E23744] hover:underline"
                 >
                   + Add Block
                 </button>
@@ -214,8 +214,8 @@ const MMHostelsView = () => {
                     title={b.isDeliveryEligible ? 'Delivery eligible (Click to toggle)' : 'Delivery disabled (Click to enable)'}
                     className={`cursor-pointer px-2.5 py-1 rounded-xl border text-xs font-mono font-semibold transition ${
                       b.isDeliveryEligible
-                        ? 'bg-[#151F15] border-[#263323] text-[#F5F7F2] hover:border-[#8FFF00]'
-                        : 'bg-red-950/30 border-red-800/40 text-red-300 line-through'
+                        ? 'bg-[#F7F7F7] border-[#EBEBEB] text-[#222222] hover:border-[#E23744]'
+                        : 'bg-[#FFF1F2] border-[#FFE1E4] text-[#E23744] line-through'
                     }`}
                   >
                     {b.name}
@@ -229,18 +229,18 @@ const MMHostelsView = () => {
 
       {/* CREATE HOSTEL MODAL */}
       {hostelModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-          <div className="bg-[#101710] border border-[#263323] rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl space-y-6">
-            <div className="flex items-center justify-between pb-3 border-b border-[#263323]">
-              <h3 className="font-display font-black text-lg text-[#F5F7F2]">Add Residential Hostel</h3>
-              <button onClick={() => setHostelModalOpen(false)} className="text-[#929B90] hover:text-[#F5F7F2]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#222222]/45 backdrop-blur-sm">
+          <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-card space-y-6">
+            <div className="flex items-center justify-between pb-3 border-b border-[#EBEBEB]">
+              <h3 className="font-display font-black text-lg text-[#222222]">Add Residential Hostel</h3>
+              <button onClick={() => setHostelModalOpen(false)} className="text-[#6A6A6A] hover:text-[#222222]">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <form onSubmit={handleCreateHostel} className="space-y-4">
               <div>
-                <label className="block text-[10px] font-bold uppercase text-[#929B90] mb-2 tracking-wider">
+                <label className="block text-[10px] font-bold uppercase text-[#6A6A6A] mb-2 tracking-wider">
                   Hostel Code / ID
                 </label>
                 <input
@@ -249,12 +249,12 @@ const MMHostelsView = () => {
                   value={hostelId}
                   onChange={(e) => setHostelId(e.target.value.toUpperCase())}
                   required
-                  className="w-full bg-[#151F15] border border-[#263323] focus:border-[#8FFF00] rounded-xl px-4 py-2.5 text-xs text-[#F5F7F2] outline-none font-mono"
+                  className="w-full bg-[#F7F7F7] border border-[#EBEBEB] focus:border-[#E23744] rounded-xl px-4 py-2.5 text-xs text-[#222222] outline-none font-mono"
                 />
               </div>
 
               <div>
-                <label className="block text-[10px] font-bold uppercase text-[#929B90] mb-2 tracking-wider">
+                <label className="block text-[10px] font-bold uppercase text-[#6A6A6A] mb-2 tracking-wider">
                   Hostel Display Name
                 </label>
                 <input
@@ -263,12 +263,12 @@ const MMHostelsView = () => {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   required
-                  className="w-full bg-[#151F15] border border-[#263323] focus:border-[#8FFF00] rounded-xl px-4 py-2.5 text-xs text-[#F5F7F2] outline-none"
+                  className="w-full bg-[#F7F7F7] border border-[#EBEBEB] focus:border-[#E23744] rounded-xl px-4 py-2.5 text-xs text-[#222222] outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-[10px] font-bold uppercase text-[#929B90] mb-2 tracking-wider">
+                <label className="block text-[10px] font-bold uppercase text-[#6A6A6A] mb-2 tracking-wider">
                   Category
                 </label>
                 <select
@@ -280,7 +280,7 @@ const MMHostelsView = () => {
                       setResidentTypeSelect('BOTH');
                     }
                   }}
-                  className="w-full bg-[#151F15] border border-[#263323] focus:border-[#8FFF00] rounded-xl px-4 py-2.5 text-xs text-[#F5F7F2] outline-none"
+                  className="w-full bg-[#F7F7F7] border border-[#EBEBEB] focus:border-[#E23744] rounded-xl px-4 py-2.5 text-xs text-[#222222] outline-none"
                 >
                   <option value="BOYS">Boys Hostel</option>
                   <option value="GIRLS">Girls Hostel</option>
@@ -290,13 +290,13 @@ const MMHostelsView = () => {
               </div>
 
               <div>
-                <label className="block text-[10px] font-bold uppercase text-[#929B90] mb-2 tracking-wider">
+                <label className="block text-[10px] font-bold uppercase text-[#6A6A6A] mb-2 tracking-wider">
                   Eligible Resident Types
                 </label>
                 <select
                   value={residentTypeSelect}
                   onChange={(e) => setResidentTypeSelect(e.target.value)}
-                  className="w-full bg-[#151F15] border border-[#263323] focus:border-[#8FFF00] rounded-xl px-4 py-2.5 text-xs text-[#F5F7F2] outline-none"
+                  className="w-full bg-[#F7F7F7] border border-[#EBEBEB] focus:border-[#E23744] rounded-xl px-4 py-2.5 text-xs text-[#222222] outline-none"
                 >
                   <option value="STUDENT">Students Only</option>
                   <option value="BOTH">Students and Teachers (University Apartment)</option>
@@ -305,13 +305,13 @@ const MMHostelsView = () => {
               </div>
 
               <div>
-                <label className="block text-[10px] font-bold uppercase text-[#929B90] mb-2 tracking-wider">
+                <label className="block text-[10px] font-bold uppercase text-[#6A6A6A] mb-2 tracking-wider">
                   Assigned Fulfilment Hub
                 </label>
                 <select
                   value={inventoryLocationId}
                   onChange={(e) => setInventoryLocationId(e.target.value)}
-                  className="w-full bg-[#151F15] border border-[#263323] focus:border-[#8FFF00] rounded-xl px-4 py-2.5 text-xs text-[#F5F7F2] outline-none"
+                  className="w-full bg-[#F7F7F7] border border-[#EBEBEB] focus:border-[#E23744] rounded-xl px-4 py-2.5 text-xs text-[#222222] outline-none"
                 >
                   <option value="">Default Central Hub</option>
                   {locations.map((loc) => (
@@ -326,7 +326,7 @@ const MMHostelsView = () => {
                 <button
                   type="button"
                   onClick={() => setHostelModalOpen(false)}
-                  className="w-1/3 bg-[#151F15] text-[#B1B9AF] py-2.5 rounded-xl text-xs font-bold border border-[#263323]"
+                  className="w-1/3 bg-[#F7F7F7] text-[#6A6A6A] py-2.5 rounded-xl text-xs font-bold border border-[#EBEBEB]"
                 >
                   Cancel
                 </button>
@@ -341,20 +341,20 @@ const MMHostelsView = () => {
 
       {/* CREATE BLOCK MODAL */}
       {blockModalOpen && targetHostel && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-          <div className="bg-[#101710] border border-[#263323] rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl space-y-6">
-            <div className="flex items-center justify-between pb-3 border-b border-[#263323]">
-              <h3 className="font-display font-black text-lg text-[#F5F7F2]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#222222]/45 backdrop-blur-sm">
+          <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-card space-y-6">
+            <div className="flex items-center justify-between pb-3 border-b border-[#EBEBEB]">
+              <h3 className="font-display font-black text-lg text-[#222222]">
                 Add Block to {targetHostel.name}
               </h3>
-              <button onClick={() => setBlockModalOpen(false)} className="text-[#929B90] hover:text-[#F5F7F2]">
+              <button onClick={() => setBlockModalOpen(false)} className="text-[#6A6A6A] hover:text-[#222222]">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <form onSubmit={handleCreateBlock} className="space-y-4">
               <div>
-                <label className="block text-[10px] font-bold uppercase text-[#929B90] mb-2 tracking-wider">
+                <label className="block text-[10px] font-bold uppercase text-[#6A6A6A] mb-2 tracking-wider">
                   Block Code / ID
                 </label>
                 <input
@@ -363,12 +363,12 @@ const MMHostelsView = () => {
                   value={blockId}
                   onChange={(e) => setBlockId(e.target.value.toUpperCase())}
                   required
-                  className="w-full bg-[#151F15] border border-[#263323] focus:border-[#8FFF00] rounded-xl px-4 py-2.5 text-xs text-[#F5F7F2] outline-none font-mono"
+                  className="w-full bg-[#F7F7F7] border border-[#EBEBEB] focus:border-[#E23744] rounded-xl px-4 py-2.5 text-xs text-[#222222] outline-none font-mono"
                 />
               </div>
 
               <div>
-                <label className="block text-[10px] font-bold uppercase text-[#929B90] mb-2 tracking-wider">
+                <label className="block text-[10px] font-bold uppercase text-[#6A6A6A] mb-2 tracking-wider">
                   Block Display Name
                 </label>
                 <input
@@ -377,19 +377,19 @@ const MMHostelsView = () => {
                   value={blockName}
                   onChange={(e) => setBlockName(e.target.value)}
                   required
-                  className="w-full bg-[#151F15] border border-[#263323] focus:border-[#8FFF00] rounded-xl px-4 py-2.5 text-xs text-[#F5F7F2] outline-none"
+                  className="w-full bg-[#F7F7F7] border border-[#EBEBEB] focus:border-[#E23744] rounded-xl px-4 py-2.5 text-xs text-[#222222] outline-none"
                 />
               </div>
 
-              <div className="flex items-center gap-3 p-3 bg-[#151F15] border border-[#263323] rounded-xl">
+              <div className="flex items-center gap-3 p-3 bg-[#F7F7F7] border border-[#EBEBEB] rounded-xl">
                 <input
                   type="checkbox"
                   id="deliveryEligibleCheck"
                   checked={isDeliveryEligible}
                   onChange={(e) => setIsDeliveryEligible(e.target.checked)}
-                  className="w-4 h-4 accent-[#8FFF00] rounded"
+                  className="w-4 h-4 accent-[#E23744] rounded"
                 />
-                <label htmlFor="deliveryEligibleCheck" className="text-xs text-[#F5F7F2] font-semibold cursor-pointer">
+                <label htmlFor="deliveryEligibleCheck" className="text-xs text-[#222222] font-semibold cursor-pointer">
                   Eligible for Room Delivery
                 </label>
               </div>
@@ -398,7 +398,7 @@ const MMHostelsView = () => {
                 <button
                   type="button"
                   onClick={() => setBlockModalOpen(false)}
-                  className="w-1/3 bg-[#151F15] text-[#B1B9AF] py-2.5 rounded-xl text-xs font-bold border border-[#263323]"
+                  className="w-1/3 bg-[#F7F7F7] text-[#6A6A6A] py-2.5 rounded-xl text-xs font-bold border border-[#EBEBEB]"
                 >
                   Cancel
                 </button>

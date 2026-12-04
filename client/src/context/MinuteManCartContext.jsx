@@ -77,11 +77,6 @@ export const MinuteManCartProvider = ({ children }) => {
         return prev;
       }
 
-      toast.success(`Added ${product.name} to Minute Bag`, {
-        icon: '🛍️',
-        style: { background: '#101710', color: '#F5F7F2', border: '1px solid #8FFF00' },
-      });
-
       if (existing) {
         return prev.map((item) =>
           item.productId === product._id
@@ -153,7 +148,6 @@ export const MinuteManCartProvider = ({ children }) => {
    */
   const removeFromCart = (productId) => {
     setCartItems((prev) => prev.filter((item) => item.productId !== productId));
-    toast('Removed item from bag', { icon: '🗑️' });
   };
 
   /**

@@ -21,6 +21,11 @@ const minuteManCategorySchema = new mongoose.Schema({
     type: String,
     default: 'ShoppingBag',
   },
+  image: {
+    type: String,
+    default: '',
+    trim: true,
+  },
   displayOrder: {
     type: Number,
     default: 0,

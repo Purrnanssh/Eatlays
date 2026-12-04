@@ -1,531 +1,1152 @@
-import { useState, useEffect, useCallback } from 'react';
-import { Link } from 'react-router-dom';
-import axios from 'axios';
+import { useState, useEffect, useLayoutEffect, useCallback, useMemo, useRef } from 'react';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useMinuteManCart } from '../../context/MinuteManCartContext';
-import { useAuth } from '../../hooks/useAuth';
+import { useSavedItems } from '../../hooks/useSavedItems';
+import GroceryProductCard from '../../components/minuteman/GroceryProductCard';
 import ProductDetailModal from '../../components/minuteman/ProductDetailModal';
 import DestinationModal from '../../components/minuteman/DestinationModal';
-import { 
-  Zap, 
-  Search, 
-  MapPin, 
-  ShoppingBag, 
-  Plus, 
-  Minus, 
-  CheckCircle2, 
-  Clock, 
-  Sparkles, 
-  ArrowRight,
-  Flame,
-  Coffee,
-  Cookie,
-  Package,
-  Sun,
-  Smile,
-  Bookmark,
-  SlidersHorizontal,
+import { lockScroll } from '../../utils/scrollLock';
+import { resolveMinuteManCategoryImage } from '../../utils/minutemanCategoryImages';
+import {
+  FEATURED_AISLE_ORDER,
+  PACKSHOT_FALLBACK,
+  SUBCATEGORY_ORDER,
+  formatRupeeClean,
+  getCategoryTheme,
+  getProductPricing,
+  getSubcategoryIcon,
+} from '../../utils/minutemanCatalogMeta';
+import {
+  fetchMinuteManCategories,
+  fetchMinuteManDestination,
+  fetchMinuteManProducts,
+  getCachedMinuteManCategories,
+  getCachedMinuteManDestination,
+  getCachedMinuteManProducts,
+  setCachedMinuteManDestination,
+} from '../../utils/minutemanCache';
+import {
+  Search,
+  MapPin,
+  ShoppingBag,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   RefreshCw,
-  UtensilsCrossed,
-  Info
+  Info,
+  ArrowRight,
+  X,
+  SlidersHorizontal,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 
-const CATEGORY_ICONS = {
-  Cookie,
-  Flame,
-  Coffee,
-  Sparkles,
-  Package,
-  Sun,
-  Smile,
-  Bookmark,
-  ShoppingBag,
+const SORT_OPTIONS = [
+  { value: 'featured', label: 'Recommended' },
+  { value: 'discount_desc', label: 'Biggest savings' },
+  { value: 'price_asc', label: 'Price: low to high' },
+  { value: 'price_desc', label: 'Price: high to low' },
+  { value: 'name_asc', label: 'Name: A to Z' },
+];
+
+const QUICK_FILTERS = [
+  { id: 'all', label: 'Everything' },
+  { id: 'bestsellers', label: 'Bestsellers' },
+  { id: 'deals', label: 'Top deals' },
+  { id: 'under50', label: 'Under ₹50' },
+  { id: 'saved', label: 'Saved' },
+];
+
+const DEFAULT_FILTERS = { sort: 'featured', show: 'all' };
+const countActive = (f) => Number(f.sort !== DEFAULT_FILTERS.sort) + Number(f.show !== DEFAULT_FILTERS.show);
+
+/** Pure product matcher shared by the grid and the filter sheet's live count. */
+const matchProducts = (products, { categoryId, subcategory, show, query, savedIds }) => {
+  const q = query.trim().toLowerCase();
+  return products.filter((prod) => {
+    const catId = prod.categoryId?._id || prod.categoryId;
+    if (categoryId && String(catId) !== String(categoryId)) return false;
+    if (categoryId && subcategory && (prod.subcategory || 'General') !== subcategory) return false;
+
+    if (show === 'bestsellers') {
+      if (!(prod.isFeatured || (prod.tags || []).includes('Bestseller'))) return false;
+    } else if (show === 'deals') {
+      if (getProductPricing(prod).discountPercent < 10) return false;
+    } else if (show === 'under50') {
+      if (getProductPricing(prod).price > 50) return false;
+    } else if (show === 'saved') {
+      if (!savedIds.includes(prod._id)) return false;
+    }
+
+    if (!q) return true;
+    return [prod.name, prod.brand, prod.subcategory, prod.categoryId?.name, prod.description, ...(prod.tags || [])]
+      .filter(Boolean)
+      .join(' ')
+      .toLowerCase()
+      .includes(q);
+  });
 };
 
-const formatPrice = (prod) => {
-  if (!prod) return '0.00';
-  if (prod.sellingPriceRupees) return prod.sellingPriceRupees;
-  if (prod.sellingPrice >= 100 && Number.isInteger(prod.sellingPrice)) {
-    return (prod.sellingPrice / 100).toFixed(2);
-  }
-  return Number(prod.sellingPrice).toFixed(2);
+const Chip = ({ active, onClick, children, size = 'md' }) => (
+  <button
+    type="button"
+    onClick={onClick}
+    aria-pressed={active}
+    className={`shrink-0 ${size === 'sm' ? 'h-9 px-4 text-[13.5px]' : 'h-10 px-4 text-[14px]'} rounded-full font-medium whitespace-nowrap border transition-colors focus-ring ${
+      active
+        ? 'bg-[#222222] border-[#222222] text-white'
+        : 'bg-white border-[#E6E6E6] text-[#222222] hover:border-[#222222]'
+    }`}
+  >
+    {children}
+  </button>
+);
+
+/** Same sheet language as Kitchens: bottom sheet on phones, centred dialog on larger screens. */
+const FilterSheet = ({ initial, countFor, onApply, onClose }) => {
+  const [draft, setDraft] = useState(initial);
+  const set = (patch) => setDraft((d) => ({ ...d, ...patch }));
+  const resultCount = countFor(draft);
+
+  useEffect(() => {
+    const onKey = (e) => e.key === 'Escape' && onClose();
+    const unlock = lockScroll();
+    document.addEventListener('keydown', onKey);
+    return () => {
+      unlock();
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [onClose]);
+
+  return (
+    <div className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center sm:p-6" role="dialog" aria-modal="true" aria-labelledby="mm-filters-title">
+      <button type="button" aria-label="Close filters" onClick={onClose} className="absolute inset-0 bg-black/40 animate-fade-in cursor-default" />
+
+      <div className="relative w-full sm:max-w-[520px] max-h-[88vh] flex flex-col bg-white rounded-t-[28px] sm:rounded-[28px] shadow-float animate-sheet-up">
+        <header className="relative flex items-center justify-center h-16 border-b border-[#EBEBEB] shrink-0">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="absolute left-4 w-9 h-9 rounded-full flex items-center justify-center hover:bg-[#F3F3F3] transition-colors focus-ring"
+          >
+            <X className="w-[18px] h-[18px]" strokeWidth={2.2} />
+          </button>
+          <h2 id="mm-filters-title" className="text-[16px] font-semibold">Filters</h2>
+        </header>
+
+        <div className="overflow-y-auto overscroll-contain px-6">
+          <section className="py-6 border-b border-[#EBEBEB]">
+            <h3 className="text-[18px] font-semibold tracking-[-0.01em] text-[#222222] mb-4">Sort by</h3>
+            <div className="flex flex-wrap gap-2">
+              {SORT_OPTIONS.map((o) => (
+                <Chip key={o.value} active={draft.sort === o.value} onClick={() => set({ sort: o.value })}>
+                  {o.label}
+                </Chip>
+              ))}
+            </div>
+          </section>
+          <section className="py-6">
+            <h3 className="text-[18px] font-semibold tracking-[-0.01em] text-[#222222] mb-4">Show</h3>
+            <div className="flex flex-wrap gap-2">
+              {QUICK_FILTERS.map((o) => (
+                <Chip key={o.id} active={draft.show === o.id} onClick={() => set({ show: o.id })}>
+                  {o.label}
+                </Chip>
+              ))}
+            </div>
+          </section>
+        </div>
+
+        <footer className="flex items-center justify-between gap-4 px-6 py-4 border-t border-[#EBEBEB] shrink-0">
+          <button
+            type="button"
+            onClick={() => setDraft(DEFAULT_FILTERS)}
+            disabled={countActive(draft) === 0}
+            className="h-10 px-4 -ml-4 rounded-full text-[15px] font-semibold text-[#222222] hover:bg-[#F7F7F7] transition-colors focus-ring disabled:text-[#B0B0B0] disabled:hover:bg-transparent"
+          >
+            Clear all
+          </button>
+          <button
+            type="button"
+            onClick={() => onApply(draft)}
+            className="h-12 px-6 rounded-xl bg-[#222222] hover:bg-black text-white text-[15px] font-semibold tabular-nums transition-colors focus-ring"
+          >
+            {resultCount === 0 ? 'No items match' : `Show ${resultCount} item${resultCount !== 1 ? 's' : ''}`}
+          </button>
+        </footer>
+      </div>
+    </div>
+  );
 };
+
+const FULL_GRID =
+  'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3.5 sm:gap-4 lg:gap-5';
+
+/* ───────────────────────── Horizontal Arrow Carousel ───────────────────────── */
+
+const ShelfArrow = ({ dir, disabled, onClick }) => (
+  <button
+    type="button"
+    onClick={onClick}
+    disabled={disabled}
+    aria-label={dir < 0 ? 'Scroll left' : 'Scroll right'}
+    className="w-8 h-8 rounded-full border border-[#E5E0D8] bg-white hover:border-[#222222] text-[#222222] flex items-center justify-center transition-colors disabled:opacity-30 disabled:hover:border-[#E5E0D8] disabled:cursor-not-allowed focus-ring"
+  >
+    {dir < 0 ? (
+      <ChevronLeft className="w-4 h-4" strokeWidth={2.5} />
+    ) : (
+      <ChevronRight className="w-4 h-4" strokeWidth={2.5} />
+    )}
+  </button>
+);
+
+const AisleCarousel = ({
+  id,
+  title,
+  subtitle,
+  count,
+  actionLabel = 'See all',
+  onAction,
+  badge,
+  children,
+  className = '',
+}) => {
+  const scroller = useRef(null);
+  const [edges, setEdges] = useState({ prev: false, next: true });
+
+  const updateEdges = useCallback(() => {
+    const el = scroller.current;
+    if (!el) return;
+    setEdges({
+      prev: el.scrollLeft > 6,
+      next: el.scrollLeft + el.clientWidth < el.scrollWidth - 6,
+    });
+  }, []);
+
+  useEffect(() => {
+    const el = scroller.current;
+    if (!el) return undefined;
+    updateEdges();
+    el.addEventListener('scroll', updateEdges, { passive: true });
+    const ro = new ResizeObserver(updateEdges);
+    ro.observe(el);
+    return () => {
+      el.removeEventListener('scroll', updateEdges);
+      ro.disconnect();
+    };
+  }, [updateEdges, count]);
+
+  const page = (dir) => {
+    const el = scroller.current;
+    if (!el) return;
+    const gap = parseFloat(getComputedStyle(el).columnGap) || 16;
+    el.scrollBy({ left: dir * (el.clientWidth * 0.85 + gap), behavior: 'smooth' });
+  };
+
+  return (
+    <section aria-labelledby={id} className={className}>
+      <div className="flex items-end justify-between gap-4">
+        <div className="min-w-0">
+          <div className="flex items-center gap-2.5 flex-wrap">
+            <h2
+              id={id}
+              className="text-[20px] sm:text-[22px] font-bold tracking-[-0.025em] text-[#222222] leading-tight"
+            >
+              {title}
+            </h2>
+            {badge}
+          </div>
+          {subtitle && (
+            <p className="mt-0.5 text-[13.5px] text-[#7A736D] truncate">{subtitle}</p>
+          )}
+        </div>
+
+        <div className="flex items-center gap-3 shrink-0">
+          {onAction && (
+            <button
+              type="button"
+              onClick={onAction}
+              className="inline-flex items-center gap-0.5 text-[14px] font-medium text-[#222222] hover:underline underline-offset-4 rounded-md px-1 py-0.5 focus-ring"
+            >
+              {actionLabel}
+              <ChevronRight className="w-4 h-4" strokeWidth={2.5} />
+            </button>
+          )}
+          <div className="hidden md:flex items-center gap-1.5">
+            <ShelfArrow dir={-1} disabled={!edges.prev} onClick={() => page(-1)} />
+            <ShelfArrow dir={1} disabled={!edges.next} onClick={() => page(1)} />
+          </div>
+        </div>
+      </div>
+
+      <div
+        ref={scroller}
+        className="mt-5 -mx-1 px-1 flex gap-3.5 sm:gap-4 overflow-x-auto scrollbar-none snap-x scroll-smooth pb-2"
+      >
+        {children}
+      </div>
+    </section>
+  );
+};
+
+/* ───────────────────────── Main Storefront Page ───────────────────────── */
 
 const MinuteManHome = () => {
-  const { user } = useAuth();
-  const { addToCart, cartCount, cartSubtotal, cartItems, updateQuantity, deliveryHostelId, setDeliveryHostelId } = useMinuteManCart();
+  const {
+    addToCart,
+    cartCount,
+    cartSubtotalPaise,
+    cartItems,
+    updateQuantity,
+    setDeliveryHostelId,
+  } = useMinuteManCart();
+  const { ids: savedIds, isSaved, toggle: toggleSaved } = useSavedItems('groceries');
 
-  const [categories, setCategories] = useState([]);
-  const [products, setProducts] = useState([]);
-  const [selectedCategory, setSelectedCategory] = useState('');
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const overviewScrollRef = useRef(0);
+  const pendingOverviewScrollRef = useRef(null);
+  const prevCategoryParamRef = useRef(searchParams.get('category') || '');
+  const initialCategories = getCachedMinuteManCategories();
+  const initialDestination = getCachedMinuteManDestination();
+  const initialLocationId = initialDestination?.location?._id || '';
+  const initialQuery = searchParams.get('q') || '';
+  const initialCategoryName = searchParams.get('category') || '';
+  const initialSubcategory = searchParams.get('sub') || '';
+  const initialSelectedCategory =
+    initialCategoryName && initialCategories
+      ? initialCategories.find((c) => c.name === initialCategoryName)?._id || ''
+      : '';
+  const initialProducts = initialDestination ? getCachedMinuteManProducts(initialLocationId) : null;
+
+  const [categories, setCategories] = useState(() => initialCategories || []);
+  const [allProducts, setAllProducts] = useState(() => initialProducts || []);
+  const [selectedCategory, setSelectedCategory] = useState(initialSelectedCategory);
+  const [selectedSubcategory, setSelectedSubcategory] = useState(initialSubcategory);
+  const [searchQuery, setSearchQuery] = useState(initialQuery);
+  const [debouncedQuery, setDebouncedQuery] = useState(initialQuery);
+  const [quickFilter, setQuickFilter] = useState('all');
   const [sortBy, setSortBy] = useState('featured');
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => !initialProducts);
+  const [hasLoadedOnce, setHasLoadedOnce] = useState(() => Boolean(initialProducts));
   const [error, setError] = useState(null);
 
-  // Destination Resolution State
-  const [destination, setDestination] = useState(null);
+  const [destination, setDestination] = useState(() => initialDestination);
+  const [destinationReady, setDestinationReady] = useState(() => Boolean(initialDestination));
+  const [categoriesReady, setCategoriesReady] = useState(() => Boolean(initialCategories));
   const [isDestinationModalOpen, setIsDestinationModalOpen] = useState(false);
   const [selectedProductForModal, setSelectedProductForModal] = useState(null);
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const closeSheet = useCallback(() => setSheetOpen(false), []);
 
-  // 1. Resolve User Destination on Load
-  const fetchDestination = useCallback(async () => {
-    try {
-      const token = localStorage.getItem('eatlays_token');
-      const headers = token ? { Authorization: `Bearer ${token}` } : {};
-      const { data } = await axios.get('/api/minuteman/my-destination', { headers });
+  // Debounce search input cleanly (140ms) for smooth instant filtering
+  useEffect(() => {
+    const timer = setTimeout(() => setDebouncedQuery(searchQuery), 140);
+    return () => clearTimeout(timer);
+  }, [searchQuery]);
 
-      if (data?.data?.resolved) {
-        setDestination(data.data);
-        if (data.data.hostel?._id) {
-          setDeliveryHostelId(data.data.hostel._id);
-        }
-      } else {
-        // Fallback to hostels list if no profile destination yet
-        const { data: hostelList } = await axios.get('/api/minuteman/hostels');
-        if (hostelList && hostelList.length > 0) {
-          const firstH = hostelList[0];
-          setDestination({
-            resolved: true,
-            hostel: firstH,
-            block: firstH.blocks?.[0] || null,
-            location: firstH.inventoryLocationId || null,
-            roomNumber: '',
-          });
-          setDeliveryHostelId(firstH._id);
+  // Fetch destination & categories on mount
+  useEffect(() => {
+    let active = true;
+
+    fetchMinuteManDestination().then((resolved) => {
+      if (!active) return;
+      if (resolved) {
+        setDestination(resolved);
+        if (resolved.hostel?._id) {
+          setDeliveryHostelId(resolved.hostel._id);
         }
       }
-    } catch (err) {
-      console.warn('Destination resolution fallback:', err.message);
-    }
+      setDestinationReady(true);
+    });
+
+    fetchMinuteManCategories().then((data) => {
+      if (!active) return;
+      setCategories(data || []);
+      setCategoriesReady(true);
+    });
+
+    return () => {
+      active = false;
+    };
   }, [setDeliveryHostelId]);
 
-  // 2. Fetch Categories
+  // Sync inbound URL params (?q=, ?category=, ?sub=)
   useEffect(() => {
-    const fetchCategories = async () => {
-      try {
-        const { data } = await axios.get('/api/minuteman/categories');
-        setCategories(data || []);
-      } catch (err) {
-        console.error('Failed to load categories:', err);
-      }
-    };
-
-    fetchDestination();
-    fetchCategories();
-  }, [fetchDestination]);
-
-  // 3. Fetch Products (filtered by resolved fulfilment location & category)
-  const fetchProducts = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const params = {};
-      const locationId = destination?.location?._id;
-      if (locationId) {
-        params.locationId = locationId;
-      }
-      if (selectedCategory) {
-        params.categoryId = selectedCategory;
-      }
-      if (searchQuery.trim()) {
-        params.search = searchQuery.trim();
-      }
-      if (sortBy && sortBy !== 'featured') {
-        params.sort = sortBy;
-      }
-
-      const { data } = await axios.get('/api/minuteman/products', { params });
-      const productList = data?.products || (Array.isArray(data) ? data : []);
-      setProducts(productList);
-    } catch (err) {
-      setError('Unable to load products from Minute Man store. Please try again.');
-      toast.error('Failed to load Minute Man catalogue');
-    } finally {
-      setLoading(false);
+    const q = searchParams.get('q');
+    if (q !== null && q !== searchQuery) {
+      setSearchQuery(q);
+      setDebouncedQuery(q);
     }
-  }, [destination, selectedCategory, searchQuery, sortBy]);
+    const sub = searchParams.get('sub') || '';
+    if (sub !== selectedSubcategory) setSelectedSubcategory(sub);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams]);
+
+  // Layout effects, so the view switch and its scroll happen before the browser paints.
+  useLayoutEffect(() => {
+    const categoryName = searchParams.get('category') || '';
+    const prev = prevCategoryParamRef.current;
+    prevCategoryParamRef.current = categoryName;
+
+    // Left an aisle (back button, browser back, nav link) → return to the aisle overview
+    if (prev && !categoryName) {
+      setSelectedCategory('');
+      setSelectedSubcategory('');
+      setSearchQuery('');
+      setDebouncedQuery('');
+      setQuickFilter('all');
+      setSortBy('featured');
+      pendingOverviewScrollRef.current = overviewScrollRef.current;
+    } else if (categoryName && prev !== categoryName) {
+      // Entered an aisle (including browser Forward) → start at its top
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+    // Only URL changes count here: openCategory sets selectedCategory before the
+    // router updates the URL, and reacting to that in-between render made the
+    // page flash back to the overview (the jitter).
+  }, [searchParams]);
+
+  // Restore the overview's scroll once it has rendered, not a frame later
+  useLayoutEffect(() => {
+    if (selectedCategory || pendingOverviewScrollRef.current === null) return;
+    window.scrollTo({ top: pendingOverviewScrollRef.current, behavior: 'instant' });
+    pendingOverviewScrollRef.current = null;
+  }, [selectedCategory]);
 
   useEffect(() => {
-    fetchProducts();
-  }, [fetchProducts]);
+    const categoryName = searchParams.get('category') || '';
+    if (!categoryName || categories.length === 0) return;
+    const match = categories.find((c) => c.name === categoryName);
+    if (match?._id && match._id !== selectedCategory) {
+      setSelectedCategory(match._id);
+    }
+  }, [searchParams, categories, selectedCategory]);
 
-  // Handle destination update from modal
+  const locationId = destination?.location?._id || '';
+
+  // Load full hub catalogue once per locationId (all ~148 real Blinkit SKUs in one fast cached call)
+  const loadCatalogue = useCallback(
+    async (isCancelled = () => false) => {
+      const cached = getCachedMinuteManProducts(locationId);
+      if (cached) {
+        setAllProducts(cached);
+        setLoading(false);
+        setHasLoadedOnce(true);
+        setError(null);
+        return;
+      }
+
+      setLoading(true);
+      setError(null);
+      try {
+        const list = await fetchMinuteManProducts(locationId);
+        if (isCancelled()) return;
+        setAllProducts(list || []);
+      } catch {
+        if (isCancelled()) return;
+        setError('Unable to load products from Minute Man store. Please try again.');
+        toast.error('Failed to load Minute Man catalogue');
+      } finally {
+        if (!isCancelled()) {
+          setLoading(false);
+          setHasLoadedOnce(true);
+        }
+      }
+    },
+    [locationId]
+  );
+
+  useEffect(() => {
+    if (!destinationReady) return undefined;
+    let cancelled = false;
+    loadCatalogue(() => cancelled);
+    return () => {
+      cancelled = true;
+    };
+  }, [destinationReady, loadCatalogue]);
+
+  // Keep URL cleanly in sync when user chooses an aisle / subcategory / search
+  const buildParams = useCallback(
+    (nextCatId, nextSub, nextQ) => {
+      const params = new URLSearchParams();
+      if (nextCatId) {
+        const cat = categories.find((c) => c._id === nextCatId);
+        if (cat?.name) params.set('category', cat.name);
+      }
+      if (nextSub) params.set('sub', nextSub);
+      if (nextQ && nextQ.trim()) params.set('q', nextQ.trim());
+      return params;
+    },
+    [categories]
+  );
+
+  // Refinements inside a view replace the entry (and keep its history state)
+  const syncUrl = useCallback(
+    (nextCatId, nextSub, nextQ) => {
+      setSearchParams(buildParams(nextCatId, nextSub, nextQ), { replace: true, state: location.state });
+    },
+    [buildParams, location.state, setSearchParams]
+  );
+
+  // Entering an aisle pushes a history entry, so Back returns to the aisle overview
+  const openCategory = useCallback(
+    (catId) => {
+      overviewScrollRef.current = window.scrollY;
+      setSelectedCategory(catId);
+      setSelectedSubcategory('');
+      setSearchQuery('');
+      setDebouncedQuery('');
+      setQuickFilter('all');
+      setSortBy('featured');
+      setSearchParams(buildParams(catId, '', ''), { state: { mmFromAisles: true } });
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    },
+    [buildParams, categories, setSearchParams]
+  );
+
+  const backToAisles = useCallback(() => {
+    if (location.state?.mmFromAisles) {
+      navigate(-1);
+      return;
+    }
+    // Landed directly on an aisle URL: swap it for the overview in place
+    setSearchParams({}, { replace: true });
+  }, [location.state, navigate, setSearchParams]);
+
+  const selectSubcategory = useCallback(
+    (subName) => {
+      setSelectedSubcategory(subName);
+      syncUrl(selectedCategory, subName, searchQuery);
+    },
+    [selectedCategory, searchQuery, syncUrl]
+  );
+
+  const resetFilters = useCallback(() => {
+    setSelectedCategory('');
+    setSelectedSubcategory('');
+    setSearchQuery('');
+    setDebouncedQuery('');
+    setQuickFilter('all');
+    setSortBy('featured');
+    setSearchParams({}, { replace: true });
+  }, [setSearchParams]);
+
   const handleDestinationUpdated = (newDest) => {
+    setCachedMinuteManDestination(newDest);
     setDestination(newDest);
     if (newDest.hostel?._id) {
       setDeliveryHostelId(newDest.hostel._id);
     }
   };
 
-  const getProductCartQty = (prodId) => {
-    const item = cartItems.find((ci) => ci.productId === prodId);
-    return item ? item.quantity : 0;
-  };
+  const getProductCartQty = useCallback(
+    (prodId) => {
+      const item = cartItems.find((ci) => ci.productId === prodId);
+      return item ? item.quantity : 0;
+    },
+    [cartItems]
+  );
+
+  // Sort comparator shared across all views
+  const sortProducts = useCallback(
+    (list) => {
+      const copy = [...list];
+      const stockRank = (p) => ((p.availableStock || 0) > 0 ? 0 : 1);
+      copy.sort((a, b) => {
+        const stockDiff = stockRank(a) - stockRank(b);
+        if (stockDiff !== 0) return stockDiff;
+        if (sortBy === 'price_asc') return (a.sellingPrice || 0) - (b.sellingPrice || 0);
+        if (sortBy === 'price_desc') return (b.sellingPrice || 0) - (a.sellingPrice || 0);
+        if (sortBy === 'name_asc') return String(a.name || '').localeCompare(String(b.name || ''));
+        if (sortBy === 'discount_desc') {
+          return getProductPricing(b).discountPercent - getProductPricing(a).discountPercent;
+        }
+        // Recommended: featured first, then discount, then name
+        const featDiff = Number(Boolean(b.isFeatured)) - Number(Boolean(a.isFeatured));
+        if (featDiff !== 0) return featDiff;
+        return getProductPricing(b).discountPercent - getProductPricing(a).discountPercent;
+      });
+      return copy;
+    },
+    [sortBy]
+  );
+
+  // Organize categories & aisle shelves cleanly
+  const { categoryTiles, orderedSections, topDeals } = useMemo(() => {
+    const byCategory = new Map();
+    for (const prod of allProducts) {
+      const catId = prod.categoryId?._id || prod.categoryId;
+      if (!catId) continue;
+      if (!byCategory.has(catId)) byCategory.set(catId, []);
+      byCategory.get(catId).push(prod);
+    }
+
+    const rankOf = (name) => {
+      const i = FEATURED_AISLE_ORDER.indexOf(name);
+      return i === -1 ? FEATURED_AISLE_ORDER.length : i;
+    };
+
+    const sortedCats = [...categories].sort((a, b) => rankOf(a.name) - rankOf(b.name));
+
+    const sections = sortedCats.map((cat) => {
+      const items = sortProducts(byCategory.get(cat._id) || []);
+      const fallbackCover = items.find((p) => p.image)?.image || PACKSHOT_FALLBACK;
+      const { src, isStudioCutout } = resolveMinuteManCategoryImage(cat, fallbackCover);
+      return {
+        category: cat,
+        items,
+        cover: src,
+        isStudioCutout,
+        theme: getCategoryTheme(cat),
+      };
+    });
+
+    const deals = [...allProducts]
+      .filter((p) => (p.availableStock || 0) > 0 && getProductPricing(p).discountPercent >= 12)
+      .sort((a, b) => getProductPricing(b).discountPercent - getProductPricing(a).discountPercent)
+      .slice(0, 14);
+
+    return {
+      categoryTiles: sections,
+      orderedSections: sections.filter((s) => s.items.length > 0),
+      topDeals: deals,
+    };
+  }, [allProducts, categories, sortProducts]);
+
+  // Active category details & Blinkit-style subcategory list
+  const activeCategoryObj = useMemo(
+    () => categories.find((c) => c._id === selectedCategory) || null,
+    [categories, selectedCategory]
+  );
+
+  const activeCategoryTheme = useMemo(
+    () => (activeCategoryObj ? getCategoryTheme(activeCategoryObj) : null),
+    [activeCategoryObj]
+  );
+
+  const subcategoriesForActive = useMemo(() => {
+    if (!selectedCategory) return [];
+    const map = new Map();
+    for (const prod of allProducts) {
+      const catId = prod.categoryId?._id || prod.categoryId;
+      if (String(catId) !== String(selectedCategory)) continue;
+      const sub = prod.subcategory || 'General';
+      if (!map.has(sub)) {
+        map.set(sub, {
+          name: sub,
+          count: 0,
+          icon: getSubcategoryIcon(sub, prod.image),
+          fallbackImage: prod.image,
+        });
+      }
+      map.get(sub).count += 1;
+    }
+    const order = SUBCATEGORY_ORDER[activeCategoryObj?.name] || [];
+    const rank = (name) => {
+      const idx = order.indexOf(name);
+      return idx === -1 ? order.length : idx;
+    };
+    return Array.from(map.values()).sort((a, b) => rank(a.name) - rank(b.name));
+  }, [allProducts, selectedCategory, activeCategoryObj]);
+
+  // Filtered product list when browsing a category, searching, or using a filter
+  const filteredProducts = useMemo(
+    () =>
+      sortProducts(
+        matchProducts(allProducts, {
+          categoryId: selectedCategory,
+          subcategory: selectedSubcategory,
+          show: quickFilter,
+          query: debouncedQuery,
+          savedIds,
+        })
+      ),
+    [allProducts, selectedCategory, selectedSubcategory, quickFilter, debouncedQuery, savedIds, sortProducts]
+  );
+
+  const activeFilters = { sort: sortBy, show: quickFilter };
+  const activeFilterCount = countActive(activeFilters);
+  const countForDraft = (draft) =>
+    matchProducts(allProducts, {
+      categoryId: selectedCategory,
+      subcategory: selectedSubcategory,
+      show: draft.show,
+      query: debouncedQuery,
+      savedIds,
+    }).length;
+
+  // Similar products for ProductDetailModal
+  const similarProductsForModal = useMemo(() => {
+    if (!selectedProductForModal) return [];
+    const targetCat = selectedProductForModal.categoryId?._id || selectedProductForModal.categoryId;
+    return allProducts
+      .filter((p) => {
+        const c = p.categoryId?._id || p.categoryId;
+        return String(c) === String(targetCat) && p._id !== selectedProductForModal._id;
+      })
+      .slice(0, 4);
+  }, [allProducts, selectedProductForModal]);
+
+  // Compute total bag MRP savings for the floating bag pill
+  const bagSavingsRupees = useMemo(() => {
+    let saved = 0;
+    for (const item of cartItems) {
+      const match = allProducts.find((p) => p._id === item.productId);
+      if (match) {
+        const pricing = getProductPricing(match);
+        if (pricing.hasDiscount) saved += pricing.savings * item.quantity;
+      }
+    }
+    return Math.round(saved);
+  }, [cartItems, allProducts]);
+
+  const isBrowseOverview =
+    !selectedCategory && !debouncedQuery.trim() && quickFilter === 'all' && sortBy === 'featured';
+  const isCategorySplitView = Boolean(selectedCategory);
+  const inAisle = isCategorySplitView && Boolean(activeCategoryObj);
+  const bagThumbs = cartItems.slice(-3).reverse();
+
+  const pendingCategoryParam = Boolean(searchParams.get('category')) && !categoriesReady;
+  const showSkeleton =
+    !hasLoadedOnce ||
+    pendingCategoryParam ||
+    (isBrowseOverview && !categoriesReady) ||
+    (loading && allProducts.length === 0);
+
+  const destinationLabel = destination?.hostel?.name
+    ? `${destination.hostel.name}${destination?.block?.name ? `, ${destination.block.name}` : ''}${
+        destination?.roomNumber ? ` · Room ${destination.roomNumber}` : ''
+      }`
+    : 'Choose your hostel';
 
   return (
-    <div className="min-h-screen bg-[#050705] text-[#F5F7F2] pb-28">
-      {/* 1. TOP UTILITY BAR (CAMPUS CANTEEN NAV + DESTINATION CHIP) */}
-      <div className="bg-[#101710] border-b border-[#263323] px-4 sm:px-6 lg:px-8 py-2.5 text-xs">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <Link 
-              to="/student/shops" 
-              className="text-[#929B90] hover:text-[#8FFF00] flex items-center gap-1.5 font-medium transition"
-            >
-              <UtensilsCrossed className="w-3.5 h-3.5" /> Back to Campus Canteens
-            </Link>
-            <span className="text-[#263323]">|</span>
-            <span className="text-[#B1B9AF] hidden sm:inline">Residential Convenience Delivery</span>
-          </div>
-
-          {/* Destination Selector Pill */}
+    <div className="min-h-screen bg-white text-[#1F1B18] pb-28 sm:pb-32">
+      {/* Title, address, search and filters — one quiet row */}
+      <header className="container-wide pt-8 sm:pt-12 pb-6 sm:pb-8">
+        {inAisle && (
           <button
             type="button"
-            onClick={() => setIsDestinationModalOpen(true)}
-            className="inline-flex items-center gap-2 bg-[#151F15] hover:bg-[#1C291C] px-3 py-1.5 rounded-full border border-[#8FFF00]/30 text-xs text-[#F5F7F2] transition group"
+            onClick={backToAisles}
+            className="-ml-2.5 mb-4 inline-flex items-center gap-1 h-9 pl-1.5 pr-3.5 rounded-full text-[14px] font-medium text-[#6A6A6A] hover:text-[#222222] hover:bg-[#F7F7F7] transition-colors focus-ring"
           >
-            <MapPin className="w-3.5 h-3.5 text-[#8FFF00] group-hover:scale-110 transition-transform" />
-            <span className="text-[#929B90]">Delivering to:</span>
-            <span className="font-bold text-[#8FFF00]">
-              {destination?.hostel?.name || 'Select Hostel'}
-              {destination?.block?.name ? `, ${destination.block.name}` : ''}
-              {destination?.roomNumber ? ` (Room ${destination.roomNumber})` : ''}
-            </span>
-            <ChevronDown className="w-3 h-3 text-[#929B90]" />
+            <ChevronLeft className="w-[18px] h-[18px]" strokeWidth={2.2} />
+            Aisles
           </button>
-        </div>
-      </div>
+        )}
 
-      {/* 2. HERO BANNER */}
-      <section className="relative overflow-hidden border-b border-[#263323] bg-gradient-to-b from-[#101710] to-[#050705] py-10 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
-          <div className="space-y-4 text-center md:text-left max-w-xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#151F15] border border-[#8FFF00]/40 text-[#8FFF00] text-xs font-black uppercase tracking-wider shadow-[0_0_15px_rgba(143,255,0,0.15)]">
-              <Zap className="w-3.5 h-3.5 fill-[#8FFF00]" /> Minute Man
-            </div>
-            <h1 className="font-display font-black text-3xl sm:text-5xl text-[#F5F7F2] tracking-tight leading-tight">
-              Need it? <br className="hidden sm:inline" />
-              <span className="text-[#8FFF00]">Get it in a Minute.</span>
-            </h1>
-            <p className="text-sm font-semibold text-[#8FFF00]">Your hostel essentials, delivered.</p>
-            <p className="text-xs sm:text-sm text-[#B1B9AF] leading-relaxed">
-              Packaged snacks, beverages, breakfast items, instant noodles, and everyday essentials delivered straight to your hostel room door by peer student delivery partners.
-            </p>
-          </div>
-
-          {/* Quick Hub Status Card */}
-          <div className="bg-[#101710] border border-[#263323] rounded-3xl p-5 space-y-3.5 shadow-2xl max-w-sm w-full">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-[#151F15] border border-[#8FFF00]/30 flex items-center justify-center text-[#8FFF00] shrink-0">
-                <Clock className="w-5 h-5" />
-              </div>
-              <div>
-                <h4 className="font-bold text-xs text-[#F5F7F2]">Room Doorstep Drop</h4>
-                <p className="text-[11px] text-[#929B90]">Verified with 4-Digit Student OTP</p>
-              </div>
-            </div>
-
-            <div className="space-y-1.5 text-xs text-[#B1B9AF] pt-3 border-t border-[#263323]">
-              <div className="flex justify-between">
-                <span>Assigned Hub:</span>
-                <span className="font-bold text-[#8FFF00]">
-                  {destination?.location?.name || 'Local Fulfilment Depot'}
-                </span>
-              </div>
-              <div className="flex justify-between">
-                <span>Inventory Status:</span>
-                <span className="font-bold text-[#F5F7F2]">Live Hub Stock</span>
-              </div>
-            </div>
-
-            <button
-              onClick={() => setIsDestinationModalOpen(true)}
-              className="w-full bg-[#151F15] hover:bg-[#1B271B] border border-[#263323] py-2 rounded-xl text-xs font-bold text-[#8FFF00] transition text-center"
-            >
-              Change Destination Hostel
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. MAIN BROWSING & FILTERS */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-6">
-        {/* Search, Category, and Sort Row */}
-        <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
-          {/* Search Box */}
-          <div className="relative flex-1 max-w-md">
-            <Search className="w-4 h-4 text-[#929B90] absolute left-3.5 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              placeholder="Search chips, noodles, beverages, toiletries..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-[#101710] border border-[#263323] focus:border-[#8FFF00] rounded-2xl pl-10 pr-4 py-2.5 text-xs text-[#F5F7F2] outline-none shadow-lg transition"
-            />
-            {searchQuery && (
-              <button
-                onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[#929B90] hover:text-[#F5F7F2]"
-              >
-                Clear
-              </button>
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+          <div className="min-w-0">
+            {inAisle ? (
+              <>
+                <h1 className="text-[28px] sm:text-[36px] font-bold tracking-[-0.035em] leading-[1.1] text-[#222222] truncate">
+                  {activeCategoryObj.name}
+                </h1>
+                {activeCategoryTheme?.tagline && (
+                  <p className="mt-2 text-[15px] text-[#6A6A6A] truncate">{activeCategoryTheme.tagline}</p>
+                )}
+              </>
+            ) : (
+              <h1 className="text-[28px] sm:text-[36px] font-bold tracking-[-0.035em] leading-[1.1] text-[#222222]">
+                Fresh groceries, <span className="text-[#E23744] whitespace-nowrap">in minutes.</span>
+              </h1>
             )}
           </div>
 
-          {/* Sort Dropdown */}
-          <div className="flex items-center gap-2 shrink-0">
-            <SlidersHorizontal className="w-4 h-4 text-[#929B90]" />
-            <span className="text-xs text-[#929B90]">Sort by:</span>
-            <select
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value)}
-              className="bg-[#101710] border border-[#263323] focus:border-[#8FFF00] rounded-xl px-3 py-2 text-xs text-[#F5F7F2] outline-none cursor-pointer"
+          <div className="flex flex-wrap md:flex-nowrap items-center gap-2 w-full lg:w-auto min-w-0">
+            <button
+              type="button"
+              onClick={() => setIsDestinationModalOpen(true)}
+              aria-label={`Delivering to ${destinationLabel}. Change address`}
+              className="inline-flex items-center gap-2 h-10 pl-3.5 pr-3 w-full md:w-auto md:max-w-[240px] min-w-0 rounded-full border border-[#DDDDDD] bg-white hover:border-[#222222] text-[14px] text-[#222222] transition-colors focus-ring"
             >
-              <option value="featured">Recommended & Featured</option>
-              <option value="price_asc">Price: Low to High</option>
-              <option value="price_desc">Price: High to Low</option>
-              <option value="name_asc">Name: A to Z</option>
-            </select>
+              <MapPin className="w-4 h-4 text-[#E23744] shrink-0" strokeWidth={2.4} />
+              {!destinationReady && !destination ? (
+                <span className="inline-block h-3.5 w-28 rounded-full bg-[#EBEBEB] animate-pulse" aria-hidden="true" />
+              ) : (
+                <span className="font-medium truncate">{destinationLabel}</span>
+              )}
+              <ChevronDown className="w-4 h-4 text-[#6A6A6A] shrink-0 ml-auto" />
+            </button>
+
+            <label className="relative flex-1 min-w-0 lg:flex-none lg:w-[280px]">
+              <span className="sr-only">{inAisle ? `Search in ${activeCategoryObj.name}` : 'Search milk, bread, chips, maggi, paneer'}</span>
+              <Search
+                className="w-4 h-4 text-[#6A6A6A] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
+                strokeWidth={2.4}
+              />
+              <input
+                type="search"
+                data-page-search
+                placeholder={inAisle ? 'Search this aisle' : 'Search milk, bread, chips...'}
+                value={searchQuery}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setSearchQuery(val);
+                  syncUrl(selectedCategory, selectedSubcategory, val);
+                }}
+                className="w-full h-10 pl-11 pr-10 bg-[#F7F7F7] hover:bg-[#F2F2F2] focus:bg-white border border-transparent focus:border-[#222222] rounded-full text-[14px] text-[#222222] placeholder-[#8C8C8C] focus:outline-none transition-colors [&::-webkit-search-cancel-button]:hidden"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery('');
+                    setDebouncedQuery('');
+                    syncUrl(selectedCategory, selectedSubcategory, '');
+                  }}
+                  aria-label="Clear search"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full hover:bg-[#EBEBEB] flex items-center justify-center text-[#6A6A6A]"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              )}
+            </label>
+
+            <button
+              type="button"
+              onClick={() => setSheetOpen(true)}
+              aria-label={activeFilterCount > 0 ? `Filters, ${activeFilterCount} active` : 'Filters'}
+              className={`relative shrink-0 inline-flex items-center gap-2 h-10 px-3 sm:pl-3.5 sm:pr-4 rounded-full border text-[14px] font-medium transition-colors focus-ring ${
+                activeFilterCount > 0
+                  ? 'border-[#222222] bg-[#F7F7F7] text-[#222222]'
+                  : 'border-[#DDDDDD] bg-white text-[#222222] hover:border-[#222222]'
+              }`}
+            >
+              <SlidersHorizontal className="w-4 h-4" strokeWidth={2.2} />
+              <span className="hidden sm:inline">Filters</span>
+              {activeFilterCount > 0 && (
+                <span className="min-w-[20px] h-5 px-1 rounded-full bg-[#222222] text-white text-[11px] font-bold flex items-center justify-center tabular-nums">
+                  {activeFilterCount}
+                </span>
+              )}
+            </button>
           </div>
         </div>
 
-        {/* Dynamic Category Chips */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
-          <button
-            onClick={() => setSelectedCategory('')}
-            className={`px-4 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition-all ${
-              selectedCategory === ''
-                ? 'bg-[#8FFF00] text-[#050705] shadow-[0_0_15px_rgba(143,255,0,0.3)]'
-                : 'bg-[#101710] text-[#B1B9AF] border border-[#263323] hover:text-[#F5F7F2]'
-            }`}
-          >
-            All Essentials
-          </button>
-          {categories.map((cat) => {
-            const IconComponent = CATEGORY_ICONS[cat.icon] || ShoppingBag;
-            const isSelected = selectedCategory === cat._id;
-            return (
-              <button
-                key={cat._id}
-                onClick={() => setSelectedCategory(cat._id)}
-                className={`px-4 py-2 rounded-2xl text-xs font-bold whitespace-nowrap flex items-center gap-2 transition-all ${
-                  isSelected
-                    ? 'bg-[#8FFF00] text-[#050705] shadow-[0_0_15px_rgba(143,255,0,0.3)]'
-                    : 'bg-[#101710] text-[#B1B9AF] border border-[#263323] hover:text-[#F5F7F2]'
-                }`}
+        {/* Subcategories — a single quiet row, only inside an aisle */}
+        {inAisle && subcategoriesForActive.length > 1 && (
+          <div className="mt-7 -mx-1 px-1 flex items-center gap-2 overflow-x-auto scrollbar-none">
+            <Chip size="sm" active={!selectedSubcategory} onClick={() => selectSubcategory('')}>
+              All
+            </Chip>
+            {subcategoriesForActive.map((sub) => (
+              <Chip
+                key={sub.name}
+                size="sm"
+                active={selectedSubcategory === sub.name}
+                onClick={() => selectSubcategory(sub.name)}
               >
-                <IconComponent className="w-3.5 h-3.5" />
-                <span>{cat.name}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* 4. PRODUCTS GRID OR LOADING / ERROR / EMPTY STATES */}
-        {loading ? (
-          /* Loading Skeletons */
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-            {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
-              <div key={n} className="bg-[#101710] border border-[#263323] rounded-3xl p-4 space-y-3 animate-pulse">
-                <div className="aspect-square rounded-2xl bg-[#151F15]"></div>
-                <div className="h-3 bg-[#151F15] rounded w-1/3"></div>
-                <div className="h-4 bg-[#151F15] rounded w-3/4"></div>
-                <div className="h-3 bg-[#151F15] rounded w-1/2"></div>
-                <div className="flex justify-between items-center pt-2">
-                  <div className="h-5 bg-[#151F15] rounded w-1/4"></div>
-                  <div className="h-8 bg-[#151F15] rounded-xl w-16"></div>
-                </div>
-              </div>
+                {sub.name}
+              </Chip>
             ))}
           </div>
-        ) : error ? (
-          /* Error State */
-          <div className="py-20 text-center space-y-4 max-w-md mx-auto">
-            <div className="w-12 h-12 rounded-2xl bg-[#FF5555]/10 border border-[#FF5555]/30 flex items-center justify-center mx-auto text-[#FF5555]">
-              <Info className="w-6 h-6" />
-            </div>
-            <h3 className="font-display font-bold text-lg text-[#F5F7F2]">Error Loading Products</h3>
-            <p className="text-xs text-[#B1B9AF]">{error}</p>
-            <button
-              onClick={fetchProducts}
-              className="btn-lime px-5 py-2.5 rounded-xl text-xs font-black inline-flex items-center gap-2"
-            >
-              <RefreshCw className="w-3.5 h-3.5" /> Retry Catalogue
-            </button>
-          </div>
-        ) : products.length === 0 ? (
-          /* Empty State */
-          <div className="py-20 text-center space-y-4 max-w-md mx-auto">
-            <div className="w-14 h-14 rounded-3xl bg-[#101710] border border-[#263323] flex items-center justify-center mx-auto text-[#929B90]">
-              <ShoppingBag className="w-7 h-7 opacity-40" />
-            </div>
-            <h3 className="font-display font-bold text-base text-[#F5F7F2]">No Products Available</h3>
-            <p className="text-xs text-[#B1B9AF]">
-              {searchQuery
-                ? `No products match "${searchQuery}". Try a different keyword.`
-                : 'No items currently in stock for this category at your assigned hostel hub.'}
-            </p>
-            {selectedCategory && (
-              <button
-                onClick={() => setSelectedCategory('')}
-                className="text-xs text-[#8FFF00] font-bold hover:underline"
-              >
-                Clear Category Filter
-              </button>
-            )}
-          </div>
-        ) : (
-          /* Product Grid */
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-            {products.map((prod) => {
-              const availableStock = prod.availableStock !== undefined ? prod.availableStock : 0;
-              const isOutOfStock = availableStock <= 0;
-              const isLowStock = availableStock > 0 && availableStock <= (prod.lowStockThreshold || 5);
-              const inCartQty = getProductCartQty(prod._id);
+        )}
+      </header>
 
-              return (
-                <div
-                  key={prod._id}
-                  onClick={() => setSelectedProductForModal(prod)}
-                  className="bg-[#101710] border border-[#263323] rounded-3xl p-4 flex flex-col justify-between space-y-3 shadow-xl hover:border-[#8FFF00]/40 transition-all cursor-pointer group"
-                >
-                  <div className="space-y-3">
-                    {/* Image with Stock Badge */}
-                    <div className="relative aspect-square rounded-2xl overflow-hidden bg-[#151F15] border border-[#263323]">
-                      <img
-                        src={prod.image || 'https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=400'}
-                        alt={prod.name}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                        onError={(e) => {
-                          e.target.onerror = null;
-                          e.target.src = 'https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=400';
-                        }}
-                      />
-
-                      <div className="absolute top-2.5 left-2.5">
-                        {isOutOfStock ? (
-                          <span className="px-2 py-0.5 rounded-full text-[9px] font-black uppercase bg-[#FF5555] text-white shadow-md">
-                            Out of Stock
-                          </span>
-                        ) : isLowStock ? (
-                          <span className="px-2 py-0.5 rounded-full text-[9px] font-black uppercase bg-[#FFB547] text-[#050705] shadow-md">
-                            Only {availableStock} Left
-                          </span>
-                        ) : (
-                          <span className="px-2 py-0.5 rounded-full text-[9px] font-black uppercase bg-[#151F15]/90 text-[#8FFF00] border border-[#8FFF00]/40 backdrop-blur-sm">
-                            In Stock
-                          </span>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Details */}
-                    <div className="space-y-1">
-                      <div className="flex items-center justify-between text-[10px] text-[#929B90]">
-                        <span className="uppercase font-bold tracking-wider truncate">
-                          {prod.categoryId?.name || 'Essential'}
-                        </span>
-                        {prod.packageSize && (
-                          <span className="shrink-0">{prod.packageSize}</span>
-                        )}
-                      </div>
-
-                      <h3 className="font-display font-bold text-sm text-[#F5F7F2] line-clamp-2 leading-tight group-hover:text-[#8FFF00] transition-colors">
-                        {prod.name}
-                      </h3>
-
-                      {prod.brand && (
-                        <p className="text-[10px] text-[#929B90] line-clamp-1">Brand: {prod.brand}</p>
-                      )}
-                    </div>
+      {/* ─── Main Storefront Body ─── */}
+      <main className="container-wide pt-2 sm:pt-4">
+        {showSkeleton ? (
+          <div className="space-y-12" aria-busy="true" aria-label="Loading Minute Man grocery store">
+            <div>
+              <div className="h-7 w-44 rounded-lg bg-[#F3F0EA] animate-pulse" />
+              <div className="mt-5 grid grid-cols-4 sm:grid-cols-4 md:grid-cols-8 gap-x-3 sm:gap-x-4 gap-y-5">
+                {Array.from({ length: 16 }, (_, n) => (
+                  <div key={n} className="flex flex-col items-center animate-pulse">
+                    <div className="w-full aspect-[1/1.04] rounded-[18px] bg-[#F5F2EC]" />
+                    <div className="mt-2.5 h-3.5 w-4/5 rounded bg-[#F3F0EA]" />
                   </div>
-
-                  {/* Pricing and Action */}
-                  <div 
-                    className="flex items-center justify-between pt-2 border-t border-[#263323]"
-                    onClick={(e) => e.stopPropagation()} // Prevent card modal open when clicking button directly
-                  >
-                    <div>
-                      <span className="font-display font-black text-base text-[#8FFF00]">
-                        ₹{formatPrice(prod)}
-                      </span>
-                      <span className="text-[10px] text-[#929B90] block">/ {prod.unit || 'unit'}</span>
-                    </div>
-
-                    {/* Add to Bag or Quantity Control */}
-                    {inCartQty > 0 ? (
-                      <div className="flex items-center gap-1.5 bg-[#151F15] border border-[#8FFF00]/40 rounded-xl px-2 py-1">
-                        <button
-                          type="button"
-                          onClick={() => updateQuantity(prod._id, inCartQty - 1)}
-                          className="p-1 text-[#929B90] hover:text-[#FF5555] transition"
-                        >
-                          <Minus className="w-3 h-3" />
-                        </button>
-                        <span className="font-mono font-bold text-xs text-[#F5F7F2] px-1">{inCartQty}</span>
-                        <button
-                          type="button"
-                          disabled={inCartQty >= availableStock}
-                          onClick={() => updateQuantity(prod._id, inCartQty + 1)}
-                          className="p-1 text-[#929B90] hover:text-[#8FFF00] disabled:opacity-30 transition"
-                        >
-                          <Plus className="w-3 h-3" />
-                        </button>
-                      </div>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => addToCart(prod, 1)}
-                        disabled={isOutOfStock}
-                        className="btn-lime px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1 disabled:opacity-40 disabled:cursor-not-allowed hover:scale-105 transition-transform"
-                      >
-                        <Plus className="w-3.5 h-3.5" /> Add
-                      </button>
-                    )}
+                ))}
+              </div>
+            </div>
+            <div className={FULL_GRID}>
+              {Array.from({ length: 10 }, (_, n) => (
+                <div key={n} className="rounded-[20px] border border-[#EFECE8] overflow-hidden animate-pulse">
+                  <div className="aspect-[1/0.94] bg-[#F5F2EC]" />
+                  <div className="p-3.5 space-y-2.5">
+                    <div className="h-3 w-1/2 rounded bg-[#F3F0EA]" />
+                    <div className="h-4 w-5/6 rounded bg-[#F3F0EA]" />
+                    <div className="h-6 w-2/3 rounded bg-[#F3F0EA] mt-3" />
                   </div>
                 </div>
-              );
-            })}
+              ))}
+            </div>
+          </div>
+        ) : error ? (
+          <div className="py-20 text-center max-w-sm mx-auto">
+            <Info className="w-8 h-8 mx-auto text-[#E23744]" strokeWidth={2} />
+            <p className="mt-4 text-[18px] font-bold text-[#1F1B18]">Couldn&apos;t load the store</p>
+            <p className="mt-1 text-[14.5px] text-[#7A736D]">{error}</p>
+            <button type="button" onClick={() => loadCatalogue()} className="btn-secondary mt-6 text-[14px]">
+              <RefreshCw className="w-3.5 h-3.5" /> Try again
+            </button>
+          </div>
+        ) : isBrowseOverview ? (
+          /* ═══════════════ BROWSE OVERVIEW (ALL 16 AISLES) ═══════════════ */
+          <div className="space-y-14 sm:space-y-16">
+            {/* 1. Shop by Aisle (16 Harmonized Studio Tiles) */}
+            <section aria-labelledby="mm-shop-by-aisle">
+              <div className="flex items-baseline justify-between gap-4">
+                <h2
+                  id="mm-shop-by-aisle"
+                  className="text-[22px] sm:text-[24px] font-bold tracking-[-0.025em] text-[#222222]"
+                >
+                  Shop by aisle
+                </h2>
+              </div>
+
+              <div className="mt-6 grid grid-cols-4 sm:grid-cols-4 md:grid-cols-8 gap-x-3 sm:gap-x-4 gap-y-6 sm:gap-y-7">
+                {categoryTiles.map(({ category, cover, isStudioCutout, items, theme }) => (
+                  <button
+                    key={category._id}
+                    type="button"
+                    onClick={() => openCategory(category._id)}
+                    className="group flex flex-col items-center text-center rounded-[18px] focus-ring"
+                  >
+                    <span
+                      style={{ backgroundColor: theme.bg }}
+                      className="relative block w-full aspect-[1/1.02] rounded-[18px] overflow-hidden transition-all duration-300 ease-airy group-hover:-translate-y-0.5 group-hover:shadow-[0_10px_22px_-10px_rgba(31,27,24,0.16)]"
+                    >
+                      <img
+                        src={cover}
+                        alt=""
+                        loading="eager"
+                        decoding="async"
+                        className={
+                          isStudioCutout
+                            ? 'w-full h-full object-contain p-2 sm:p-2.5 transition-transform duration-300 ease-airy group-hover:scale-[1.08]'
+                            : 'w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.05]'
+                        }
+                        onError={(e) => {
+                          e.currentTarget.onerror = null;
+                          e.currentTarget.src = PACKSHOT_FALLBACK;
+                        }}
+                      />
+                    </span>
+                    <span className="mt-2.5 block px-0.5 text-[12px] sm:text-[13px] font-medium leading-[1.25] tracking-[-0.01em] text-[#222222] group-hover:text-[#E23744] transition-colors line-clamp-2">
+                      {category.name}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </section>
+
+
+            {/* 3. One Curated Horizontal Carousel Per Aisle */}
+            {orderedSections.map(({ category, items, theme }, sectionIdx) => (
+              <AisleCarousel
+                key={category._id}
+                id={`mm-cat-${category._id}`}
+                title={category.name}
+                count={items.length}
+                actionLabel="See all"
+                onAction={() => openCategory(category._id)}
+              >
+                {items.slice(0, 12).map((prod, prodIdx) => (
+                  <div
+                    key={prod._id}
+                    className="shrink-0 w-[46%] sm:w-[205px] lg:w-[218px] snap-start"
+                  >
+                    <GroceryProductCard
+                      prod={prod}
+                      inCartQty={getProductCartQty(prod._id)}
+                      isSaved={isSaved(prod._id)}
+                      onToggleSave={toggleSaved}
+                      onOpen={setSelectedProductForModal}
+                      onAdd={addToCart}
+                      onUpdateQty={updateQuantity}
+                      eager={sectionIdx === 0 && prodIdx < 6}
+                    />
+                  </div>
+                ))}
+              </AisleCarousel>
+            ))}
+          </div>
+        ) : isCategorySplitView ? (
+          /* ═══════════════ AISLE VIEW ═══════════════ */
+          filteredProducts.length === 0 ? (
+            <div className="py-20 text-center max-w-sm mx-auto">
+              <Search className="w-7 h-7 mx-auto text-[#B0B0B0]" strokeWidth={2} />
+              <p className="mt-4 text-[18px] font-semibold text-[#222222]">Nothing here yet</p>
+              <p className="mt-1 text-[15px] text-[#6A6A6A]">Try another search or remove a filter.</p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedSubcategory('');
+                  setSearchQuery('');
+                  setDebouncedQuery('');
+                  setQuickFilter('all');
+                  setSortBy('featured');
+                  syncUrl(selectedCategory, '', '');
+                }}
+                className="btn-secondary mt-6 text-[14px]"
+              >
+                Clear all
+              </button>
+            </div>
+          ) : (
+            <div className={FULL_GRID}>
+              {filteredProducts.map((prod, idx) => (
+                <GroceryProductCard
+                  key={prod._id}
+                  prod={prod}
+                  inCartQty={getProductCartQty(prod._id)}
+                  isSaved={isSaved(prod._id)}
+                  onToggleSave={toggleSaved}
+                  onOpen={setSelectedProductForModal}
+                  onAdd={addToCart}
+                  onUpdateQty={updateQuantity}
+                  eager={idx < 10}
+                />
+              ))}
+            </div>
+          )
+        ) : (
+          /* ═══════════════ SEARCH / QUICK FILTER / SORTED GRID VIEW ═══════════════ */
+          <div>
+            <div className="mb-6 flex items-center justify-between flex-wrap gap-3">
+              <div className="flex items-center gap-3 text-[14.5px] text-[#6A6A6A]">
+                <span className="tabular-nums">
+                  <strong className="text-[#1F1B18]">{filteredProducts.length}</strong>{' '}
+                  item{filteredProducts.length !== 1 ? 's' : ''}
+                  {debouncedQuery.trim() && (
+                    <>
+                      {' '}for <span className="text-[#1F1B18] font-semibold">“{debouncedQuery.trim()}”</span>
+                    </>
+                  )}
+                  {quickFilter !== 'all' && !debouncedQuery.trim() && (
+                    <>
+                      {' '}in{' '}
+                      <span className="text-[#1F1B18] font-semibold">
+                        {QUICK_FILTERS.find((q) => q.id === quickFilter)?.label}
+                      </span>
+                    </>
+                  )}
+                </span>
+                <button
+                  type="button"
+                  onClick={resetFilters}
+                  className="shrink-0 h-8 px-3.5 rounded-full bg-[#F5F2EC] hover:bg-[#EAE5DD] text-[13px] font-semibold text-[#1F1B18] focus-ring transition-colors"
+                >
+                  Clear all
+                </button>
+              </div>
+            </div>
+
+            {filteredProducts.length === 0 ? (
+              <div className="py-20 text-center max-w-sm mx-auto">
+                <ShoppingBag className="w-8 h-8 mx-auto text-[#B5AEA4]" strokeWidth={1.9} />
+                <p className="mt-4 text-[18px] font-bold text-[#1F1B18]">
+                  {quickFilter === 'saved' ? 'No saved groceries yet' : 'Nothing matches your search'}
+                </p>
+                <p className="mt-1 text-[14.5px] text-[#7A736D]">
+                  {quickFilter === 'saved'
+                    ? 'Tap the heart on any grocery pack to keep it here for quick reorders.'
+                    : debouncedQuery
+                    ? `We couldn't find “${debouncedQuery}”. Try milk, maggi, chips, or paneer.`
+                    : 'Try another filter or explore all 16 aisles.'}
+                </p>
+                <button type="button" onClick={resetFilters} className="btn-secondary mt-6 text-[14px]">
+                  Browse all aisles
+                </button>
+              </div>
+            ) : (
+              <div className={FULL_GRID}>
+                {filteredProducts.map((prod, idx) => (
+                  <GroceryProductCard
+                    key={prod._id}
+                    prod={prod}
+                    inCartQty={getProductCartQty(prod._id)}
+                    isSaved={isSaved(prod._id)}
+                    onToggleSave={toggleSaved}
+                    onOpen={setSelectedProductForModal}
+                    onAdd={addToCart}
+                    onUpdateQty={updateQuantity}
+                    eager={idx < 10}
+                  />
+                ))}
+              </div>
+            )}
           </div>
         )}
-      </div>
+      </main>
 
-      {/* 5. FLOATING CART BAR (WHEN ITEMS IN BAG) */}
+      {/* ─── Floating bag ─── */}
       {cartCount > 0 && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 w-full max-w-xl px-4 z-40">
+        <div className="fixed bottom-5 sm:bottom-7 inset-x-0 z-40 px-4 flex justify-center pointer-events-none animate-rise-in">
           <Link
             to="/minuteman/cart"
-            className="w-full bg-[#101710] border-2 border-[#8FFF00] hover:bg-[#151F15] rounded-3xl p-4 shadow-[0_0_30px_rgba(143,255,0,0.3)] flex items-center justify-between text-[#F5F7F2] transition group"
+            aria-label={`View bag, ${cartCount} item${cartCount !== 1 ? 's' : ''}, ₹${formatRupeeClean(cartSubtotalPaise)}`}
+            className="group pointer-events-auto w-full max-w-[400px] flex items-center gap-3 rounded-full bg-[#222222] hover:bg-black p-2 pl-2.5 text-white shadow-[0_20px_44px_-14px_rgba(0,0,0,0.5)] transition-colors focus-ring"
           >
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-[#8FFF00] text-[#050705] flex items-center justify-center font-black text-sm">
-                {cartCount}
-              </div>
-              <div>
-                <p className="font-bold text-xs text-[#F5F7F2]">{cartCount} items in Minute Bag</p>
-                <p className="text-[10px] text-[#8FFF00]">Ready for Room Delivery</p>
-              </div>
-            </div>
+            <span className="flex -space-x-3 shrink-0" aria-hidden="true">
+              {bagThumbs.map((item) => (
+                <span
+                  key={item.productId}
+                  className="w-10 h-10 rounded-full bg-white ring-2 ring-[#222222] group-hover:ring-black overflow-hidden p-1 transition-colors"
+                >
+                  <img
+                    src={item.image || PACKSHOT_FALLBACK}
+                    alt=""
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-contain"
+                    onError={(e) => {
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.src = PACKSHOT_FALLBACK;
+                    }}
+                  />
+                </span>
+              ))}
+            </span>
 
-            <div className="flex items-center gap-3">
-              <span className="font-mono font-black text-base text-[#8FFF00]">₹{cartSubtotal}</span>
-              <div className="btn-lime px-4 py-2 rounded-xl text-xs font-black flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                View Bag →
-              </div>
-            </div>
+            <span className="flex-1 min-w-0">
+              <span className="block text-[14.5px] font-semibold leading-tight tabular-nums truncate">
+                {cartCount} item{cartCount !== 1 ? 's' : ''} · ₹{formatRupeeClean(cartSubtotalPaise)}
+              </span>
+              <span className="block mt-0.5 text-[12.5px] leading-tight text-white/60 truncate">
+                {bagSavingsRupees > 0 ? (
+                  <span className="text-[#86EFAC]">You save ₹{bagSavingsRupees}</span>
+                ) : (
+                  'Delivered to your room'
+                )}
+              </span>
+            </span>
+
+            <span className="shrink-0 inline-flex items-center gap-1.5 h-10 pl-4 pr-3.5 rounded-full bg-white text-[#222222] text-[14px] font-semibold">
+              View bag
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" strokeWidth={2.4} />
+            </span>
           </Link>
         </div>
       )}
 
-      {/* 6. MODALS */}
+      {sheetOpen && (
+        <FilterSheet
+          initial={activeFilters}
+          countFor={countForDraft}
+          onApply={(next) => {
+            setSortBy(next.sort);
+            setQuickFilter(next.show);
+            setSheetOpen(false);
+          }}
+          onClose={closeSheet}
+        />
+      )}
+
+      {/* ─── Modals ─── */}
       <ProductDetailModal
         product={selectedProductForModal}
         isOpen={Boolean(selectedProductForModal)}
         onClose={() => setSelectedProductForModal(null)}
         onAddToCart={addToCart}
+        onUpdateQty={updateQuantity}
+        inCartQty={selectedProductForModal ? getProductCartQty(selectedProductForModal._id) : 0}
+        isSaved={selectedProductForModal ? isSaved(selectedProductForModal._id) : false}
+        onToggleSave={toggleSaved}
         destinationHubName={destination?.location?.name}
+        similarProducts={similarProductsForModal}
+        onSelectProduct={setSelectedProductForModal}
       />
 
       <DestinationModal

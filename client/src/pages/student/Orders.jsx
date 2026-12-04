@@ -1,8 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
-import { Clock, Store, ChevronRight, Package, ArrowLeft, CheckCircle2 } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { Clock, Store, ChevronRight, Package, ArrowLeft } from 'lucide-react';
 
 const Orders = () => {
   const [orders, setOrders] = useState([]);
@@ -24,153 +23,155 @@ const Orders = () => {
     return () => clearInterval(interval);
   }, []);
 
-  if (loading) return (
-    <div className="flex justify-center items-center min-h-[50vh] bg-[#050705]">
-      <div className="animate-spin rounded-full h-12 w-12 border-4 border-[#8FFF00] border-t-transparent"></div>
-    </div>
-  );
+  if (loading) {
+    return (
+      <div className="flex justify-center items-center min-h-[60vh] bg-[#FFFFFF]">
+        <div className="animate-spin rounded-full h-9 w-9 border-2 border-[#EBEBEB] border-t-[#E23744]"></div>
+      </div>
+    );
+  }
 
   const getStatusBadge = (status) => {
     switch (status) {
-      case 'PENDING': return 'bg-[#151F15] text-[#FFB547] border border-[#FFB547]/30';
-      case 'ACCEPTED': return 'bg-[#151F15] text-[#67A6C8] border border-[#67A6C8]/30';
-      case 'PREPARING': return 'bg-[#151F15] text-[#8FFF00] border border-[#8FFF00]/40';
-      case 'READY': return 'bg-[#8FFF00] text-[#050705] font-bold shadow-[0_0_10px_rgba(143, 255, 0,0.4)]';
-      case 'COMPLETED': return 'bg-[#151F15] text-[#B1B9AF] border border-[#1B261B]';
-      case 'REJECTED': 
-      case 'CANCELLED': return 'bg-[#151F15] text-[#FF5555] border border-[#FF5555]/30';
-      default: return 'bg-[#101710] text-[#B1B9AF] border border-[#263323]';
+      case 'READY':
+        return 'bg-[#E23744] text-[#FFFFFF]';
+      case 'PREPARING':
+      case 'ACCEPTED':
+      case 'PENDING':
+        return 'bg-[#FFF1F2] text-[#E23744] border border-[#FFE1E4]';
+      case 'REJECTED':
+      case 'CANCELLED':
+        return 'bg-[#FFF1F2] text-[#C81E2E] border border-[#FFE1E4]';
+      default:
+        return 'bg-[#F7F7F7] text-[#6A6A6A] border border-[#EBEBEB]';
     }
   };
 
-  const activeOrders = orders.filter(o => ['PENDING', 'ACCEPTED', 'PREPARING', 'READY'].includes(o.status));
-  const pastOrders = orders.filter(o => !['PENDING', 'ACCEPTED', 'PREPARING', 'READY'].includes(o.status));
+  const activeOrders = orders.filter((o) => ['PENDING', 'ACCEPTED', 'PREPARING', 'READY'].includes(o.status));
+  const pastOrders = orders.filter((o) => !['PENDING', 'ACCEPTED', 'PREPARING', 'READY'].includes(o.status));
 
   return (
-    <div className="min-h-screen bg-[#050705] text-[#F5F7F2] py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto space-y-8">
-        
+    <div className="min-h-screen bg-[#FFFFFF] text-[#222222] py-10 sm:py-14">
+      <div className="max-w-4xl mx-auto px-5 sm:px-8 space-y-10">
         {/* Header */}
-        <div className="pb-6 border-b border-[#263323] flex justify-between items-end">
-          <div>
-            <Link
-              to="/student/shops"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#8FFF00] hover:text-[#A3FF12] mb-2.5 transition-colors"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" /> Back to Campus Canteens
-            </Link>
-            <h1 className="font-display font-black text-3xl sm:text-4xl text-[#F5F7F2] tracking-tight">
-              My Pre-Orders
-            </h1>
-            <p className="text-xs sm:text-sm text-[#B1B9AF] font-normal mt-1">
-              Track live kitchen status and view your past campus break pickups
-            </p>
-          </div>
+        <div className="pb-6 border-b border-[#EBEBEB]">
+          <Link
+            to="/student/shops"
+            className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#6A6A6A] hover:text-[#222222] mb-2.5 transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" /> Back to campus canteens
+          </Link>
+          <h1 className="font-display font-bold text-[32px] sm:text-[38px] text-[#222222] tracking-[-0.03em]">
+            My pre-orders
+          </h1>
+          <p className="text-[15px] text-[#6A6A6A] mt-1">
+            Follow live kitchen updates and review your previous pickups.
+          </p>
         </div>
 
         {orders.length === 0 ? (
-          <div className="bg-[#101710] border border-[#263323] rounded-3xl p-16 text-center shadow-xl">
-            <div className="w-16 h-16 bg-[#151F15] rounded-2xl border border-[#1B261B] flex items-center justify-center mx-auto mb-4 text-[#8FFF00]">
-              <Package className="w-8 h-8 stroke-[1.8]" />
+          <div className="bg-[#F7F7F7] border border-[#EBEBEB] rounded-[24px] p-16 text-center space-y-4">
+            <div className="w-16 h-16 bg-[#FFFFFF] rounded-2xl border border-[#EBEBEB] flex items-center justify-center mx-auto text-[#E23744]">
+              <Package className="w-7 h-7" />
             </div>
-            <h3 className="font-display font-bold text-xl text-[#F5F7F2] mb-2">No orders placed yet</h3>
-            <p className="text-xs text-[#B1B9AF] mb-6 font-normal">Order ahead to pick up between classes!</p>
-            <Link to="/student/shops" className="btn-lime px-6 py-2.5 text-xs font-bold rounded-xl shadow-[0_2px_10px_rgba(143, 255, 0,0.25)]">
-              Explore Campus Canteens →
-            </Link>
+            <h3 className="font-display font-bold text-[20px] text-[#222222]">No orders yet</h3>
+            <p className="text-[14px] text-[#6A6A6A] max-w-sm mx-auto">
+              Pre-order ahead of your next break and skip the counter queue.
+            </p>
+            <div className="pt-2">
+              <Link to="/student/shops" className="btn-primary px-6 py-3 text-[14px]">
+                Explore campus canteens
+              </Link>
+            </div>
           </div>
         ) : (
-          <div className="space-y-8">
-            {/* Active Orders Section */}
+          <div className="space-y-10">
             {activeOrders.length > 0 && (
               <div className="space-y-4">
-                <h2 className="font-display font-bold text-xl text-[#F5F7F2] flex items-center gap-2">
-                  <Clock className="w-5 h-5 text-[#8FFF00]" /> Live Kitchen Orders ({activeOrders.length})
+                <h2 className="font-display font-bold text-[20px] text-[#222222] flex items-center gap-2">
+                  <Clock className="w-5 h-5 text-[#E23744]" /> Active orders ({activeOrders.length})
                 </h2>
-                
+
                 <div className="space-y-4">
-                  {activeOrders.map(order => (
-                    <div 
+                  {activeOrders.map((order) => (
+                    <div
                       key={order._id}
-                      className="bg-[#101710] border border-[#263323] rounded-2xl p-5 shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4 hover:border-[#8FFF00]/40 transition-all"
+                      className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 hover:shadow-[0_8px_24px_rgba(0,0,0,0.05)] transition-shadow"
                     >
-                      <div className="space-y-1.5">
-                        <div className="flex items-center gap-3">
-                          <span className="font-mono text-xs font-bold text-[#929B90]">#{order.orderNumber}</span>
-                          <span className="badge-token py-0.5 text-xs">PIN {order.orderNumber?.slice(-4) || '4291'}</span>
-                          <span className={`text-[10px] px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider ${getStatusBadge(order.status)}`}>
+                      <div className="space-y-2">
+                        <div className="flex flex-wrap items-center gap-2.5">
+                          <span className="text-[12px] font-medium text-[#6A6A6A] tabular-nums">#{order.orderNumber}</span>
+                          <span className="badge-token">PIN {order.orderNumber?.slice(-4) || '4291'}</span>
+                          <span className={`text-[11px] px-2.5 py-0.5 rounded-full font-semibold ${getStatusBadge(order.status)}`}>
                             {order.status}
                           </span>
                         </div>
 
-                        <h3 className="font-display font-bold text-base text-[#F5F7F2] flex items-center gap-2">
-                          <Store className="w-4 h-4 text-[#8FFF00]" /> {order.shopId?.name || 'Campus Food Court'}
+                        <h3 className="font-display font-semibold text-[17px] text-[#222222] flex items-center gap-2">
+                          <Store className="w-4 h-4 text-[#E23744]" /> {order.shopId?.name || 'Campus Food Court'}
                         </h3>
 
-                        <p className="text-xs text-[#B1B9AF]">
-                          {order.items?.map(it => `${it.quantity}x ${it.name}`).join(', ')}
+                        <p className="text-[13px] text-[#6A6A6A]">
+                          {order.items?.map((it) => `${it.quantity}× ${it.name}`).join(', ')}
                         </p>
 
-                        <div className="text-xs text-[#929B90] flex items-center gap-2 pt-1 font-medium">
+                        <div className="text-[13px] text-[#6A6A6A] flex items-center gap-2 tabular-nums">
                           <span>{new Date(order.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
-                          <span>•</span>
-                          <span className="font-bold text-[#8FFF00]">Total: ₹{order.total}.00</span>
+                          <span>·</span>
+                          <span className="font-semibold text-[#222222]">₹{order.total}</span>
                         </div>
                       </div>
 
-                      <div className="w-full md:w-auto shrink-0">
-                        <Link 
-                          to={`/student/order/${order._id}`} 
-                          className="btn-lime w-full md:w-auto px-5 py-2.5 text-xs font-bold rounded-xl shadow-[0_2px_10px_rgba(143, 255, 0,0.25)] flex items-center justify-center gap-1.5"
-                        >
-                          Track Live Status <ChevronRight className="w-4 h-4" />
-                        </Link>
-                      </div>
+                      <Link
+                        to={`/student/order/${order._id}`}
+                        className="btn-primary w-full md:w-auto px-5 py-2.5 text-[13px] shrink-0"
+                      >
+                        Track order <ChevronRight className="w-4 h-4" />
+                      </Link>
                     </div>
                   ))}
                 </div>
               </div>
             )}
 
-            {/* Past Orders Section */}
-            <div>
-              <h2 className="font-display font-bold text-xl text-[#F5F7F2] mb-4 flex items-center gap-2">
-                <Package className="w-5 h-5 text-[#929B90]" /> Past Orders History
+            <div className="space-y-4">
+              <h2 className="font-display font-bold text-[20px] text-[#222222]">
+                Past orders
               </h2>
 
               {pastOrders.length === 0 ? (
-                <p className="text-xs text-[#929B90] font-normal">No past completed orders yet.</p>
+                <p className="text-[14px] text-[#6A6A6A]">No completed orders yet.</p>
               ) : (
                 <div className="space-y-3">
-                  {pastOrders.map(order => (
-                    <div 
+                  {pastOrders.map((order) => (
+                    <Link
                       key={order._id}
-                      className="bg-[#101710] border border-[#263323] rounded-2xl p-4 flex flex-col md:flex-row justify-between items-start md:items-center gap-3 hover:border-[#1B261B] transition-colors"
+                      to={`/student/order/${order._id}`}
+                      className="bg-[#F7F7F7] hover:bg-[#EFEFEF]/70 border border-[#EBEBEB] rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row justify-between items-start md:items-center gap-3 transition-colors"
                     >
                       <div className="space-y-1">
                         <div className="flex items-center gap-2">
-                          <span className="font-mono text-xs text-[#929B90]">#{order.orderNumber}</span>
-                          <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold uppercase ${getStatusBadge(order.status)}`}>
+                          <span className="text-[12px] text-[#6A6A6A] tabular-nums">#{order.orderNumber}</span>
+                          <span className={`text-[11px] px-2.5 py-0.5 rounded-full font-semibold ${getStatusBadge(order.status)}`}>
                             {order.status}
                           </span>
                         </div>
-                        <h4 className="font-bold text-sm text-[#F5F7F2]">{order.shopId?.name || 'Campus Food Court'}</h4>
-                        <p className="text-xs text-[#B1B9AF]">{order.items?.map(it => `${it.quantity}x ${it.name}`).join(', ')}</p>
+                        <h4 className="font-display font-semibold text-[15px] text-[#222222]">
+                          {order.shopId?.name || 'Campus Food Court'}
+                        </h4>
+                        <p className="text-[13px] text-[#6A6A6A]">
+                          {order.items?.map((it) => `${it.quantity}× ${it.name}`).join(', ')}
+                        </p>
                       </div>
 
                       <div className="flex items-center justify-between md:justify-end gap-4 w-full md:w-auto">
-                        <div className="text-right">
-                          <p className="font-display font-black text-sm text-[#8FFF00]">₹{order.total}.00</p>
-                          <p className="text-[10px] text-[#929B90]">{new Date(order.createdAt).toLocaleDateString()}</p>
+                        <div className="text-right tabular-nums">
+                          <p className="font-display font-bold text-[15px] text-[#222222]">₹{order.total}</p>
+                          <p className="text-[12px] text-[#8C8C8C]">{new Date(order.createdAt).toLocaleDateString()}</p>
                         </div>
-                        <Link 
-                          to={`/student/order/${order._id}`} 
-                          className="p-2 text-[#929B90] hover:text-[#8FFF00] rounded-lg hover:bg-[#151F15] transition-colors"
-                        >
-                          <ChevronRight className="w-4 h-4" />
-                        </Link>
+                        <ChevronRight className="w-4 h-4 text-[#8C8C8C]" />
                       </div>
-                    </div>
+                    </Link>
                   ))}
                 </div>
               )}

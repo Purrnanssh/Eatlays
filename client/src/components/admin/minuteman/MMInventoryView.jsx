@@ -274,12 +274,12 @@ const MMInventoryView = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-[#263323]">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-[#EBEBEB]">
         <div>
-          <h2 className="font-display font-black text-2xl text-[#F5F7F2] flex items-center gap-2">
-            <Boxes className="w-6 h-6 text-[#8FFF00]" /> Location-Based Inventory & Catalogue
+          <h2 className="font-display font-black text-2xl text-[#222222] flex items-center gap-2">
+            <Boxes className="w-6 h-6 text-[#E23744]" /> Location-Based Inventory & Catalogue
           </h2>
-          <p className="text-xs text-[#B1B9AF]">
+          <p className="text-xs text-[#6A6A6A]">
             Track central packaged goods, location stocks, atomic reservations, stock-in, and audit movements
           </p>
         </div>
@@ -316,19 +316,19 @@ const MMInventoryView = () => {
             }}
             className="btn-secondary px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"
           >
-            <RotateCw className={`w-3.5 h-3.5 text-[#8FFF00] ${loading ? 'animate-spin' : ''}`} /> Sync
+            <RotateCw className={`w-3.5 h-3.5 text-[#E23744] ${loading ? 'animate-spin' : ''}`} /> Sync
           </button>
         </div>
       </div>
 
       {/* Tabs */}
-      <div className="flex items-center gap-2 border-b border-[#263323] pb-3 text-xs font-bold">
+      <div className="flex items-center gap-2 border-b border-[#EBEBEB] pb-3 text-xs font-bold">
         <button
           onClick={() => setActiveTab('inventory')}
           className={`px-4 py-2 rounded-xl transition ${
             activeTab === 'inventory'
-              ? 'bg-[#151F15] text-[#8FFF00] border border-[#8FFF00]/40 shadow-sm'
-              : 'text-[#B1B9AF] hover:text-[#F5F7F2]'
+              ? 'bg-[#F7F7F7] text-[#E23744] border border-[#FFE1E4] shadow-sm'
+              : 'text-[#6A6A6A] hover:text-[#222222]'
           }`}
         >
           Location Inventory ({inventories.length})
@@ -338,8 +338,8 @@ const MMInventoryView = () => {
           onClick={() => setActiveTab('products')}
           className={`px-4 py-2 rounded-xl transition ${
             activeTab === 'products'
-              ? 'bg-[#151F15] text-[#8FFF00] border border-[#8FFF00]/40 shadow-sm'
-              : 'text-[#B1B9AF] hover:text-[#F5F7F2]'
+              ? 'bg-[#F7F7F7] text-[#E23744] border border-[#FFE1E4] shadow-sm'
+              : 'text-[#6A6A6A] hover:text-[#222222]'
           }`}
         >
           Product Catalogue ({products.length})
@@ -349,8 +349,8 @@ const MMInventoryView = () => {
           onClick={() => setActiveTab('low-stock')}
           className={`px-4 py-2 rounded-xl transition flex items-center gap-1.5 ${
             activeTab === 'low-stock'
-              ? 'bg-amber-950/40 text-amber-400 border border-amber-600/40'
-              : 'text-[#B1B9AF] hover:text-amber-400'
+              ? 'bg-[#FFF1F2] text-[#E23744] border border-[#FFE1E4]'
+              : 'text-[#6A6A6A] hover:text-[#E23744]'
           }`}
         >
           <AlertTriangle className="w-3.5 h-3.5" />
@@ -361,8 +361,8 @@ const MMInventoryView = () => {
           onClick={() => setActiveTab('transactions')}
           className={`px-4 py-2 rounded-xl transition flex items-center gap-1.5 ${
             activeTab === 'transactions'
-              ? 'bg-[#151F15] text-[#8FFF00] border border-[#8FFF00]/40 shadow-sm'
-              : 'text-[#B1B9AF] hover:text-[#F5F7F2]'
+              ? 'bg-[#F7F7F7] text-[#E23744] border border-[#FFE1E4] shadow-sm'
+              : 'text-[#6A6A6A] hover:text-[#222222]'
           }`}
         >
           <History className="w-3.5 h-3.5" /> Transaction Audit Log
@@ -371,15 +371,15 @@ const MMInventoryView = () => {
 
       {/* Filter Bar */}
       {activeTab !== 'transactions' && (
-        <div className="flex flex-col sm:flex-row items-center gap-3 bg-[#101710] p-4 rounded-2xl border border-[#263323]">
+        <div className="flex flex-col sm:flex-row items-center gap-3 bg-[#FFFFFF] p-4 rounded-2xl border border-[#EBEBEB]">
           <div className="relative flex-1 w-full">
-            <Search className="w-4 h-4 text-[#929B90] absolute left-3.5 top-3" />
+            <Search className="w-4 h-4 text-[#6A6A6A] absolute left-3.5 top-3" />
             <input
               type="text"
               placeholder="Search by product name, SKU, or brand..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-[#151F15] border border-[#263323] focus:border-[#8FFF00] rounded-xl pl-10 pr-4 py-2 text-xs text-[#F5F7F2] outline-none"
+              className="w-full bg-[#F7F7F7] border border-[#EBEBEB] focus:border-[#E23744] rounded-xl pl-10 pr-4 py-2 text-xs text-[#222222] outline-none"
             />
           </div>
 
@@ -387,7 +387,7 @@ const MMInventoryView = () => {
             <select
               value={selectedLocation}
               onChange={(e) => setSelectedLocation(e.target.value)}
-              className="w-full sm:w-auto bg-[#151F15] border border-[#263323] rounded-xl px-4 py-2 text-xs text-[#F5F7F2] outline-none"
+              className="w-full sm:w-auto bg-[#F7F7F7] border border-[#EBEBEB] rounded-xl px-4 py-2 text-xs text-[#222222] outline-none"
             >
               <option value="">All Fulfilment Depots</option>
               {locations.map((loc) => (
@@ -401,7 +401,7 @@ const MMInventoryView = () => {
           <select
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
-            className="w-full sm:w-auto bg-[#151F15] border border-[#263323] rounded-xl px-4 py-2 text-xs text-[#F5F7F2] outline-none"
+            className="w-full sm:w-auto bg-[#F7F7F7] border border-[#EBEBEB] rounded-xl px-4 py-2 text-xs text-[#222222] outline-none"
           >
             <option value="">All Categories</option>
             {categories.map((cat) => (
@@ -415,10 +415,10 @@ const MMInventoryView = () => {
 
       {/* TAB 1 & TAB 3: INVENTORY & LOW STOCK TABLES */}
       {(activeTab === 'inventory' || activeTab === 'low-stock') && (
-        <div className="bg-[#101710] border border-[#263323] rounded-3xl overflow-hidden shadow-xl">
+        <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl overflow-hidden shadow-subtle">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#151F15] border-b border-[#263323] text-[10px] uppercase font-bold text-[#929B90] tracking-wider">
+              <thead className="bg-[#F7F7F7] border-b border-[#EBEBEB] text-[10px] uppercase font-bold text-[#6A6A6A] tracking-wider">
                 <tr>
                   <th className="py-3.5 px-6">Product Item</th>
                   <th className="py-3.5 px-6">Fulfilment Depot</th>
@@ -430,25 +430,25 @@ const MMInventoryView = () => {
                   <th className="py-3.5 px-6 text-right">Adjust Stock</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#263323]">
+              <tbody className="divide-y divide-[#EBEBEB]">
                 {filteredInventories.map((inv) => (
-                  <tr key={inv._id} className="hover:bg-[#151F15]/40 transition">
+                  <tr key={inv._id} className="hover:bg-[#F7F7F7] transition">
                     <td className="py-4 px-6">
                       <div className="flex items-center gap-3">
                         {inv.product?.image ? (
                           <img
                             src={inv.product.image}
                             alt=""
-                            className="w-8 h-8 rounded-lg object-cover bg-black/40 border border-[#263323]"
+                            className="w-8 h-8 rounded-lg object-cover bg-[#222222]/30 border border-[#EBEBEB]"
                           />
                         ) : (
-                          <div className="w-8 h-8 rounded-lg bg-[#151F15] border border-[#263323] flex items-center justify-center text-[#8FFF00]">
+                          <div className="w-8 h-8 rounded-lg bg-[#F7F7F7] border border-[#EBEBEB] flex items-center justify-center text-[#E23744]">
                             <Package className="w-4 h-4" />
                           </div>
                         )}
                         <div>
-                          <p className="font-bold text-[#F5F7F2]">{inv.product?.name || 'Unnamed Product'}</p>
-                          <span className="font-mono text-[10px] text-[#929B90]">
+                          <p className="font-bold text-[#222222]">{inv.product?.name || 'Unnamed Product'}</p>
+                          <span className="font-mono text-[10px] text-[#6A6A6A]">
                             {inv.product?.productId} • {inv.product?.packageSize || inv.product?.unit}
                           </span>
                         </div>
@@ -456,23 +456,23 @@ const MMInventoryView = () => {
                     </td>
 
                     <td className="py-4 px-6">
-                      <p className="font-medium text-[#F5F7F2]">{inv.location?.name || 'Central Hub'}</p>
-                      <span className="font-mono text-[10px] text-[#8FFF00]">{inv.location?.locationId}</span>
+                      <p className="font-medium text-[#222222]">{inv.location?.name || 'Central Hub'}</p>
+                      <span className="font-mono text-[10px] text-[#E23744]">{inv.location?.locationId}</span>
                     </td>
 
-                    <td className="py-4 px-6 text-center font-mono font-bold text-sm text-[#F5F7F2]">
+                    <td className="py-4 px-6 text-center font-mono font-bold text-sm text-[#222222]">
                       {inv.currentStock}
                     </td>
 
-                    <td className="py-4 px-6 text-center font-mono text-sm text-amber-400">
+                    <td className="py-4 px-6 text-center font-mono text-sm text-[#E23744]">
                       {inv.reservedStock}
                     </td>
 
-                    <td className="py-4 px-6 text-center font-mono font-black text-sm text-[#8FFF00]">
+                    <td className="py-4 px-6 text-center font-mono font-black text-sm text-[#E23744]">
                       {inv.availableStock}
                     </td>
 
-                    <td className="py-4 px-6 text-center font-mono text-xs text-[#929B90]">
+                    <td className="py-4 px-6 text-center font-mono text-xs text-[#6A6A6A]">
                       {inv.lowStockThreshold}
                     </td>
 
@@ -480,10 +480,10 @@ const MMInventoryView = () => {
                       <span
                         className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${
                           inv.availableStock === 0
-                            ? 'bg-red-950/40 text-red-400 border border-red-800/40'
+                            ? 'bg-[#FFF1F2] text-[#E23744] border border-[#FFE1E4]'
                             : inv.isLowStock
-                            ? 'bg-amber-950/40 text-amber-400 border border-amber-800/40'
-                            : 'bg-emerald-950/40 text-emerald-400 border border-emerald-800/40'
+                            ? 'bg-[#FFF1F2] text-[#E23744] border border-[#FFE1E4]'
+                            : 'bg-[#F7F7F7] text-[#222222] border border-[#EBEBEB]'
                         }`}
                       >
                         {inv.availableStock === 0 ? 'OUT OF STOCK' : inv.isLowStock ? 'LOW STOCK' : 'IN STOCK'}
@@ -498,7 +498,7 @@ const MMInventoryView = () => {
                           setAdjustReason('');
                           setAdjustModalOpen(true);
                         }}
-                        className="px-3 py-1.5 rounded-xl bg-[#151F15] border border-[#263323] hover:border-[#8FFF00] text-xs font-semibold text-[#8FFF00] transition"
+                        className="px-3 py-1.5 rounded-xl bg-[#F7F7F7] border border-[#EBEBEB] hover:border-[#E23744] text-xs font-semibold text-[#E23744] transition"
                       >
                         Adjust
                       </button>
@@ -513,10 +513,10 @@ const MMInventoryView = () => {
 
       {/* TAB 2: PRODUCT CATALOGUE */}
       {activeTab === 'products' && (
-        <div className="bg-[#101710] border border-[#263323] rounded-3xl overflow-hidden shadow-xl">
+        <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl overflow-hidden shadow-subtle">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#151F15] border-b border-[#263323] text-[10px] uppercase font-bold text-[#929B90] tracking-wider">
+              <thead className="bg-[#F7F7F7] border-b border-[#EBEBEB] text-[10px] uppercase font-bold text-[#6A6A6A] tracking-wider">
                 <tr>
                   <th className="py-3.5 px-6">SKU / Item</th>
                   <th className="py-3.5 px-6">Category & Brand</th>
@@ -527,39 +527,39 @@ const MMInventoryView = () => {
                   <th className="py-3.5 px-6 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#263323]">
+              <tbody className="divide-y divide-[#EBEBEB]">
                 {products.map((p) => (
-                  <tr key={p._id} className="hover:bg-[#151F15]/40 transition">
+                  <tr key={p._id} className="hover:bg-[#F7F7F7] transition">
                     <td className="py-4 px-6">
                       <div className="flex items-center gap-3">
                         {p.image ? (
-                          <img src={p.image} alt="" className="w-9 h-9 rounded-lg object-cover bg-black/40 border border-[#263323]" />
+                          <img src={p.image} alt="" className="w-9 h-9 rounded-lg object-cover bg-[#222222]/30 border border-[#EBEBEB]" />
                         ) : (
-                          <div className="w-9 h-9 rounded-lg bg-[#151F15] border border-[#263323] flex items-center justify-center text-[#8FFF00]">
+                          <div className="w-9 h-9 rounded-lg bg-[#F7F7F7] border border-[#EBEBEB] flex items-center justify-center text-[#E23744]">
                             <Package className="w-4 h-4" />
                           </div>
                         )}
                         <div>
-                          <p className="font-bold text-[#F5F7F2]">{p.name}</p>
-                          <span className="font-mono text-[10px] text-[#8FFF00]">{p.productId}</span>
+                          <p className="font-bold text-[#222222]">{p.name}</p>
+                          <span className="font-mono text-[10px] text-[#E23744]">{p.productId}</span>
                         </div>
                       </div>
                     </td>
 
                     <td className="py-4 px-6">
-                      <p className="font-medium text-[#F5F7F2]">{p.categoryId?.name || 'Uncategorized'}</p>
-                      <span className="text-[10px] text-[#929B90]">{p.brand || 'EatLays Essentials'}</span>
+                      <p className="font-medium text-[#222222]">{p.categoryId?.name || 'Uncategorized'}</p>
+                      <span className="text-[10px] text-[#6A6A6A]">{p.brand || 'EatLays Essentials'}</span>
                     </td>
 
-                    <td className="py-4 px-6 text-right font-mono font-bold text-sm text-[#F5F7F2]">
+                    <td className="py-4 px-6 text-right font-mono font-bold text-sm text-[#222222]">
                       ₹{typeof p.sellingPrice === 'number' ? (p.sellingPrice / 100).toFixed(2) : '0.00'}
                     </td>
 
-                    <td className="py-4 px-6 text-right font-mono text-xs text-[#929B90]">
+                    <td className="py-4 px-6 text-right font-mono text-xs text-[#6A6A6A]">
                       ₹{typeof p.purchaseCost === 'number' ? (p.purchaseCost / 100).toFixed(2) : '0.00'}
                     </td>
 
-                    <td className="py-4 px-6 text-center font-mono font-bold text-sm text-[#8FFF00]">
+                    <td className="py-4 px-6 text-center font-mono font-bold text-sm text-[#E23744]">
                       {p.stockSummary?.totalAvailableStock || 0} units
                     </td>
 
@@ -568,8 +568,8 @@ const MMInventoryView = () => {
                         onClick={() => handleToggleProductActive(p)}
                         className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase border ${
                           p.isActive
-                            ? 'bg-emerald-950/40 text-emerald-400 border-emerald-800/40'
-                            : 'bg-red-950/40 text-red-400 border-red-800/40'
+                            ? 'bg-[#F7F7F7] text-[#222222] border-[#EBEBEB]'
+                            : 'bg-[#FFF1F2] text-[#E23744] border-[#FFE1E4]'
                         }`}
                       >
                         {p.isActive ? 'ACTIVE' : 'INACTIVE'}
@@ -579,7 +579,7 @@ const MMInventoryView = () => {
                     <td className="py-4 px-6 text-right">
                       <button
                         onClick={() => openEditProduct(p)}
-                        className="p-1.5 rounded-lg bg-[#151F15] border border-[#263323] hover:border-[#8FFF00] text-[#B1B9AF] hover:text-[#8FFF00]"
+                        className="p-1.5 rounded-lg bg-[#F7F7F7] border border-[#EBEBEB] hover:border-[#E23744] text-[#6A6A6A] hover:text-[#E23744]"
                       >
                         <Edit2 className="w-3.5 h-3.5" />
                       </button>
@@ -594,10 +594,10 @@ const MMInventoryView = () => {
 
       {/* TAB 4: TRANSACTION AUDIT LOG */}
       {activeTab === 'transactions' && (
-        <div className="bg-[#101710] border border-[#263323] rounded-3xl overflow-hidden shadow-xl">
+        <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl overflow-hidden shadow-subtle">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#151F15] border-b border-[#263323] text-[10px] uppercase font-bold text-[#929B90] tracking-wider">
+              <thead className="bg-[#F7F7F7] border-b border-[#EBEBEB] text-[10px] uppercase font-bold text-[#6A6A6A] tracking-wider">
                 <tr>
                   <th className="py-3.5 px-6">Timestamp</th>
                   <th className="py-3.5 px-6">Product / Depot</th>
@@ -607,47 +607,47 @@ const MMInventoryView = () => {
                   <th className="py-3.5 px-6">Reason / Operator</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#263323]">
+              <tbody className="divide-y divide-[#EBEBEB]">
                 {transactions.map((tx) => (
-                  <tr key={tx._id} className="hover:bg-[#151F15]/40 transition font-mono">
-                    <td className="py-4 px-6 text-[10px] text-[#929B90]">
+                  <tr key={tx._id} className="hover:bg-[#F7F7F7] transition font-mono">
+                    <td className="py-4 px-6 text-[10px] text-[#6A6A6A]">
                       {new Date(tx.createdAt).toLocaleString()}
                     </td>
 
                     <td className="py-4 px-6 font-sans">
-                      <p className="font-bold text-[#F5F7F2]">{tx.productId?.name || 'Item'}</p>
-                      <span className="text-[10px] text-[#8FFF00]">{tx.locationId?.name}</span>
+                      <p className="font-bold text-[#222222]">{tx.productId?.name || 'Item'}</p>
+                      <span className="text-[10px] text-[#E23744]">{tx.locationId?.name}</span>
                     </td>
 
                     <td className="py-4 px-6 text-center">
                       <span
                         className={`px-2 py-0.5 rounded text-[9px] font-bold uppercase border ${
                           tx.type === 'PURCHASE'
-                            ? 'bg-emerald-950/40 text-emerald-400 border-emerald-800/40'
+                            ? 'bg-[#F7F7F7] text-[#222222] border-[#EBEBEB]'
                             : tx.type === 'RESERVATION'
-                            ? 'bg-amber-950/40 text-amber-400 border-amber-800/40'
+                            ? 'bg-[#FFF1F2] text-[#E23744] border-[#FFE1E4]'
                             : tx.type === 'FULFILLMENT_DEDUCTION'
-                            ? 'bg-purple-950/40 text-purple-400 border-purple-800/40'
-                            : 'bg-blue-950/40 text-blue-400 border-blue-800/40'
+                            ? 'bg-[#FFF1F2] text-[#E23744] border-[#FFE1E4]'
+                            : 'bg-[#F7F7F7] text-[#222222] border-[#EBEBEB]'
                         }`}
                       >
                         {tx.type}
                       </span>
                     </td>
 
-                    <td className="py-4 px-6 text-center font-bold text-sm text-[#F5F7F2]">
+                    <td className="py-4 px-6 text-center font-bold text-sm text-[#222222]">
                       {tx.quantity}
                     </td>
 
                     <td className="py-4 px-6 text-center text-xs">
-                      <span className="text-[#929B90]">{tx.balanceBefore}</span>
-                      <span className="text-[#8FFF00] mx-1">→</span>
-                      <span className="font-bold text-[#F5F7F2]">{tx.balanceAfter}</span>
+                      <span className="text-[#6A6A6A]">{tx.balanceBefore}</span>
+                      <span className="text-[#E23744] mx-1">→</span>
+                      <span className="font-bold text-[#222222]">{tx.balanceAfter}</span>
                     </td>
 
                     <td className="py-4 px-6 font-sans">
-                      <p className="text-[#F5F7F2] text-xs font-medium">{tx.reason}</p>
-                      <span className="text-[10px] text-[#929B90]">
+                      <p className="text-[#222222] text-xs font-medium">{tx.reason}</p>
+                      <span className="text-[10px] text-[#6A6A6A]">
                         By: {tx.performedBy?.name || 'System / Automated'}
                       </span>
                     </td>
@@ -661,23 +661,23 @@ const MMInventoryView = () => {
 
       {/* ADJUST STOCK MODAL */}
       {adjustModalOpen && targetItem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-          <div className="bg-[#101710] border border-[#263323] rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl space-y-6">
-            <div className="flex items-center justify-between pb-3 border-b border-[#263323]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#222222]/45 backdrop-blur-sm">
+          <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-card space-y-6">
+            <div className="flex items-center justify-between pb-3 border-b border-[#EBEBEB]">
               <div>
-                <h3 className="font-display font-black text-lg text-[#F5F7F2]">Adjust Current Stock</h3>
-                <p className="text-xs text-[#8FFF00] font-mono mt-0.5">
+                <h3 className="font-display font-black text-lg text-[#222222]">Adjust Current Stock</h3>
+                <p className="text-xs text-[#E23744] font-mono mt-0.5">
                   {targetItem.product?.name} ({targetItem.location?.name})
                 </p>
               </div>
-              <button onClick={() => setAdjustModalOpen(false)} className="text-[#929B90] hover:text-[#F5F7F2]">
+              <button onClick={() => setAdjustModalOpen(false)} className="text-[#6A6A6A] hover:text-[#222222]">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <form onSubmit={handleAdjustSubmit} className="space-y-4">
               <div>
-                <label className="block text-[10px] font-bold uppercase text-[#929B90] mb-2 tracking-wider">
+                <label className="block text-[10px] font-bold uppercase text-[#6A6A6A] mb-2 tracking-wider">
                   New Physical Current Stock Count
                 </label>
                 <input
@@ -686,15 +686,15 @@ const MMInventoryView = () => {
                   value={newStockVal}
                   onChange={(e) => setNewStockVal(e.target.value)}
                   required
-                  className="w-full bg-[#151F15] border border-[#263323] focus:border-[#8FFF00] rounded-xl px-4 py-2.5 text-xs text-[#F5F7F2] outline-none font-mono text-base"
+                  className="w-full bg-[#F7F7F7] border border-[#EBEBEB] focus:border-[#E23744] rounded-xl px-4 py-2.5 text-xs text-[#222222] outline-none font-mono text-base"
                 />
-                <span className="text-[10px] text-[#929B90] mt-1 block">
+                <span className="text-[10px] text-[#6A6A6A] mt-1 block">
                   Must be ≥ currently reserved stock ({targetItem.reservedStock} units)
                 </span>
               </div>
 
               <div>
-                <label className="block text-[10px] font-bold uppercase text-[#929B90] mb-2 tracking-wider">
+                <label className="block text-[10px] font-bold uppercase text-[#6A6A6A] mb-2 tracking-wider">
                   Mandatory Audit Reason
                 </label>
                 <input
@@ -703,7 +703,7 @@ const MMInventoryView = () => {
                   value={adjustReason}
                   onChange={(e) => setAdjustReason(e.target.value)}
                   required
-                  className="w-full bg-[#151F15] border border-[#263323] focus:border-[#8FFF00] rounded-xl px-4 py-2.5 text-xs text-[#F5F7F2] outline-none"
+                  className="w-full bg-[#F7F7F7] border border-[#EBEBEB] focus:border-[#E23744] rounded-xl px-4 py-2.5 text-xs text-[#222222] outline-none"
                 />
               </div>
 
@@ -711,7 +711,7 @@ const MMInventoryView = () => {
                 <button
                   type="button"
                   onClick={() => setAdjustModalOpen(false)}
-                  className="w-1/3 bg-[#151F15] text-[#B1B9AF] py-2.5 rounded-xl text-xs font-bold border border-[#263323]"
+                  className="w-1/3 bg-[#F7F7F7] text-[#6A6A6A] py-2.5 rounded-xl text-xs font-bold border border-[#EBEBEB]"
                 >
                   Cancel
                 </button>
@@ -730,25 +730,25 @@ const MMInventoryView = () => {
 
       {/* STOCK-IN (PURCHASE) MODAL */}
       {addStockModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-          <div className="bg-[#101710] border border-[#263323] rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl space-y-6">
-            <div className="flex items-center justify-between pb-3 border-b border-[#263323]">
-              <h3 className="font-display font-black text-lg text-[#F5F7F2]">Record Supplier Stock-In</h3>
-              <button onClick={() => setAddStockModalOpen(false)} className="text-[#929B90] hover:text-[#F5F7F2]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#222222]/45 backdrop-blur-sm">
+          <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-card space-y-6">
+            <div className="flex items-center justify-between pb-3 border-b border-[#EBEBEB]">
+              <h3 className="font-display font-black text-lg text-[#222222]">Record Supplier Stock-In</h3>
+              <button onClick={() => setAddStockModalOpen(false)} className="text-[#6A6A6A] hover:text-[#222222]">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <form onSubmit={handleAddStockSubmit} className="space-y-4">
               <div>
-                <label className="block text-[10px] font-bold uppercase text-[#929B90] mb-1.5 tracking-wider">
+                <label className="block text-[10px] font-bold uppercase text-[#6A6A6A] mb-1.5 tracking-wider">
                   Target Fulfilment Hub
                 </label>
                 <select
                   value={stockInLocation}
                   onChange={(e) => setStockInLocation(e.target.value)}
                   required
-                  className="w-full bg-[#151F15] border border-[#263323] focus:border-[#8FFF00] rounded-xl px-4 py-2 text-xs text-[#F5F7F2] outline-none"
+                  className="w-full bg-[#F7F7F7] border border-[#EBEBEB] focus:border-[#E23744] rounded-xl px-4 py-2 text-xs text-[#222222] outline-none"
                 >
                   {locations.map((loc) => (
                     <option key={loc._id} value={loc._id}>
@@ -759,14 +759,14 @@ const MMInventoryView = () => {
               </div>
 
               <div>
-                <label className="block text-[10px] font-bold uppercase text-[#929B90] mb-1.5 tracking-wider">
+                <label className="block text-[10px] font-bold uppercase text-[#6A6A6A] mb-1.5 tracking-wider">
                   Select Product Item
                 </label>
                 <select
                   value={stockInProduct}
                   onChange={(e) => setStockInProduct(e.target.value)}
                   required
-                  className="w-full bg-[#151F15] border border-[#263323] focus:border-[#8FFF00] rounded-xl px-4 py-2 text-xs text-[#F5F7F2] outline-none"
+                  className="w-full bg-[#F7F7F7] border border-[#EBEBEB] focus:border-[#E23744] rounded-xl px-4 py-2 text-xs text-[#222222] outline-none"
                 >
                   <option value="">-- Choose Product --</option>
                   {products.map((p) => (
@@ -778,7 +778,7 @@ const MMInventoryView = () => {
               </div>
 
               <div>
-                <label className="block text-[10px] font-bold uppercase text-[#929B90] mb-1.5 tracking-wider">
+                <label className="block text-[10px] font-bold uppercase text-[#6A6A6A] mb-1.5 tracking-wider">
                   Quantity Received (Units)
                 </label>
                 <input
@@ -788,12 +788,12 @@ const MMInventoryView = () => {
                   value={stockInQty}
                   onChange={(e) => setStockInQty(e.target.value)}
                   required
-                  className="w-full bg-[#151F15] border border-[#263323] focus:border-[#8FFF00] rounded-xl px-4 py-2 text-xs text-[#F5F7F2] outline-none font-mono"
+                  className="w-full bg-[#F7F7F7] border border-[#EBEBEB] focus:border-[#E23744] rounded-xl px-4 py-2 text-xs text-[#222222] outline-none font-mono"
                 />
               </div>
 
               <div>
-                <label className="block text-[10px] font-bold uppercase text-[#929B90] mb-1.5 tracking-wider">
+                <label className="block text-[10px] font-bold uppercase text-[#6A6A6A] mb-1.5 tracking-wider">
                   Supplier / Invoice Note
                 </label>
                 <input
@@ -801,7 +801,7 @@ const MMInventoryView = () => {
                   placeholder="e.g. Monthly restock from vendor"
                   value={stockInReason}
                   onChange={(e) => setStockInReason(e.target.value)}
-                  className="w-full bg-[#151F15] border border-[#263323] focus:border-[#8FFF00] rounded-xl px-4 py-2 text-xs text-[#F5F7F2] outline-none"
+                  className="w-full bg-[#F7F7F7] border border-[#EBEBEB] focus:border-[#E23744] rounded-xl px-4 py-2 text-xs text-[#222222] outline-none"
                 />
               </div>
 
@@ -809,7 +809,7 @@ const MMInventoryView = () => {
                 <button
                   type="button"
                   onClick={() => setAddStockModalOpen(false)}
-                  className="w-1/3 bg-[#151F15] text-[#B1B9AF] py-2.5 rounded-xl text-xs font-bold border border-[#263323]"
+                  className="w-1/3 bg-[#F7F7F7] text-[#6A6A6A] py-2.5 rounded-xl text-xs font-bold border border-[#EBEBEB]"
                 >
                   Cancel
                 </button>
@@ -824,13 +824,13 @@ const MMInventoryView = () => {
 
       {/* CREATE / EDIT PRODUCT MODAL */}
       {productModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-          <div className="bg-[#101710] border border-[#263323] rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between pb-3 border-b border-[#263323]">
-              <h3 className="font-display font-black text-lg text-[#F5F7F2]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#222222]/45 backdrop-blur-sm">
+          <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-card space-y-5 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between pb-3 border-b border-[#EBEBEB]">
+              <h3 className="font-display font-black text-lg text-[#222222]">
                 {editingProductId ? 'Edit Product Item' : 'Add Packaged Product SKU'}
               </h3>
-              <button onClick={() => setProductModalOpen(false)} className="text-[#929B90] hover:text-[#F5F7F2]">
+              <button onClick={() => setProductModalOpen(false)} className="text-[#6A6A6A] hover:text-[#222222]">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -838,7 +838,7 @@ const MMInventoryView = () => {
             <form onSubmit={handleProductSubmit} className="space-y-4">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[10px] font-bold uppercase text-[#929B90] mb-1 tracking-wider">
+                  <label className="block text-[10px] font-bold uppercase text-[#6A6A6A] mb-1 tracking-wider">
                     SKU Code / ID
                   </label>
                   <input
@@ -848,19 +848,19 @@ const MMInventoryView = () => {
                     onChange={(e) => setPSku(e.target.value.toUpperCase())}
                     required
                     disabled={!!editingProductId}
-                    className="w-full bg-[#151F15] border border-[#263323] focus:border-[#8FFF00] rounded-xl px-3 py-2 text-xs text-[#F5F7F2] outline-none font-mono"
+                    className="w-full bg-[#F7F7F7] border border-[#EBEBEB] focus:border-[#E23744] rounded-xl px-3 py-2 text-xs text-[#222222] outline-none font-mono"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold uppercase text-[#929B90] mb-1 tracking-wider">
+                  <label className="block text-[10px] font-bold uppercase text-[#6A6A6A] mb-1 tracking-wider">
                     Category
                   </label>
                   <select
                     value={pCategory}
                     onChange={(e) => setPCategory(e.target.value)}
                     required
-                    className="w-full bg-[#151F15] border border-[#263323] focus:border-[#8FFF00] rounded-xl px-3 py-2 text-xs text-[#F5F7F2] outline-none"
+                    className="w-full bg-[#F7F7F7] border border-[#EBEBEB] focus:border-[#E23744] rounded-xl px-3 py-2 text-xs text-[#222222] outline-none"
                   >
                     {categories.map((c) => (
                       <option key={c._id} value={c._id}>
@@ -872,7 +872,7 @@ const MMInventoryView = () => {
               </div>
 
               <div>
-                <label className="block text-[10px] font-bold uppercase text-[#929B90] mb-1 tracking-wider">
+                <label className="block text-[10px] font-bold uppercase text-[#6A6A6A] mb-1 tracking-wider">
                   Product Name
                 </label>
                 <input
@@ -881,13 +881,13 @@ const MMInventoryView = () => {
                   value={pName}
                   onChange={(e) => setPName(e.target.value)}
                   required
-                  className="w-full bg-[#151F15] border border-[#263323] focus:border-[#8FFF00] rounded-xl px-3 py-2 text-xs text-[#F5F7F2] outline-none"
+                  className="w-full bg-[#F7F7F7] border border-[#EBEBEB] focus:border-[#E23744] rounded-xl px-3 py-2 text-xs text-[#222222] outline-none"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[10px] font-bold uppercase text-[#929B90] mb-1 tracking-wider">
+                  <label className="block text-[10px] font-bold uppercase text-[#6A6A6A] mb-1 tracking-wider">
                     Brand
                   </label>
                   <input
@@ -895,12 +895,12 @@ const MMInventoryView = () => {
                     placeholder="e.g. Lay's, Maggi, Coca-Cola"
                     value={pBrand}
                     onChange={(e) => setPBrand(e.target.value)}
-                    className="w-full bg-[#151F15] border border-[#263323] focus:border-[#8FFF00] rounded-xl px-3 py-2 text-xs text-[#F5F7F2] outline-none"
+                    className="w-full bg-[#F7F7F7] border border-[#EBEBEB] focus:border-[#E23744] rounded-xl px-3 py-2 text-xs text-[#222222] outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold uppercase text-[#929B90] mb-1 tracking-wider">
+                  <label className="block text-[10px] font-bold uppercase text-[#6A6A6A] mb-1 tracking-wider">
                     Package Size
                   </label>
                   <input
@@ -908,14 +908,14 @@ const MMInventoryView = () => {
                     placeholder="e.g. 50g, 250ml"
                     value={pPackageSize}
                     onChange={(e) => setPPackageSize(e.target.value)}
-                    className="w-full bg-[#151F15] border border-[#263323] focus:border-[#8FFF00] rounded-xl px-3 py-2 text-xs text-[#F5F7F2] outline-none"
+                    className="w-full bg-[#F7F7F7] border border-[#EBEBEB] focus:border-[#E23744] rounded-xl px-3 py-2 text-xs text-[#222222] outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[10px] font-bold uppercase text-[#929B90] mb-1 tracking-wider">
+                  <label className="block text-[10px] font-bold uppercase text-[#6A6A6A] mb-1 tracking-wider">
                     Selling Price (₹)
                   </label>
                   <input
@@ -926,12 +926,12 @@ const MMInventoryView = () => {
                     value={pSellingPrice}
                     onChange={(e) => setPSellingPrice(e.target.value)}
                     required
-                    className="w-full bg-[#151F15] border border-[#263323] focus:border-[#8FFF00] rounded-xl px-3 py-2 text-xs text-[#F5F7F2] outline-none font-mono"
+                    className="w-full bg-[#F7F7F7] border border-[#EBEBEB] focus:border-[#E23744] rounded-xl px-3 py-2 text-xs text-[#222222] outline-none font-mono"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold uppercase text-[#929B90] mb-1 tracking-wider">
+                  <label className="block text-[10px] font-bold uppercase text-[#6A6A6A] mb-1 tracking-wider">
                     Cost Price (₹, Internal)
                   </label>
                   <input
@@ -941,13 +941,13 @@ const MMInventoryView = () => {
                     placeholder="15"
                     value={pPurchaseCost}
                     onChange={(e) => setPPurchaseCost(e.target.value)}
-                    className="w-full bg-[#151F15] border border-[#263323] focus:border-[#8FFF00] rounded-xl px-3 py-2 text-xs text-[#F5F7F2] outline-none font-mono"
+                    className="w-full bg-[#F7F7F7] border border-[#EBEBEB] focus:border-[#E23744] rounded-xl px-3 py-2 text-xs text-[#222222] outline-none font-mono"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[10px] font-bold uppercase text-[#929B90] mb-1 tracking-wider">
+                <label className="block text-[10px] font-bold uppercase text-[#6A6A6A] mb-1 tracking-wider">
                   Product Image URL
                 </label>
                 <input
@@ -955,13 +955,13 @@ const MMInventoryView = () => {
                   placeholder="https://..."
                   value={pImage}
                   onChange={(e) => setPImage(e.target.value)}
-                  className="w-full bg-[#151F15] border border-[#263323] focus:border-[#8FFF00] rounded-xl px-3 py-2 text-xs text-[#F5F7F2] outline-none font-mono text-[11px]"
+                  className="w-full bg-[#F7F7F7] border border-[#EBEBEB] focus:border-[#E23744] rounded-xl px-3 py-2 text-xs text-[#222222] outline-none font-mono text-[11px]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[10px] font-bold uppercase text-[#929B90] mb-1 tracking-wider">
+                  <label className="block text-[10px] font-bold uppercase text-[#6A6A6A] mb-1 tracking-wider">
                     Low Stock Threshold
                   </label>
                   <input
@@ -969,7 +969,7 @@ const MMInventoryView = () => {
                     min="0"
                     value={pThreshold}
                     onChange={(e) => setPThreshold(e.target.value)}
-                    className="w-full bg-[#151F15] border border-[#263323] focus:border-[#8FFF00] rounded-xl px-3 py-2 text-xs text-[#F5F7F2] outline-none font-mono"
+                    className="w-full bg-[#F7F7F7] border border-[#EBEBEB] focus:border-[#E23744] rounded-xl px-3 py-2 text-xs text-[#222222] outline-none font-mono"
                   />
                 </div>
 
@@ -979,9 +979,9 @@ const MMInventoryView = () => {
                     id="featuredCheck"
                     checked={pFeatured}
                     onChange={(e) => setPFeatured(e.target.checked)}
-                    className="w-4 h-4 accent-[#8FFF00] rounded"
+                    className="w-4 h-4 accent-[#E23744] rounded"
                   />
-                  <label htmlFor="featuredCheck" className="text-xs text-[#F5F7F2] font-semibold cursor-pointer">
+                  <label htmlFor="featuredCheck" className="text-xs text-[#222222] font-semibold cursor-pointer">
                     Featured Item
                   </label>
                 </div>
@@ -991,7 +991,7 @@ const MMInventoryView = () => {
                 <button
                   type="button"
                   onClick={() => setProductModalOpen(false)}
-                  className="w-1/3 bg-[#151F15] text-[#B1B9AF] py-2.5 rounded-xl text-xs font-bold border border-[#263323]"
+                  className="w-1/3 bg-[#F7F7F7] text-[#6A6A6A] py-2.5 rounded-xl text-xs font-bold border border-[#EBEBEB]"
                 >
                   Cancel
                 </button>

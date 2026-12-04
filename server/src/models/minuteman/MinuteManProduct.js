@@ -28,6 +28,11 @@ const minuteManProductSchema = new mongoose.Schema({
     default: '',
     trim: true,
   },
+  subcategory: {
+    type: String,
+    default: '',
+    trim: true,
+  },
   image: {
     type: String,
     default: '',
@@ -42,6 +47,15 @@ const minuteManProductSchema = new mongoose.Schema({
     validate: {
       validator: Number.isInteger,
       message: 'sellingPrice must be an integer (in paise, e.g. ₹20.00 = 2000 paise)',
+    },
+  },
+  mrp: {
+    type: Number,
+    default: 0,
+    min: [0, 'MRP (in paise) must be non-negative'],
+    validate: {
+      validator: Number.isInteger,
+      message: 'mrp must be an integer (in paise, e.g. ₹25.00 = 2500 paise)',
     },
   },
   purchaseCost: {
@@ -64,6 +78,19 @@ const minuteManProductSchema = new mongoose.Schema({
     default: '', // e.g. '50g', '500ml', 'Combo'
     trim: true,
   },
+  deliveryEta: {
+    type: String,
+    default: '10 mins',
+    trim: true,
+  },
+  isVeg: {
+    type: Boolean,
+    default: null,
+  },
+  tags: [{
+    type: String,
+    trim: true,
+  }],
   barcode: {
     type: String,
     default: '',
@@ -113,8 +140,20 @@ minuteManProductSchema.virtual('purchaseCostFormatted').get(function () {
   return typeof this.purchaseCost === 'number' ? `₹${(this.purchaseCost / 100).toFixed(2)}` : '₹0.00';
 });
 
+minuteManProductSchema.virtual('mrpRupees').get(function () {
+  return typeof this.mrp === 'number' && this.mrp > 0 ? (this.mrp / 100).toFixed(2) : null;
+});
+
+minuteManProductSchema.virtual('discountPercent').get(function () {
+  if (typeof this.mrp === 'number' && typeof this.sellingPrice === 'number' && this.mrp > this.sellingPrice) {
+    return Math.round(((this.mrp - this.sellingPrice) / this.mrp) * 100);
+  }
+  return 0;
+});
+
 minuteManProductSchema.index({ categoryId: 1, isActive: 1 });
-minuteManProductSchema.index({ name: 'text', description: 'text', brand: 'text' });
+minuteManProductSchema.index({ categoryId: 1, subcategory: 1, isActive: 1 });
+minuteManProductSchema.index({ name: 'text', description: 'text', brand: 'text', subcategory: 'text' });
 minuteManProductSchema.index({ isFeatured: 1, isActive: 1 });
 
 module.exports = mongoose.model('MinuteManProduct', minuteManProductSchema);

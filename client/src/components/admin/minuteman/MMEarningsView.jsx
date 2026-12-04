@@ -131,12 +131,12 @@ const MMEarningsView = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-[#263323]">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-[#EBEBEB]">
         <div>
-          <h2 className="font-display font-black text-2xl text-[#F5F7F2] flex items-center gap-2">
-            <Wallet className="w-6 h-6 text-[#8FFF00]" /> Partner Earnings & Weekly Settlements
+          <h2 className="font-display font-black text-2xl text-[#222222] flex items-center gap-2">
+            <Wallet className="w-6 h-6 text-[#E23744]" /> Partner Earnings & Weekly Settlements
           </h2>
-          <p className="text-xs text-[#B1B9AF]">
+          <p className="text-xs text-[#6A6A6A]">
             Audited weekly settlement batches, partner commission accruals, and manual payout recording
           </p>
         </div>
@@ -154,55 +154,55 @@ const MMEarningsView = () => {
             onClick={fetchEarningsAndBatches}
             className="btn-secondary px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2"
           >
-            <RotateCw className={`w-4 h-4 text-[#8FFF00] ${loading ? 'animate-spin' : ''}`} /> Refresh
+            <RotateCw className={`w-4 h-4 text-[#E23744] ${loading ? 'animate-spin' : ''}`} /> Refresh
           </button>
         </div>
       </div>
 
       {/* Metrics Banner */}
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-        <div className="bg-[#101710] border border-[#263323] rounded-2xl p-4 space-y-1">
-          <span className="text-[10px] font-bold uppercase text-[#929B90]">Total Accrued (Unpaid)</span>
-          <p className="font-display font-black text-2xl text-[#FFB547]">
+        <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-2xl p-4 space-y-1">
+          <span className="text-[10px] font-bold uppercase text-[#6A6A6A]">Total Accrued (Unpaid)</span>
+          <p className="font-display font-black text-2xl text-[#E23744]">
             ₹{data.metrics?.totalAccrued || 0}
           </p>
-          <span className="text-[10px] text-[#B1B9AF]">{data.metrics?.pendingPayoutCount || 0} drops awaiting batching</span>
+          <span className="text-[10px] text-[#6A6A6A]">{data.metrics?.pendingPayoutCount || 0} drops awaiting batching</span>
         </div>
 
-        <div className="bg-[#101710] border border-[#263323] rounded-2xl p-4 space-y-1">
-          <span className="text-[10px] font-bold uppercase text-[#929B90]">Total Disbursed (Paid)</span>
-          <p className="font-display font-black text-2xl text-[#8FFF00]">
+        <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-2xl p-4 space-y-1">
+          <span className="text-[10px] font-bold uppercase text-[#6A6A6A]">Total Disbursed (Paid)</span>
+          <p className="font-display font-black text-2xl text-[#E23744]">
             ₹{data.metrics?.totalPaid || 0}
           </p>
-          <span className="text-[10px] text-[#B1B9AF]">Settled student payouts</span>
+          <span className="text-[10px] text-[#6A6A6A]">Settled student payouts</span>
         </div>
 
-        <div className="bg-[#101710] border border-[#263323] rounded-2xl p-4 space-y-1">
-          <span className="text-[10px] font-bold uppercase text-[#929B90]">Weekly Batches</span>
-          <p className="font-display font-black text-2xl text-[#78A0FF]">
+        <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-2xl p-4 space-y-1">
+          <span className="text-[10px] font-bold uppercase text-[#6A6A6A]">Weekly Batches</span>
+          <p className="font-display font-black text-2xl text-[#222222]">
             {batches.length}
           </p>
-          <span className="text-[10px] text-[#B1B9AF]">Generated settlement batches</span>
+          <span className="text-[10px] text-[#6A6A6A]">Generated settlement batches</span>
         </div>
 
-        <div className="bg-[#101710] border border-[#263323] rounded-2xl p-4 space-y-1">
-          <span className="text-[10px] font-bold uppercase text-[#929B90]">Total Platform Deliveries</span>
-          <p className="font-display font-black text-2xl text-[#F5F7F2]">
+        <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-2xl p-4 space-y-1">
+          <span className="text-[10px] font-bold uppercase text-[#6A6A6A]">Total Platform Deliveries</span>
+          <p className="font-display font-black text-2xl text-[#222222]">
             {data.earnings?.length || 0}
           </p>
-          <span className="text-[10px] text-[#B1B9AF]">Verified completed drops</span>
+          <span className="text-[10px] text-[#6A6A6A]">Verified completed drops</span>
         </div>
       </div>
 
       {/* View Switcher Tabs */}
-      <div className="border-b border-[#263323]">
+      <div className="border-b border-[#EBEBEB]">
         <nav className="flex space-x-6 text-sm font-bold">
           <button
             onClick={() => setActiveTab('batches')}
             className={`pb-3 flex items-center gap-2 transition-colors ${
               activeTab === 'batches'
-                ? 'border-b-2 border-[#8FFF00] text-[#8FFF00]'
-                : 'text-[#929B90] hover:text-[#F5F7F2]'
+                ? 'border-b-2 border-[#E23744] text-[#E23744]'
+                : 'text-[#6A6A6A] hover:text-[#222222]'
             }`}
           >
             <Calendar className="w-4 h-4" /> Weekly Settlement Batches ({batches.length})
@@ -211,8 +211,8 @@ const MMEarningsView = () => {
             onClick={() => setActiveTab('drops')}
             className={`pb-3 flex items-center gap-2 transition-colors ${
               activeTab === 'drops'
-                ? 'border-b-2 border-[#8FFF00] text-[#8FFF00]'
-                : 'text-[#929B90] hover:text-[#F5F7F2]'
+                ? 'border-b-2 border-[#E23744] text-[#E23744]'
+                : 'text-[#6A6A6A] hover:text-[#222222]'
             }`}
           >
             <FileCheck className="w-4 h-4" /> Individual Drops & Ledger ({data.earnings?.length || 0})
@@ -222,10 +222,10 @@ const MMEarningsView = () => {
 
       {/* TAB 1: WEEKLY SETTLEMENT BATCHES */}
       {activeTab === 'batches' && (
-        <div className="bg-[#101710] border border-[#263323] rounded-3xl overflow-hidden shadow-xl">
+        <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl overflow-hidden shadow-subtle">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#151F15] border-b border-[#263323] text-[10px] uppercase font-bold text-[#929B90] tracking-wider">
+              <thead className="bg-[#F7F7F7] border-b border-[#EBEBEB] text-[10px] uppercase font-bold text-[#6A6A6A] tracking-wider">
                 <tr>
                   <th className="py-3.5 px-6">Batch ID & Period</th>
                   <th className="py-3.5 px-6">Delivery Partner</th>
@@ -236,43 +236,43 @@ const MMEarningsView = () => {
                   <th className="py-3.5 px-6 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#263323]">
+              <tbody className="divide-y divide-[#EBEBEB]">
                 {batches.map((batch) => (
-                  <tr key={batch._id} className="hover:bg-[#151F15]/50 transition">
+                  <tr key={batch._id} className="hover:bg-[#F7F7F7] transition">
                     <td className="py-3.5 px-6">
-                      <p className="font-mono font-bold text-[#8FFF00]">{batch.batchId}</p>
-                      <p className="text-[10px] text-[#B1B9AF]">
+                      <p className="font-mono font-bold text-[#E23744]">{batch.batchId}</p>
+                      <p className="text-[10px] text-[#6A6A6A]">
                         {batch.periodIdentifier || `${new Date(batch.periodStart).toLocaleDateString()} - ${new Date(batch.periodEnd).toLocaleDateString()}`}
                       </p>
                     </td>
                     <td className="py-3.5 px-6">
-                      <p className="font-bold text-[#F5F7F2]">
+                      <p className="font-bold text-[#222222]">
                         {batch.partnerId?.fullName || batch.partnerId?.studentId || 'Partner'}
                       </p>
-                      <p className="text-[10px] text-[#929B90]">{batch.partnerId?.phone}</p>
+                      <p className="text-[10px] text-[#6A6A6A]">{batch.partnerId?.phone}</p>
                     </td>
-                    <td className="py-3.5 px-6 text-center font-bold text-[#F5F7F2]">
+                    <td className="py-3.5 px-6 text-center font-bold text-[#222222]">
                       {batch.earningCount}
                     </td>
-                    <td className="py-3.5 px-6 text-right font-mono font-bold text-sm text-[#8FFF00]">
+                    <td className="py-3.5 px-6 text-right font-mono font-bold text-sm text-[#E23744]">
                       ₹{((batch.netPayablePaise || 0) / 100).toFixed(2)}
                     </td>
                     <td className="py-3.5 px-6 text-center">
                       <span
                         className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${
                           batch.batchStatus === 'PAID'
-                            ? 'bg-[#151F15] text-[#8FFF00] border border-[#8FFF00]/40'
+                            ? 'bg-[#F7F7F7] text-[#E23744] border border-[#FFE1E4]'
                             : batch.batchStatus === 'APPROVED'
-                            ? 'bg-[#151F15] text-[#78A0FF] border border-[#78A0FF]/40'
+                            ? 'bg-[#F7F7F7] text-[#222222] border border-[#EBEBEB]'
                             : batch.batchStatus === 'REJECTED'
-                            ? 'bg-[#151F15] text-[#FF5555] border border-[#FF5555]/40'
-                            : 'bg-[#151F15] text-[#FFB547] border border-[#FFB547]/30'
+                            ? 'bg-[#F7F7F7] text-[#E23744] border border-[#FFE1E4]'
+                            : 'bg-[#F7F7F7] text-[#E23744] border border-[#FFE1E4]'
                         }`}
                       >
                         {batch.batchStatus}
                       </span>
                     </td>
-                    <td className="py-3.5 px-6 font-mono text-[11px] text-[#B1B9AF]">
+                    <td className="py-3.5 px-6 font-mono text-[11px] text-[#6A6A6A]">
                       {batch.payoutReference ? `${batch.payoutMethod}: ${batch.payoutReference}` : '—'}
                     </td>
                     <td className="py-3.5 px-6 text-right">
@@ -287,7 +287,7 @@ const MMEarningsView = () => {
                             </button>
                             <button
                               onClick={() => handleRejectBatch(batch.batchId)}
-                              className="bg-[#151F15] text-[#FF5555] border border-[#FF5555]/30 hover:bg-[#FF5555]/10 px-2 py-1 rounded-lg text-[11px] font-bold"
+                              className="bg-[#F7F7F7] text-[#E23744] border border-[#FFE1E4] hover:bg-[#C81E2E] px-2 py-1 rounded-lg text-[11px] font-bold"
                             >
                               Reject
                             </button>
@@ -306,7 +306,7 @@ const MMEarningsView = () => {
                           </button>
                         )}
                         {batch.batchStatus === 'PAID' && (
-                          <span className="text-[10px] text-[#8FFF00] font-bold flex items-center gap-1">
+                          <span className="text-[10px] text-[#E23744] font-bold flex items-center gap-1">
                             <CheckCircle2 className="w-3.5 h-3.5" /> Disbursed
                           </span>
                         )}
@@ -316,7 +316,7 @@ const MMEarningsView = () => {
                 ))}
                 {batches.length === 0 && (
                   <tr>
-                    <td colSpan="7" className="py-8 text-center text-[#929B90]">
+                    <td colSpan="7" className="py-8 text-center text-[#6A6A6A]">
                       No weekly settlement batches generated yet. Click "Generate Weekly Batches" to batch unallocated earnings.
                     </td>
                   </tr>
@@ -329,10 +329,10 @@ const MMEarningsView = () => {
 
       {/* TAB 2: INDIVIDUAL DROPS LEDGER */}
       {activeTab === 'drops' && (
-        <div className="bg-[#101710] border border-[#263323] rounded-3xl overflow-hidden shadow-xl">
+        <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl overflow-hidden shadow-subtle">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#151F15] border-b border-[#263323] text-[10px] uppercase font-bold text-[#929B90] tracking-wider">
+              <thead className="bg-[#F7F7F7] border-b border-[#EBEBEB] text-[10px] uppercase font-bold text-[#6A6A6A] tracking-wider">
                 <tr>
                   <th className="py-3.5 px-6">Delivery Partner</th>
                   <th className="py-3.5 px-6">Order #</th>
@@ -342,37 +342,37 @@ const MMEarningsView = () => {
                   <th className="py-3.5 px-6 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#263323]">
+              <tbody className="divide-y divide-[#EBEBEB]">
                 {data.earnings?.map((earn) => (
-                  <tr key={earn._id} className="hover:bg-[#151F15]/50 transition">
+                  <tr key={earn._id} className="hover:bg-[#F7F7F7] transition">
                     <td className="py-3.5 px-6">
-                      <p className="font-bold text-[#F5F7F2]">
+                      <p className="font-bold text-[#222222]">
                         {earn.partnerId?.fullName || earn.partnerId?.studentId || 'Partner'}
                       </p>
-                      <p className="text-[10px] text-[#929B90]">{earn.partnerId?.phone}</p>
+                      <p className="text-[10px] text-[#6A6A6A]">{earn.partnerId?.phone}</p>
                     </td>
-                    <td className="py-3.5 px-6 font-mono font-bold text-[#8FFF00]">
+                    <td className="py-3.5 px-6 font-mono font-bold text-[#E23744]">
                       {earn.orderId?.orderNumber || 'MM-Order'}
                     </td>
-                    <td className="py-3.5 px-6 text-right font-mono font-bold text-sm text-[#8FFF00]">
+                    <td className="py-3.5 px-6 text-right font-mono font-bold text-sm text-[#E23744]">
                       ₹{((earn.amountPaise || earn.amount || 0) / 100).toFixed(2)}
                     </td>
                     <td className="py-3.5 px-6 text-center">
                       <span
                         className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${
                           earn.earningStatus === 'SETTLED' || earn.payoutStatus === 'PAID'
-                            ? 'bg-[#151F15] text-[#8FFF00] border border-[#8FFF00]/40'
+                            ? 'bg-[#F7F7F7] text-[#E23744] border border-[#FFE1E4]'
                             : earn.earningStatus === 'ON_HOLD'
-                            ? 'bg-[#151F15] text-[#FF5555] border border-[#FF5555]/30'
+                            ? 'bg-[#F7F7F7] text-[#E23744] border border-[#FFE1E4]'
                             : earn.earningStatus === 'ALLOCATED'
-                            ? 'bg-[#151F15] text-[#78A0FF] border border-[#78A0FF]/30'
-                            : 'bg-[#151F15] text-[#FFB547] border border-[#FFB547]/30'
+                            ? 'bg-[#F7F7F7] text-[#222222] border border-[#EBEBEB]'
+                            : 'bg-[#F7F7F7] text-[#E23744] border border-[#FFE1E4]'
                         }`}
                       >
                         {earn.earningStatus || earn.payoutStatus}
                       </span>
                     </td>
-                    <td className="py-3.5 px-6 font-mono text-[#B1B9AF]">
+                    <td className="py-3.5 px-6 font-mono text-[#6A6A6A]">
                       {earn.payoutReference || '—'}
                     </td>
                     <td className="py-3.5 px-6 text-right">
@@ -393,7 +393,7 @@ const MMEarningsView = () => {
                 ))}
                 {(!data.earnings || data.earnings.length === 0) && (
                   <tr>
-                    <td colSpan="6" className="py-8 text-center text-[#929B90]">
+                    <td colSpan="6" className="py-8 text-center text-[#6A6A6A]">
                       No partner earnings records found.
                     </td>
                   </tr>
@@ -406,37 +406,37 @@ const MMEarningsView = () => {
 
       {/* BATCH PAYOUT RECORDING MODAL */}
       {batchPayoutModalOpen && targetBatch && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-          <div className="bg-[#101710] border border-[#8FFF00]/40 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl space-y-6">
-            <div className="flex items-center justify-between pb-3 border-b border-[#263323]">
-              <h3 className="font-display font-black text-lg text-[#F5F7F2]">Record Weekly Batch Payout</h3>
-              <button onClick={() => setBatchPayoutModalOpen(false)} className="text-[#929B90] hover:text-[#F5F7F2]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#222222]/45 backdrop-blur-sm">
+          <div className="bg-[#FFFFFF] border border-[#FFE1E4] rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-card space-y-6">
+            <div className="flex items-center justify-between pb-3 border-b border-[#EBEBEB]">
+              <h3 className="font-display font-black text-lg text-[#222222]">Record Weekly Batch Payout</h3>
+              <button onClick={() => setBatchPayoutModalOpen(false)} className="text-[#6A6A6A] hover:text-[#222222]">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="bg-[#151F15] p-4 rounded-2xl border border-[#263323] text-xs space-y-1.5">
-              <p className="text-[10px] text-[#929B90] uppercase font-bold">Settlement Details</p>
-              <p className="font-bold text-[#F5F7F2]">
-                Batch: <span className="font-mono text-[#8FFF00]">{targetBatch.batchId}</span>
+            <div className="bg-[#F7F7F7] p-4 rounded-2xl border border-[#EBEBEB] text-xs space-y-1.5">
+              <p className="text-[10px] text-[#6A6A6A] uppercase font-bold">Settlement Details</p>
+              <p className="font-bold text-[#222222]">
+                Batch: <span className="font-mono text-[#E23744]">{targetBatch.batchId}</span>
               </p>
-              <p className="text-[#B1B9AF]">
-                Partner: <strong className="text-[#F5F7F2]">{targetBatch.partnerId?.fullName || targetBatch.partnerId?.studentId}</strong>
+              <p className="text-[#6A6A6A]">
+                Partner: <strong className="text-[#222222]">{targetBatch.partnerId?.fullName || targetBatch.partnerId?.studentId}</strong>
               </p>
-              <p className="text-[#8FFF00] font-mono font-black text-lg pt-1">
+              <p className="text-[#E23744] font-mono font-black text-lg pt-1">
                 Disbursement Amount: ₹{((targetBatch.netPayablePaise || 0) / 100).toFixed(2)} ({targetBatch.earningCount} drops)
               </p>
             </div>
 
             <form onSubmit={handleProcessBatchPayout} className="space-y-4">
               <div>
-                <label className="block text-[10px] font-bold uppercase text-[#929B90] mb-1.5 tracking-wider">
+                <label className="block text-[10px] font-bold uppercase text-[#6A6A6A] mb-1.5 tracking-wider">
                   Payment Execution Method
                 </label>
                 <select
                   value={payoutMethod}
                   onChange={(e) => setPayoutMethod(e.target.value)}
-                  className="w-full bg-[#151F15] border border-[#263323] focus:border-[#8FFF00] rounded-xl px-4 py-2.5 text-xs text-[#F5F7F2] outline-none"
+                  className="w-full bg-[#F7F7F7] border border-[#EBEBEB] focus:border-[#E23744] rounded-xl px-4 py-2.5 text-xs text-[#222222] outline-none"
                 >
                   <option value="UPI_MANUAL">UPI Manual Transfer</option>
                   <option value="BANK_TRANSFER">Bank IMPS / NEFT Transfer</option>
@@ -446,7 +446,7 @@ const MMEarningsView = () => {
               </div>
 
               <div>
-                <label className="block text-[10px] font-bold uppercase text-[#929B90] mb-1.5 tracking-wider">
+                <label className="block text-[10px] font-bold uppercase text-[#6A6A6A] mb-1.5 tracking-wider">
                   External Transaction / UTR / Cash Voucher Ref #
                 </label>
                 <input
@@ -455,12 +455,12 @@ const MMEarningsView = () => {
                   onChange={(e) => setBatchPayoutRef(e.target.value)}
                   placeholder="e.g. UPI-UTR-20261124-778899"
                   required
-                  className="w-full bg-[#151F15] border border-[#263323] focus:border-[#8FFF00] rounded-xl px-4 py-2.5 text-xs text-[#F5F7F2] outline-none font-mono"
+                  className="w-full bg-[#F7F7F7] border border-[#EBEBEB] focus:border-[#E23744] rounded-xl px-4 py-2.5 text-xs text-[#222222] outline-none font-mono"
                 />
               </div>
 
               <div>
-                <label className="block text-[10px] font-bold uppercase text-[#929B90] mb-1.5 tracking-wider">
+                <label className="block text-[10px] font-bold uppercase text-[#6A6A6A] mb-1.5 tracking-wider">
                   Audit Notes (Optional)
                 </label>
                 <input
@@ -468,7 +468,7 @@ const MMEarningsView = () => {
                   value={batchPayoutNotes}
                   onChange={(e) => setBatchPayoutNotes(e.target.value)}
                   placeholder="e.g. Verified transfer in presence of warden"
-                  className="w-full bg-[#151F15] border border-[#263323] focus:border-[#8FFF00] rounded-xl px-4 py-2.5 text-xs text-[#F5F7F2] outline-none"
+                  className="w-full bg-[#F7F7F7] border border-[#EBEBEB] focus:border-[#E23744] rounded-xl px-4 py-2.5 text-xs text-[#222222] outline-none"
                 />
               </div>
 
@@ -476,7 +476,7 @@ const MMEarningsView = () => {
                 <button
                   type="button"
                   onClick={() => setBatchPayoutModalOpen(false)}
-                  className="w-1/3 bg-[#151F15] text-[#B1B9AF] py-2.5 rounded-xl text-xs font-bold border border-[#263323]"
+                  className="w-1/3 bg-[#F7F7F7] text-[#6A6A6A] py-2.5 rounded-xl text-xs font-bold border border-[#EBEBEB]"
                 >
                   Cancel
                 </button>
@@ -495,27 +495,27 @@ const MMEarningsView = () => {
 
       {/* SINGLE EARNING PAYOUT MODAL */}
       {payoutModalOpen && targetEarning && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-          <div className="bg-[#101710] border border-[#263323] rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl space-y-6">
-            <div className="flex items-center justify-between pb-3 border-b border-[#263323]">
-              <h3 className="font-display font-black text-lg text-[#F5F7F2]">Record Single Drop Payout</h3>
-              <button onClick={() => setPayoutModalOpen(false)} className="text-[#929B90] hover:text-[#F5F7F2]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#222222]/45 backdrop-blur-sm">
+          <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-card space-y-6">
+            <div className="flex items-center justify-between pb-3 border-b border-[#EBEBEB]">
+              <h3 className="font-display font-black text-lg text-[#222222]">Record Single Drop Payout</h3>
+              <button onClick={() => setPayoutModalOpen(false)} className="text-[#6A6A6A] hover:text-[#222222]">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="bg-[#151F15] p-3 rounded-xl border border-[#263323] text-xs space-y-1">
-              <p className="font-bold text-[#F5F7F2]">
+            <div className="bg-[#F7F7F7] p-3 rounded-xl border border-[#EBEBEB] text-xs space-y-1">
+              <p className="font-bold text-[#222222]">
                 Partner: {targetEarning.partnerId?.fullName || targetEarning.partnerId?.studentId}
               </p>
-              <p className="text-[#8FFF00] font-mono font-bold text-sm">
+              <p className="text-[#E23744] font-mono font-bold text-sm">
                 Disbursement Amount: ₹{((targetEarning.amountPaise || targetEarning.amount || 0) / 100).toFixed(2)}
               </p>
             </div>
 
             <form onSubmit={handleProcessSinglePayout} className="space-y-4">
               <div>
-                <label className="block text-[10px] font-bold uppercase text-[#929B90] mb-2 tracking-wider">
+                <label className="block text-[10px] font-bold uppercase text-[#6A6A6A] mb-2 tracking-wider">
                   Campus Settlement / UPI Reference #
                 </label>
                 <input
@@ -523,7 +523,7 @@ const MMEarningsView = () => {
                   value={payoutReference}
                   onChange={(e) => setPayoutReference(e.target.value)}
                   required
-                  className="w-full bg-[#151F15] border border-[#263323] focus:border-[#8FFF00] rounded-xl px-4 py-2.5 text-xs text-[#F5F7F2] outline-none font-mono"
+                  className="w-full bg-[#F7F7F7] border border-[#EBEBEB] focus:border-[#E23744] rounded-xl px-4 py-2.5 text-xs text-[#222222] outline-none font-mono"
                 />
               </div>
 
@@ -531,7 +531,7 @@ const MMEarningsView = () => {
                 <button
                   type="button"
                   onClick={() => setPayoutModalOpen(false)}
-                  className="w-1/3 bg-[#151F15] text-[#B1B9AF] py-2.5 rounded-xl text-xs font-bold border border-[#263323]"
+                  className="w-1/3 bg-[#F7F7F7] text-[#6A6A6A] py-2.5 rounded-xl text-xs font-bold border border-[#EBEBEB]"
                 >
                   Cancel
                 </button>

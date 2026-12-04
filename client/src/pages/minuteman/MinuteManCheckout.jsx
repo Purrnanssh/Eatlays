@@ -3,20 +3,14 @@ import { useNavigate, Link } from 'react-router-dom';
 import axios from 'axios';
 import { useMinuteManCart } from '../../context/MinuteManCartContext';
 import { useAuth } from '../../hooks/useAuth';
-import { 
-  Zap, 
-  MapPin, 
-  Building, 
-  Clock, 
-  CheckCircle2, 
-  AlertCircle, 
-  ArrowLeft, 
-  ShieldCheck,
+import {
+  MapPin,
+  CheckCircle2,
+  AlertCircle,
+  ArrowLeft,
   Package,
-  ShoppingBag,
   RefreshCw,
-  Info,
-  Calendar
+  ArrowRight,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import UnifiedDemoPaymentModal from '../../components/payments/UnifiedDemoPaymentModal';
@@ -38,17 +32,11 @@ const MinuteManCheckout = () => {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(null);
 
-  // Set initial room and contact from user profile or destination
   useEffect(() => {
-    if (user?.roomNumber && !roomNumber) {
-      setRoomNumber(user.roomNumber);
-    }
-    if (user?.phone && !deliveryContact) {
-      setDeliveryContact(user.phone);
-    }
+    if (user?.roomNumber && !roomNumber) setRoomNumber(user.roomNumber);
+    if (user?.phone && !deliveryContact) setDeliveryContact(user.phone);
   }, [user, roomNumber, deliveryContact]);
 
-  // Validate cart and fetch destination
   const performValidation = useCallback(async () => {
     if (cartItems.length === 0) {
       navigate('/minuteman');
@@ -61,14 +49,12 @@ const MinuteManCheckout = () => {
       const token = localStorage.getItem('eatlays_token');
       const headers = token ? { Authorization: `Bearer ${token}` } : {};
 
-      // 1. Fetch resolved destination
       const { data: destRes } = await axios.get('/api/minuteman/my-destination', { headers });
       setDestination(destRes?.data || null);
       if (destRes?.data?.roomNumber && !roomNumber) {
         setRoomNumber(destRes.data.roomNumber);
       }
 
-      // 2. Validate cart items with backend
       const payload = {
         items: cartItems.map((item) => ({
           productId: item.productId,
@@ -94,11 +80,8 @@ const MinuteManCheckout = () => {
   }, [performValidation]);
 
   const deliveryFee = 10;
-  const subtotalRupees = validationResult?.subtotalRupees !== undefined 
-    ? validationResult.subtotalRupees 
-    : 0;
+  const subtotalRupees = validationResult?.subtotalRupees !== undefined ? validationResult.subtotalRupees : 0;
   const grandTotalRupees = (Number(subtotalRupees) + deliveryFee).toFixed(2);
-
   const allItemsValid = validationResult?.isValid === true;
 
   const handlePlaceOrder = async (e) => {
@@ -136,10 +119,9 @@ const MinuteManCheckout = () => {
       }
 
       clearCart();
-      toast.success('Order placed successfully! Pay on delivery handover.');
+      toast.success('Order placed! Pay on room delivery handover.');
       navigate(`/minuteman/order/${placedOrder._id}`);
     } catch (err) {
-      console.error('Order placement failed:', err);
       const errMsg = err.response?.data?.message || 'Failed to place order. Please try again.';
       toast.error(errMsg);
       setError(errMsg);
@@ -150,234 +132,202 @@ const MinuteManCheckout = () => {
 
   if (loading) {
     return (
-      <div className="max-w-4xl mx-auto px-4 py-24 text-center text-[#F5F7F2] space-y-4">
-        <div className="animate-spin rounded-full h-10 w-10 border-4 border-[#8FFF00] border-t-transparent mx-auto"></div>
-        <p className="text-sm font-bold text-[#F5F7F2]">Validating live inventory and prices with server...</p>
-        <p className="text-xs text-[#929B90]">Checking real-time depot stock for your residential hostel.</p>
+      <div className="min-h-[65vh] flex flex-col items-center justify-center px-5 bg-[#FFFFFF] text-[#222222] space-y-3">
+        <div className="animate-spin rounded-full h-9 w-9 border-2 border-[#EBEBEB] border-t-[#E23744]"></div>
+        <p className="text-[15px] font-semibold">Checking live depot stock...</p>
+        <p className="text-[13px] text-[#6A6A6A]">Verifying items and prices for your hostel.</p>
       </div>
     );
   }
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 text-[#F5F7F2] space-y-8">
-      {/* Header */}
-      <div className="flex items-center justify-between pb-4 border-b border-[#263323]">
-        <div className="flex items-center gap-3">
-          <Link 
-            to="/minuteman/cart" 
-            className="p-2 rounded-xl bg-[#101710] border border-[#263323] text-[#B1B9AF] hover:text-[#8FFF00] transition"
-          >
-            <ArrowLeft className="w-4 h-4" />
-          </Link>
+    <div className="min-h-screen bg-[#FFFFFF] text-[#222222] py-10 sm:py-14">
+      <div className="max-w-5xl mx-auto px-5 sm:px-8 space-y-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#EBEBEB]">
           <div>
-            <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-[#151F15] border border-[#8FFF00]/40 text-[#8FFF00] text-[10px] font-black uppercase tracking-wider mb-1">
-              <ShieldCheck className="w-3 h-3 text-[#8FFF00]" /> Milestone 6 • Instant Campus Dispatch
-            </div>
-            <h1 className="font-display font-black text-2xl text-[#F5F7F2] flex items-center gap-2">
-              <Zap className="w-5 h-5 text-[#8FFF00] fill-[#8FFF00]" /> Review Delivery & Bill Summary
+            <Link
+              to="/minuteman/cart"
+              className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#6A6A6A] hover:text-[#222222] mb-2.5 transition-colors"
+            >
+              <ArrowLeft className="w-4 h-4" /> Back to Minute Bag
+            </Link>
+            <h1 className="font-display font-bold text-[32px] sm:text-[38px] text-[#222222] tracking-[-0.03em]">
+              Confirm room delivery
             </h1>
           </div>
+
+          <button
+            onClick={performValidation}
+            disabled={validating || submitting}
+            className="btn-secondary text-[13px] px-4 py-2 self-start sm:self-auto"
+          >
+            <RefreshCw className={`w-3.5 h-3.5 ${validating ? 'animate-spin' : ''}`} /> Re-validate
+          </button>
         </div>
 
-        <button
-          onClick={performValidation}
-          disabled={validating || submitting}
-          className="text-xs text-[#8FFF00] hover:text-[#B6FF4D] transition flex items-center gap-1 font-bold disabled:opacity-50"
-        >
-          <RefreshCw className={`w-3.5 h-3.5 ${validating ? 'animate-spin' : ''}`} /> Re-validate
-        </button>
-      </div>
-
-      {/* Live Dispatch Info Banner */}
-      <div className="bg-gradient-to-r from-[#101710] via-[#151F15] to-[#101710] border-2 border-[#8FFF00]/40 rounded-3xl p-6 shadow-xl space-y-2">
-        <div className="flex items-center gap-2 text-[#8FFF00]">
-          <CheckCircle2 className="w-5 h-5 shrink-0" />
-          <h3 className="font-display font-black text-base">Instant Residential Delivery Ready</h3>
-        </div>
-        <p className="text-xs text-[#B1B9AF] leading-relaxed">
-          Your order will be instantly dispatched to student delivery partners in your residential block.
-          Stock is reserved with atomic concurrency, and handover is verified with your secret 4-digit student delivery OTP.
-        </p>
-      </div>
-
-      {error && (
-        <div className="bg-[#FF5555]/10 border border-[#FF5555]/40 rounded-2xl p-4 flex items-center gap-3 text-xs text-[#FF5555]">
-          <AlertCircle className="w-5 h-5 shrink-0" />
-          <div>
-            <span className="font-bold block">Validation Warning</span>
-            <p className="text-[11px] text-[#B1B9AF]">{error}</p>
-          </div>
-        </div>
-      )}
-
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Left 2 Cols: Destination & Items Summary */}
-        <div className="lg:col-span-2 space-y-6">
-          {/* Section 1: Resolved Residential Destination */}
-          <div className="bg-[#101710] border border-[#263323] rounded-3xl p-6 space-y-4 shadow-xl">
-            <div className="flex items-center justify-between">
-              <h2 className="font-display font-bold text-base text-[#F5F7F2] flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-[#8FFF00]" /> 1. Delivery Destination
-              </h2>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#8FFF00] bg-[#151F15] px-2.5 py-1 rounded-lg border border-[#8FFF00]/20">
-                Server Verified
-              </span>
+        {error && (
+          <div className="bg-[#FFF1F2] border border-[#FFE1E4] rounded-2xl p-4 flex items-start gap-3 text-[13px] text-[#C81E2E]">
+            <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
+            <div>
+              <p className="font-semibold text-[#222222]">Validation warning</p>
+              <p className="text-[#6A6A6A] mt-0.5">{error}</p>
             </div>
+          </div>
+        )}
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-              <div className="bg-[#151F15] p-3.5 rounded-2xl border border-[#263323] space-y-1">
-                <span className="text-[10px] text-[#929B90] uppercase font-bold tracking-wider block">Hostel Residence</span>
-                <p className="font-bold text-[#F5F7F2] text-sm">
-                  {destination?.hostel?.name || validationResult?.destination?.hostel?.name || 'Boys Hostel BH-1'}
-                </p>
-                <span className="text-[10px] text-[#8FFF00]">
-                  Category: {destination?.hostel?.category || 'BOYS'}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div className="lg:col-span-2 space-y-6">
+            {/* Destination */}
+            <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-[24px] p-6 space-y-5">
+              <div className="flex items-center justify-between">
+                <h2 className="font-display font-bold text-[18px] text-[#222222] flex items-center gap-2">
+                  <MapPin className="w-4 h-4 text-[#E23744]" /> Delivery destination
+                </h2>
+                <span className="text-[11px] font-semibold text-[#E23744] bg-[#FFF1F2] px-2.5 py-1 rounded-full">
+                  Hub verified
                 </span>
               </div>
 
-              <div className="bg-[#151F15] p-3.5 rounded-2xl border border-[#263323] space-y-2">
-                <span className="text-[10px] text-[#929B90] uppercase font-bold tracking-wider block">Block & Room Details</span>
-                <p className="font-bold text-[#F5F7F2] text-sm">
-                  {destination?.block?.name || validationResult?.destination?.block?.name || 'Block A'}
-                </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-                  <div>
-                    <label className="text-[10px] font-bold text-[#929B90] block mb-1">Room No. *</label>
-                    <input
-                      type="text"
-                      value={roomNumber}
-                      onChange={(e) => setRoomNumber(e.target.value)}
-                      placeholder="e.g. 204"
-                      required
-                      className="w-full bg-[#101710] border border-[#263323] focus:border-[#8FFF00] rounded-xl px-2.5 py-1.5 text-xs text-[#F5F7F2] font-bold outline-none"
-                    />
-                  </div>
-                  <div>
-                    <label className="text-[10px] font-bold text-[#929B90] block mb-1">Contact Phone</label>
-                    <input
-                      type="tel"
-                      value={deliveryContact}
-                      onChange={(e) => setDeliveryContact(e.target.value)}
-                      placeholder="Phone number"
-                      className="w-full bg-[#101710] border border-[#263323] focus:border-[#8FFF00] rounded-xl px-2.5 py-1.5 text-xs text-[#F5F7F2] font-bold outline-none"
-                    />
-                  </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="bg-[#F7F7F7] p-4 rounded-2xl border border-[#EBEBEB] space-y-1">
+                  <span className="text-[12px] text-[#6A6A6A]">Hostel residence</span>
+                  <p className="font-display font-semibold text-[16px] text-[#222222]">
+                    {destination?.hostel?.name || validationResult?.destination?.hostel?.name || 'Boys Hostel BH-1'}
+                  </p>
+                  <span className="text-[12px] text-[#6A6A6A]">
+                    {destination?.block?.name || validationResult?.destination?.block?.name || 'Block A'}
+                  </span>
                 </div>
-                <span className="text-[10px] text-[#929B90] block mt-1">Verified with 4-Digit Student OTP upon handover</span>
+
+                <div className="bg-[#F7F7F7] p-4 rounded-2xl border border-[#EBEBEB] space-y-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label className="text-[12px] font-medium text-[#222222] block mb-1">Room no. *</label>
+                      <input
+                        type="text"
+                        value={roomNumber}
+                        onChange={(e) => setRoomNumber(e.target.value)}
+                        placeholder="e.g. 204"
+                        required
+                        className="input-field py-2 text-[13px]"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-[12px] font-medium text-[#222222] block mb-1">Phone</label>
+                      <input
+                        type="tel"
+                        value={deliveryContact}
+                        onChange={(e) => setDeliveryContact(e.target.value)}
+                        placeholder="Contact number"
+                        className="input-field py-2 text-[13px]"
+                      />
+                    </div>
+                  </div>
+                  <p className="text-[11px] text-[#6A6A6A]">Handover verified with a 4-digit student OTP</p>
+                </div>
+              </div>
+
+              <div className="pt-3 border-t border-[#EBEBEB] flex items-center justify-between text-[13px]">
+                <span className="text-[#6A6A6A]">Fulfilment hub</span>
+                <span className="font-semibold text-[#222222]">
+                  {validationResult?.location?.name || destination?.location?.name || 'Local Fulfilment Depot'}
+                </span>
               </div>
             </div>
 
-            <div className="pt-2 flex items-center justify-between text-xs text-[#929B90] border-t border-[#263323]">
-              <span>Serving Fulfilment Hub:</span>
-              <strong className="text-[#8FFF00]">
-                {validationResult?.location?.name || destination?.location?.name || 'Local Fulfilment Depot'}
-              </strong>
-            </div>
-          </div>
+            {/* Validated Items */}
+            <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-[24px] p-6 space-y-4">
+              <h2 className="font-display font-bold text-[18px] text-[#222222] flex items-center gap-2">
+                <Package className="w-4 h-4 text-[#E23744]" /> Validated items
+              </h2>
 
-          {/* Section 2: Validated Cart Items */}
-          <div className="bg-[#101710] border border-[#263323] rounded-3xl p-6 space-y-4 shadow-xl">
-            <h2 className="font-display font-bold text-base text-[#F5F7F2] flex items-center gap-2">
-              <Package className="w-4 h-4 text-[#8FFF00]" /> 2. Server-Validated Items
-            </h2>
+              <div className="space-y-3">
+                {(validationResult?.items || cartItems).map((item, idx) => {
+                  const isValid = item.isValid !== false;
+                  const isAvail = item.isAvailable !== false;
 
-            <div className="space-y-3">
-              {(validationResult?.items || cartItems).map((item, idx) => {
-                const isValid = item.isValid !== false;
-                const isAvail = item.isAvailable !== false;
-
-                return (
-                  <div
-                    key={item.productId || idx}
-                    className={`p-3.5 rounded-2xl border flex items-center justify-between gap-4 transition ${
-                      !isValid || !isAvail
-                        ? 'bg-[#181111] border-[#FF5555]/40'
-                        : 'bg-[#151F15] border-[#263323]'
-                    }`}
-                  >
-                    <div className="flex items-center gap-3">
-                      <img
-                        src={item.image || 'https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=150'}
-                        alt={item.name}
-                        className="w-12 h-12 rounded-xl object-cover bg-[#101710] border border-[#263323]"
-                        onError={(e) => {
-                          e.target.onerror = null;
-                          e.target.src = 'https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=150';
-                        }}
-                      />
-                      <div>
-                        <h4 className="font-bold text-xs text-[#F5F7F2]">{item.name}</h4>
-                        <div className="flex items-center gap-2 text-[10px] text-[#929B90]">
-                          <span>{item.requestedQuantity || item.quantity}x @ ₹{Number(item.unitPriceRupees || item.price).toFixed(2)}</span>
-                          {item.packageSize && <span>• {item.packageSize}</span>}
+                  return (
+                    <div
+                      key={item.productId || idx}
+                      className={`p-3.5 rounded-2xl border flex items-center justify-between gap-4 ${
+                        !isValid || !isAvail
+                          ? 'bg-[#FFF1F2] border-[#FFE1E4]'
+                          : 'bg-[#F7F7F7] border-[#EBEBEB]'
+                      }`}
+                    >
+                      <div className="flex items-center gap-3">
+                        <img
+                          src={item.image || 'https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=150'}
+                          alt={item.name}
+                          className="w-12 h-12 rounded-xl object-cover bg-[#FFFFFF]"
+                          onError={(e) => {
+                            e.target.onerror = null;
+                            e.target.src = 'https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=150';
+                          }}
+                        />
+                        <div>
+                          <h4 className="font-semibold text-[14px] text-[#222222]">{item.name}</h4>
+                          <p className="text-[12px] text-[#6A6A6A] tabular-nums">
+                            {item.requestedQuantity || item.quantity}× ₹{Number(item.unitPriceRupees || item.price).toFixed(2)}
+                            {item.packageSize ? ` · ${item.packageSize}` : ''}
+                          </p>
+                          {item.error && <span className="text-[12px] font-medium text-[#C81E2E] block mt-0.5">{item.error}</span>}
                         </div>
-                        {item.error && (
-                          <span className="text-[10px] font-bold text-[#FF5555] block mt-0.5">
-                            {item.error}
-                          </span>
-                        )}
+                      </div>
+
+                      <div className="text-right shrink-0">
+                        <span className="font-display font-bold text-[14px] text-[#222222] tabular-nums block">
+                          ₹{Number(item.lineTotalRupees || item.subtotal || 0).toFixed(2)}
+                        </span>
+                        <span className={`text-[11px] font-medium ${isAvail ? 'text-[#6A6A6A]' : 'text-[#E23744]'}`}>
+                          {isAvail ? 'In stock' : 'Out of stock'}
+                        </span>
                       </div>
                     </div>
-
-                    <div className="text-right shrink-0">
-                      <span className="font-mono font-black text-xs text-[#8FFF00] block">
-                        ₹{Number(item.lineTotalRupees || item.subtotal || 0).toFixed(2)}
-                      </span>
-                      {isAvail ? (
-                        <span className="text-[9px] font-bold text-[#8FFF00] uppercase">Stock Available</span>
-                      ) : (
-                        <span className="text-[9px] font-bold text-[#FF5555] uppercase">Out of Stock</span>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-
-        {/* Right Col: Payment Method & Place Order */}
-        <div className="bg-[#101710] border border-[#263323] rounded-3xl p-6 space-y-6 shadow-2xl h-fit">
-          <h2 className="font-display font-bold text-base text-[#F5F7F2]">Bill Summary & Payment</h2>
-
-          <div className="space-y-3 text-xs text-[#B1B9AF]">
-            <div className="flex justify-between">
-              <span>Items Subtotal:</span>
-              <span className="font-mono font-bold text-[#F5F7F2]">₹{Number(subtotalRupees).toFixed(2)}</span>
-            </div>
-            <div className="flex justify-between">
-              <span>Internal Precision (Paise):</span>
-              <span className="font-mono font-bold text-[#929B90]">
-                {validationResult?.subtotalPaise || 0} paise
-              </span>
-            </div>
-            <div className="flex justify-between">
-              <span>Hostel Room Delivery Fee:</span>
-              <span className="font-mono font-bold text-[#8FFF00]">₹{deliveryFee.toFixed(2)}</span>
-            </div>
-            <div className="pt-3 border-t border-[#263323] flex justify-between text-sm font-bold text-[#F5F7F2]">
-              <span>Grand Total:</span>
-              <span className="font-mono font-black text-xl text-[#8FFF00]">₹{grandTotalRupees}</span>
+                  );
+                })}
+              </div>
             </div>
           </div>
 
-          {/* Payment Method Selector */}
-          <div className="space-y-2 pt-2 border-t border-[#263323]">
-            <label className="text-xs font-bold text-[#F5F7F2] block">Select Payment Mode</label>
-            <div className="grid grid-cols-1 gap-2 text-xs">
+          {/* Right Payment Summary */}
+          <div className="bg-[#F7F7F7] border border-[#EBEBEB] rounded-[24px] p-6 space-y-5 h-fit sticky top-24">
+            <h2 className="font-display font-bold text-[19px] text-[#222222] pb-3 border-b border-[#EBEBEB]">
+              Bill summary
+            </h2>
+
+            <div className="space-y-2.5 text-[14px] text-[#6A6A6A]">
+              <div className="flex justify-between">
+                <span>Subtotal</span>
+                <span className="font-semibold text-[#222222] tabular-nums">₹{Number(subtotalRupees).toFixed(2)}</span>
+              </div>
+              <div className="flex justify-between">
+                <span>Hostel delivery fee</span>
+                <span className="font-semibold text-[#222222] tabular-nums">₹{deliveryFee.toFixed(2)}</span>
+              </div>
+              <div className="pt-3 border-t border-[#EBEBEB] flex justify-between items-center text-[15px] font-bold text-[#222222]">
+                <span>Grand total</span>
+                <span className="font-display text-[22px] text-[#222222] tabular-nums">₹{grandTotalRupees}</span>
+              </div>
+            </div>
+
+            <div className="space-y-2.5 pt-3 border-t border-[#EBEBEB]">
+              <label className="text-[13px] font-semibold text-[#222222] block">Payment method</label>
+
               <button
                 type="button"
                 onClick={() => setPaymentMode('PAY_AFTER_DELIVERY')}
-                className={`p-3 rounded-xl border text-left transition ${
+                className={`w-full p-3.5 rounded-xl border text-left transition-colors ${
                   paymentMode === 'PAY_AFTER_DELIVERY'
-                    ? 'bg-[#151F15] border-[#8FFF00] text-[#8FFF00]'
-                    : 'bg-[#101710] border-[#263323] text-[#B1B9AF]'
+                    ? 'bg-[#FFFFFF] border-[#E23744] text-[#222222]'
+                    : 'bg-[#FFFFFF] border-[#EBEBEB] text-[#6A6A6A]'
                 }`}
               >
-                <div className="font-bold flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5" /> Cash on Delivery / Pay After Delivery
+                <div className="font-semibold text-[13px] flex items-center gap-2 text-[#222222]">
+                  <CheckCircle2 className={`w-4 h-4 ${paymentMode === 'PAY_AFTER_DELIVERY' ? 'text-[#E23744]' : 'text-[#DDDDDD]'}`} />
+                  Pay after delivery
                 </div>
-                <span className="text-[10px] text-[#929B90] block mt-0.5">UPI / Cash settled on room handover</span>
+                <span className="text-[11px] text-[#6A6A6A] block mt-0.5 pl-6">Settle on room handover</span>
               </button>
 
               <div className="grid grid-cols-2 gap-2">
@@ -387,16 +337,14 @@ const MinuteManCheckout = () => {
                     setPaymentMode('PREPAID');
                     setDemoDigitalMethod('DEMO_UPI');
                   }}
-                  className={`p-3 rounded-xl border text-left transition ${
+                  className={`p-3 rounded-xl border text-left transition-colors ${
                     paymentMode === 'PREPAID' && demoDigitalMethod === 'DEMO_UPI'
-                      ? 'bg-[#151F15] border-[#8FFF00] text-[#8FFF00]'
-                      : 'bg-[#101710] border-[#263323] text-[#B1B9AF]'
+                      ? 'bg-[#FFFFFF] border-[#E23744] text-[#222222]'
+                      : 'bg-[#FFFFFF] border-[#EBEBEB] text-[#6A6A6A]'
                   }`}
                 >
-                  <div className="font-bold flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5" /> Demo UPI
-                  </div>
-                  <span className="text-[10px] text-[#929B90] block mt-0.5">Prepaid Sandbox</span>
+                  <div className="font-semibold text-[13px] text-[#222222]">Demo UPI</div>
+                  <span className="text-[11px] text-[#8C8C8C]">Prepaid sandbox</span>
                 </button>
 
                 <button
@@ -405,47 +353,42 @@ const MinuteManCheckout = () => {
                     setPaymentMode('PREPAID');
                     setDemoDigitalMethod('DEMO_CARD');
                   }}
-                  className={`p-3 rounded-xl border text-left transition ${
+                  className={`p-3 rounded-xl border text-left transition-colors ${
                     paymentMode === 'PREPAID' && demoDigitalMethod === 'DEMO_CARD'
-                      ? 'bg-[#151F15] border-[#8FFF00] text-[#8FFF00]'
-                      : 'bg-[#101710] border-[#263323] text-[#B1B9AF]'
+                      ? 'bg-[#FFFFFF] border-[#E23744] text-[#222222]'
+                      : 'bg-[#FFFFFF] border-[#EBEBEB] text-[#6A6A6A]'
                   }`}
                 >
-                  <div className="font-bold flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5" /> Demo Card
-                  </div>
-                  <span className="text-[10px] text-[#929B90] block mt-0.5">Prepaid Sandbox</span>
+                  <div className="font-semibold text-[13px] text-[#222222]">Demo Card</div>
+                  <span className="text-[11px] text-[#8C8C8C]">Prepaid sandbox</span>
                 </button>
               </div>
             </div>
-          </div>
 
-          <div className="space-y-2 pt-2">
-            <button
-              type="button"
-              onClick={handlePlaceOrder}
-              disabled={submitting || !allItemsValid || cartItems.length === 0}
-              className="w-full btn-lime py-3.5 rounded-xl font-black text-xs flex items-center justify-center gap-2 shadow-lg hover:shadow-[0_0_20px_rgba(143,255,0,0.3)] transition disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              {submitting ? (
-                <>
-                  <RefreshCw className="w-4 h-4 animate-spin" />
-                  <span>Reserving Stock & Dispatching...</span>
-                </>
-              ) : (
-                <>
-                  <Zap className="w-4 h-4 fill-current" />
-                  <span>Confirm & Place Order (₹{grandTotalRupees})</span>
-                </>
-              )}
-            </button>
+            <div className="space-y-2.5 pt-2">
+              <button
+                type="button"
+                onClick={handlePlaceOrder}
+                disabled={submitting || !allItemsValid || cartItems.length === 0}
+                className="btn-primary w-full py-3.5 text-[14px]"
+              >
+                {submitting ? (
+                  <>
+                    <RefreshCw className="w-4 h-4 animate-spin" />
+                    <span>Placing order...</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Place order · ₹{grandTotalRupees}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </>
+                )}
+              </button>
 
-            <Link
-              to="/minuteman"
-              className="w-full btn-secondary py-3 rounded-xl font-bold text-xs flex items-center justify-center gap-2 text-[#929B90] hover:text-[#F5F7F2]"
-            >
-              ← Back to Minute Man Catalogue
-            </Link>
+              <Link to="/minuteman" className="btn-secondary w-full py-2.5 text-[13px]">
+                Back to store
+              </Link>
+            </div>
           </div>
         </div>
       </div>

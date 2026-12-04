@@ -9,6 +9,7 @@ const MMCategoriesView = () => {
   const [modalOpen, setModalOpen] = useState(false);
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
+  const [image, setImage] = useState('');
   const [displayOrder, setDisplayOrder] = useState('0');
   const [submitting, setSubmitting] = useState(false);
 
@@ -37,6 +38,7 @@ const MMCategoriesView = () => {
       await axios.post('/api/minuteman/admin/categories', {
         name,
         description,
+        image,
         displayOrder: Number(displayOrder),
       });
 
@@ -44,6 +46,7 @@ const MMCategoriesView = () => {
       setModalOpen(false);
       setName('');
       setDescription('');
+      setImage('');
       setDisplayOrder('0');
       fetchCategories();
     } catch (err) {
@@ -67,12 +70,12 @@ const MMCategoriesView = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-[#263323]">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-[#EBEBEB]">
         <div>
-          <h2 className="font-display font-black text-2xl text-[#F5F7F2] flex items-center gap-2">
-            <Tag className="w-6 h-6 text-[#8FFF00]" /> Product Categories
+          <h2 className="font-display font-black text-2xl text-[#222222] flex items-center gap-2">
+            <Tag className="w-6 h-6 text-[#E23744]" /> Product Categories
           </h2>
-          <p className="text-xs text-[#B1B9AF]">
+          <p className="text-xs text-[#6A6A6A]">
             Manage strictly packaged snacks, drinks, instant foods, and everyday hostel essentials (no cooked food)
           </p>
         </div>
@@ -85,9 +88,9 @@ const MMCategoriesView = () => {
         </button>
       </div>
 
-      <div className="bg-[#101710] border border-[#263323] rounded-3xl overflow-hidden shadow-xl">
+      <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl overflow-hidden shadow-subtle">
         <table className="w-full text-left text-xs">
-          <thead className="bg-[#151F15] border-b border-[#263323] text-[10px] uppercase font-bold text-[#929B90] tracking-wider">
+          <thead className="bg-[#F7F7F7] border-b border-[#EBEBEB] text-[10px] uppercase font-bold text-[#6A6A6A] tracking-wider">
             <tr>
               <th className="py-3.5 px-6">Category Name</th>
               <th className="py-3.5 px-6">Description</th>
@@ -96,20 +99,29 @@ const MMCategoriesView = () => {
               <th className="py-3.5 px-6 text-right">Action</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#263323]">
+          <tbody className="divide-y divide-[#EBEBEB]">
             {categories.map((cat) => (
-              <tr key={cat._id} className="hover:bg-[#151F15]/50 transition">
-                <td className="py-3.5 px-6 font-bold text-[#F5F7F2]">{cat.name}</td>
-                <td className="py-3.5 px-6 text-[#B1B9AF]">{cat.description || '—'}</td>
-                <td className="py-3.5 px-6 text-center font-mono font-bold text-[#8FFF00]">
+              <tr key={cat._id} className="hover:bg-[#F7F7F7] transition">
+                <td className="py-3.5 px-6 font-bold text-[#222222]">
+                  <div className="flex items-center gap-3">
+                    {cat.image ? (
+                      <span className="w-10 h-10 rounded-xl bg-[#FDF0F1] shrink-0 overflow-hidden flex items-center justify-center p-1">
+                        <img src={cat.image} alt="" className="w-full h-full object-contain" />
+                      </span>
+                    ) : null}
+                    <span>{cat.name}</span>
+                  </div>
+                </td>
+                <td className="py-3.5 px-6 text-[#6A6A6A]">{cat.description || '—'}</td>
+                <td className="py-3.5 px-6 text-center font-mono font-bold text-[#E23744]">
                   {cat.displayOrder}
                 </td>
                 <td className="py-3.5 px-6 text-center">
                   <span
                     className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${
                       cat.isActive
-                        ? 'bg-[#151F15] text-[#8FFF00] border border-[#8FFF00]/40'
-                        : 'bg-[#151F15] text-[#FF5555] border border-[#FF5555]/30'
+                        ? 'bg-[#F7F7F7] text-[#E23744] border border-[#FFE1E4]'
+                        : 'bg-[#F7F7F7] text-[#E23744] border border-[#FFE1E4]'
                     }`}
                   >
                     {cat.isActive ? 'Active' : 'Disabled'}
@@ -118,7 +130,7 @@ const MMCategoriesView = () => {
                 <td className="py-3.5 px-6 text-right">
                   <button
                     onClick={() => handleToggleActive(cat)}
-                    className="text-xs font-semibold text-[#929B90] hover:text-[#8FFF00] transition"
+                    className="text-xs font-semibold text-[#6A6A6A] hover:text-[#E23744] transition"
                   >
                     {cat.isActive ? 'Deactivate' : 'Activate'}
                   </button>
@@ -131,18 +143,18 @@ const MMCategoriesView = () => {
 
       {/* CREATE MODAL */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-          <div className="bg-[#101710] border border-[#263323] rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl space-y-6">
-            <div className="flex items-center justify-between pb-3 border-b border-[#263323]">
-              <h3 className="font-display font-black text-lg text-[#F5F7F2]">Create Product Category</h3>
-              <button onClick={() => setModalOpen(false)} className="text-[#929B90] hover:text-[#F5F7F2]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#222222]/45 backdrop-blur-sm">
+          <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-card space-y-6">
+            <div className="flex items-center justify-between pb-3 border-b border-[#EBEBEB]">
+              <h3 className="font-display font-black text-lg text-[#222222]">Create Product Category</h3>
+              <button onClick={() => setModalOpen(false)} className="text-[#6A6A6A] hover:text-[#222222]">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <form onSubmit={handleCreate} className="space-y-4">
               <div>
-                <label className="block text-[10px] font-bold uppercase text-[#929B90] mb-2 tracking-wider">
+                <label className="block text-[10px] font-bold uppercase text-[#6A6A6A] mb-2 tracking-wider">
                   Category Name
                 </label>
                 <input
@@ -151,12 +163,12 @@ const MMCategoriesView = () => {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   required
-                  className="w-full bg-[#151F15] border border-[#263323] focus:border-[#8FFF00] rounded-xl px-4 py-2.5 text-xs text-[#F5F7F2] outline-none"
+                  className="w-full bg-[#F7F7F7] border border-[#EBEBEB] focus:border-[#E23744] rounded-xl px-4 py-2.5 text-xs text-[#222222] outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-[10px] font-bold uppercase text-[#929B90] mb-2 tracking-wider">
+                <label className="block text-[10px] font-bold uppercase text-[#6A6A6A] mb-2 tracking-wider">
                   Description
                 </label>
                 <input
@@ -164,19 +176,32 @@ const MMCategoriesView = () => {
                   placeholder="Brief description of category"
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full bg-[#151F15] border border-[#263323] focus:border-[#8FFF00] rounded-xl px-4 py-2.5 text-xs text-[#F5F7F2] outline-none"
+                  className="w-full bg-[#F7F7F7] border border-[#EBEBEB] focus:border-[#E23744] rounded-xl px-4 py-2.5 text-xs text-[#222222] outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-[10px] font-bold uppercase text-[#929B90] mb-2 tracking-wider">
+                <label className="block text-[10px] font-bold uppercase text-[#6A6A6A] mb-2 tracking-wider">
+                  Category Image URL (Optional)
+                </label>
+                <input
+                  type="text"
+                  placeholder="/images/minuteman-categories/snacks-munchies.png"
+                  value={image}
+                  onChange={(e) => setImage(e.target.value)}
+                  className="w-full bg-[#F7F7F7] border border-[#EBEBEB] focus:border-[#E23744] rounded-xl px-4 py-2.5 text-xs text-[#222222] outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-[10px] font-bold uppercase text-[#6A6A6A] mb-2 tracking-wider">
                   Display Order
                 </label>
                 <input
                   type="number"
                   value={displayOrder}
                   onChange={(e) => setDisplayOrder(e.target.value)}
-                  className="w-full bg-[#151F15] border border-[#263323] focus:border-[#8FFF00] rounded-xl px-4 py-2.5 text-xs text-[#F5F7F2] outline-none"
+                  className="w-full bg-[#F7F7F7] border border-[#EBEBEB] focus:border-[#E23744] rounded-xl px-4 py-2.5 text-xs text-[#222222] outline-none"
                 />
               </div>
 
@@ -184,7 +209,7 @@ const MMCategoriesView = () => {
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="w-1/3 bg-[#151F15] text-[#B1B9AF] py-2.5 rounded-xl text-xs font-bold border border-[#263323]"
+                  className="w-1/3 bg-[#F7F7F7] text-[#6A6A6A] py-2.5 rounded-xl text-xs font-bold border border-[#EBEBEB]"
                 >
                   Cancel
                 </button>
