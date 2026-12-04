@@ -9,8 +9,9 @@ import {
 import { motion, AnimatePresence } from 'framer-motion';
 import toast from 'react-hot-toast';
 import PrivacyPreferencesSection from '../components/privacy/PrivacyPreferencesSection';
+import { resolveApiBaseUrl } from '../config/apiConfig';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+const API_URL = resolveApiBaseUrl();
 
 const Profile = () => {
   const { user, updateUser } = useAuth();

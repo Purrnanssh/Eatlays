@@ -3,8 +3,9 @@ import { useAuth } from '../../hooks/useAuth';
 import { useCart } from '../../hooks/useCart';
 import { ShoppingBag, LogOut, UtensilsCrossed, Menu, X, Shield, ChefHat } from 'lucide-react';
 import { useState } from 'react';
+import { resolveApiBaseUrl } from '../../config/apiConfig';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+const API_URL = resolveApiBaseUrl();
 
 const Navbar = () => {
   const { user, logout } = useAuth();

@@ -3,21 +3,7 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { UtensilsCrossed, GraduationCap, Store, Shield, Truck, ShieldAlert, ArrowRight } from 'lucide-react';
 import toast from 'react-hot-toast';
-
-const formatAuthError = (err) => {
-  if (!err?.response) {
-    return 'Unable to reach EatLays API server. Verify backend server and database connectivity (/api/health).';
-  }
-  const status = err.response.status;
-  const serverMsg = err.response?.data?.message;
-  if (status === 503) {
-    return serverMsg || 'Authentication service unavailable (503). Verify MongoDB connection is active.';
-  }
-  if (status >= 500) {
-    return serverMsg || `Server error (${status}) while signing in. Verify backend API and database status.`;
-  }
-  return serverMsg || 'Invalid email or password';
-};
+import { formatAuthError } from '../utils/authErrors';
 
 const Login = () => {
   const [email, setEmail] = useState('');
@@ -67,7 +53,7 @@ const Login = () => {
       toast.success(`Welcome back, ${user.name || 'User'}!`);
       handleLoginSuccess(user.role);
     } catch (err) {
-      setError(formatAuthError(err));
+      setError(formatAuthError(err, 'login'));
     } finally {
       setLoading(false);
     }

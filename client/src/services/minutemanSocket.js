@@ -1,4 +1,5 @@
 import { io } from 'socket.io-client';
+import { resolveSocketUrl } from '../config/apiConfig';
 
 let socket = null;
 
@@ -12,8 +13,8 @@ export const getMinuteManSocket = () => {
     return null;
   }
 
-  // Determine socket URL (same origin via Vite proxy or direct)
-  const socketUrl = window.location.origin;
+  // Determine socket URL (explicit VITE_SOCKET_URL / VITE_API_URL or current origin)
+  const socketUrl = resolveSocketUrl();
 
   socket = io(socketUrl, {
     auth: { token },
