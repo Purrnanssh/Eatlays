@@ -32,8 +32,19 @@ const registerUser = async (req, res) => {
       termsAccepted, privacyPolicyAcknowledged, marketingConsent, policyVersion
     } = req.body;
 
-    if (!name || !email || !password) {
+    const trimmedName = typeof name === 'string' ? name.trim() : '';
+    const normalizedEmail = typeof email === 'string' ? email.toLowerCase().trim() : '';
+
+    if (!trimmedName || !normalizedEmail || !password) {
       return res.status(400).json({ message: 'Name, email, and password are required' });
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+      return res.status(400).json({ message: 'Please provide a valid email address' });
+    }
+
+    if (typeof password !== 'string' || password.length < 6) {
+      return res.status(400).json({ message: 'Password must be at least 6 characters long' });
     }
 
     const termsOk = termsAccepted === true || termsAccepted === 'true';
@@ -60,25 +71,24 @@ const registerUser = async (req, res) => {
       });
     }
 
-    const normalizedEmail = email.toLowerCase().trim();
     const userExists = await User.findOne({ email: normalizedEmail });
     if (userExists) {
-      return res.status(400).json({ message: 'User already exists with this email' });
+      return res.status(409).json({ message: 'An account already exists with this email' });
     }
 
     const assignedRole = normalizedRequestedRole;
 
     if (registrationNumber) {
-      const existingStudent = await User.findOne({ registrationNumber });
+      const existingStudent = await User.findOne({ registrationNumber: String(registrationNumber).trim() });
       if (existingStudent) {
-        return res.status(400).json({ message: 'Registration number is already in use' });
+        return res.status(409).json({ message: 'Registration number is already in use' });
       }
     }
 
     if (teacherUID) {
-      const existingTeacher = await User.findOne({ teacherUID });
+      const existingTeacher = await User.findOne({ teacherUID: String(teacherUID).trim() });
       if (existingTeacher) {
-        return res.status(400).json({ message: 'Teacher UID is already in use' });
+        return res.status(409).json({ message: 'Teacher UID is already in use' });
       }
     }
 
@@ -86,7 +96,7 @@ const registerUser = async (req, res) => {
     const hasMarketingConsent = marketingConsent === true || marketingConsent === 'true';
 
     const userData = {
-      name: String(name).trim(),
+      name: trimmedName,
       email: normalizedEmail,
       password,
       role: assignedRole,
@@ -167,7 +177,26 @@ const registerUser = async (req, res) => {
       res.status(400).json({ message: 'Invalid user data' });
     }
   } catch (error) {
-    res.status(500).json({ message: 'Registration failed. Please verify submitted fields.' });
+    if (error?.code === 11000) {
+      return res.status(409).json({
+        message: 'An account already exists with this email or campus identifier.',
+      });
+    }
+    if (error?.name === 'ValidationError') {
+      return res.status(400).json({
+        message: 'Invalid registration data. Please verify all submitted fields.',
+      });
+    }
+    if (
+      mongoose.connection.readyState !== 1 ||
+      error?.name === 'MongoNetworkError' ||
+      error?.name === 'MongoServerSelectionError'
+    ) {
+      return res.status(503).json({
+        message: 'Registration service temporarily unavailable. Database connection required.',
+      });
+    }
+    return res.status(500).json({ message: 'Registration failed. Please verify submitted fields.' });
   }
 };
 

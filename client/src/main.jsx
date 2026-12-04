@@ -8,9 +8,16 @@ import { MinuteManCartProvider } from './context/MinuteManCartContext'
 
 import axios from 'axios'
 
-// Configure Axios defaults globally
-axios.defaults.baseURL = import.meta.env.VITE_API_URL || 'http://localhost:5000'
-axios.defaults.timeout = 3500 // Fast 3.5s timeout guard so UI never hangs
+// Configure Axios defaults globally (same-origin relative /api in production, localhost:5000 in dev)
+const configuredApiUrl = import.meta.env.VITE_API_URL?.trim()
+
+axios.defaults.baseURL = configuredApiUrl
+  ? configuredApiUrl.replace(/\/+$/, '')
+  : import.meta.env.DEV
+    ? 'http://localhost:5000'
+    : ''
+
+axios.defaults.timeout = 60000
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

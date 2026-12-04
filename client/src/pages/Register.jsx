@@ -5,6 +5,7 @@ import { GraduationCap, BookOpen, UserRound, ArrowLeft, Building, User, Mail, Lo
 import { motion, AnimatePresence } from 'framer-motion';
 import ConsentCheckbox from '../components/legal/ConsentCheckbox';
 import BrandMark from '../components/common/BrandMark';
+import { formatAuthError } from '../utils/authErrors';
 
 const Register = () => {
   const [step, setStep] = useState(1);
@@ -43,12 +44,29 @@ const Register = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const trimmedName = String(formData.name || '').trim();
+    const trimmedEmail = String(formData.email || '').trim().toLowerCase();
+
+    if (!trimmedName || !trimmedEmail || !formData.password) {
+      return setError('Name, email, and password are required');
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      return setError('Please enter a valid email address');
+    }
+    if (formData.password.length < 6) {
+      return setError('Password must be at least 6 characters long');
+    }
     if (formData.password !== formData.confirmPassword) {
       return setError('Passwords do not match');
     }
 
-    if (role === 'STUDENT' && !formData.registrationNumber) return setError('Registration Number is required for students');
-    if (role === 'TEACHER' && !formData.teacherUID) return setError('Teacher UID is required for faculty');
+    // Additional validations
+    if (role === 'STUDENT' && !String(formData.registrationNumber || '').trim()) {
+      return setError('Registration Number is required for students');
+    }
+    if (role === 'TEACHER' && !String(formData.teacherUID || '').trim()) {
+      return setError('Teacher UID is required for faculty');
+    }
 
     if (!termsAccepted) {
       return setError('You must accept the Terms & Conditions to create an account');
@@ -63,6 +81,8 @@ const Register = () => {
     try {
       const user = await register({
         ...formData,
+        name: trimmedName,
+        email: trimmedEmail,
         role,
         age: formData.age ? Number(formData.age) : undefined,
         termsAccepted,
@@ -81,7 +101,7 @@ const Register = () => {
         navigate('/admin');
       }
     } catch (err) {
-      setError(err.response?.data?.message || 'Failed to register');
+      setError(formatAuthError(err, 'register'));
     } finally {
       setLoading(false);
     }

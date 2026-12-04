@@ -5,8 +5,9 @@ import {
   CheckCircle2, ExternalLink, ChevronDown, ChevronUp, History,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
+import { resolveApiBaseUrl } from '../../config/apiConfig';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+const API_URL = resolveApiBaseUrl();
 
 const PrivacyPreferencesSection = ({ currentUser }) => {
   const [savingMarketing, setSavingMarketing] = useState(false);

@@ -6,8 +6,9 @@ import { useCart } from '../../hooks/useCart';
 import { useMinuteManCart } from '../../context/MinuteManCartContext';
 import BrandMark from '../common/BrandMark';
 import ServiceSwitch from '../search/ServiceSwitch';
+import { resolveApiBaseUrl } from '../../config/apiConfig';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+const API_URL = resolveApiBaseUrl();
 const ADMIN_ROLES = ['ADMIN', 'MASTER_ADMIN'];
 
 const getAvatarUrl = (img) => {
