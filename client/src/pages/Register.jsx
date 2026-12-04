@@ -4,7 +4,7 @@ import { useAuth } from '../hooks/useAuth';
 import { GraduationCap, BookOpen, UserRound, ArrowLeft, Building, User, Mail, Lock, CheckCircle2, AlertCircle, Store, Shield } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import ConsentCheckbox from '../components/legal/ConsentCheckbox';
-import { formatAuthError } from '../utils/authErrors';
+import { classifyAuthError } from '../utils/authErrors';
 
 const Register = () => {
   const [step, setStep] = useState(1);
@@ -28,6 +28,8 @@ const Register = () => {
   const [marketingConsent, setMarketingConsent] = useState(false); // Unchecked by default per DPDP Act
 
   const [error, setError] = useState('');
+  const [errorCategory, setErrorCategory] = useState('validation');
+  const [fieldErrors, setFieldErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const { register } = useAuth();
   const navigate = useNavigate();
@@ -36,10 +38,19 @@ const Register = () => {
     setRole(selectedRole);
     setStep(2);
     setError('');
+    setErrorCategory('validation');
+    setFieldErrors({});
   };
 
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    setFieldErrors((prev) => {
+      if (!prev[name]) return prev;
+      const next = { ...prev };
+      delete next[name];
+      return next;
+    });
   };
 
   const handleSubmit = async (e) => {
@@ -48,45 +59,57 @@ const Register = () => {
     const trimmedEmail = String(formData.email || '').trim().toLowerCase();
     const cleanRegNo = String(formData.registrationNumber || '').trim().toUpperCase();
     const cleanTeacherUid = String(formData.teacherUID || '').trim().toUpperCase();
+    const trimmedCollege = String(formData.college || '').trim() || 'Lovely Professional University';
     const parsedAge = formData.age !== '' && formData.age !== null && formData.age !== undefined
       ? Number(formData.age)
       : undefined;
 
-    if (!trimmedName || !trimmedEmail || !formData.password) {
-      return setError('Name, email, and password are required');
+    const nextFieldErrors = {};
+
+    if (!trimmedName) {
+      nextFieldErrors.name = 'Full name is required';
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
-      return setError('Please enter a valid email address');
+    if (!trimmedEmail) {
+      nextFieldErrors.email = 'Email address is required';
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      nextFieldErrors.email = 'Please enter a valid email address';
     }
-    if (formData.password.length < 6) {
-      return setError('Password must be at least 6 characters long');
+    if (!formData.password || formData.password.length < 6) {
+      nextFieldErrors.password = 'Password must be at least 6 characters long';
     }
-    if (formData.password !== formData.confirmPassword) {
-      return setError('Passwords do not match');
+    if (!formData.confirmPassword || formData.password !== formData.confirmPassword) {
+      nextFieldErrors.confirmPassword = 'Passwords do not match';
     }
 
     if ((role === 'STUDENT' || role === 'TEACHER') && (parsedAge === undefined || !Number.isInteger(parsedAge) || parsedAge < 16 || parsedAge > 100)) {
-      return setError('Please enter a valid age between 16 and 100');
+      nextFieldErrors.age = 'Enter a valid whole-number age between 16 and 100';
     }
 
-    // Additional validations
     if (role === 'STUDENT' && !cleanRegNo) {
-      return setError('Registration Number is required for students');
+      nextFieldErrors.registrationNumber = 'Registration Number is required for students';
     }
     if (role === 'TEACHER' && !cleanTeacherUid) {
-      return setError('Teacher UID is required for faculty');
+      nextFieldErrors.teacherUID = 'Teacher UID is required for faculty';
     }
 
-    // Mandatory Legal Consents
     if (!termsAccepted) {
-      return setError('You must accept the Terms & Conditions to create an account');
+      nextFieldErrors.termsAccepted = 'You must accept the Terms & Conditions to create an account';
     }
     if (!privacyPolicyAcknowledged) {
-      return setError('You must acknowledge the Privacy Notice to create an account');
+      nextFieldErrors.privacyPolicyAcknowledged = 'You must acknowledge the Privacy Notice to create an account';
+    }
+
+    const firstValidationMsg = Object.values(nextFieldErrors)[0];
+    if (firstValidationMsg) {
+      setFieldErrors(nextFieldErrors);
+      setErrorCategory('validation');
+      return setError(firstValidationMsg);
     }
 
     setLoading(true);
     setError('');
+    setErrorCategory('validation');
+    setFieldErrors({});
 
     const payload = {
       name: trimmedName,
@@ -94,7 +117,7 @@ const Register = () => {
       password: formData.password,
       role,
       gender: formData.gender || 'Prefer not to say',
-      college: String(formData.college || '').trim() || 'Lovely Professional University',
+      college: trimmedCollege,
       ...(parsedAge !== undefined ? { age: parsedAge } : {}),
       ...(role === 'STUDENT' ? { registrationNumber: cleanRegNo } : {}),
       ...(role === 'TEACHER' ? { teacherUID: cleanTeacherUid } : {}),
@@ -117,7 +140,12 @@ const Register = () => {
         navigate('/admin');
       }
     } catch (err) {
-      setError(formatAuthError(err, 'register'));
+      const classified = classifyAuthError(err, 'register');
+      setErrorCategory(classified.category);
+      setError(classified.message);
+      if (classified.field) {
+        setFieldErrors({ [classified.field]: classified.message });
+      }
     } finally {
       setLoading(false);
     }
@@ -227,8 +255,27 @@ const Register = () => {
               )}
               
               {error && (
-                <div className="bg-[#151F15] border border-[#FF5555]/40 text-[#FF5555] p-4 rounded-xl mb-6 text-xs font-bold flex items-center gap-2">
-                  <AlertCircle className="w-4 h-4 shrink-0" /> {error}
+                <div
+                  role="alert"
+                  className={`p-4 rounded-xl mb-6 text-xs font-bold flex items-start gap-2.5 border ${
+                    errorCategory === 'database' || errorCategory === 'timeout' || errorCategory === 'server'
+                      ? 'bg-[#1F1A10] border-[#FFB547]/50 text-[#FFB547]'
+                      : 'bg-[#151F15] border-[#FF5555]/40 text-[#FF5555]'
+                  }`}
+                >
+                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                  <div>
+                    <p className="uppercase tracking-wider text-[10px] mb-0.5 opacity-90">
+                      {errorCategory === 'database' || errorCategory === 'timeout'
+                        ? 'Database / Server Connectivity Error'
+                        : errorCategory === 'duplicate'
+                          ? 'Account Already Exists'
+                          : errorCategory === 'server'
+                            ? 'Server Error'
+                            : 'Please Check Submitted Fields'}
+                    </p>
+                    <p>{error}</p>
+                  </div>
                 </div>
               )}
               
@@ -240,25 +287,28 @@ const Register = () => {
                     <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
                       <User className="h-4 w-4 text-[#929B90]" />
                     </div>
-                    <input type="text" name="name" required className="input-field pl-10" value={formData.name} onChange={handleChange} placeholder="e.g. John Doe" />
+                    <input type="text" name="name" required className={`input-field pl-10 ${fieldErrors.name ? 'border-[#FF5555]' : ''}`} value={formData.name} onChange={handleChange} placeholder="e.g. John Doe" />
                   </div>
+                  {fieldErrors.name && <p className="mt-1 text-[11px] font-medium text-[#FF5555]">{fieldErrors.name}</p>}
                 </div>
 
                 <div className="grid grid-cols-2 gap-4">
                   {(role === 'STUDENT' || role === 'TEACHER') && (
                     <div>
                       <label className="block text-xs font-bold uppercase tracking-wider text-[#B1B9AF] mb-1.5">Age</label>
-                      <input type="number" name="age" required min="16" max="100" className="input-field" value={formData.age} onChange={handleChange} placeholder="Years" />
+                      <input type="number" name="age" required min="16" max="100" className={`input-field ${fieldErrors.age ? 'border-[#FF5555]' : ''}`} value={formData.age} onChange={handleChange} placeholder="Years" />
+                      {fieldErrors.age && <p className="mt-1 text-[11px] font-medium text-[#FF5555]">{fieldErrors.age}</p>}
                     </div>
                   )}
                   <div className={role === 'VISITOR' || role === 'VENDOR' ? 'col-span-2' : ''}>
                     <label className="block text-xs font-bold uppercase tracking-wider text-[#B1B9AF] mb-1.5">Gender</label>
-                    <select name="gender" required className="input-field" value={formData.gender} onChange={handleChange}>
+                    <select name="gender" required className={`input-field ${fieldErrors.gender ? 'border-[#FF5555]' : ''}`} value={formData.gender} onChange={handleChange}>
                       <option value="Male">Male</option>
                       <option value="Female">Female</option>
                       <option value="Non-binary">Non-binary</option>
                       <option value="Prefer not to say">Prefer not to say</option>
                     </select>
+                    {fieldErrors.gender && <p className="mt-1 text-[11px] font-medium text-[#FF5555]">{fieldErrors.gender}</p>}
                   </div>
                 </div>
 
@@ -266,14 +316,16 @@ const Register = () => {
                 {role === 'STUDENT' && (
                   <div>
                     <label className="block text-xs font-bold uppercase tracking-wider text-[#B1B9AF] mb-1.5">Registration Number</label>
-                    <input type="text" name="registrationNumber" required className="input-field uppercase font-mono" value={formData.registrationNumber} onChange={handleChange} placeholder="e.g. 12325606" />
+                    <input type="text" name="registrationNumber" required className={`input-field uppercase font-mono ${fieldErrors.registrationNumber ? 'border-[#FF5555]' : ''}`} value={formData.registrationNumber} onChange={handleChange} placeholder="e.g. 12325606" />
+                    {fieldErrors.registrationNumber && <p className="mt-1 text-[11px] font-medium text-[#FF5555]">{fieldErrors.registrationNumber}</p>}
                   </div>
                 )}
 
                 {role === 'TEACHER' && (
                   <div>
                     <label className="block text-xs font-bold uppercase tracking-wider text-[#B1B9AF] mb-1.5">Teacher UID</label>
-                    <input type="text" name="teacherUID" required className="input-field uppercase font-mono" value={formData.teacherUID} onChange={handleChange} placeholder="e.g. FAC2026" />
+                    <input type="text" name="teacherUID" required className={`input-field uppercase font-mono ${fieldErrors.teacherUID ? 'border-[#FF5555]' : ''}`} value={formData.teacherUID} onChange={handleChange} placeholder="e.g. FAC2026" />
+                    {fieldErrors.teacherUID && <p className="mt-1 text-[11px] font-medium text-[#FF5555]">{fieldErrors.teacherUID}</p>}
                   </div>
                 )}
 
@@ -293,8 +345,9 @@ const Register = () => {
                     <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
                       <Mail className="h-4 w-4 text-[#929B90]" />
                     </div>
-                    <input type="email" name="email" required className="input-field pl-10" value={formData.email} onChange={handleChange} placeholder="you@example.com" />
+                    <input type="email" name="email" required className={`input-field pl-10 ${fieldErrors.email ? 'border-[#FF5555]' : ''}`} value={formData.email} onChange={handleChange} placeholder="you@example.com" />
                   </div>
+                  {fieldErrors.email && <p className="mt-1 text-[11px] font-medium text-[#FF5555]">{fieldErrors.email}</p>}
                 </div>
                 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -304,8 +357,9 @@ const Register = () => {
                       <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
                         <Lock className="h-4 w-4 text-[#929B90]" />
                       </div>
-                      <input type="password" name="password" required className="input-field pl-10" value={formData.password} onChange={handleChange} placeholder="••••••••" />
+                      <input type="password" name="password" required className={`input-field pl-10 ${fieldErrors.password ? 'border-[#FF5555]' : ''}`} value={formData.password} onChange={handleChange} placeholder="••••••••" />
                     </div>
+                    {fieldErrors.password && <p className="mt-1 text-[11px] font-medium text-[#FF5555]">{fieldErrors.password}</p>}
                   </div>
                   <div>
                     <label className="block text-xs font-bold uppercase tracking-wider text-[#B1B9AF] mb-1.5">Confirm Password</label>
@@ -313,8 +367,9 @@ const Register = () => {
                       <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
                         <Lock className="h-4 w-4 text-[#929B90]" />
                       </div>
-                      <input type="password" name="confirmPassword" required className="input-field pl-10" value={formData.confirmPassword} onChange={handleChange} placeholder="••••••••" />
+                      <input type="password" name="confirmPassword" required className={`input-field pl-10 ${fieldErrors.confirmPassword ? 'border-[#FF5555]' : ''}`} value={formData.confirmPassword} onChange={handleChange} placeholder="••••••••" />
                     </div>
+                    {fieldErrors.confirmPassword && <p className="mt-1 text-[11px] font-medium text-[#FF5555]">{fieldErrors.confirmPassword}</p>}
                   </div>
                 </div>
 
@@ -331,26 +386,34 @@ const Register = () => {
                     id="reg-terms-consent"
                     name="termsAccepted"
                     checked={termsAccepted}
-                    onChange={setTermsAccepted}
+                    onChange={(val) => {
+                      setTermsAccepted(val);
+                      if (val) setFieldErrors((prev) => ({ ...prev, termsAccepted: undefined }));
+                    }}
                     required={true}
                     title="Terms & Conditions Acceptance"
                     description="I acknowledge and agree to the EatLays prototype Terms of Service governing campus food ordering, pickup responsibilities, and prototype limitations."
                     policyLinkText="Read Terms of Service →"
                     policyLinkHref="/terms"
                   />
+                  {fieldErrors.termsAccepted && <p className="text-[11px] font-medium text-[#FF5555]">{fieldErrors.termsAccepted}</p>}
 
                   {/* 2. Required Privacy Policy Checkbox */}
                   <ConsentCheckbox
                     id="reg-privacy-notice"
                     name="privacyPolicyAcknowledged"
                     checked={privacyPolicyAcknowledged}
-                    onChange={setPrivacyPolicyAcknowledged}
+                    onChange={(val) => {
+                      setPrivacyPolicyAcknowledged(val);
+                      if (val) setFieldErrors((prev) => ({ ...prev, privacyPolicyAcknowledged: undefined }));
+                    }}
                     required={true}
                     title="Privacy Notice Acknowledgement"
                     description="I have received and reviewed the EatLays Privacy Policy detailing how my personal and academic data is collected and processed under DPDP Act 2023 principles."
                     policyLinkText="Read Privacy Policy →"
                     policyLinkHref="/privacy-policy"
                   />
+                  {fieldErrors.privacyPolicyAcknowledged && <p className="text-[11px] font-medium text-[#FF5555]">{fieldErrors.privacyPolicyAcknowledged}</p>}
 
                   {/* 3. Optional Marketing Consent Checkbox (unchecked by default) */}
                   <ConsentCheckbox

@@ -132,12 +132,11 @@ MONGO_URI="mongodb+srv://<user>:<password>@<cluster>.mongodb.net/eatlays_deploym
 npm run bootstrap:deploy-student
 ```
 
-To enable the Student Demo quick-fill button in Vercel production UI without storing passwords in source code, set matching frontend variables in Vercel:
+To enable the limited-access Student Demo email quick-fill in Vercel production UI without exposing server passwords in Vite client bundles or source code, set only the public non-secret email variable in Vercel:
 
 - `VITE_DEMO_STUDENT_EMAIL=student@demo.com`
-- `VITE_DEMO_STUDENT_PASSWORD=<same-secret-password>`
 
-If `VITE_DEMO_STUDENT_PASSWORD` is omitted in Vercel, clicking the Student Demo button pre-fills the email address cleanly and asks the user to enter the password manually.
+**Security note:** Never place `EATLAYS_DEPLOY_DEMO_STUDENT_PASSWORD`, `EATLAYS_DEMO_PASSWORD`, or any privileged account password inside `VITE_*` variables (Vite compiles `VITE_*` into public browser JS). Share the restricted `STUDENT` demo password solely via your authorized deployment documentation. Clicking **Fill Limited-Access Student Demo** on `/login` pre-fills `student@demo.com` with `STUDENT` role scope only.
 
 ### Rotating the Deployment Demo Student Password
-To rotate the provisioned demo student password without creating duplicate accounts, set the new `EATLAYS_DEPLOY_DEMO_STUDENT_PASSWORD`, temporarily set `EATLAYS_DEPLOY_DEMO_STUDENT_ROTATE_PASSWORD=true`, run `npm run bootstrap:deploy-student` once, then reset `EATLAYS_DEPLOY_DEMO_STUDENT_ROTATE_PASSWORD=false` and update `VITE_DEMO_STUDENT_PASSWORD` in Vercel. Rotation updates the bcrypt hash and increments `tokenVersion` so previously issued JWT tokens are immediately invalidated.
+To rotate the provisioned demo student password without creating duplicate accounts, set the new `EATLAYS_DEPLOY_DEMO_STUDENT_PASSWORD`, temporarily set `EATLAYS_DEPLOY_DEMO_STUDENT_ROTATE_PASSWORD=true`, run `npm run bootstrap:deploy-student` once, then reset `EATLAYS_DEPLOY_DEMO_STUDENT_ROTATE_PASSWORD=false`. Rotation updates the bcrypt hash and increments `tokenVersion` so previously issued JWT tokens are immediately invalidated.

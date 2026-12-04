@@ -3,12 +3,17 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { UtensilsCrossed, GraduationCap, ArrowRight } from 'lucide-react';
 import toast from 'react-hot-toast';
-import { formatAuthError } from '../utils/authErrors';
+import { classifyAuthError } from '../utils/authErrors';
+
+const RESTRICTED_DEMO_STUDENT_EMAIL = (
+  import.meta.env.VITE_DEMO_STUDENT_EMAIL || 'student@demo.com'
+).trim();
 
 const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [errorCategory, setErrorCategory] = useState('validation');
   const [loading, setLoading] = useState(false);
   const [demoNotice, setDemoNotice] = useState('');
   const passwordInputRef = useRef(null);
@@ -18,15 +23,15 @@ const Login = () => {
 
   useEffect(() => {
     const params = new URLSearchParams(location.search);
-    const demoEmail = params.get('demoEmail');
-    if (demoEmail) {
-      setEmail(demoEmail);
-      const envPass = import.meta.env.VITE_DEMO_PASSWORD || '';
-      if (envPass) {
-        setPassword(envPass);
-      } else {
-        setDemoNotice('Demo email prefilled. Enter your configured local EATLAYS_DEMO_PASSWORD to sign in.');
-      }
+    const demoFlag = params.get('demo');
+    const demoEmailParam = (params.get('demoEmail') || '').trim().toLowerCase();
+    if (demoFlag === 'student' || demoEmailParam === RESTRICTED_DEMO_STUDENT_EMAIL.toLowerCase()) {
+      setEmail(RESTRICTED_DEMO_STUDENT_EMAIL);
+      setPassword('');
+      setDemoNotice(
+        `Limited-access STUDENT demo (${RESTRICTED_DEMO_STUDENT_EMAIL}) selected. Enter the documented Student Demo password provisioned for this deployment to sign in.`
+      );
+      setTimeout(() => passwordInputRef.current?.focus(), 0);
     }
   }, [location.search]);
 
@@ -47,31 +52,30 @@ const Login = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
+    setErrorCategory('validation');
     setLoading(true);
     try {
       const user = await login(email, password);
       toast.success(`Welcome back, ${user.name || 'User'}!`);
       handleLoginSuccess(user.role);
     } catch (err) {
-      setError(formatAuthError(err, 'login'));
+      const classified = classifyAuthError(err, 'login');
+      setErrorCategory(classified.category);
+      setError(classified.message);
     } finally {
       setLoading(false);
     }
   };
 
-  const fillDemo = (demoEmail, demoPass) => {
-    const envPass = demoPass || import.meta.env.VITE_DEMO_PASSWORD || '';
-    setEmail(demoEmail);
-    setPassword(envPass);
+  const fillStudentDemo = () => {
+    setEmail(RESTRICTED_DEMO_STUDENT_EMAIL);
+    setPassword('');
     setError('');
-    if (!envPass) {
-      setDemoNotice(
-        `Prefilled ${demoEmail}. Enter the provisioned demo student password (or configure VITE_DEMO_STUDENT_PASSWORD in your deployment environment).`
-      );
-      setTimeout(() => passwordInputRef.current?.focus(), 0);
-    } else {
-      setDemoNotice('');
-    }
+    setErrorCategory('validation');
+    setDemoNotice(
+      `Limited-access STUDENT demo email (${RESTRICTED_DEMO_STUDENT_EMAIL}) prefilled. Enter the documented Student Demo password to sign in (grants student ordering & tracking access only).`
+    );
+    setTimeout(() => passwordInputRef.current?.focus(), 0);
   };
 
   return (
@@ -93,7 +97,14 @@ const Login = () => {
         {/* Login Card */}
         <div className="bg-[#101710] border border-[#263323] rounded-3xl p-7 sm:p-8 shadow-2xl">
           {error && (
-            <div className="mb-5 p-3.5 rounded-xl bg-[#151F15] border border-[#FF5555]/40 text-[#FF5555] text-xs font-bold">
+            <div
+              role="alert"
+              className={`mb-5 p-3.5 rounded-xl text-xs font-bold border ${
+                errorCategory === 'database' || errorCategory === 'timeout' || errorCategory === 'server'
+                  ? 'bg-[#1F1A10] border-[#FFB547]/50 text-[#FFB547]'
+                  : 'bg-[#151F15] border-[#FF5555]/40 text-[#FF5555]'
+              }`}
+            >
               {error}
             </div>
           )}
@@ -144,31 +155,26 @@ const Login = () => {
             </Link>
           </div>
 
-          {/* Quick Demo Switcher */}
+          {/* Limited-Access Student Demo Switcher */}
           <div className="mt-6 pt-5 border-t border-[#263323]">
             <p className="text-[10px] font-bold uppercase tracking-widest text-[#929B90] text-center mb-3">
-              Student Demo Quick-Fill
+              Limited-Access Student Demo (STUDENT Role Only)
             </p>
             {demoNotice && (
-              <div className="mb-3 rounded-xl bg-[#151F15] border border-[#263323] px-3 py-2 text-[11px] text-[#929B90]">
+              <div className="mb-3 rounded-xl bg-[#151F15] border border-[#263323] px-3 py-2 text-[11px] text-[#B1B9AF]">
                 {demoNotice}
               </div>
             )}
             <button
               type="button"
-              onClick={() =>
-                fillDemo(
-                  (import.meta.env.VITE_DEMO_STUDENT_EMAIL || 'student@demo.com').trim(),
-                  import.meta.env.VITE_DEMO_STUDENT_PASSWORD
-                )
-              }
+              onClick={fillStudentDemo}
               className="w-full p-3 bg-[#151F15] hover:border-[#8FFF00] text-[#8FFF00] border border-[#263323] rounded-xl text-xs font-bold transition flex items-center justify-center gap-2"
             >
               <GraduationCap className="w-4 h-4 text-[#8FFF00]" />
-              <span>Fill Provisioned Student Demo Account</span>
+              <span>Fill Limited-Access Student Demo</span>
             </button>
             <p className="mt-2.5 text-[10px] text-[#929B90] text-center">
-              Vendor, partner, and administrator roles require provisioned credentials.
+              Grants STUDENT permissions only (ordering & queue tracking). No vendor, partner, or admin credentials are exposed publicly.
             </p>
           </div>
         </div>

@@ -259,12 +259,11 @@ const FOOD_SHOWCASE = [
 const FOOD_CATEGORIES = ['All', 'Burgers', 'Pizza', 'Maggi', 'Sandwiches', 'Dosa', 'Rolls', 'Beverages', 'Desserts'];
 
 const Home = () => {
-  const { user, login } = useAuth();
+  const { user } = useAuth();
   const { addToCart } = useCart();
   const navigate = useNavigate();
   const [outlets, setOutlets] = useState(DEFAULT_OUTLETS);
   const [selectedCategory, setSelectedCategory] = useState('All');
-  const [switchingUser, setSwitchingUser] = useState(false);
   const [partnerModal, setPartnerModal] = useState(false);
 
   useEffect(() => {
@@ -293,32 +292,8 @@ const Home = () => {
     fetchOutlets();
   }, []);
 
-  const handleQuickLogin = async (roleType, email, password, defaultName, redirectUrl) => {
-    const resolvedPassword = password || import.meta.env.VITE_DEMO_PASSWORD || '';
-    if (!resolvedPassword) {
-      toast('Enter your local demo password on the Sign In page.');
-      navigate(`/login?demoEmail=${encodeURIComponent(email)}`);
-      return;
-    }
-
-    setSwitchingUser(true);
-    try {
-      await login(email, resolvedPassword);
-      toast.success(`Demo Access: Switched to ${defaultName}`);
-      setTimeout(() => {
-        navigate(redirectUrl);
-      }, 50);
-    } catch (err) {
-      const status = err?.response?.status;
-      const msg =
-        err?.response?.data?.message ||
-        (status === 503
-          ? 'Database unavailable (503). Start MongoDB and run npm run seed:demo-accounts.'
-          : 'Demo login failed. Verify demo accounts are seeded.');
-      toast.error(msg);
-    } finally {
-      setSwitchingUser(false);
-    }
+  const handleStudentDemoClick = () => {
+    navigate('/login?demo=student');
   };
 
   const handleAddShowcaseItem = (food) => {
@@ -513,26 +488,17 @@ const Home = () => {
             </div>
             <div>
               <h3 className="font-display font-bold text-sm text-[#F5F7F2] leading-tight">
-                Instant Demo Access
+                Limited-Access Student Demo
               </h3>
               <p className="text-xs text-[#929B90] font-medium">
-                Test EatLays right away without manual credentials
+                Sign in with the documented Student Demo credentials to test ordering & pickup tracking (STUDENT role only)
               </p>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 w-full md:w-auto">
             <button
-              onClick={() =>
-                handleQuickLogin(
-                  'STUDENT',
-                  (import.meta.env.VITE_DEMO_STUDENT_EMAIL || 'student@demo.com').trim(),
-                  import.meta.env.VITE_DEMO_STUDENT_PASSWORD,
-                  'Demo Student',
-                  '/student/shops'
-                )
-              }
-              disabled={switchingUser}
+              onClick={handleStudentDemoClick}
               className="flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#151F15] text-[#8FFF00] border border-[#1B261B] hover:border-[#8FFF00] transition-all"
             >
               <GraduationCap className="w-3.5 h-3.5" /> Student Demo Access

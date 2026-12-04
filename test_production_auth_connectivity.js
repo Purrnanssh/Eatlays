@@ -149,7 +149,7 @@ async function run() {
     resolveSocketUrl,
     configureAxiosDefaults,
   } = await import(apiConfigUrl);
-  const { formatAuthError } = await import(authErrorsUrl);
+  const { formatAuthError, classifyAuthError } = await import(authErrorsUrl);
 
   console.log('--- Suite 1: Frontend API Base URL, Timeout & Vercel Config Checks ---');
 
@@ -218,13 +218,20 @@ async function run() {
     );
   });
 
-  await test('7. formatAuthError accurately distinguishes timeout, network error, 503, 502/504, 409 & 401', () => {
+  await test('7. classifyAuthError & formatAuthError accurately distinguish timeout, network error, 503, 502/504, 409 duplicate field & 400 validation errors', () => {
     assert(formatAuthError({ code: 'ECONNABORTED', message: 'timeout of 60000ms exceeded' }).includes('timed out'));
     assert(formatAuthError({ message: 'Network Error' }).includes('Unable to reach EatLays API server'));
     assert(formatAuthError({ response: { status: 503, data: {} } }).includes('503'));
     assert(formatAuthError({ response: { status: 502, data: {} } }).includes('waking up'));
     assert(formatAuthError({ response: { status: 409, data: { message: 'An account already exists with this email' } } }).includes('already exists'));
     assert.strictEqual(formatAuthError({ response: { status: 401, data: { message: 'Invalid email or password' } } }), 'Invalid email or password');
+
+    const dup = classifyAuthError({ response: { status: 409, data: { message: 'Registration number is already in use', field: 'registrationNumber' } } }, 'register');
+    assert.strictEqual(dup.category, 'duplicate');
+    assert.strictEqual(dup.field, 'registrationNumber');
+
+    const dbDenied = classifyAuthError({ response: { status: 503, data: { message: 'Write denied', errorCode: 'DB_WRITE_DENIED' } } }, 'register');
+    assert.strictEqual(dbDenied.category, 'database');
   });
 
   console.log('\n--- Suite 2: Live Express HTTP Auth & Cold-Start Timeout Verification ---');
@@ -558,15 +565,84 @@ async function run() {
       }
     });
 
-    await test('17. Public Login & Home UI restrict quick-fill to Student Demo only and exclude Admin/Vendor/Partner secrets', () => {
+    await test('17. Public Login & Home UI restrict quick-fill to Student Demo only and exclude Admin/Vendor/Partner/Vite password secrets', () => {
       const loginSrc = fs.readFileSync(path.resolve(__dirname, 'client/src/pages/Login.jsx'), 'utf8');
       const homeSrc = fs.readFileSync(path.resolve(__dirname, 'client/src/pages/Home.jsx'), 'utf8');
-      for (const forbidden of ['admin@demo.com', 'masteradmin@demo.com', 'partner@demo.com', 'vendor.nescafe@eatlays.local', 'Vendor: NesCafe', 'handleQuickLogin(\n                  \'ADMIN\'', 'handleQuickLogin(\n                  \'VENDOR\'']) {
+      for (const forbidden of [
+        'admin@demo.com',
+        'masteradmin@demo.com',
+        'partner@demo.com',
+        'vendor.nescafe@eatlays.local',
+        'Vendor: NesCafe',
+        'VITE_DEMO_PASSWORD',
+        'VITE_DEMO_STUDENT_PASSWORD',
+        'EATLAYS_DEMO_PASSWORD',
+      ]) {
         assert.strictEqual(loginSrc.includes(forbidden), false, `Login.jsx must not expose ${forbidden}`);
         assert.strictEqual(homeSrc.includes(forbidden), false, `Home.jsx must not expose ${forbidden}`);
       }
-      assert(loginSrc.includes('Fill Provisioned Student Demo Account'));
+      assert(loginSrc.includes('Fill Limited-Access Student Demo'));
       assert(homeSrc.includes('Student Demo Access'));
+    });
+
+    await test('18. MongoDB write/auth error (code 13) returns 503 DB_WRITE_DENIED and ValidationError returns field-specific 400 (never generic "Please verify submitted fields")', async () => {
+      const origUserCreate = User.create;
+      try {
+        User.create = async () => {
+          const err = new Error('not authorized on eatlays_deployment to execute command insert');
+          err.name = 'MongoServerError';
+          err.code = 13;
+          throw err;
+        };
+
+        let dbErrResp = null;
+        try {
+          await client.post('/api/auth/register', {
+            name: 'DB Auth Test',
+            email: 'dbauth@lpu.in',
+            password: 'Password123!',
+            role: 'STUDENT',
+            age: 20,
+            gender: 'Male',
+            registrationNumber: '12207777',
+            termsAccepted: true,
+            privacyPolicyAcknowledged: true,
+          });
+        } catch (err) {
+          dbErrResp = err?.response;
+        }
+        assert.strictEqual(dbErrResp?.status, 503);
+        assert.strictEqual(dbErrResp?.data?.errorCode, 'DB_WRITE_DENIED');
+
+        User.create = async () => {
+          const ve = new Error('User validation failed');
+          ve.name = 'ValidationError';
+          ve.errors = { email: { message: 'Path `email` is invalid.' } };
+          throw ve;
+        };
+
+        let valErrResp = null;
+        try {
+          await client.post('/api/auth/register', {
+            name: 'Val Test',
+            email: 'valtest@lpu.in',
+            password: 'Password123!',
+            role: 'STUDENT',
+            age: 20,
+            gender: 'Male',
+            registrationNumber: '12207778',
+            termsAccepted: true,
+            privacyPolicyAcknowledged: true,
+          });
+        } catch (err) {
+          valErrResp = err?.response;
+        }
+        assert.strictEqual(valErrResp?.status, 400);
+        assert.strictEqual(valErrResp?.data?.field, 'email');
+        assert.ok(Array.isArray(valErrResp?.data?.errors) && valErrResp.data.errors.length === 1);
+      } finally {
+        User.create = origUserCreate;
+      }
     });
 
     console.log('\n======================================================================');
