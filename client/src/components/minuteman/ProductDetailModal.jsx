@@ -122,19 +122,12 @@ const ProductDetailModal = ({
               }}
             />
 
-            {/* Top-left badge: only Out of stock or Discount */}
-            {(isOutOfStock || (pricing.hasDiscount && pricing.discountPercent >= 5)) && (
+            {/* Top-left badge: Out of stock */}
+            {isOutOfStock && (
               <div className="absolute top-4 left-4 flex items-center gap-1.5">
-                {isOutOfStock && (
-                  <span className="px-3 py-1 rounded-full text-[11.5px] font-semibold bg-[#1A1816]/85 backdrop-blur-sm text-white">
-                    Out of stock
-                  </span>
-                )}
-                {!isOutOfStock && pricing.hasDiscount && pricing.discountPercent >= 5 && (
-                  <span className="px-2.5 py-1 rounded-full text-[11.5px] font-semibold bg-white/95 backdrop-blur-sm text-[#C81E2E] shadow-[0_2px_8px_rgba(0,0,0,0.06)] tabular-nums">
-                    {pricing.discountPercent}% OFF
-                  </span>
-                )}
+                <span className="px-3 py-1 rounded-full text-[11.5px] font-semibold bg-[#1A1816]/85 backdrop-blur-sm text-white">
+                  Out of stock
+                </span>
               </div>
             )}
 
@@ -191,19 +184,9 @@ const ProductDetailModal = ({
                   <span className="font-display font-semibold text-[26px] text-[#1A1816] tracking-[-0.02em] tabular-nums leading-none">
                     ₹{pricing.priceFormatted}
                   </span>
-                  {pricing.hasDiscount && (
-                    <span className="text-[14px] text-[#A09992] line-through tabular-nums">
-                      ₹{pricing.mrpFormatted}
-                    </span>
-                  )}
                 </div>
                 <div className="mt-1.5 flex items-center gap-2">
                   <span className="text-[11.5px] text-[#9A938C]">Inclusive of all taxes</span>
-                  {pricing.hasDiscount && (
-                    <span className="text-[11.5px] font-medium text-[#16A34A]">
-                      Save ₹{pricing.savingsFormatted}
-                    </span>
-                  )}
                 </div>
               </div>
 

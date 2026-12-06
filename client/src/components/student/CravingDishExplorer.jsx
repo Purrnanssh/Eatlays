@@ -523,20 +523,25 @@ const CravingDishExplorer = ({
   return (
     <div className="animate-fade-in">
       {/* Header & Controls — stacked cleanly on mobile, one row on desktop */}
-      <div className="container-wide pt-5 sm:pt-10 pb-5 sm:pb-8">
-        <button
-          type="button"
-          onClick={onBackToKitchens}
-          className="group inline-flex items-center min-h-[44px] gap-1.5 text-[14px] font-medium text-[#6A6A6A] hover:text-[#222222] transition-colors focus-ring rounded-full py-1 pr-3"
-        >
-          <ArrowLeft className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-0.5" strokeWidth={2.2} />
-          All kitchens
-        </button>
-
-        <div className="mt-1 sm:mt-2 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <h1 className="text-[26px] sm:text-[34px] font-bold tracking-[-0.035em] leading-[1.1] text-[#222222] min-w-0">
-            {craving.label} across campus
-          </h1>
+      <div className="container-wide pt-6 sm:pt-12 pb-5 sm:pb-8">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="flex items-center gap-3 sm:gap-3.5 min-w-0">
+            <button
+              type="button"
+              onClick={onBackToKitchens}
+              aria-label="Back to all kitchens"
+              title="Back to all kitchens"
+              className="group shrink-0 w-11 h-11 sm:w-10 sm:h-10 rounded-full border border-[#E6E6E6] bg-white text-[#222222] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_2px_8px_rgba(0,0,0,0.04)] hover:border-[#222222]/25 hover:bg-[#FAFAFA] hover:shadow-[0_4px_14px_rgba(0,0,0,0.09)] active:scale-[0.94] active:bg-[#F4F4F4] active:shadow-[0_1px_2px_rgba(0,0,0,0.05)] flex items-center justify-center transition-all duration-200 ease-out focus-ring"
+            >
+              <ArrowLeft
+                className="w-[18px] h-[18px] sm:w-[19px] sm:h-[19px] transition-transform duration-200 ease-out group-hover:-translate-x-0.5"
+                strokeWidth={2.2}
+              />
+            </button>
+            <h1 className="text-[24px] sm:text-[34px] font-bold tracking-[-0.035em] leading-[1.1] text-[#222222] truncate">
+              {craving.label} across campus
+            </h1>
+          </div>
 
           <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-2 w-full lg:w-auto">
             <label className="relative w-full sm:flex-1 min-w-0 lg:flex-none lg:w-[280px]">

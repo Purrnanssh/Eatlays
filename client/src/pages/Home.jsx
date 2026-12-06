@@ -196,7 +196,7 @@ const Home = () => {
   const kitchenShelf = (
     <Shelf key="kitchens" title="Kitchens open now" to="/student/shops">
       {kitchens.map((shop, idx) => (
-        <CanteenCard key={shop._id || shop.id} shop={shop} eager={idx < 5} />
+        <CanteenCard key={shop._id || shop.id} shop={shop} eager={idx < 5} compactOnMobile />
       ))}
     </Shelf>
   );

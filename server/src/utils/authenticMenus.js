@@ -6,7 +6,7 @@ module.exports = {
       "price": 90,
       "category": "Sandwich",
       "description": "Freshly prepared Sandwich specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__veg-cheese-sandwich.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -16,7 +16,7 @@ module.exports = {
       "price": 110,
       "category": "Sandwich",
       "description": "Freshly prepared Sandwich specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__paneer-makhni-sandwich.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -26,7 +26,7 @@ module.exports = {
       "price": 140,
       "category": "Sandwich",
       "description": "Freshly prepared Sandwich specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__chipotle-paneer-sandwich-with-fries.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -36,7 +36,7 @@ module.exports = {
       "price": 50,
       "category": "Sandwich",
       "description": "Freshly prepared Sandwich specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__paneer-mint-sandwich-2-piece.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -46,7 +46,7 @@ module.exports = {
       "price": 110,
       "category": "Sandwich",
       "description": "Freshly prepared Sandwich specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__special-paneer-sandwich.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -56,7 +56,7 @@ module.exports = {
       "price": 90,
       "category": "Fries",
       "description": "Freshly prepared Fries specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1576107232684-1279f3908594?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__salted-fries.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -66,7 +66,7 @@ module.exports = {
       "price": 90,
       "category": "Fries",
       "description": "Freshly prepared Fries specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1576107232684-1279f3908594?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__masala-peri-peri-fries.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -76,7 +76,7 @@ module.exports = {
       "price": 90,
       "category": "Fries",
       "description": "Freshly prepared Fries specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1576107232684-1279f3908594?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__mint-fries.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -86,7 +86,7 @@ module.exports = {
       "price": 100,
       "category": "Fries",
       "description": "Freshly prepared Fries specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1576107232684-1279f3908594?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__cheesy-fries.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -96,7 +96,7 @@ module.exports = {
       "price": 130,
       "category": "Fries",
       "description": "Freshly prepared Fries specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1576107232684-1279f3908594?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__loaded-fries.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -106,7 +106,7 @@ module.exports = {
       "price": 150,
       "category": "Fries",
       "description": "Freshly prepared Fries specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1576107232684-1279f3908594?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__ultimate-fries-bucket.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -116,7 +116,7 @@ module.exports = {
       "price": 80,
       "category": "Fries",
       "description": "Freshly prepared Fries specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1576107232684-1279f3908594?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__onion-rings.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -126,7 +126,7 @@ module.exports = {
       "price": 70,
       "category": "Mojito",
       "description": "Freshly prepared Mojito specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__virgin-mojito.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -136,7 +136,7 @@ module.exports = {
       "price": 70,
       "category": "Mojito",
       "description": "Freshly prepared Mojito specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__green-apple-mojito.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -146,7 +146,7 @@ module.exports = {
       "price": 70,
       "category": "Mojito",
       "description": "Freshly prepared Mojito specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__watermelon-mojito.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -156,7 +156,7 @@ module.exports = {
       "price": 70,
       "category": "Mojito",
       "description": "Freshly prepared Mojito specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__passion-fruit-mojito.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -166,7 +166,7 @@ module.exports = {
       "price": 70,
       "category": "Mojito",
       "description": "Freshly prepared Mojito specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__peach-mojito.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -176,7 +176,7 @@ module.exports = {
       "price": 110,
       "category": "Pasta",
       "description": "Freshly prepared Pasta specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1621996346565-e3d5d6281699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__white-sauce-pasta.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -186,7 +186,7 @@ module.exports = {
       "price": 110,
       "category": "Pasta",
       "description": "Freshly prepared Pasta specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1621996346565-e3d5d6281699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__red-sauce-pasta.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -196,7 +196,7 @@ module.exports = {
       "price": 120,
       "category": "Pasta",
       "description": "Freshly prepared Pasta specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1621996346565-e3d5d6281699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__mix-sauce-pasta.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -206,7 +206,7 @@ module.exports = {
       "price": 70,
       "category": "Wrap",
       "description": "Freshly prepared Wrap specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__aloo-tikki-wrap.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -216,7 +216,7 @@ module.exports = {
       "price": 100,
       "category": "Wrap",
       "description": "Freshly prepared Wrap specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__paneer-wrap.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -226,7 +226,7 @@ module.exports = {
       "price": 100,
       "category": "Wrap",
       "description": "Freshly prepared Wrap specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__veggie-loaded-wrap.webp",
       "isAvailable": true,
       "isVeg": false
     },
@@ -236,7 +236,7 @@ module.exports = {
       "price": 90,
       "category": "Krusher",
       "description": "Freshly prepared Krusher specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__chocolate-krusher.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -246,7 +246,7 @@ module.exports = {
       "price": 90,
       "category": "Krusher",
       "description": "Freshly prepared Krusher specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__strawberry-krusher.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -256,7 +256,7 @@ module.exports = {
       "price": 90,
       "category": "Krusher",
       "description": "Freshly prepared Krusher specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__banana-caramel-krusher.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -266,7 +266,7 @@ module.exports = {
       "price": 90,
       "category": "Krusher",
       "description": "Freshly prepared Krusher specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__mango-alphonso-krusher.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -276,7 +276,7 @@ module.exports = {
       "price": 90,
       "category": "Krusher",
       "description": "Freshly prepared Krusher specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__blueberry-krusher.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -286,7 +286,7 @@ module.exports = {
       "price": 90,
       "category": "Krusher",
       "description": "Freshly prepared Krusher specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__salted-caramel-krusher.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -296,7 +296,7 @@ module.exports = {
       "price": 100,
       "category": "Krusher",
       "description": "Freshly prepared Krusher specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__belgian-chocolate-krusher.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -306,7 +306,7 @@ module.exports = {
       "price": 100,
       "category": "Krusher",
       "description": "Freshly prepared Krusher specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__kit-kat-krusher.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -316,7 +316,7 @@ module.exports = {
       "price": 110,
       "category": "Krusher",
       "description": "Freshly prepared Krusher specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__brownie-krusher.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -326,7 +326,7 @@ module.exports = {
       "price": 80,
       "category": "Cold Coffee",
       "description": "Freshly prepared Cold Coffee specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__iced-americano.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -336,7 +336,7 @@ module.exports = {
       "price": 80,
       "category": "Cold Coffee",
       "description": "Freshly prepared Cold Coffee specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__affogato.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -346,7 +346,7 @@ module.exports = {
       "price": 90,
       "category": "Cold Coffee",
       "description": "Freshly prepared Cold Coffee specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__iced-latte.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -356,7 +356,7 @@ module.exports = {
       "price": 90,
       "category": "Cold Coffee",
       "description": "Freshly prepared Cold Coffee specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__iced-cappuccino.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -366,7 +366,7 @@ module.exports = {
       "price": 90,
       "category": "Cold Coffee",
       "description": "Freshly prepared Cold Coffee specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__classic-cold-coffee-with-ice-cream.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -376,7 +376,7 @@ module.exports = {
       "price": 100,
       "category": "Cold Coffee",
       "description": "Freshly prepared Cold Coffee specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__signature-cold-coffee-with-ice-cream-whipped-cream.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -386,7 +386,7 @@ module.exports = {
       "price": 100,
       "category": "Cold Coffee",
       "description": "Freshly prepared Cold Coffee specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__iced-mocha.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -396,7 +396,7 @@ module.exports = {
       "price": 110,
       "category": "Cold Coffee",
       "description": "Freshly prepared Cold Coffee specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__strong-cold-coffee.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -406,7 +406,7 @@ module.exports = {
       "price": 100,
       "category": "Cold Coffee",
       "description": "Freshly prepared Cold Coffee specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__spanish-latte.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -416,7 +416,7 @@ module.exports = {
       "price": 60,
       "category": "Burger",
       "description": "Freshly prepared Burger specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__veg-cheese-burger.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -426,7 +426,7 @@ module.exports = {
       "price": 70,
       "category": "Burger",
       "description": "Freshly prepared Burger specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__schezwan-cheese-burger.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -436,7 +436,7 @@ module.exports = {
       "price": 100,
       "category": "Burger",
       "description": "Freshly prepared Burger specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__mac-paneer-burger.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -446,7 +446,7 @@ module.exports = {
       "price": 100,
       "category": "Burger",
       "description": "Freshly prepared Burger specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__maharaja-burger.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -456,7 +456,7 @@ module.exports = {
       "price": 60,
       "category": "Sub",
       "description": "Freshly prepared Sub specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1509722747041-616f39b57569?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__paneer-tikka-sub.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -466,7 +466,7 @@ module.exports = {
       "price": 80,
       "category": "Sub",
       "description": "Freshly prepared Sub specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1509722747041-616f39b57569?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__aloo-tikki-sub.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -476,7 +476,7 @@ module.exports = {
       "price": 110,
       "category": "Sub",
       "description": "Freshly prepared Sub specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1509722747041-616f39b57569?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__mix-sub.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -486,7 +486,7 @@ module.exports = {
       "price": 65,
       "category": "Maggi",
       "description": "Freshly prepared Maggi specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1612929633738-8fe01f7c81d6?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__special-masala-maggi.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -496,7 +496,7 @@ module.exports = {
       "price": 65,
       "category": "Maggi",
       "description": "Freshly prepared Maggi specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1612929633738-8fe01f7c81d6?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__double-masala-maggi.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -506,7 +506,7 @@ module.exports = {
       "price": 65,
       "category": "Maggi",
       "description": "Freshly prepared Maggi specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1612929633738-8fe01f7c81d6?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__vegetable-maggi.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -516,7 +516,7 @@ module.exports = {
       "price": 65,
       "category": "Maggi",
       "description": "Freshly prepared Maggi specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1612929633738-8fe01f7c81d6?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__peri-peri-maggi.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -526,7 +526,7 @@ module.exports = {
       "price": 70,
       "category": "Maggi",
       "description": "Freshly prepared Maggi specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1612929633738-8fe01f7c81d6?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__shillong-schezwan-maggi.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -536,7 +536,7 @@ module.exports = {
       "price": 70,
       "category": "Maggi",
       "description": "Freshly prepared Maggi specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1612929633738-8fe01f7c81d6?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__butter-garlic-maggi.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -546,7 +546,7 @@ module.exports = {
       "price": 70,
       "category": "Maggi",
       "description": "Freshly prepared Maggi specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1612929633738-8fe01f7c81d6?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__cheese-oregano-maggi.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -556,7 +556,7 @@ module.exports = {
       "price": 70,
       "category": "Maggi",
       "description": "Freshly prepared Maggi specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1612929633738-8fe01f7c81d6?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__tandoori-maggi.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -566,7 +566,7 @@ module.exports = {
       "price": 70,
       "category": "Maggi",
       "description": "Freshly prepared Maggi specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1612929633738-8fe01f7c81d6?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__spicy-garlic-maggi.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -576,7 +576,7 @@ module.exports = {
       "price": 80,
       "category": "Maggi",
       "description": "Freshly prepared Maggi specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1612929633738-8fe01f7c81d6?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__makhani-gravy-maggi.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -586,7 +586,7 @@ module.exports = {
       "price": 80,
       "category": "Maggi",
       "description": "Freshly prepared Maggi specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1612929633738-8fe01f7c81d6?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__peri-peri-cheese-maggi.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -596,7 +596,7 @@ module.exports = {
       "price": 80,
       "category": "Maggi",
       "description": "Freshly prepared Maggi specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1612929633738-8fe01f7c81d6?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__schezwan-cheese-maggi.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -606,7 +606,7 @@ module.exports = {
       "price": 80,
       "category": "Maggi",
       "description": "Freshly prepared Maggi specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1612929633738-8fe01f7c81d6?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__double-masala-cheese-maggi.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -616,7 +616,7 @@ module.exports = {
       "price": 50,
       "category": "Hot Coffee",
       "description": "Freshly prepared Hot Coffee specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__cappuccino-regular.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -626,7 +626,7 @@ module.exports = {
       "price": 50,
       "category": "Hot Coffee",
       "description": "Freshly prepared Hot Coffee specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__caf-latte-regular.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -636,7 +636,7 @@ module.exports = {
       "price": 50,
       "category": "Hot Coffee",
       "description": "Freshly prepared Hot Coffee specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__americano-regular.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -646,7 +646,7 @@ module.exports = {
       "price": 55,
       "category": "Hot Coffee",
       "description": "Freshly prepared Hot Coffee specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__caf-mocha-regular.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -656,7 +656,7 @@ module.exports = {
       "price": 55,
       "category": "Hot Coffee",
       "description": "Freshly prepared Hot Coffee specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__hot-chocolate-regular.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -666,7 +666,7 @@ module.exports = {
       "price": 65,
       "category": "Hot Coffee",
       "description": "Freshly prepared Hot Coffee specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__strong-cappuccino-regular.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -676,7 +676,7 @@ module.exports = {
       "price": 65,
       "category": "Hot Coffee",
       "description": "Freshly prepared Hot Coffee specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__irish-cappuccino-regular.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -686,7 +686,7 @@ module.exports = {
       "price": 65,
       "category": "Hot Coffee",
       "description": "Freshly prepared Hot Coffee specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__caramel-cappuccino-regular.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -696,7 +696,7 @@ module.exports = {
       "price": 65,
       "category": "Hot Coffee",
       "description": "Freshly prepared Hot Coffee specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__hazelnut-cappuccino-regular.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -706,7 +706,7 @@ module.exports = {
       "price": 60,
       "category": "Cold Coffee",
       "description": "Freshly prepared Cold Coffee specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__frappe.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -716,7 +716,7 @@ module.exports = {
       "price": 70,
       "category": "Cold Coffee",
       "description": "Freshly prepared Cold Coffee specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__frappe-mocha.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -726,7 +726,7 @@ module.exports = {
       "price": 70,
       "category": "Cold Coffee",
       "description": "Freshly prepared Cold Coffee specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__irish-caramel-frappe.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -736,7 +736,7 @@ module.exports = {
       "price": 70,
       "category": "Cold Coffee",
       "description": "Freshly prepared Cold Coffee specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__chocolate-hazelnut-frappe.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -746,7 +746,7 @@ module.exports = {
       "price": 100,
       "category": "Cold Coffee",
       "description": "Freshly prepared Cold Coffee specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__kitkat-shakes.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -756,7 +756,7 @@ module.exports = {
       "price": 70,
       "category": "Hot Coffee",
       "description": "Freshly prepared Hot Coffee specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__cappuccino-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -766,7 +766,7 @@ module.exports = {
       "price": 70,
       "category": "Hot Coffee",
       "description": "Freshly prepared Hot Coffee specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__caf-latte-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -776,7 +776,7 @@ module.exports = {
       "price": 70,
       "category": "Hot Coffee",
       "description": "Freshly prepared Hot Coffee specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__americano-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -786,7 +786,7 @@ module.exports = {
       "price": 80,
       "category": "Hot Coffee",
       "description": "Freshly prepared Hot Coffee specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__caf-mocha-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -796,7 +796,7 @@ module.exports = {
       "price": 80,
       "category": "Hot Coffee",
       "description": "Freshly prepared Hot Coffee specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__hot-chocolate-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -806,7 +806,7 @@ module.exports = {
       "price": 85,
       "category": "Hot Coffee",
       "description": "Freshly prepared Hot Coffee specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__strong-cappuccino-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -816,7 +816,7 @@ module.exports = {
       "price": 85,
       "category": "Hot Coffee",
       "description": "Freshly prepared Hot Coffee specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__irish-cappuccino-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -826,7 +826,7 @@ module.exports = {
       "price": 85,
       "category": "Hot Coffee",
       "description": "Freshly prepared Hot Coffee specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__caramel-cappuccino-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -836,7 +836,7 @@ module.exports = {
       "price": 85,
       "category": "Hot Coffee",
       "description": "Freshly prepared Hot Coffee specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__hazelnut-cappuccino-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -846,7 +846,7 @@ module.exports = {
       "price": 100,
       "category": "Cold Coffee",
       "description": "Freshly prepared Cold Coffee specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__frappe-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -856,7 +856,7 @@ module.exports = {
       "price": 120,
       "category": "Cold Coffee",
       "description": "Freshly prepared Cold Coffee specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__frappe-mocha-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -866,7 +866,7 @@ module.exports = {
       "price": 120,
       "category": "Cold Coffee",
       "description": "Freshly prepared Cold Coffee specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__irish-caramel-frappe-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -876,7 +876,7 @@ module.exports = {
       "price": 120,
       "category": "Cold Coffee",
       "description": "Freshly prepared Cold Coffee specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__chocolate-hazelnut-frappe-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -886,7 +886,7 @@ module.exports = {
       "price": 15,
       "category": "Maggi",
       "description": "Freshly prepared Maggi specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1612929633738-8fe01f7c81d6?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nescafe-campus__maggi-add-on-cheese-butter-egg-veg.webp",
       "isAvailable": true,
       "isVeg": false
     }
@@ -898,7 +898,7 @@ module.exports = {
       "price": 140,
       "category": "Thali",
       "description": "Freshly prepared Thali specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kitchen-ette-campus__special-thali.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -908,7 +908,7 @@ module.exports = {
       "price": 120,
       "category": "Thali",
       "description": "Freshly prepared Thali specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kitchen-ette-campus__normal-thali.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -918,7 +918,7 @@ module.exports = {
       "price": 145,
       "category": "Rice & Pulao",
       "description": "Freshly prepared Rice & Pulao specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kitchen-ette-campus__paneer-veg-pulao.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -928,7 +928,7 @@ module.exports = {
       "price": 125,
       "category": "Rice & Pulao",
       "description": "Freshly prepared Rice & Pulao specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kitchen-ette-campus__paneer-plain-rice.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -938,7 +938,7 @@ module.exports = {
       "price": 95,
       "category": "Rice & Pulao",
       "description": "Freshly prepared Rice & Pulao specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kitchen-ette-campus__gravy-sabji-rice.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -948,7 +948,7 @@ module.exports = {
       "price": 85,
       "category": "Rice & Pulao",
       "description": "Freshly prepared Rice & Pulao specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kitchen-ette-campus__rajmah-rice.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -958,7 +958,7 @@ module.exports = {
       "price": 85,
       "category": "Rice & Pulao",
       "description": "Freshly prepared Rice & Pulao specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kitchen-ette-campus__kadhi-rice.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -968,7 +968,7 @@ module.exports = {
       "price": 85,
       "category": "Rice & Pulao",
       "description": "Freshly prepared Rice & Pulao specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kitchen-ette-campus__dal-rice.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -978,7 +978,7 @@ module.exports = {
       "price": 100,
       "category": "Rice & Pulao",
       "description": "Freshly prepared Rice & Pulao specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kitchen-ette-campus__veg-pulao-raita.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -988,7 +988,7 @@ module.exports = {
       "price": 50,
       "category": "Rice & Pulao",
       "description": "Freshly prepared Rice & Pulao specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kitchen-ette-campus__plain-rice-full.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -998,7 +998,7 @@ module.exports = {
       "price": 30,
       "category": "Rice & Pulao",
       "description": "Freshly prepared Rice & Pulao specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kitchen-ette-campus__plain-rice-half.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1008,7 +1008,7 @@ module.exports = {
       "price": 70,
       "category": "Rice & Pulao",
       "description": "Freshly prepared Rice & Pulao specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kitchen-ette-campus__veg-pulao-full.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1018,7 +1018,7 @@ module.exports = {
       "price": 40,
       "category": "Rice & Pulao",
       "description": "Freshly prepared Rice & Pulao specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kitchen-ette-campus__veg-pulao-half.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1028,7 +1028,7 @@ module.exports = {
       "price": 75,
       "category": "Main Course",
       "description": "Freshly prepared Main Course specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kitchen-ette-campus__paneer-bhurji.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1038,7 +1038,7 @@ module.exports = {
       "price": 75,
       "category": "Main Course",
       "description": "Freshly prepared Main Course specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kitchen-ette-campus__paneer-gravy.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1048,7 +1048,7 @@ module.exports = {
       "price": 60,
       "category": "Main Course",
       "description": "Freshly prepared Main Course specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kitchen-ette-campus__spl-sabji.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1058,7 +1058,7 @@ module.exports = {
       "price": 50,
       "category": "Main Course",
       "description": "Freshly prepared Main Course specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kitchen-ette-campus__normal-sabji.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1068,7 +1068,7 @@ module.exports = {
       "price": 40,
       "category": "Main Course",
       "description": "Freshly prepared Main Course specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kitchen-ette-campus__dal-rajmah.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1078,7 +1078,7 @@ module.exports = {
       "price": 30,
       "category": "Main Course",
       "description": "Freshly prepared Main Course specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kitchen-ette-campus__raita-dahi.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1088,7 +1088,7 @@ module.exports = {
       "price": 10,
       "category": "Tawa Se",
       "description": "Freshly prepared Tawa Se specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kitchen-ette-campus__tawa-roti.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1098,7 +1098,7 @@ module.exports = {
       "price": 30,
       "category": "Tawa Se",
       "description": "Freshly prepared Tawa Se specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kitchen-ette-campus__plain-prantha.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1108,7 +1108,7 @@ module.exports = {
       "price": 65,
       "category": "Tawa Se",
       "description": "Freshly prepared Tawa Se specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kitchen-ette-campus__paneer-prantha.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1118,7 +1118,7 @@ module.exports = {
       "price": 50,
       "category": "Tawa Se",
       "description": "Freshly prepared Tawa Se specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kitchen-ette-campus__lachha-prantha.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1128,7 +1128,7 @@ module.exports = {
       "price": 55,
       "category": "Tawa Se",
       "description": "Freshly prepared Tawa Se specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kitchen-ette-campus__mix-prantha.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1138,7 +1138,7 @@ module.exports = {
       "price": 45,
       "category": "Tawa Se",
       "description": "Freshly prepared Tawa Se specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kitchen-ette-campus__aloo-prantha.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1148,7 +1148,7 @@ module.exports = {
       "price": 45,
       "category": "Tawa Se",
       "description": "Freshly prepared Tawa Se specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kitchen-ette-campus__gobhi-prantha.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1158,7 +1158,7 @@ module.exports = {
       "price": 45,
       "category": "Tawa Se",
       "description": "Freshly prepared Tawa Se specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kitchen-ette-campus__onion-prantha.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1168,7 +1168,7 @@ module.exports = {
       "price": 45,
       "category": "Tawa Se",
       "description": "Freshly prepared Tawa Se specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kitchen-ette-campus__mooli-prantha.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1178,7 +1178,7 @@ module.exports = {
       "price": 60,
       "category": "Hot & Cold",
       "description": "Freshly prepared Hot & Cold specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kitchen-ette-campus__cold-coffee.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1188,7 +1188,7 @@ module.exports = {
       "price": 60,
       "category": "Hot & Cold",
       "description": "Freshly prepared Hot & Cold specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kitchen-ette-campus__bournvita-milk.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1198,7 +1198,7 @@ module.exports = {
       "price": 40,
       "category": "Hot & Cold",
       "description": "Freshly prepared Hot & Cold specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kitchen-ette-campus__hot-milk.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1208,7 +1208,7 @@ module.exports = {
       "price": 35,
       "category": "Hot & Cold",
       "description": "Freshly prepared Hot & Cold specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kitchen-ette-campus__hot-coffee.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1218,7 +1218,7 @@ module.exports = {
       "price": 45,
       "category": "Hot & Cold",
       "description": "Freshly prepared Hot & Cold specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kitchen-ette-campus__hot-chocolate.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1228,7 +1228,7 @@ module.exports = {
       "price": 15,
       "category": "Hot & Cold",
       "description": "Freshly prepared Hot & Cold specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kitchen-ette-campus__makhhan.webp",
       "isAvailable": true,
       "isVeg": true
     }
@@ -1240,7 +1240,7 @@ module.exports = {
       "price": 110,
       "category": "Sandwich",
       "description": "Freshly prepared Sandwich specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__tofu-sandwich-full.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1250,7 +1250,7 @@ module.exports = {
       "price": 110,
       "category": "Sandwich",
       "description": "Freshly prepared Sandwich specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__veg-keema-sandwich-full.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1260,7 +1260,7 @@ module.exports = {
       "price": 130,
       "category": "Sandwich",
       "description": "Freshly prepared Sandwich specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__paneer-sandwich-full.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1270,7 +1270,7 @@ module.exports = {
       "price": 130,
       "category": "Sandwich",
       "description": "Freshly prepared Sandwich specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__beans-sandwich-full.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1280,7 +1280,7 @@ module.exports = {
       "price": 120,
       "category": "Sandwich",
       "description": "Freshly prepared Sandwich specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__corn-sandwich-full.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1290,7 +1290,7 @@ module.exports = {
       "price": 120,
       "category": "Sandwich",
       "description": "Freshly prepared Sandwich specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__peanut-butter-sandwich-full.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1300,7 +1300,7 @@ module.exports = {
       "price": 120,
       "category": "Sandwich",
       "description": "Freshly prepared Sandwich specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__nutella-sandwich-full.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1310,7 +1310,7 @@ module.exports = {
       "price": 140,
       "category": "Sandwich",
       "description": "Freshly prepared Sandwich specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__vegan-sandwich-full.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1320,7 +1320,7 @@ module.exports = {
       "price": 140,
       "category": "Sandwich",
       "description": "Freshly prepared Sandwich specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__all-mix-sandwich-full.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1330,7 +1330,7 @@ module.exports = {
       "price": 100,
       "category": "Cheat Meal Sandwich",
       "description": "Freshly prepared Cheat Meal Sandwich specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__aloo-tikki-sandwich.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1340,7 +1340,7 @@ module.exports = {
       "price": 120,
       "category": "Cheat Meal Sandwich",
       "description": "Freshly prepared Cheat Meal Sandwich specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__hara-bhara-kebab-sandwich.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1350,7 +1350,7 @@ module.exports = {
       "price": 140,
       "category": "Cheat Meal Sandwich",
       "description": "Freshly prepared Cheat Meal Sandwich specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__paneer-patty-sandwich-spicy.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1360,7 +1360,7 @@ module.exports = {
       "price": 70,
       "category": "Wrap",
       "description": "Freshly prepared Wrap specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__tofu-wrap.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1370,7 +1370,7 @@ module.exports = {
       "price": 80,
       "category": "Wrap",
       "description": "Freshly prepared Wrap specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__corn-wrap.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1380,7 +1380,7 @@ module.exports = {
       "price": 80,
       "category": "Wrap",
       "description": "Freshly prepared Wrap specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__veg-keema-wrap.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1390,7 +1390,7 @@ module.exports = {
       "price": 100,
       "category": "Wrap",
       "description": "Freshly prepared Wrap specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__paneer-wrap.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1400,7 +1400,7 @@ module.exports = {
       "price": 100,
       "category": "Wrap",
       "description": "Freshly prepared Wrap specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__vegan-wrap.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1410,7 +1410,7 @@ module.exports = {
       "price": 120,
       "category": "Wrap",
       "description": "Freshly prepared Wrap specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__all-mix-wrap.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1420,7 +1420,7 @@ module.exports = {
       "price": 70,
       "category": "Cheat Meal Wrap",
       "description": "Freshly prepared Cheat Meal Wrap specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__aloo-tikki-wrap.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1430,7 +1430,7 @@ module.exports = {
       "price": 120,
       "category": "Cheat Meal Wrap",
       "description": "Freshly prepared Cheat Meal Wrap specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__hara-bhara-kebab-wrap.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1440,7 +1440,7 @@ module.exports = {
       "price": 140,
       "category": "Cheat Meal Wrap",
       "description": "Freshly prepared Cheat Meal Wrap specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__spicy-paneer-patty-wrap.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1450,7 +1450,7 @@ module.exports = {
       "price": 60,
       "category": "Burger",
       "description": "Freshly prepared Burger specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__tofu-patty-burger.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1460,7 +1460,7 @@ module.exports = {
       "price": 90,
       "category": "Burger",
       "description": "Freshly prepared Burger specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__vegan-burger.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1470,7 +1470,7 @@ module.exports = {
       "price": 100,
       "category": "Burger",
       "description": "Freshly prepared Burger specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__grill-paneer-burger.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1480,7 +1480,7 @@ module.exports = {
       "price": 60,
       "category": "Cheat Meal Burger",
       "description": "Freshly prepared Cheat Meal Burger specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__aloo-tikki-burger.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1490,7 +1490,7 @@ module.exports = {
       "price": 120,
       "category": "Cheat Meal Burger",
       "description": "Freshly prepared Cheat Meal Burger specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__paneer-patties-burger-spicy.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1500,7 +1500,7 @@ module.exports = {
       "price": 80,
       "category": "Subz",
       "description": "Freshly prepared Subz specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__veg-tofu-subz.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1510,7 +1510,7 @@ module.exports = {
       "price": 100,
       "category": "Subz",
       "description": "Freshly prepared Subz specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__paneer-subz.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1520,7 +1520,7 @@ module.exports = {
       "price": 120,
       "category": "Subz",
       "description": "Freshly prepared Subz specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__vegan-subz.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1530,7 +1530,7 @@ module.exports = {
       "price": 90,
       "category": "Cheat Meal Subz",
       "description": "Freshly prepared Cheat Meal Subz specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__aloo-tikki-subz.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1540,7 +1540,7 @@ module.exports = {
       "price": 120,
       "category": "Cheat Meal Subz",
       "description": "Freshly prepared Cheat Meal Subz specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__hara-bhara-kebab-subz.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1550,7 +1550,7 @@ module.exports = {
       "price": 120,
       "category": "Cheat Meal Subz",
       "description": "Freshly prepared Cheat Meal Subz specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__paneer-patty-subz-spicy.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1560,7 +1560,7 @@ module.exports = {
       "price": 80,
       "category": "Salad",
       "description": "Freshly prepared Salad specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__sprouts-salad.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1570,7 +1570,7 @@ module.exports = {
       "price": 100,
       "category": "Salad",
       "description": "Freshly prepared Salad specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__beans-salad.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1580,7 +1580,7 @@ module.exports = {
       "price": 120,
       "category": "Salad",
       "description": "Freshly prepared Salad specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__russian-salad.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1590,7 +1590,7 @@ module.exports = {
       "price": 120,
       "category": "Salad",
       "description": "Freshly prepared Salad specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__mexican-salad.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1600,7 +1600,7 @@ module.exports = {
       "price": 140,
       "category": "Salad",
       "description": "Freshly prepared Salad specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__paneer-tikka-salad.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1610,7 +1610,7 @@ module.exports = {
       "price": 150,
       "category": "Salad",
       "description": "Freshly prepared Salad specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__hearty-vegan-salad.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1620,7 +1620,7 @@ module.exports = {
       "price": 160,
       "category": "Salad",
       "description": "Freshly prepared Salad specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__protein-rich-salad.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1630,7 +1630,7 @@ module.exports = {
       "price": 40,
       "category": "Steam Food",
       "description": "Freshly prepared Steam Food specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__steam-sprouts.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1640,7 +1640,7 @@ module.exports = {
       "price": 80,
       "category": "Steam Food",
       "description": "Freshly prepared Steam Food specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__steam-corn.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1650,7 +1650,7 @@ module.exports = {
       "price": 90,
       "category": "Steam Food",
       "description": "Freshly prepared Steam Food specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__steam-sweet-potato.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1660,7 +1660,7 @@ module.exports = {
       "price": 100,
       "category": "Steam Food",
       "description": "Freshly prepared Steam Food specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__veg-steam-salad.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1670,7 +1670,7 @@ module.exports = {
       "price": 50,
       "category": "Steam Food",
       "description": "Freshly prepared Steam Food specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__steam-broccoli.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1680,7 +1680,7 @@ module.exports = {
       "price": 50,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__banana-shake-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1690,7 +1690,7 @@ module.exports = {
       "price": 50,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__strawberry-shake-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1700,7 +1700,7 @@ module.exports = {
       "price": 70,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__pista-shake-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1710,7 +1710,7 @@ module.exports = {
       "price": 110,
       "category": "Protein Drinks",
       "description": "Freshly prepared Protein Drinks specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__protein-shake-with-dry-fruit.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1720,7 +1720,7 @@ module.exports = {
       "price": 70,
       "category": "Protein Drinks",
       "description": "Freshly prepared Protein Drinks specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__oats-peanut-butter-banana.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1730,7 +1730,7 @@ module.exports = {
       "price": 20,
       "category": "Protein Drinks",
       "description": "Freshly prepared Protein Drinks specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__soya-milk-250-ml.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1740,7 +1740,7 @@ module.exports = {
       "price": 60,
       "category": "Krushers",
       "description": "Freshly prepared Krushers specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__fresh-lime-soda-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1750,7 +1750,7 @@ module.exports = {
       "price": 70,
       "category": "Krushers",
       "description": "Freshly prepared Krushers specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__virgin-krusher-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1760,7 +1760,7 @@ module.exports = {
       "price": 70,
       "category": "Krushers",
       "description": "Freshly prepared Krushers specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__green-apple-krusher-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1770,7 +1770,7 @@ module.exports = {
       "price": 70,
       "category": "Krushers",
       "description": "Freshly prepared Krushers specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__watermelon-krusher-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1780,7 +1780,7 @@ module.exports = {
       "price": 70,
       "category": "Krushers",
       "description": "Freshly prepared Krushers specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__fruit-punch-krusher-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1790,7 +1790,7 @@ module.exports = {
       "price": 70,
       "category": "Krushers",
       "description": "Freshly prepared Krushers specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__blue-curacao-krusher-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1800,7 +1800,7 @@ module.exports = {
       "price": 70,
       "category": "Krushers",
       "description": "Freshly prepared Krushers specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__bubble-gum-krusher-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1810,7 +1810,7 @@ module.exports = {
       "price": 20,
       "category": "Sides",
       "description": "Freshly prepared Sides specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1576107232684-1279f3908594?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__grill-tofu.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1820,7 +1820,7 @@ module.exports = {
       "price": 50,
       "category": "Sides",
       "description": "Freshly prepared Sides specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1576107232684-1279f3908594?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__raw-paneer-100-gram.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1830,7 +1830,7 @@ module.exports = {
       "price": 60,
       "category": "Sides",
       "description": "Freshly prepared Sides specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1576107232684-1279f3908594?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__grill-paneer-100-gram.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1840,7 +1840,7 @@ module.exports = {
       "price": 50,
       "category": "Krushers",
       "description": "Freshly prepared Krushers specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__fresh-lime-soda-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1850,7 +1850,7 @@ module.exports = {
       "price": 70,
       "category": "Krushers",
       "description": "Freshly prepared Krushers specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__fresh-lime-soda-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1860,7 +1860,7 @@ module.exports = {
       "price": 60,
       "category": "Krushers",
       "description": "Freshly prepared Krushers specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__virgin-krusher-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1870,7 +1870,7 @@ module.exports = {
       "price": 80,
       "category": "Krushers",
       "description": "Freshly prepared Krushers specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__virgin-krusher-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1880,7 +1880,7 @@ module.exports = {
       "price": 60,
       "category": "Krushers",
       "description": "Freshly prepared Krushers specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__green-apple-krusher-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1890,7 +1890,7 @@ module.exports = {
       "price": 80,
       "category": "Krushers",
       "description": "Freshly prepared Krushers specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__green-apple-krusher-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1900,7 +1900,7 @@ module.exports = {
       "price": 60,
       "category": "Krushers",
       "description": "Freshly prepared Krushers specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__watermelon-krusher-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1910,7 +1910,7 @@ module.exports = {
       "price": 80,
       "category": "Krushers",
       "description": "Freshly prepared Krushers specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__watermelon-krusher-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1920,7 +1920,7 @@ module.exports = {
       "price": 60,
       "category": "Krushers",
       "description": "Freshly prepared Krushers specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__fruit-punch-krusher-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1930,7 +1930,7 @@ module.exports = {
       "price": 80,
       "category": "Krushers",
       "description": "Freshly prepared Krushers specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__fruit-punch-krusher-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1940,7 +1940,7 @@ module.exports = {
       "price": 60,
       "category": "Krushers",
       "description": "Freshly prepared Krushers specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__blue-curacao-krusher-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1950,7 +1950,7 @@ module.exports = {
       "price": 80,
       "category": "Krushers",
       "description": "Freshly prepared Krushers specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__blue-curacao-krusher-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1960,7 +1960,7 @@ module.exports = {
       "price": 60,
       "category": "Krushers",
       "description": "Freshly prepared Krushers specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__bubble-gum-krusher-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1970,7 +1970,7 @@ module.exports = {
       "price": 80,
       "category": "Krushers",
       "description": "Freshly prepared Krushers specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__bubble-gum-krusher-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1980,7 +1980,7 @@ module.exports = {
       "price": 10,
       "category": "Add-ons",
       "description": "Freshly prepared Add-ons specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__add-cheese-slice.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -1990,7 +1990,7 @@ module.exports = {
       "price": 60,
       "category": "Sandwich",
       "description": "Freshly prepared Sandwich specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__tofu-sandwich-half.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2000,7 +2000,7 @@ module.exports = {
       "price": 60,
       "category": "Sandwich",
       "description": "Freshly prepared Sandwich specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__veg-keema-sandwich-half.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2010,7 +2010,7 @@ module.exports = {
       "price": 70,
       "category": "Sandwich",
       "description": "Freshly prepared Sandwich specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__paneer-sandwich-half.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2020,7 +2020,7 @@ module.exports = {
       "price": 70,
       "category": "Sandwich",
       "description": "Freshly prepared Sandwich specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__beans-sandwich-half.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2030,7 +2030,7 @@ module.exports = {
       "price": 70,
       "category": "Sandwich",
       "description": "Freshly prepared Sandwich specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__corn-sandwich-half.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2040,7 +2040,7 @@ module.exports = {
       "price": 70,
       "category": "Sandwich",
       "description": "Freshly prepared Sandwich specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__peanut-butter-sandwich-half.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2050,7 +2050,7 @@ module.exports = {
       "price": 70,
       "category": "Sandwich",
       "description": "Freshly prepared Sandwich specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__nutella-sandwich-half.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2060,7 +2060,7 @@ module.exports = {
       "price": 80,
       "category": "Sandwich",
       "description": "Freshly prepared Sandwich specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__vegan-sandwich-half.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2070,7 +2070,7 @@ module.exports = {
       "price": 80,
       "category": "Sandwich",
       "description": "Freshly prepared Sandwich specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__all-mix-sandwich-half.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2080,7 +2080,7 @@ module.exports = {
       "price": 40,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__banana-shake-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2090,7 +2090,7 @@ module.exports = {
       "price": 60,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__banana-shake-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2100,7 +2100,7 @@ module.exports = {
       "price": 40,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__strawberry-shake-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2110,7 +2110,7 @@ module.exports = {
       "price": 60,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__strawberry-shake-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2120,7 +2120,7 @@ module.exports = {
       "price": 60,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__pista-shake-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2130,7 +2130,7 @@ module.exports = {
       "price": 80,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/protein-house-campus__pista-shake-large.webp",
       "isAvailable": true,
       "isVeg": true
     }
@@ -2142,7 +2142,7 @@ module.exports = {
       "price": 50,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__banana-shake-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2152,7 +2152,7 @@ module.exports = {
       "price": 60,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__banana-shake-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2162,7 +2162,7 @@ module.exports = {
       "price": 70,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__banana-shake-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2172,7 +2172,7 @@ module.exports = {
       "price": 50,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__chocolate-shake-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2182,7 +2182,7 @@ module.exports = {
       "price": 60,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__chocolate-shake-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2192,7 +2192,7 @@ module.exports = {
       "price": 70,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__chocolate-shake-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2202,7 +2202,7 @@ module.exports = {
       "price": 50,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__cold-coffee-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2212,7 +2212,7 @@ module.exports = {
       "price": 60,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__cold-coffee-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2222,7 +2222,7 @@ module.exports = {
       "price": 70,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__cold-coffee-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2232,7 +2232,7 @@ module.exports = {
       "price": 50,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__oreo-milk-shake-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2242,7 +2242,7 @@ module.exports = {
       "price": 60,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__oreo-milk-shake-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2252,7 +2252,7 @@ module.exports = {
       "price": 70,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__oreo-milk-shake-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2262,7 +2262,7 @@ module.exports = {
       "price": 50,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__strawberry-shake-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2272,7 +2272,7 @@ module.exports = {
       "price": 60,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__strawberry-shake-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2282,7 +2282,7 @@ module.exports = {
       "price": 70,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__strawberry-shake-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2292,7 +2292,7 @@ module.exports = {
       "price": 50,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__papaya-shake-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2302,7 +2302,7 @@ module.exports = {
       "price": 60,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__papaya-shake-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2312,7 +2312,7 @@ module.exports = {
       "price": 70,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__papaya-shake-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2322,7 +2322,7 @@ module.exports = {
       "price": 50,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__butter-scotch-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2332,7 +2332,7 @@ module.exports = {
       "price": 60,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__butter-scotch-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2342,7 +2342,7 @@ module.exports = {
       "price": 70,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__butter-scotch-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2352,7 +2352,7 @@ module.exports = {
       "price": 50,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__mango-shake-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2362,7 +2362,7 @@ module.exports = {
       "price": 60,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__mango-shake-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2372,7 +2372,7 @@ module.exports = {
       "price": 70,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__mango-shake-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2382,7 +2382,7 @@ module.exports = {
       "price": 50,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__apple-shake-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2392,7 +2392,7 @@ module.exports = {
       "price": 60,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__apple-shake-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2402,7 +2402,7 @@ module.exports = {
       "price": 70,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__apple-shake-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2412,7 +2412,7 @@ module.exports = {
       "price": 50,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__vanilla-shake-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2422,7 +2422,7 @@ module.exports = {
       "price": 60,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__vanilla-shake-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2432,7 +2432,7 @@ module.exports = {
       "price": 70,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__vanilla-shake-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2442,7 +2442,7 @@ module.exports = {
       "price": 50,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__pineapple-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2452,7 +2452,7 @@ module.exports = {
       "price": 60,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__pineapple-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2462,7 +2462,7 @@ module.exports = {
       "price": 70,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__pineapple-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2472,7 +2472,7 @@ module.exports = {
       "price": 50,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__kiwi-shake-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2482,7 +2482,7 @@ module.exports = {
       "price": 60,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__kiwi-shake-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2492,7 +2492,7 @@ module.exports = {
       "price": 70,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__kiwi-shake-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2502,7 +2502,7 @@ module.exports = {
       "price": 50,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__brahmi-shake-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2512,7 +2512,7 @@ module.exports = {
       "price": 60,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__brahmi-shake-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2522,7 +2522,7 @@ module.exports = {
       "price": 70,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__brahmi-shake-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2532,7 +2532,7 @@ module.exports = {
       "price": 50,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__black-current-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2542,7 +2542,7 @@ module.exports = {
       "price": 60,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__black-current-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2552,7 +2552,7 @@ module.exports = {
       "price": 70,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__black-current-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2562,7 +2562,7 @@ module.exports = {
       "price": 50,
       "category": "Special",
       "description": "Freshly prepared Special specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__mango-lassi-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2572,7 +2572,7 @@ module.exports = {
       "price": 60,
       "category": "Special",
       "description": "Freshly prepared Special specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__mango-lassi-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2582,7 +2582,7 @@ module.exports = {
       "price": 70,
       "category": "Special",
       "description": "Freshly prepared Special specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__mango-lassi-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2592,7 +2592,7 @@ module.exports = {
       "price": 70,
       "category": "Thick Shake",
       "description": "Freshly prepared Thick Shake specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__kitkat-shake-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2602,7 +2602,7 @@ module.exports = {
       "price": 80,
       "category": "Thick Shake",
       "description": "Freshly prepared Thick Shake specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__kitkat-shake-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2612,7 +2612,7 @@ module.exports = {
       "price": 90,
       "category": "Thick Shake",
       "description": "Freshly prepared Thick Shake specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__kitkat-shake-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2622,7 +2622,7 @@ module.exports = {
       "price": 70,
       "category": "Thick Shake",
       "description": "Freshly prepared Thick Shake specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__chocopie-shake-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2632,7 +2632,7 @@ module.exports = {
       "price": 80,
       "category": "Thick Shake",
       "description": "Freshly prepared Thick Shake specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__chocopie-shake-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2642,7 +2642,7 @@ module.exports = {
       "price": 90,
       "category": "Thick Shake",
       "description": "Freshly prepared Thick Shake specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__chocopie-shake-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2652,7 +2652,7 @@ module.exports = {
       "price": 70,
       "category": "Thick Shake",
       "description": "Freshly prepared Thick Shake specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__brownie-shake-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2662,7 +2662,7 @@ module.exports = {
       "price": 80,
       "category": "Thick Shake",
       "description": "Freshly prepared Thick Shake specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__brownie-shake-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2672,7 +2672,7 @@ module.exports = {
       "price": 90,
       "category": "Thick Shake",
       "description": "Freshly prepared Thick Shake specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__brownie-shake-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2682,7 +2682,7 @@ module.exports = {
       "price": 70,
       "category": "Thick Shake",
       "description": "Freshly prepared Thick Shake specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__oreo-shake-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2692,7 +2692,7 @@ module.exports = {
       "price": 80,
       "category": "Thick Shake",
       "description": "Freshly prepared Thick Shake specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__oreo-shake-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2702,7 +2702,7 @@ module.exports = {
       "price": 90,
       "category": "Thick Shake",
       "description": "Freshly prepared Thick Shake specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__oreo-shake-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2712,7 +2712,7 @@ module.exports = {
       "price": 50,
       "category": "Juice",
       "description": "Freshly prepared Juice specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__mausami-juice-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2722,7 +2722,7 @@ module.exports = {
       "price": 60,
       "category": "Juice",
       "description": "Freshly prepared Juice specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__mausami-juice-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2732,7 +2732,7 @@ module.exports = {
       "price": 70,
       "category": "Juice",
       "description": "Freshly prepared Juice specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__mausami-juice-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2742,7 +2742,7 @@ module.exports = {
       "price": 50,
       "category": "Juice",
       "description": "Freshly prepared Juice specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__carrot-juice-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2752,7 +2752,7 @@ module.exports = {
       "price": 60,
       "category": "Juice",
       "description": "Freshly prepared Juice specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__carrot-juice-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2762,7 +2762,7 @@ module.exports = {
       "price": 70,
       "category": "Juice",
       "description": "Freshly prepared Juice specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__carrot-juice-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2772,7 +2772,7 @@ module.exports = {
       "price": 50,
       "category": "Juice",
       "description": "Freshly prepared Juice specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__orange-juice-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2782,7 +2782,7 @@ module.exports = {
       "price": 60,
       "category": "Juice",
       "description": "Freshly prepared Juice specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__orange-juice-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2792,7 +2792,7 @@ module.exports = {
       "price": 70,
       "category": "Juice",
       "description": "Freshly prepared Juice specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__orange-juice-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2802,7 +2802,7 @@ module.exports = {
       "price": 50,
       "category": "Juice",
       "description": "Freshly prepared Juice specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__mix-juice-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2812,7 +2812,7 @@ module.exports = {
       "price": 60,
       "category": "Juice",
       "description": "Freshly prepared Juice specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__mix-juice-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2822,7 +2822,7 @@ module.exports = {
       "price": 70,
       "category": "Juice",
       "description": "Freshly prepared Juice specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__mix-juice-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2832,7 +2832,7 @@ module.exports = {
       "price": 50,
       "category": "Juice",
       "description": "Freshly prepared Juice specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__muskmelon-juice-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2842,7 +2842,7 @@ module.exports = {
       "price": 60,
       "category": "Juice",
       "description": "Freshly prepared Juice specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__muskmelon-juice-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2852,7 +2852,7 @@ module.exports = {
       "price": 70,
       "category": "Juice",
       "description": "Freshly prepared Juice specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__muskmelon-juice-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2862,7 +2862,7 @@ module.exports = {
       "price": 50,
       "category": "Juice",
       "description": "Freshly prepared Juice specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__watermelon-juice-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2872,7 +2872,7 @@ module.exports = {
       "price": 60,
       "category": "Juice",
       "description": "Freshly prepared Juice specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__watermelon-juice-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2882,7 +2882,7 @@ module.exports = {
       "price": 70,
       "category": "Juice",
       "description": "Freshly prepared Juice specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__watermelon-juice-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2892,7 +2892,7 @@ module.exports = {
       "price": 50,
       "category": "Juice",
       "description": "Freshly prepared Juice specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__pineapple-juice-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2902,7 +2902,7 @@ module.exports = {
       "price": 60,
       "category": "Juice",
       "description": "Freshly prepared Juice specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__pineapple-juice-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2912,7 +2912,7 @@ module.exports = {
       "price": 70,
       "category": "Juice",
       "description": "Freshly prepared Juice specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__pineapple-juice-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2922,7 +2922,7 @@ module.exports = {
       "price": 50,
       "category": "Juice",
       "description": "Freshly prepared Juice specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__apple-juice-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2932,7 +2932,7 @@ module.exports = {
       "price": 60,
       "category": "Juice",
       "description": "Freshly prepared Juice specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__apple-juice-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2942,7 +2942,7 @@ module.exports = {
       "price": 70,
       "category": "Juice",
       "description": "Freshly prepared Juice specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__apple-juice-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2952,7 +2952,7 @@ module.exports = {
       "price": 50,
       "category": "Juice",
       "description": "Freshly prepared Juice specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__grape-juice-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2962,7 +2962,7 @@ module.exports = {
       "price": 60,
       "category": "Juice",
       "description": "Freshly prepared Juice specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__grape-juice-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2972,7 +2972,7 @@ module.exports = {
       "price": 70,
       "category": "Juice",
       "description": "Freshly prepared Juice specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__grape-juice-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2982,7 +2982,7 @@ module.exports = {
       "price": 30,
       "category": "Coolers",
       "description": "Freshly prepared Coolers specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__fresh-lime-soda-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -2992,7 +2992,7 @@ module.exports = {
       "price": 40,
       "category": "Coolers",
       "description": "Freshly prepared Coolers specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__fresh-lime-soda-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3002,7 +3002,7 @@ module.exports = {
       "price": 50,
       "category": "Coolers",
       "description": "Freshly prepared Coolers specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__fresh-lime-soda-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3012,7 +3012,7 @@ module.exports = {
       "price": 30,
       "category": "Coolers",
       "description": "Freshly prepared Coolers specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__sugar-cane-juice-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3022,7 +3022,7 @@ module.exports = {
       "price": 40,
       "category": "Coolers",
       "description": "Freshly prepared Coolers specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__sugar-cane-juice-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3032,7 +3032,7 @@ module.exports = {
       "price": 50,
       "category": "Coolers",
       "description": "Freshly prepared Coolers specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__sugar-cane-juice-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3042,7 +3042,7 @@ module.exports = {
       "price": 30,
       "category": "Coolers",
       "description": "Freshly prepared Coolers specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__fresh-lime-water-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3052,7 +3052,7 @@ module.exports = {
       "price": 40,
       "category": "Coolers",
       "description": "Freshly prepared Coolers specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__fresh-lime-water-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3062,7 +3062,7 @@ module.exports = {
       "price": 50,
       "category": "Coolers",
       "description": "Freshly prepared Coolers specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__fresh-lime-water-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3072,7 +3072,7 @@ module.exports = {
       "price": 100,
       "category": "Premium Juices",
       "description": "Freshly prepared Premium Juices specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__pomegranate-juice-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3082,7 +3082,7 @@ module.exports = {
       "price": 120,
       "category": "Premium Juices",
       "description": "Freshly prepared Premium Juices specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__pomegranate-juice-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3092,7 +3092,7 @@ module.exports = {
       "price": 80,
       "category": "Fruit Salad",
       "description": "Freshly prepared Fruit Salad specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/nand-juice-campus__fresh-fruit-salad.webp",
       "isAvailable": true,
       "isVeg": true
     }
@@ -3104,7 +3104,7 @@ module.exports = {
       "price": 89,
       "category": "Soya Tandoori",
       "description": "Freshly prepared Soya Tandoori specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__spl-malai-chaap.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3114,7 +3114,7 @@ module.exports = {
       "price": 89,
       "category": "Soya Tandoori",
       "description": "Freshly prepared Soya Tandoori specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__spl-punjabi-chaap.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3124,7 +3124,7 @@ module.exports = {
       "price": 89,
       "category": "Soya Tandoori",
       "description": "Freshly prepared Soya Tandoori specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__spl-afghani-chaap.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3134,7 +3134,7 @@ module.exports = {
       "price": 89,
       "category": "Soya Tandoori",
       "description": "Freshly prepared Soya Tandoori specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__spl-lemon-chaap.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3144,7 +3144,7 @@ module.exports = {
       "price": 99,
       "category": "Soya Tandoori",
       "description": "Freshly prepared Soya Tandoori specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__spl-sunny-leona-chaap.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3154,7 +3154,7 @@ module.exports = {
       "price": 99,
       "category": "Soya Tandoori",
       "description": "Freshly prepared Soya Tandoori specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__spl-khalifa-chaap.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3164,7 +3164,7 @@ module.exports = {
       "price": 99,
       "category": "Soya Tandoori",
       "description": "Freshly prepared Soya Tandoori specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__spl-stuffed-chaap.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3174,7 +3174,7 @@ module.exports = {
       "price": 99,
       "category": "Soya Tandoori",
       "description": "Freshly prepared Soya Tandoori specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__pure-veg-chicken-tikka-chaap-2-pc.webp",
       "isAvailable": true,
       "isVeg": false
     },
@@ -3184,7 +3184,7 @@ module.exports = {
       "price": 99,
       "category": "Soya Tandoori",
       "description": "Freshly prepared Soya Tandoori specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__pure-veg-fish-tikka-chaap-2-pc.webp",
       "isAvailable": true,
       "isVeg": false
     },
@@ -3194,7 +3194,7 @@ module.exports = {
       "price": 110,
       "category": "Soya Tandoori",
       "description": "Freshly prepared Soya Tandoori specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__pure-veg-tandoori-leg-2-pc.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3204,7 +3204,7 @@ module.exports = {
       "price": 89,
       "category": "Soya Tandoori",
       "description": "Freshly prepared Soya Tandoori specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__pure-veg-seekh-kebab-4-pc.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3214,7 +3214,7 @@ module.exports = {
       "price": 99,
       "category": "Soya Tandoori",
       "description": "Freshly prepared Soya Tandoori specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__pure-veg-aachari-chaap.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3224,7 +3224,7 @@ module.exports = {
       "price": 99,
       "category": "Tikka",
       "description": "Freshly prepared Tikka specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__mushroom-tikka.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3234,7 +3234,7 @@ module.exports = {
       "price": 99,
       "category": "Tikka",
       "description": "Freshly prepared Tikka specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__paneer-tikka.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3244,7 +3244,7 @@ module.exports = {
       "price": 99,
       "category": "Tikka",
       "description": "Freshly prepared Tikka specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__aachari-paneer-tikka.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3254,7 +3254,7 @@ module.exports = {
       "price": 99,
       "category": "Tikka",
       "description": "Freshly prepared Tikka specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__pudina-paneer-tikka.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3264,7 +3264,7 @@ module.exports = {
       "price": 130,
       "category": "Soya Gravy",
       "description": "Freshly prepared Soya Gravy specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__pure-veg-mutton-gravy-spicy.webp",
       "isAvailable": true,
       "isVeg": false
     },
@@ -3274,7 +3274,7 @@ module.exports = {
       "price": 130,
       "category": "Soya Gravy",
       "description": "Freshly prepared Soya Gravy specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__pure-veg-rogan-josh-chaap-spicy.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3284,7 +3284,7 @@ module.exports = {
       "price": 130,
       "category": "Soya Gravy",
       "description": "Freshly prepared Soya Gravy specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__pure-veg-rara-meat-chaap.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3294,7 +3294,7 @@ module.exports = {
       "price": 130,
       "category": "Soya Gravy",
       "description": "Freshly prepared Soya Gravy specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__pure-veg-butter-chicken-chaap.webp",
       "isAvailable": true,
       "isVeg": false
     },
@@ -3304,7 +3304,7 @@ module.exports = {
       "price": 120,
       "category": "Soya Gravy",
       "description": "Freshly prepared Soya Gravy specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__pure-veg-tawa-tikka-chaap.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3314,7 +3314,7 @@ module.exports = {
       "price": 150,
       "category": "Soya Gravy",
       "description": "Freshly prepared Soya Gravy specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__pure-veg-black-mutton.webp",
       "isAvailable": true,
       "isVeg": false
     },
@@ -3324,7 +3324,7 @@ module.exports = {
       "price": 150,
       "category": "Soya Gravy",
       "description": "Freshly prepared Soya Gravy specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__pure-veg-punjabi-kukkad-chaap.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3334,7 +3334,7 @@ module.exports = {
       "price": 130,
       "category": "Soya Gravy",
       "description": "Freshly prepared Soya Gravy specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__pure-veg-belli-chicken-gravy.webp",
       "isAvailable": true,
       "isVeg": false
     },
@@ -3344,7 +3344,7 @@ module.exports = {
       "price": 130,
       "category": "Soya Gravy",
       "description": "Freshly prepared Soya Gravy specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__pure-veg-keema-kalai-chaap-gravy.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3354,7 +3354,7 @@ module.exports = {
       "price": 130,
       "category": "Soya Gravy",
       "description": "Freshly prepared Soya Gravy specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__pure-veg-handi-chicken-chaap-gravy-spicy.webp",
       "isAvailable": true,
       "isVeg": false
     },
@@ -3364,7 +3364,7 @@ module.exports = {
       "price": 130,
       "category": "Special Paneer Gravy",
       "description": "Freshly prepared Special Paneer Gravy specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__special-kadai-paneer.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3374,7 +3374,7 @@ module.exports = {
       "price": 130,
       "category": "Special Paneer Gravy",
       "description": "Freshly prepared Special Paneer Gravy specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__special-lemon-kadai-paneer.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3384,7 +3384,7 @@ module.exports = {
       "price": 120,
       "category": "Special Paneer Gravy",
       "description": "Freshly prepared Special Paneer Gravy specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__shahi-paneer.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3394,7 +3394,7 @@ module.exports = {
       "price": 120,
       "category": "Special Paneer Gravy",
       "description": "Freshly prepared Special Paneer Gravy specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__paneer-lababdar.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3404,7 +3404,7 @@ module.exports = {
       "price": 130,
       "category": "Special Paneer Gravy",
       "description": "Freshly prepared Special Paneer Gravy specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__paneer-tikka-butter-masala-spicy.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3414,7 +3414,7 @@ module.exports = {
       "price": 150,
       "category": "Special Paneer Gravy",
       "description": "Freshly prepared Special Paneer Gravy specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__dharti-ke-nazare-paneer-chaap.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3424,7 +3424,7 @@ module.exports = {
       "price": 80,
       "category": "Rolls",
       "description": "Freshly prepared Rolls specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__malai-chaap-roll.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3434,7 +3434,7 @@ module.exports = {
       "price": 80,
       "category": "Rolls",
       "description": "Freshly prepared Rolls specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__afghan-chaap-roll.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3444,7 +3444,7 @@ module.exports = {
       "price": 80,
       "category": "Rolls",
       "description": "Freshly prepared Rolls specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__punjabi-chaap-roll.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3454,7 +3454,7 @@ module.exports = {
       "price": 80,
       "category": "Rolls",
       "description": "Freshly prepared Rolls specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__lemon-chaap-roll.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3464,7 +3464,7 @@ module.exports = {
       "price": 90,
       "category": "Rolls",
       "description": "Freshly prepared Rolls specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__stuff-chaap-roll.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3474,7 +3474,7 @@ module.exports = {
       "price": 99,
       "category": "Rolls",
       "description": "Freshly prepared Rolls specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__pure-veg-chicken-tikka-roll.webp",
       "isAvailable": true,
       "isVeg": false
     },
@@ -3484,7 +3484,7 @@ module.exports = {
       "price": 99,
       "category": "Rolls",
       "description": "Freshly prepared Rolls specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__pure-veg-fish-tikka-roll.webp",
       "isAvailable": true,
       "isVeg": false
     },
@@ -3494,7 +3494,7 @@ module.exports = {
       "price": 99,
       "category": "Rolls",
       "description": "Freshly prepared Rolls specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__pure-veg-kebab-roll.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3504,7 +3504,7 @@ module.exports = {
       "price": 99,
       "category": "Rolls",
       "description": "Freshly prepared Rolls specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__pure-veg-butter-leg-pc-roll.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3514,7 +3514,7 @@ module.exports = {
       "price": 70,
       "category": "Thali Special",
       "description": "Freshly prepared Thali Special specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__amritsari-aaloo-kulcha.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3524,7 +3524,7 @@ module.exports = {
       "price": 80,
       "category": "Thali Special",
       "description": "Freshly prepared Thali Special specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__amritsari-gobi-kulcha.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3534,7 +3534,7 @@ module.exports = {
       "price": 80,
       "category": "Thali Special",
       "description": "Freshly prepared Thali Special specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__amritsari-green-chilly-kulcha.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3544,7 +3544,7 @@ module.exports = {
       "price": 80,
       "category": "Thali Special",
       "description": "Freshly prepared Thali Special specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__amritsari-mix-kulcha.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3554,7 +3554,7 @@ module.exports = {
       "price": 110,
       "category": "Thali Special",
       "description": "Freshly prepared Thali Special specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__amritsari-paneer-kulcha.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3564,7 +3564,7 @@ module.exports = {
       "price": 80,
       "category": "Thali Special",
       "description": "Freshly prepared Thali Special specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__garlic-naan-channe-raita.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3574,7 +3574,7 @@ module.exports = {
       "price": 30,
       "category": "Breads",
       "description": "Freshly prepared Breads specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__butter-naan.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3584,7 +3584,7 @@ module.exports = {
       "price": 40,
       "category": "Breads",
       "description": "Freshly prepared Breads specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__aaloo-naan.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3594,7 +3594,7 @@ module.exports = {
       "price": 60,
       "category": "Breads",
       "description": "Freshly prepared Breads specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__paneer-naan.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3604,7 +3604,7 @@ module.exports = {
       "price": 40,
       "category": "Breads",
       "description": "Freshly prepared Breads specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__gobi-naan.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3614,7 +3614,7 @@ module.exports = {
       "price": 40,
       "category": "Breads",
       "description": "Freshly prepared Breads specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__mix-naan.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3624,7 +3624,7 @@ module.exports = {
       "price": 50,
       "category": "Breads",
       "description": "Freshly prepared Breads specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__garlic-naan.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3634,7 +3634,7 @@ module.exports = {
       "price": 40,
       "category": "Breads",
       "description": "Freshly prepared Breads specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__green-chilly-naan.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3644,7 +3644,7 @@ module.exports = {
       "price": 40,
       "category": "Breads",
       "description": "Freshly prepared Breads specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__red-chilly-naan.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3654,7 +3654,7 @@ module.exports = {
       "price": 40,
       "category": "Breads",
       "description": "Freshly prepared Breads specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__onions-naan.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3664,7 +3664,7 @@ module.exports = {
       "price": 80,
       "category": "Soya Plant Base",
       "description": "Freshly prepared Soya Plant Base specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__pure-soya-tandoori-leg-piece.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3674,7 +3674,7 @@ module.exports = {
       "price": 99,
       "category": "Soya Plant Base",
       "description": "Freshly prepared Soya Plant Base specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__pure-soya-chaap-fish-finger.webp",
       "isAvailable": true,
       "isVeg": false
     },
@@ -3684,7 +3684,7 @@ module.exports = {
       "price": 80,
       "category": "Soya Plant Base",
       "description": "Freshly prepared Soya Plant Base specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__soya-chaap-drumsticks.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3694,7 +3694,7 @@ module.exports = {
       "price": 99,
       "category": "Soya Plant Base",
       "description": "Freshly prepared Soya Plant Base specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__tandoori-soya-tikka-fry.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3704,7 +3704,7 @@ module.exports = {
       "price": 70,
       "category": "Soya Plant Base",
       "description": "Freshly prepared Soya Plant Base specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__crispy-soya-chaap-sticks.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3714,7 +3714,7 @@ module.exports = {
       "price": 80,
       "category": "Soya Plant Base",
       "description": "Freshly prepared Soya Plant Base specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__soya-chaap-shami-kebab.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3724,7 +3724,7 @@ module.exports = {
       "price": 80,
       "category": "Soya Plant Base",
       "description": "Freshly prepared Soya Plant Base specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__veg-baby-doll.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3734,7 +3734,7 @@ module.exports = {
       "price": 80,
       "category": "Soya Plant Base",
       "description": "Freshly prepared Soya Plant Base specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__pure-veg-chicken-popcorn.webp",
       "isAvailable": true,
       "isVeg": false
     },
@@ -3744,7 +3744,7 @@ module.exports = {
       "price": 90,
       "category": "Soya Plant Base",
       "description": "Freshly prepared Soya Plant Base specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__pure-veg-mutton-kebab-fry.webp",
       "isAvailable": true,
       "isVeg": false
     },
@@ -3754,7 +3754,7 @@ module.exports = {
       "price": 90,
       "category": "Soya Plant Base",
       "description": "Freshly prepared Soya Plant Base specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__pure-veg-shami-kebab-4-pc.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3764,7 +3764,7 @@ module.exports = {
       "price": 80,
       "category": "Soya Plant Base",
       "description": "Freshly prepared Soya Plant Base specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__pure-veg-chicken-nuggets.webp",
       "isAvailable": true,
       "isVeg": false
     },
@@ -3774,7 +3774,7 @@ module.exports = {
       "price": 99,
       "category": "Soya Plant Base",
       "description": "Freshly prepared Soya Plant Base specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__veg-gsc-spl-chaap-kfc-style-3-pc.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3784,7 +3784,7 @@ module.exports = {
       "price": 70,
       "category": "Desi Munch",
       "description": "Freshly prepared Desi Munch specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__choley-bhature.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3794,7 +3794,7 @@ module.exports = {
       "price": 60,
       "category": "Desi Munch",
       "description": "Freshly prepared Desi Munch specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__aalo-poori.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3804,7 +3804,7 @@ module.exports = {
       "price": 100,
       "category": "Tandoori Combos",
       "description": "Freshly prepared Tandoori Combos specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__malai-chaap-butter-naan.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3814,7 +3814,7 @@ module.exports = {
       "price": 100,
       "category": "Tandoori Combos",
       "description": "Freshly prepared Tandoori Combos specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__punjabi-chaap-butter-naan-spicy.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3824,7 +3824,7 @@ module.exports = {
       "price": 100,
       "category": "Gravy Combos",
       "description": "Freshly prepared Gravy Combos specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__tava-chaap-butter-naan.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3834,7 +3834,7 @@ module.exports = {
       "price": 110,
       "category": "Gravy Combos",
       "description": "Freshly prepared Gravy Combos specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__rogan-josh-butter-naan-spicy.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3844,7 +3844,7 @@ module.exports = {
       "price": 150,
       "category": "Gravy Combos",
       "description": "Freshly prepared Gravy Combos specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__black-mutton-butter-naan-spicy.webp",
       "isAvailable": true,
       "isVeg": false
     },
@@ -3854,7 +3854,7 @@ module.exports = {
       "price": 110,
       "category": "Paneer Combos",
       "description": "Freshly prepared Paneer Combos specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__paneer-butter-masala-butter-naan-spicy.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3864,7 +3864,7 @@ module.exports = {
       "price": 110,
       "category": "Paneer Combos",
       "description": "Freshly prepared Paneer Combos specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/soya-chaap-apt__shahi-paneer-butter-naan.webp",
       "isAvailable": true,
       "isVeg": true
     }
@@ -3876,7 +3876,7 @@ module.exports = {
       "price": 60,
       "category": "Fresh Juices",
       "description": "Freshly prepared Fresh Juices specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__orange-juice-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3886,7 +3886,7 @@ module.exports = {
       "price": 60,
       "category": "Fresh Juices",
       "description": "Freshly prepared Fresh Juices specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__mix-fruit-juice-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3896,7 +3896,7 @@ module.exports = {
       "price": 60,
       "category": "Fresh Juices",
       "description": "Freshly prepared Fresh Juices specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__pineapple-juice-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3906,7 +3906,7 @@ module.exports = {
       "price": 60,
       "category": "Fresh Juices",
       "description": "Freshly prepared Fresh Juices specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__mosambi-juice-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3916,7 +3916,7 @@ module.exports = {
       "price": 60,
       "category": "Fresh Juices",
       "description": "Freshly prepared Fresh Juices specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__apple-juice-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3926,7 +3926,7 @@ module.exports = {
       "price": 60,
       "category": "Fresh Juices",
       "description": "Freshly prepared Fresh Juices specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__carrot-juice-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3936,7 +3936,7 @@ module.exports = {
       "price": 60,
       "category": "Fresh Juices",
       "description": "Freshly prepared Fresh Juices specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__vegetable-juice-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3946,7 +3946,7 @@ module.exports = {
       "price": 60,
       "category": "Fresh Juices",
       "description": "Freshly prepared Fresh Juices specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__watermelon-juice-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3956,7 +3956,7 @@ module.exports = {
       "price": 60,
       "category": "Special",
       "description": "Freshly prepared Special specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__mix-fruit-salad-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3966,7 +3966,7 @@ module.exports = {
       "price": 80,
       "category": "Special",
       "description": "Freshly prepared Special specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__mix-fruit-salad-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3976,7 +3976,7 @@ module.exports = {
       "price": 60,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__banana-shake-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3986,7 +3986,7 @@ module.exports = {
       "price": 60,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__oreo-shake-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -3996,7 +3996,7 @@ module.exports = {
       "price": 60,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__cold-coffee-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4006,7 +4006,7 @@ module.exports = {
       "price": 60,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__strawberry-shake-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4016,7 +4016,7 @@ module.exports = {
       "price": 60,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__butter-scotch-shake-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4026,7 +4026,7 @@ module.exports = {
       "price": 60,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__vanilla-shake-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4036,7 +4036,7 @@ module.exports = {
       "price": 60,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__lichi-shake-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4046,7 +4046,7 @@ module.exports = {
       "price": 60,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__badam-shake-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4056,7 +4056,7 @@ module.exports = {
       "price": 60,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__mango-shake-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4066,7 +4066,7 @@ module.exports = {
       "price": 60,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__chiku-shake-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4076,7 +4076,7 @@ module.exports = {
       "price": 60,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__papaya-shake-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4086,7 +4086,7 @@ module.exports = {
       "price": 60,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__kiwi-shake-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4096,7 +4096,7 @@ module.exports = {
       "price": 60,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__rohafja-shake-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4106,7 +4106,7 @@ module.exports = {
       "price": 60,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__milk-badam-shake-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4116,7 +4116,7 @@ module.exports = {
       "price": 60,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__chocolate-shake-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4126,7 +4126,7 @@ module.exports = {
       "price": 60,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__black-current-shake-medium.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4136,7 +4136,7 @@ module.exports = {
       "price": 120,
       "category": "Sundaes",
       "description": "Freshly prepared Sundaes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__pineapple-sundae.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4146,7 +4146,7 @@ module.exports = {
       "price": 120,
       "category": "Sundaes",
       "description": "Freshly prepared Sundaes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__choco-crunch-sundae.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4156,7 +4156,7 @@ module.exports = {
       "price": 120,
       "category": "Sundaes",
       "description": "Freshly prepared Sundaes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__butter-scotch-sundae.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4166,7 +4166,7 @@ module.exports = {
       "price": 120,
       "category": "Sundaes",
       "description": "Freshly prepared Sundaes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__chocolate-sundae.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4176,7 +4176,7 @@ module.exports = {
       "price": 120,
       "category": "Sundaes",
       "description": "Freshly prepared Sundaes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__black-currant-sundae.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4186,7 +4186,7 @@ module.exports = {
       "price": 120,
       "category": "Sundaes",
       "description": "Freshly prepared Sundaes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__hot-chocolate-fudge.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4196,7 +4196,7 @@ module.exports = {
       "price": 120,
       "category": "Sundaes",
       "description": "Freshly prepared Sundaes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__dessert-bar-special-sundae.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4206,7 +4206,7 @@ module.exports = {
       "price": 120,
       "category": "Sundaes",
       "description": "Freshly prepared Sundaes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__tropical-boat-with-banana.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4216,7 +4216,7 @@ module.exports = {
       "price": 100,
       "category": "Special Ice-Cream Shakes",
       "description": "Freshly prepared Special Ice-Cream Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__chocolate-oreo-shake.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4226,7 +4226,7 @@ module.exports = {
       "price": 100,
       "category": "Special Ice-Cream Shakes",
       "description": "Freshly prepared Special Ice-Cream Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__tutty-fruity-shake.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4236,7 +4236,7 @@ module.exports = {
       "price": 100,
       "category": "Special Ice-Cream Shakes",
       "description": "Freshly prepared Special Ice-Cream Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__melting-roses-shake.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4246,7 +4246,7 @@ module.exports = {
       "price": 130,
       "category": "Special Ice-Cream Shakes",
       "description": "Freshly prepared Special Ice-Cream Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__ferraro-rocher-shake.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4256,7 +4256,7 @@ module.exports = {
       "price": 100,
       "category": "Special Ice-Cream Shakes",
       "description": "Freshly prepared Special Ice-Cream Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__chocolate-brownie-shake.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4266,7 +4266,7 @@ module.exports = {
       "price": 90,
       "category": "Special Ice-Cream Shakes",
       "description": "Freshly prepared Special Ice-Cream Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__alphonso-mango-shake.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4276,7 +4276,7 @@ module.exports = {
       "price": 90,
       "category": "Special Ice-Cream Shakes",
       "description": "Freshly prepared Special Ice-Cream Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__red-velvet-shake.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4286,7 +4286,7 @@ module.exports = {
       "price": 110,
       "category": "Special Ice-Cream Shakes",
       "description": "Freshly prepared Special Ice-Cream Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__lotus-biscuits-shake.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4296,7 +4296,7 @@ module.exports = {
       "price": 130,
       "category": "Special Ice-Cream Shakes",
       "description": "Freshly prepared Special Ice-Cream Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__classic-nutella-shake.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4306,7 +4306,7 @@ module.exports = {
       "price": 40,
       "category": "Ice Cream",
       "description": "Freshly prepared Ice Cream specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__vanilla-ice-cream.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4316,7 +4316,7 @@ module.exports = {
       "price": 40,
       "category": "Ice Cream",
       "description": "Freshly prepared Ice Cream specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__strawberry-ice-cream.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4326,7 +4326,7 @@ module.exports = {
       "price": 40,
       "category": "Ice Cream",
       "description": "Freshly prepared Ice Cream specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__mango-ice-cream.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4336,7 +4336,7 @@ module.exports = {
       "price": 50,
       "category": "Ice Cream",
       "description": "Freshly prepared Ice Cream specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__blue-berry-ice-cream.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4346,7 +4346,7 @@ module.exports = {
       "price": 50,
       "category": "Ice Cream",
       "description": "Freshly prepared Ice Cream specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__black-currant-ice-cream.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4356,7 +4356,7 @@ module.exports = {
       "price": 50,
       "category": "Ice Cream",
       "description": "Freshly prepared Ice Cream specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__butter-scotch-ice-cream.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4366,7 +4366,7 @@ module.exports = {
       "price": 50,
       "category": "Ice Cream",
       "description": "Freshly prepared Ice Cream specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__chocolate-ice-cream.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4376,7 +4376,7 @@ module.exports = {
       "price": 50,
       "category": "Ice Cream",
       "description": "Freshly prepared Ice Cream specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__bubble-gum-ice-cream.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4386,7 +4386,7 @@ module.exports = {
       "price": 50,
       "category": "Ice Cream",
       "description": "Freshly prepared Ice Cream specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__pan-ice-cream.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4396,7 +4396,7 @@ module.exports = {
       "price": 50,
       "category": "Ice Cream",
       "description": "Freshly prepared Ice Cream specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__tutti-frutti-ice-cream.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4406,7 +4406,7 @@ module.exports = {
       "price": 60,
       "category": "Ice Cream",
       "description": "Freshly prepared Ice Cream specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__midnight-dark-chocolate-ice-cream.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4416,7 +4416,7 @@ module.exports = {
       "price": 60,
       "category": "Ice Cream",
       "description": "Freshly prepared Ice Cream specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__brown-chocolate-ice-cream.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4426,7 +4426,7 @@ module.exports = {
       "price": 60,
       "category": "Ice Cream",
       "description": "Freshly prepared Ice Cream specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__basant-spl-fruit-ice-cream.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4436,7 +4436,7 @@ module.exports = {
       "price": 60,
       "category": "Ice Cream",
       "description": "Freshly prepared Ice Cream specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__kashmiri-gulkand-ice-cream.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4446,7 +4446,7 @@ module.exports = {
       "price": 60,
       "category": "Ice Cream",
       "description": "Freshly prepared Ice Cream specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__corn-kone-ice-cream.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4456,7 +4456,7 @@ module.exports = {
       "price": 60,
       "category": "Ice Cream",
       "description": "Freshly prepared Ice Cream specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__kesar-pista-ice-cream.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4466,7 +4466,7 @@ module.exports = {
       "price": 60,
       "category": "Ice Cream",
       "description": "Freshly prepared Ice Cream specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__kesar-badam-ice-cream.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4476,7 +4476,7 @@ module.exports = {
       "price": 60,
       "category": "Ice Cream",
       "description": "Freshly prepared Ice Cream specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__roasted-almond-ice-cream.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4486,7 +4486,7 @@ module.exports = {
       "price": 60,
       "category": "Ice Cream",
       "description": "Freshly prepared Ice Cream specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__american-nut-ice-cream.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4496,7 +4496,7 @@ module.exports = {
       "price": 80,
       "category": "Ice Cream",
       "description": "Freshly prepared Ice Cream specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__ferrero-rocher-ice-cream.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4506,7 +4506,7 @@ module.exports = {
       "price": 80,
       "category": "Ice Cream",
       "description": "Freshly prepared Ice Cream specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__coffee-n-nut-ice-cream.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4516,7 +4516,7 @@ module.exports = {
       "price": 60,
       "category": "Special Desserts",
       "description": "Freshly prepared Special Desserts specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__spl-milk-badam.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4526,7 +4526,7 @@ module.exports = {
       "price": 60,
       "category": "Special Desserts",
       "description": "Freshly prepared Special Desserts specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__fruit-custard.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4536,7 +4536,7 @@ module.exports = {
       "price": 60,
       "category": "Special Desserts",
       "description": "Freshly prepared Special Desserts specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__faluda-rabri.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4546,7 +4546,7 @@ module.exports = {
       "price": 60,
       "category": "Mojito",
       "description": "Freshly prepared Mojito specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__mint-mojito.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4556,7 +4556,7 @@ module.exports = {
       "price": 60,
       "category": "Mojito",
       "description": "Freshly prepared Mojito specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__virgin-mojito.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4566,7 +4566,7 @@ module.exports = {
       "price": 60,
       "category": "Mojito",
       "description": "Freshly prepared Mojito specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__green-apple.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4576,7 +4576,7 @@ module.exports = {
       "price": 60,
       "category": "Mojito",
       "description": "Freshly prepared Mojito specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__blue-curacao.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4586,7 +4586,7 @@ module.exports = {
       "price": 60,
       "category": "Mojito",
       "description": "Freshly prepared Mojito specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__masala-lemonade.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4596,7 +4596,7 @@ module.exports = {
       "price": 60,
       "category": "Mojito",
       "description": "Freshly prepared Mojito specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__watermelon-mojito.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4606,7 +4606,7 @@ module.exports = {
       "price": 60,
       "category": "Mojito",
       "description": "Freshly prepared Mojito specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__lemon-iced-tea.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4616,7 +4616,7 @@ module.exports = {
       "price": 50,
       "category": "Special Desserts",
       "description": "Freshly prepared Special Desserts specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__basant-special-kulfi-as-per-mrp.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4626,7 +4626,7 @@ module.exports = {
       "price": 50,
       "category": "Fresh Juices",
       "description": "Freshly prepared Fresh Juices specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__orange-juice-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4636,7 +4636,7 @@ module.exports = {
       "price": 70,
       "category": "Fresh Juices",
       "description": "Freshly prepared Fresh Juices specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__orange-juice-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4646,7 +4646,7 @@ module.exports = {
       "price": 50,
       "category": "Fresh Juices",
       "description": "Freshly prepared Fresh Juices specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__mix-fruit-juice-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4656,7 +4656,7 @@ module.exports = {
       "price": 70,
       "category": "Fresh Juices",
       "description": "Freshly prepared Fresh Juices specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__mix-fruit-juice-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4666,7 +4666,7 @@ module.exports = {
       "price": 50,
       "category": "Fresh Juices",
       "description": "Freshly prepared Fresh Juices specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__pineapple-juice-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4676,7 +4676,7 @@ module.exports = {
       "price": 70,
       "category": "Fresh Juices",
       "description": "Freshly prepared Fresh Juices specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__pineapple-juice-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4686,7 +4686,7 @@ module.exports = {
       "price": 50,
       "category": "Fresh Juices",
       "description": "Freshly prepared Fresh Juices specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__mosambi-juice-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4696,7 +4696,7 @@ module.exports = {
       "price": 70,
       "category": "Fresh Juices",
       "description": "Freshly prepared Fresh Juices specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__mosambi-juice-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4706,7 +4706,7 @@ module.exports = {
       "price": 50,
       "category": "Fresh Juices",
       "description": "Freshly prepared Fresh Juices specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__apple-juice-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4716,7 +4716,7 @@ module.exports = {
       "price": 70,
       "category": "Fresh Juices",
       "description": "Freshly prepared Fresh Juices specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__apple-juice-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4726,7 +4726,7 @@ module.exports = {
       "price": 50,
       "category": "Fresh Juices",
       "description": "Freshly prepared Fresh Juices specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__carrot-juice-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4736,7 +4736,7 @@ module.exports = {
       "price": 70,
       "category": "Fresh Juices",
       "description": "Freshly prepared Fresh Juices specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__carrot-juice-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4746,7 +4746,7 @@ module.exports = {
       "price": 50,
       "category": "Fresh Juices",
       "description": "Freshly prepared Fresh Juices specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__vegetable-juice-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4756,7 +4756,7 @@ module.exports = {
       "price": 70,
       "category": "Fresh Juices",
       "description": "Freshly prepared Fresh Juices specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__vegetable-juice-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4766,7 +4766,7 @@ module.exports = {
       "price": 50,
       "category": "Fresh Juices",
       "description": "Freshly prepared Fresh Juices specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__watermelon-juice-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4776,7 +4776,7 @@ module.exports = {
       "price": 70,
       "category": "Fresh Juices",
       "description": "Freshly prepared Fresh Juices specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__watermelon-juice-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4786,7 +4786,7 @@ module.exports = {
       "price": 50,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__banana-shake-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4796,7 +4796,7 @@ module.exports = {
       "price": 70,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__banana-shake-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4806,7 +4806,7 @@ module.exports = {
       "price": 50,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__oreo-shake-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4816,7 +4816,7 @@ module.exports = {
       "price": 70,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__oreo-shake-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4826,7 +4826,7 @@ module.exports = {
       "price": 50,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__strawberry-shake-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4836,7 +4836,7 @@ module.exports = {
       "price": 70,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__strawberry-shake-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4846,7 +4846,7 @@ module.exports = {
       "price": 50,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__butter-scotch-shake-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4856,7 +4856,7 @@ module.exports = {
       "price": 70,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__butter-scotch-shake-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4866,7 +4866,7 @@ module.exports = {
       "price": 50,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__vanilla-shake-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4876,7 +4876,7 @@ module.exports = {
       "price": 70,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__vanilla-shake-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4886,7 +4886,7 @@ module.exports = {
       "price": 50,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__lichi-shake-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4896,7 +4896,7 @@ module.exports = {
       "price": 70,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__lichi-shake-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4906,7 +4906,7 @@ module.exports = {
       "price": 50,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__badam-shake-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4916,7 +4916,7 @@ module.exports = {
       "price": 70,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__badam-shake-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4926,7 +4926,7 @@ module.exports = {
       "price": 50,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__mango-shake-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4936,7 +4936,7 @@ module.exports = {
       "price": 70,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__mango-shake-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4946,7 +4946,7 @@ module.exports = {
       "price": 50,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__chiku-shake-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4956,7 +4956,7 @@ module.exports = {
       "price": 70,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__chiku-shake-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4966,7 +4966,7 @@ module.exports = {
       "price": 50,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__papaya-shake-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4976,7 +4976,7 @@ module.exports = {
       "price": 70,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__papaya-shake-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4986,7 +4986,7 @@ module.exports = {
       "price": 50,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__kiwi-shake-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -4996,7 +4996,7 @@ module.exports = {
       "price": 70,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__kiwi-shake-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5006,7 +5006,7 @@ module.exports = {
       "price": 50,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__rohafja-shake-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5016,7 +5016,7 @@ module.exports = {
       "price": 70,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__rohafja-shake-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5026,7 +5026,7 @@ module.exports = {
       "price": 50,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__milk-badam-shake-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5036,7 +5036,7 @@ module.exports = {
       "price": 70,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__milk-badam-shake-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5046,7 +5046,7 @@ module.exports = {
       "price": 50,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__chocolate-shake-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5056,7 +5056,7 @@ module.exports = {
       "price": 70,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__chocolate-shake-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5066,7 +5066,7 @@ module.exports = {
       "price": 50,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__black-current-shake-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5076,7 +5076,7 @@ module.exports = {
       "price": 70,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__black-current-shake-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5086,7 +5086,7 @@ module.exports = {
       "price": 50,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__cold-coffee-small.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5096,7 +5096,7 @@ module.exports = {
       "price": 70,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__cold-coffee-large.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5106,7 +5106,7 @@ module.exports = {
       "price": 70,
       "category": "Ice Cream",
       "description": "Freshly prepared Ice Cream specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__vanilla-ice-cream-double-scoop.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5116,7 +5116,7 @@ module.exports = {
       "price": 70,
       "category": "Ice Cream",
       "description": "Freshly prepared Ice Cream specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__strawberry-ice-cream-double-scoop.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5126,7 +5126,7 @@ module.exports = {
       "price": 70,
       "category": "Ice Cream",
       "description": "Freshly prepared Ice Cream specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__mango-ice-cream-double-scoop.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5136,7 +5136,7 @@ module.exports = {
       "price": 90,
       "category": "Ice Cream",
       "description": "Freshly prepared Ice Cream specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__blue-berry-ice-cream-double-scoop.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5146,7 +5146,7 @@ module.exports = {
       "price": 90,
       "category": "Ice Cream",
       "description": "Freshly prepared Ice Cream specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__black-currant-ice-cream-double-scoop.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5156,7 +5156,7 @@ module.exports = {
       "price": 90,
       "category": "Ice Cream",
       "description": "Freshly prepared Ice Cream specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__butter-scotch-ice-cream-double-scoop.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5166,7 +5166,7 @@ module.exports = {
       "price": 90,
       "category": "Ice Cream",
       "description": "Freshly prepared Ice Cream specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__chocolate-ice-cream-double-scoop.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5176,7 +5176,7 @@ module.exports = {
       "price": 90,
       "category": "Ice Cream",
       "description": "Freshly prepared Ice Cream specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__bubble-gum-ice-cream-double-scoop.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5186,7 +5186,7 @@ module.exports = {
       "price": 90,
       "category": "Ice Cream",
       "description": "Freshly prepared Ice Cream specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__pan-ice-cream-double-scoop.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5196,7 +5196,7 @@ module.exports = {
       "price": 90,
       "category": "Ice Cream",
       "description": "Freshly prepared Ice Cream specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__tutti-frutti-ice-cream-double-scoop.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5206,7 +5206,7 @@ module.exports = {
       "price": 110,
       "category": "Ice Cream",
       "description": "Freshly prepared Ice Cream specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__midnight-dark-chocolate-ice-cream-double-scoop.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5216,7 +5216,7 @@ module.exports = {
       "price": 110,
       "category": "Ice Cream",
       "description": "Freshly prepared Ice Cream specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__brown-chocolate-ice-cream-double-scoop.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5226,7 +5226,7 @@ module.exports = {
       "price": 110,
       "category": "Ice Cream",
       "description": "Freshly prepared Ice Cream specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__basant-spl-fruit-ice-cream-double-scoop.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5236,7 +5236,7 @@ module.exports = {
       "price": 110,
       "category": "Ice Cream",
       "description": "Freshly prepared Ice Cream specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__kashmiri-gulkand-ice-cream-double-scoop.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5246,7 +5246,7 @@ module.exports = {
       "price": 110,
       "category": "Ice Cream",
       "description": "Freshly prepared Ice Cream specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__corn-kone-ice-cream-double-scoop.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5256,7 +5256,7 @@ module.exports = {
       "price": 110,
       "category": "Ice Cream",
       "description": "Freshly prepared Ice Cream specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__kesar-pista-ice-cream-double-scoop.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5266,7 +5266,7 @@ module.exports = {
       "price": 110,
       "category": "Ice Cream",
       "description": "Freshly prepared Ice Cream specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__kesar-badam-ice-cream-double-scoop.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5276,7 +5276,7 @@ module.exports = {
       "price": 110,
       "category": "Ice Cream",
       "description": "Freshly prepared Ice Cream specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__roasted-almond-ice-cream-double-scoop.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5286,7 +5286,7 @@ module.exports = {
       "price": 110,
       "category": "Ice Cream",
       "description": "Freshly prepared Ice Cream specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__american-nut-ice-cream-double-scoop.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5296,7 +5296,7 @@ module.exports = {
       "price": 150,
       "category": "Ice Cream",
       "description": "Freshly prepared Ice Cream specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__ferrero-rocher-ice-cream-double-scoop.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5306,7 +5306,7 @@ module.exports = {
       "price": 150,
       "category": "Ice Cream",
       "description": "Freshly prepared Ice Cream specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/basant-icecream-apt__coffee-n-nut-ice-cream-double-scoop.webp",
       "isAvailable": true,
       "isVeg": true
     }
@@ -5318,7 +5318,7 @@ module.exports = {
       "price": 70,
       "category": "Dosa",
       "description": "Freshly prepared Dosa specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/south-city-apt__plain-dosa.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5328,7 +5328,7 @@ module.exports = {
       "price": 80,
       "category": "Dosa",
       "description": "Freshly prepared Dosa specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/south-city-apt__paper-dosa.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5338,7 +5338,7 @@ module.exports = {
       "price": 80,
       "category": "Dosa",
       "description": "Freshly prepared Dosa specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/south-city-apt__butter-dosa.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5348,7 +5348,7 @@ module.exports = {
       "price": 80,
       "category": "Dosa",
       "description": "Freshly prepared Dosa specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/south-city-apt__masala-dosa.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5358,7 +5358,7 @@ module.exports = {
       "price": 80,
       "category": "Dosa",
       "description": "Freshly prepared Dosa specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/south-city-apt__onion-dosa.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5368,7 +5368,7 @@ module.exports = {
       "price": 90,
       "category": "Dosa",
       "description": "Freshly prepared Dosa specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/south-city-apt__ghee-masala-dosa.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5378,7 +5378,7 @@ module.exports = {
       "price": 90,
       "category": "Dosa",
       "description": "Freshly prepared Dosa specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/south-city-apt__ghee-podi-plain-dosa.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5388,7 +5388,7 @@ module.exports = {
       "price": 100,
       "category": "Dosa",
       "description": "Freshly prepared Dosa specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/south-city-apt__ghee-podi-masala-dosa.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5398,7 +5398,7 @@ module.exports = {
       "price": 100,
       "category": "Dosa",
       "description": "Freshly prepared Dosa specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/south-city-apt__butter-masala-dosa.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5408,7 +5408,7 @@ module.exports = {
       "price": 120,
       "category": "Dosa",
       "description": "Freshly prepared Dosa specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/south-city-apt__ghee-podi-paneer-dosa.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5418,7 +5418,7 @@ module.exports = {
       "price": 120,
       "category": "Dosa",
       "description": "Freshly prepared Dosa specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/south-city-apt__mysore-masala-dosa.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5428,7 +5428,7 @@ module.exports = {
       "price": 120,
       "category": "Dosa",
       "description": "Freshly prepared Dosa specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/south-city-apt__jain-dosa.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5438,7 +5438,7 @@ module.exports = {
       "price": 130,
       "category": "Dosa",
       "description": "Freshly prepared Dosa specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/south-city-apt__kadhai-paneer-dosa.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5448,7 +5448,7 @@ module.exports = {
       "price": 130,
       "category": "Dosa",
       "description": "Freshly prepared Dosa specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/south-city-apt__schezwan-cheese-paneer-dosa.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5458,7 +5458,7 @@ module.exports = {
       "price": 150,
       "category": "Dosa",
       "description": "Freshly prepared Dosa specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/south-city-apt__cheese-chilli-paneer-dosa.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5468,7 +5468,7 @@ module.exports = {
       "price": 200,
       "category": "Dosa",
       "description": "Freshly prepared Dosa specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/south-city-apt__south-city-spl-dosa.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5478,7 +5478,7 @@ module.exports = {
       "price": 50,
       "category": "Idli",
       "description": "Freshly prepared Idli specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/south-city-apt__plain-idli-4-pcs.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5488,7 +5488,7 @@ module.exports = {
       "price": 60,
       "category": "Idli",
       "description": "Freshly prepared Idli specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/south-city-apt__thatte-idli.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5498,7 +5498,7 @@ module.exports = {
       "price": 70,
       "category": "Idli",
       "description": "Freshly prepared Idli specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/south-city-apt__ghee-podi-idli-3-pcs.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5508,7 +5508,7 @@ module.exports = {
       "price": 80,
       "category": "Idli",
       "description": "Freshly prepared Idli specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/south-city-apt__fried-idli.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5518,7 +5518,7 @@ module.exports = {
       "price": 80,
       "category": "Uttapam",
       "description": "Freshly prepared Uttapam specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/south-city-apt__onion-uttapam.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5528,7 +5528,7 @@ module.exports = {
       "price": 90,
       "category": "Uttapam",
       "description": "Freshly prepared Uttapam specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/south-city-apt__veg-uttapam.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5538,7 +5538,7 @@ module.exports = {
       "price": 100,
       "category": "Uttapam",
       "description": "Freshly prepared Uttapam specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/south-city-apt__ghee-podi-onion-uttapam.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5548,7 +5548,7 @@ module.exports = {
       "price": 110,
       "category": "Uttapam",
       "description": "Freshly prepared Uttapam specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/south-city-apt__paneer-uttapam.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5558,7 +5558,7 @@ module.exports = {
       "price": 120,
       "category": "Uttapam",
       "description": "Freshly prepared Uttapam specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/south-city-apt__cheese-uttapam.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5568,7 +5568,7 @@ module.exports = {
       "price": 130,
       "category": "Uttapam",
       "description": "Freshly prepared Uttapam specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/south-city-apt__ghee-podi-paneer-uttapam.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5578,7 +5578,7 @@ module.exports = {
       "price": 50,
       "category": "Snacks",
       "description": "Freshly prepared Snacks specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/south-city-apt__veg-omelette.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5588,7 +5588,7 @@ module.exports = {
       "price": 50,
       "category": "Snacks",
       "description": "Freshly prepared Snacks specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/south-city-apt__poha.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5598,7 +5598,7 @@ module.exports = {
       "price": 60,
       "category": "Snacks",
       "description": "Freshly prepared Snacks specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/south-city-apt__medhu-vada.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5608,7 +5608,7 @@ module.exports = {
       "price": 80,
       "category": "Snacks",
       "description": "Freshly prepared Snacks specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/south-city-apt__dahi-vada-2-pcs.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5618,7 +5618,7 @@ module.exports = {
       "price": 60,
       "category": "Combos",
       "description": "Freshly prepared Combos specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/south-city-apt__idli-vada-combo.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5628,7 +5628,7 @@ module.exports = {
       "price": 50,
       "category": "Beverages",
       "description": "Freshly prepared Beverages specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/south-city-apt__sweet-lassi.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5638,7 +5638,7 @@ module.exports = {
       "price": 50,
       "category": "Beverages",
       "description": "Freshly prepared Beverages specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/south-city-apt__salted-lassi.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5648,7 +5648,7 @@ module.exports = {
       "price": 100,
       "category": "Beverages",
       "description": "Freshly prepared Beverages specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/south-city-apt__kesar-milk.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5658,7 +5658,7 @@ module.exports = {
       "price": 25,
       "category": "Beverages",
       "description": "Freshly prepared Beverages specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/south-city-apt__chai.webp",
       "isAvailable": true,
       "isVeg": true
     }
@@ -5670,7 +5670,7 @@ module.exports = {
       "price": 20,
       "category": "Chai",
       "description": "Freshly prepared Chai specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/chai-sutta-campus__adrak-chai-kulhad.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5680,7 +5680,7 @@ module.exports = {
       "price": 20,
       "category": "Chai",
       "description": "Freshly prepared Chai specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/chai-sutta-campus__elaichi-chai-kulhad.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5690,7 +5690,7 @@ module.exports = {
       "price": 25,
       "category": "Chai",
       "description": "Freshly prepared Chai specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/chai-sutta-campus__chocolate-chai-kulhad.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5700,7 +5700,7 @@ module.exports = {
       "price": 25,
       "category": "Chai",
       "description": "Freshly prepared Chai specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/chai-sutta-campus__rose-chai-kulhad.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5710,7 +5710,7 @@ module.exports = {
       "price": 30,
       "category": "Chai",
       "description": "Freshly prepared Chai specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/chai-sutta-campus__kesar-chai-kulhad.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5720,7 +5720,7 @@ module.exports = {
       "price": 35,
       "category": "Snacks",
       "description": "Freshly prepared Snacks specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/chai-sutta-campus__bun-maska.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5730,7 +5730,7 @@ module.exports = {
       "price": 40,
       "category": "Snacks",
       "description": "Freshly prepared Snacks specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/chai-sutta-campus__bun-maska-jam.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5740,7 +5740,7 @@ module.exports = {
       "price": 80,
       "category": "Fries",
       "description": "Freshly prepared Fries specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1576107232684-1279f3908594?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/chai-sutta-campus__peri-peri-fries.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5750,7 +5750,7 @@ module.exports = {
       "price": 70,
       "category": "Fries",
       "description": "Freshly prepared Fries specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1576107232684-1279f3908594?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/chai-sutta-campus__sweet-corn-fries.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5760,7 +5760,7 @@ module.exports = {
       "price": 60,
       "category": "Maggi",
       "description": "Freshly prepared Maggi specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1612929633738-8fe01f7c81d6?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/chai-sutta-campus__csb-special-masala-maggi.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5770,7 +5770,7 @@ module.exports = {
       "price": 75,
       "category": "Maggi",
       "description": "Freshly prepared Maggi specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1612929633738-8fe01f7c81d6?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/chai-sutta-campus__double-cheese-maggi.webp",
       "isAvailable": true,
       "isVeg": true
     }
@@ -5782,7 +5782,7 @@ module.exports = {
       "price": 120,
       "category": "Waffles",
       "description": "Freshly prepared Waffles specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/belgian-waffle-campus__belgian-chocolate-waffle.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5792,7 +5792,7 @@ module.exports = {
       "price": 140,
       "category": "Waffles",
       "description": "Freshly prepared Waffles specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/belgian-waffle-campus__nutella-waffle.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5802,7 +5802,7 @@ module.exports = {
       "price": 130,
       "category": "Waffles",
       "description": "Freshly prepared Waffles specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/belgian-waffle-campus__red-velvet-waffle.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5812,7 +5812,7 @@ module.exports = {
       "price": 110,
       "category": "Waffles",
       "description": "Freshly prepared Waffles specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/belgian-waffle-campus__butterscotch-crunch-waffle.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5822,7 +5822,7 @@ module.exports = {
       "price": 150,
       "category": "Waffles",
       "description": "Freshly prepared Waffles specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/belgian-waffle-campus__triple-chocolate-waffle.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5832,7 +5832,7 @@ module.exports = {
       "price": 140,
       "category": "Waffles",
       "description": "Freshly prepared Waffles specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/belgian-waffle-campus__kitkat-waffle.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5842,7 +5842,7 @@ module.exports = {
       "price": 130,
       "category": "Waffles",
       "description": "Freshly prepared Waffles specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/belgian-waffle-campus__berry-bliss-waffle.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5852,7 +5852,7 @@ module.exports = {
       "price": 90,
       "category": "Crisps",
       "description": "Freshly prepared Crisps specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/belgian-waffle-campus__chocolate-waffle-crisps.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5862,7 +5862,7 @@ module.exports = {
       "price": 110,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/belgian-waffle-campus__belgian-chocolate-shake.webp",
       "isAvailable": true,
       "isVeg": true
     }
@@ -5874,7 +5874,7 @@ module.exports = {
       "price": 120,
       "category": "Pizza",
       "description": "Freshly prepared Pizza specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/oven-express-campus__margherita-pizza-7-inch.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5884,7 +5884,7 @@ module.exports = {
       "price": 160,
       "category": "Pizza",
       "description": "Freshly prepared Pizza specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/oven-express-campus__farmhouse-veggie-pizza.webp",
       "isAvailable": true,
       "isVeg": false
     },
@@ -5894,7 +5894,7 @@ module.exports = {
       "price": 180,
       "category": "Pizza",
       "description": "Freshly prepared Pizza specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/oven-express-campus__peppy-paneer-pizza.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5904,7 +5904,7 @@ module.exports = {
       "price": 200,
       "category": "Pizza",
       "description": "Freshly prepared Pizza specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/oven-express-campus__cheese-burst-pizza.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5914,7 +5914,7 @@ module.exports = {
       "price": 90,
       "category": "Sides",
       "description": "Freshly prepared Sides specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1576107232684-1279f3908594?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/oven-express-campus__garlic-breadsticks-with-dip.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5924,7 +5924,7 @@ module.exports = {
       "price": 120,
       "category": "Sides",
       "description": "Freshly prepared Sides specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1576107232684-1279f3908594?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/oven-express-campus__stuffed-cheesy-garlic-bread.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5934,7 +5934,7 @@ module.exports = {
       "price": 130,
       "category": "Pasta",
       "description": "Freshly prepared Pasta specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1621996346565-e3d5d6281699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/oven-express-campus__white-sauce-cheesy-pasta.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5944,7 +5944,7 @@ module.exports = {
       "price": 120,
       "category": "Pasta",
       "description": "Freshly prepared Pasta specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1621996346565-e3d5d6281699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/oven-express-campus__red-arrabiata-pasta.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5954,7 +5954,7 @@ module.exports = {
       "price": 70,
       "category": "Dessert",
       "description": "Freshly prepared Dessert specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/oven-express-campus__choco-lava-cake.webp",
       "isAvailable": true,
       "isVeg": true
     }
@@ -5966,7 +5966,7 @@ module.exports = {
       "price": 60,
       "category": "Burgers",
       "description": "Freshly prepared Burgers specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/hangouts-campus__crispy-veg-burger.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5976,7 +5976,7 @@ module.exports = {
       "price": 90,
       "category": "Burgers",
       "description": "Freshly prepared Burgers specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/hangouts-campus__double-cheese-burger.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5986,7 +5986,7 @@ module.exports = {
       "price": 100,
       "category": "Burgers",
       "description": "Freshly prepared Burgers specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/hangouts-campus__grilled-paneer-burger.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -5996,7 +5996,7 @@ module.exports = {
       "price": 80,
       "category": "Snacks",
       "description": "Freshly prepared Snacks specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/hangouts-campus__cheesy-salsa-nachos.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -6006,7 +6006,7 @@ module.exports = {
       "price": 110,
       "category": "Fries",
       "description": "Freshly prepared Fries specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1576107232684-1279f3908594?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/hangouts-campus__loaded-mexican-fries.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -6016,7 +6016,7 @@ module.exports = {
       "price": 70,
       "category": "Beverages",
       "description": "Freshly prepared Beverages specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/hangouts-campus__blue-lagoon-mocktail.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -6026,7 +6026,7 @@ module.exports = {
       "price": 80,
       "category": "Beverages",
       "description": "Freshly prepared Beverages specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/hangouts-campus__cold-coffee-frappe.webp",
       "isAvailable": true,
       "isVeg": true
     }
@@ -6038,7 +6038,7 @@ module.exports = {
       "price": 90,
       "category": "Rolls",
       "description": "Freshly prepared Rolls specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kathi-roll-campus__classic-paneer-kathi-roll.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -6048,7 +6048,7 @@ module.exports = {
       "price": 120,
       "category": "Rolls",
       "description": "Freshly prepared Rolls specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kathi-roll-campus__double-paneer-kathi-roll.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -6058,7 +6058,7 @@ module.exports = {
       "price": 90,
       "category": "Rolls",
       "description": "Freshly prepared Rolls specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kathi-roll-campus__soya-chaap-kathi-roll.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -6068,7 +6068,7 @@ module.exports = {
       "price": 80,
       "category": "Rolls",
       "description": "Freshly prepared Rolls specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kathi-roll-campus__veggie-loaded-roll.webp",
       "isAvailable": true,
       "isVeg": false
     },
@@ -6078,7 +6078,7 @@ module.exports = {
       "price": 100,
       "category": "Rolls",
       "description": "Freshly prepared Rolls specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kathi-roll-campus__spicy-corn-cheese-roll.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -6088,7 +6088,7 @@ module.exports = {
       "price": 110,
       "category": "Rolls",
       "description": "Freshly prepared Rolls specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kathi-roll-campus__chilli-paneer-roll.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -6098,7 +6098,7 @@ module.exports = {
       "price": 70,
       "category": "Rolls",
       "description": "Freshly prepared Rolls specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kathi-roll-campus__aloo-tikki-roll.webp",
       "isAvailable": true,
       "isVeg": true
     }
@@ -6110,7 +6110,7 @@ module.exports = {
       "price": 60,
       "category": "Fresh Juices",
       "description": "Freshly prepared Fresh Juices specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/lamba-juice-apt__fresh-mosambi-juice.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -6120,7 +6120,7 @@ module.exports = {
       "price": 70,
       "category": "Fresh Juices",
       "description": "Freshly prepared Fresh Juices specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/lamba-juice-apt__sweet-orange-juice.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -6130,7 +6130,7 @@ module.exports = {
       "price": 90,
       "category": "Fresh Juices",
       "description": "Freshly prepared Fresh Juices specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/lamba-juice-apt__pomegranate-anaar-juice.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -6140,7 +6140,7 @@ module.exports = {
       "price": 70,
       "category": "Fresh Juices",
       "description": "Freshly prepared Fresh Juices specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/lamba-juice-apt__chilled-pineapple-juice.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -6150,7 +6150,7 @@ module.exports = {
       "price": 80,
       "category": "Fresh Juices",
       "description": "Freshly prepared Fresh Juices specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/lamba-juice-apt__special-mixed-fruit-juice.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -6160,7 +6160,7 @@ module.exports = {
       "price": 80,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/lamba-juice-apt__alphonso-mango-shake.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -6170,7 +6170,7 @@ module.exports = {
       "price": 70,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/lamba-juice-apt__banana-date-shake.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -6180,7 +6180,7 @@ module.exports = {
       "price": 90,
       "category": "Shakes",
       "description": "Freshly prepared Shakes specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/lamba-juice-apt__kitkat-milkshake.webp",
       "isAvailable": true,
       "isVeg": true
     }
@@ -6192,7 +6192,7 @@ module.exports = {
       "price": 40,
       "category": "Chaat",
       "description": "Freshly prepared Chaat specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/chaat-current-apt__delhi-golgappe-6-pcs.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -6202,7 +6202,7 @@ module.exports = {
       "price": 70,
       "category": "Chaat",
       "description": "Freshly prepared Chaat specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/chaat-current-apt__dahi-bhalla-chaat.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -6212,7 +6212,7 @@ module.exports = {
       "price": 70,
       "category": "Chaat",
       "description": "Freshly prepared Chaat specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/chaat-current-apt__crispy-papdi-chaat.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -6222,7 +6222,7 @@ module.exports = {
       "price": 60,
       "category": "Chaat",
       "description": "Freshly prepared Chaat specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/chaat-current-apt__crispy-aloo-tikki-with-dahi-chutney.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -6232,7 +6232,7 @@ module.exports = {
       "price": 60,
       "category": "Chaat",
       "description": "Freshly prepared Chaat specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/chaat-current-apt__mumbai-sev-puri.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -6242,7 +6242,7 @@ module.exports = {
       "price": 90,
       "category": "Chaat",
       "description": "Freshly prepared Chaat specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/chaat-current-apt__special-raj-kachori.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -6252,7 +6252,7 @@ module.exports = {
       "price": 50,
       "category": "Chaat",
       "description": "Freshly prepared Chaat specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/chaat-current-apt__sukha-bhel-puri.webp",
       "isAvailable": true,
       "isVeg": true
     }
@@ -6264,7 +6264,7 @@ module.exports = {
       "price": 20,
       "category": "Chai",
       "description": "Freshly prepared Chai specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kannu-chai-apt__special-cutting-chai.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -6274,7 +6274,7 @@ module.exports = {
       "price": 25,
       "category": "Chai",
       "description": "Freshly prepared Chai specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kannu-chai-apt__jaggery-gud-masala-chai.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -6284,7 +6284,7 @@ module.exports = {
       "price": 40,
       "category": "Quick Bites",
       "description": "Freshly prepared Quick Bites specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kannu-chai-apt__mumbai-vada-pav.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -6294,7 +6294,7 @@ module.exports = {
       "price": 55,
       "category": "Quick Bites",
       "description": "Freshly prepared Quick Bites specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kannu-chai-apt__cheese-grilled-vada-pav.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -6304,7 +6304,7 @@ module.exports = {
       "price": 40,
       "category": "Quick Bites",
       "description": "Freshly prepared Quick Bites specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kannu-chai-apt__indori-poha.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -6314,7 +6314,7 @@ module.exports = {
       "price": 40,
       "category": "Quick Bites",
       "description": "Freshly prepared Quick Bites specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kannu-chai-apt__rava-upma.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -6324,7 +6324,7 @@ module.exports = {
       "price": 30,
       "category": "Quick Bites",
       "description": "Freshly prepared Quick Bites specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/kannu-chai-apt__hot-samosa-2-pcs.webp",
       "isAvailable": true,
       "isVeg": true
     }
@@ -6336,7 +6336,7 @@ module.exports = {
       "price": 40,
       "category": "Noodles",
       "description": "Freshly prepared Noodles specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/yippee-apt__classic-masala-yippee.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -6346,7 +6346,7 @@ module.exports = {
       "price": 50,
       "category": "Noodles",
       "description": "Freshly prepared Noodles specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/yippee-apt__double-masala-yippee.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -6356,7 +6356,7 @@ module.exports = {
       "price": 70,
       "category": "Noodles",
       "description": "Freshly prepared Noodles specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/yippee-apt__cheesy-corn-yippee.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -6366,7 +6366,7 @@ module.exports = {
       "price": 65,
       "category": "Noodles",
       "description": "Freshly prepared Noodles specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/yippee-apt__butter-vegetable-yippee.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -6376,7 +6376,7 @@ module.exports = {
       "price": 65,
       "category": "Noodles",
       "description": "Freshly prepared Noodles specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/yippee-apt__schezwan-spicy-yippee.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -6386,7 +6386,7 @@ module.exports = {
       "price": 65,
       "category": "Noodles",
       "description": "Freshly prepared Noodles specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/yippee-apt__peri-peri-tadka-yippee.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -6396,7 +6396,7 @@ module.exports = {
       "price": 80,
       "category": "Noodles",
       "description": "Freshly prepared Noodles specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/yippee-apt__cheese-burst-yippee.webp",
       "isAvailable": true,
       "isVeg": true
     }
@@ -6408,7 +6408,7 @@ module.exports = {
       "price": 90,
       "category": "Noodles",
       "description": "Freshly prepared Noodles specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/chinese-cafe-apt__veg-hakka-noodles.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -6418,7 +6418,7 @@ module.exports = {
       "price": 100,
       "category": "Noodles",
       "description": "Freshly prepared Noodles specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/chinese-cafe-apt__chilli-garlic-noodles.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -6428,7 +6428,7 @@ module.exports = {
       "price": 90,
       "category": "Rice",
       "description": "Freshly prepared Rice specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/chinese-cafe-apt__veg-fried-rice.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -6438,7 +6438,7 @@ module.exports = {
       "price": 100,
       "category": "Rice",
       "description": "Freshly prepared Rice specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/chinese-cafe-apt__schezwan-fried-rice.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -6448,7 +6448,7 @@ module.exports = {
       "price": 110,
       "category": "Main Course",
       "description": "Freshly prepared Main Course specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/chinese-cafe-apt__veg-manchurian-dry-gravy.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -6458,7 +6458,7 @@ module.exports = {
       "price": 130,
       "category": "Main Course",
       "description": "Freshly prepared Main Course specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/chinese-cafe-apt__chilli-paneer-dry-gravy.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -6468,7 +6468,7 @@ module.exports = {
       "price": 80,
       "category": "Appetizers",
       "description": "Freshly prepared Appetizers specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/chinese-cafe-apt__crispy-veg-spring-rolls-2-pcs.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -6478,7 +6478,7 @@ module.exports = {
       "price": 100,
       "category": "Appetizers",
       "description": "Freshly prepared Appetizers specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/chinese-cafe-apt__honey-chilli-potato.webp",
       "isAvailable": true,
       "isVeg": true
     }
@@ -6490,7 +6490,7 @@ module.exports = {
       "price": 60,
       "category": "Steamed Momos",
       "description": "Freshly prepared Steamed Momos specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/dimsum-apt__steamed-veg-momos-6-pcs.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -6500,7 +6500,7 @@ module.exports = {
       "price": 80,
       "category": "Steamed Momos",
       "description": "Freshly prepared Steamed Momos specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/dimsum-apt__steamed-paneer-momos-6-pcs.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -6510,7 +6510,7 @@ module.exports = {
       "price": 70,
       "category": "Fried Momos",
       "description": "Freshly prepared Fried Momos specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/dimsum-apt__crispy-fried-veg-momos-6-pcs.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -6520,7 +6520,7 @@ module.exports = {
       "price": 90,
       "category": "Fried Momos",
       "description": "Freshly prepared Fried Momos specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/dimsum-apt__crispy-fried-paneer-momos-6-pcs.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -6530,7 +6530,7 @@ module.exports = {
       "price": 110,
       "category": "Special Momos",
       "description": "Freshly prepared Special Momos specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/dimsum-apt__kurkure-paneer-momos-6-pcs.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -6540,7 +6540,7 @@ module.exports = {
       "price": 120,
       "category": "Special Momos",
       "description": "Freshly prepared Special Momos specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/dimsum-apt__tandoori-afghani-gravy-momos.webp",
       "isAvailable": true,
       "isVeg": true
     },
@@ -6550,7 +6550,7 @@ module.exports = {
       "price": 110,
       "category": "Special Momos",
       "description": "Freshly prepared Special Momos specialty at the counter.",
-      "image": "https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&q=80&w=400",
+      "image": "/images/dishes/dimsum-apt__chilli-garlic-pan-fried-momos.webp",
       "isAvailable": true,
       "isVeg": true
     }

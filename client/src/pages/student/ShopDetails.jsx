@@ -355,7 +355,7 @@ const ShopDetails = () => {
     return (
       <FoodCard
         key={item._id}
-        item={item}
+        item={item.shop ? item : { ...item, shop }}
         variant="menu"
         eager={idx < 6}
         cartQuantity={getItemCartQty(item._id)}

@@ -18,6 +18,7 @@ const buildShopMeta = (shop = {}) => {
   const highlights = getOutletHighlights(shop.name, shop.description);
   return {
     _id: String(shop._id || shop.id || ''),
+    slug: shop.slug || '',
     name: shop.name || 'Campus Kitchen',
     courtName: shop.foodCourtId?.name || shop.location || 'Campus Café',
     isOpen: shop.isOpen !== false,

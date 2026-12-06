@@ -27,7 +27,7 @@ export const PhotoBadge = ({ children, tone = 'light', className = '' }) => (
 );
 
 /** Save heart — translucent fill, white outline, pops when toggled */
-export const SaveHeart = ({ saved, onToggle, label = 'Save', className = '' }) => {
+export const SaveHeart = ({ saved, onToggle, label = 'Save', className = '', iconClassName = 'w-6 h-6' }) => {
   const [pop, setPop] = useState(0);
   return (
     <button
@@ -45,7 +45,7 @@ export const SaveHeart = ({ saved, onToggle, label = 'Save', className = '' }) =
     >
       <span key={pop} className={`inline-flex transition-transform duration-200 group-hover/heart:scale-110 ${pop ? 'animate-heart-pop' : ''}`}>
         <Heart
-          className="w-6 h-6 drop-shadow-[0_1px_2px_rgba(0,0,0,0.25)]"
+          className={`${iconClassName} drop-shadow-[0_1px_2px_rgba(0,0,0,0.25)]`}
           fill={saved ? '#E23744' : 'rgba(0,0,0,0.45)'}
           stroke="#FFFFFF"
           strokeWidth={2}
@@ -55,10 +55,16 @@ export const SaveHeart = ({ saved, onToggle, label = 'Save', className = '' }) =
   );
 };
 
-export const Rating = ({ value, className = '' }) =>
+export const Rating = ({ value, className = '', compactOnMobile = false }) =>
   value ? (
-    <span className={`inline-flex items-center gap-1 text-[14px] text-[#222222] tabular-nums shrink-0 ${className}`}>
-      <Star className="w-3 h-3 fill-[#222222] text-[#222222]" />
+    <span
+      className={`inline-flex items-center text-[#222222] tabular-nums shrink-0 ${
+        compactOnMobile ? 'gap-0.5 sm:gap-1 text-[11.5px] sm:text-[14px]' : 'gap-1 text-[14px]'
+      } ${className}`}
+    >
+      <Star
+        className={`${compactOnMobile ? 'w-2.5 h-2.5 sm:w-3 sm:h-3' : 'w-3 h-3'} fill-[#222222] text-[#222222]`}
+      />
       {value}
     </span>
   ) : null;

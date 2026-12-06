@@ -44,7 +44,6 @@ import toast from 'react-hot-toast';
 
 const SORT_OPTIONS = [
   { value: 'featured', label: 'Recommended' },
-  { value: 'discount_desc', label: 'Biggest savings' },
   { value: 'price_asc', label: 'Price: low to high' },
   { value: 'price_desc', label: 'Price: high to low' },
   { value: 'name_asc', label: 'Name: A to Z' },
@@ -53,7 +52,6 @@ const SORT_OPTIONS = [
 const QUICK_FILTERS = [
   { id: 'all', label: 'Everything' },
   { id: 'bestsellers', label: 'Bestsellers' },
-  { id: 'deals', label: 'Top deals' },
   { id: 'under50', label: 'Under ₹50' },
   { id: 'saved', label: 'Saved' },
 ];
@@ -74,8 +72,6 @@ const matchProducts = (products, { categoryId, subcategory, show, query, savedId
 
     if (show === 'bestsellers') {
       if (!(prod.isFeatured || (prod.tags || []).includes('Bestseller'))) return false;
-    } else if (show === 'deals') {
-      if (getProductPricing(prod).discountPercent < 10) return false;
     } else if (show === 'under50') {
       if (getProductPricing(prod).price > 50) return false;
     } else if (show === 'saved') {
@@ -315,7 +311,7 @@ const AisleCarousel = ({
 
       <div
         ref={scroller}
-        className="mt-3.5 sm:mt-5 -mx-4 px-4 scroll-px-4 sm:-mx-1 sm:px-1 flex gap-3 sm:gap-4 overflow-x-auto scrollbar-none snap-x scroll-smooth pb-2"
+        className="mt-3.5 sm:mt-5 -mx-4 px-4 scroll-px-4 sm:-mx-1 sm:px-1 flex gap-2.5 sm:gap-4 overflow-x-auto scrollbar-none snap-x scroll-smooth pb-2"
       >
         {children}
       </div>
@@ -594,13 +590,10 @@ const MinuteManHome = () => {
         if (sortBy === 'price_asc') return (a.sellingPrice || 0) - (b.sellingPrice || 0);
         if (sortBy === 'price_desc') return (b.sellingPrice || 0) - (a.sellingPrice || 0);
         if (sortBy === 'name_asc') return String(a.name || '').localeCompare(String(b.name || ''));
-        if (sortBy === 'discount_desc') {
-          return getProductPricing(b).discountPercent - getProductPricing(a).discountPercent;
-        }
-        // Recommended: featured first, then discount, then name
+        // Recommended: featured first, then name
         const featDiff = Number(Boolean(b.isFeatured)) - Number(Boolean(a.isFeatured));
         if (featDiff !== 0) return featDiff;
-        return getProductPricing(b).discountPercent - getProductPricing(a).discountPercent;
+        return String(a.name || '').localeCompare(String(b.name || ''));
       });
       return copy;
     },
@@ -608,7 +601,7 @@ const MinuteManHome = () => {
   );
 
   // Organize categories & aisle shelves cleanly
-  const { categoryTiles, orderedSections, topDeals } = useMemo(() => {
+  const { categoryTiles, orderedSections } = useMemo(() => {
     const byCategory = new Map();
     for (const prod of allProducts) {
       const catId = prod.categoryId?._id || prod.categoryId;
@@ -637,15 +630,9 @@ const MinuteManHome = () => {
       };
     });
 
-    const deals = [...allProducts]
-      .filter((p) => (p.availableStock || 0) > 0 && getProductPricing(p).discountPercent >= 12)
-      .sort((a, b) => getProductPricing(b).discountPercent - getProductPricing(a).discountPercent)
-      .slice(0, 14);
-
     return {
       categoryTiles: sections,
       orderedSections: sections.filter((s) => s.items.length > 0),
-      topDeals: deals,
     };
   }, [allProducts, categories, sortProducts]);
 
@@ -717,19 +704,6 @@ const MinuteManHome = () => {
       })
       .slice(0, 4);
   }, [allProducts, selectedProductForModal]);
-
-  // Compute total bag MRP savings for the floating bag pill
-  const bagSavingsRupees = useMemo(() => {
-    let saved = 0;
-    for (const item of cartItems) {
-      const match = allProducts.find((p) => p._id === item.productId);
-      if (match) {
-        const pricing = getProductPricing(match);
-        if (pricing.hasDiscount) saved += pricing.savings * item.quantity;
-      }
-    }
-    return Math.round(saved);
-  }, [cartItems, allProducts]);
 
   const isBrowseOverview =
     !selectedCategory && !debouncedQuery.trim() && quickFilter === 'all' && sortBy === 'featured';
@@ -953,7 +927,7 @@ const MinuteManHome = () => {
                 {items.slice(0, 12).map((prod, prodIdx) => (
                   <div
                     key={prod._id}
-                    className="shrink-0 w-[47%] min-[410px]:w-[45%] sm:w-[205px] lg:w-[218px] snap-start"
+                    className="shrink-0 w-[38%] sm:w-[205px] lg:w-[218px] snap-start"
                   >
                     <GroceryProductCard
                       prod={prod}
@@ -964,6 +938,7 @@ const MinuteManHome = () => {
                       onAdd={addToCart}
                       onUpdateQty={updateQuantity}
                       eager={sectionIdx === 0 && prodIdx < 6}
+                      compactOnMobile
                     />
                   </div>
                 ))}
@@ -1112,11 +1087,7 @@ const MinuteManHome = () => {
                 {cartCount} item{cartCount !== 1 ? 's' : ''} · ₹{formatRupeeClean(cartSubtotalPaise)}
               </span>
               <span className="block mt-0.5 text-[12.5px] leading-tight text-white/60 truncate">
-                {bagSavingsRupees > 0 ? (
-                  <span className="text-[#86EFAC]">You save ₹{bagSavingsRupees}</span>
-                ) : (
-                  'Delivered to your room'
-                )}
+                Delivered to your room
               </span>
             </span>
 

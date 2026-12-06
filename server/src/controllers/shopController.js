@@ -35,7 +35,7 @@ const AUTHENTIC_SHOPS = [
     name: 'NesCafe',
     foodCourtId: { _id: 'fc-campus', name: 'Campus Café', status: 'OPEN' },
     description: 'Artisanal hot & cold coffees, signature sandwiches, fresh pastas, loaded fries, and krushers.',
-    image: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&q=80&w=600',
+    image: '/images/kitchens/nescafe-campus.webp',
     estimatedPreparationTime: 10,
     isOpen: true
   },
@@ -44,7 +44,7 @@ const AUTHENTIC_SHOPS = [
     name: 'Kitchen Ette',
     foodCourtId: { _id: 'fc-campus', name: 'Campus Café', status: 'OPEN' },
     description: 'Authentic homestyle North Indian thalis, stuffed tawa paranthas, and rich gravies.',
-    image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&q=80&w=600',
+    image: '/images/kitchens/kitchen-ette-campus.webp',
     estimatedPreparationTime: 12,
     isOpen: true
   },
@@ -53,7 +53,7 @@ const AUTHENTIC_SHOPS = [
     name: 'Chai Sutta Bar',
     foodCourtId: { _id: 'fc-campus', name: 'Campus Café', status: 'OPEN' },
     description: 'Famous aromatic kulhad chai varieties, toasted bun maska, and peri-peri snacks.',
-    image: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&q=80&w=600',
+    image: '/images/kitchens/chai-sutta-campus.webp',
     estimatedPreparationTime: 5,
     isOpen: true
   },
@@ -62,7 +62,7 @@ const AUTHENTIC_SHOPS = [
     name: 'Protein House',
     foodCourtId: { _id: 'fc-campus', name: 'Campus Café', status: 'OPEN' },
     description: 'High-protein fitness meals, wholesome tofu subs, hearty salads, and clean shakes.',
-    image: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&q=80&w=600',
+    image: '/images/kitchens/protein-house-campus.webp',
     estimatedPreparationTime: 10,
     isOpen: true
   },
@@ -71,7 +71,7 @@ const AUTHENTIC_SHOPS = [
     name: 'Nand Juice',
     foodCourtId: { _id: 'fc-campus', name: 'Campus Café', status: 'OPEN' },
     description: '100% fresh cold-pressed seasonal juices, fruit platters, and thick milkshakes.',
-    image: 'https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&q=80&w=600',
+    image: '/images/kitchens/nand-juice-campus.webp',
     estimatedPreparationTime: 6,
     isOpen: true
   },
@@ -80,7 +80,7 @@ const AUTHENTIC_SHOPS = [
     name: 'Belgian Waffle',
     foodCourtId: { _id: 'fc-campus', name: 'Campus Café', status: 'OPEN' },
     description: 'Crispy warm waffles, loaded chocolate drizzles, red velvet, and ice cream combos.',
-    image: 'https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&q=80&w=600',
+    image: '/images/kitchens/belgian-waffle-campus.webp',
     estimatedPreparationTime: 8,
     isOpen: true
   },
@@ -89,7 +89,7 @@ const AUTHENTIC_SHOPS = [
     name: 'Tripti',
     foodCourtId: { _id: 'fc-campus', name: 'Campus Café', status: 'OPEN' },
     description: 'Delicious Indian street snacks, samosa chaat, chole bhature, and hot beverages.',
-    image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&q=80&w=600',
+    image: '/images/kitchens/tripti-campus.webp',
     estimatedPreparationTime: 7,
     isOpen: true
   },
@@ -98,7 +98,7 @@ const AUTHENTIC_SHOPS = [
     name: 'Oven Express',
     foodCourtId: { _id: 'fc-campus', name: 'Campus Café', status: 'OPEN' },
     description: 'Wood-fired oven pizzas, cheesy garlic breads, stuffed calzones, and burgers.',
-    image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&q=80&w=600',
+    image: '/images/kitchens/oven-express-campus.webp',
     estimatedPreparationTime: 12,
     isOpen: true
   },
@@ -109,7 +109,7 @@ const AUTHENTIC_SHOPS = [
     name: 'Soya Chaap Amritsari Kulcha',
     foodCourtId: { _id: 'fc-apt', name: 'Apartment Food Courts', status: 'OPEN' },
     description: 'Tandoori malai chaap, Amritsari chur chur kulchas, and rich gravies.',
-    image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&q=80&w=600',
+    image: '/images/kitchens/soya-chaap-apt.webp',
     estimatedPreparationTime: 15,
     isOpen: true
   },
@@ -118,7 +118,7 @@ const AUTHENTIC_SHOPS = [
     name: 'South City Café',
     foodCourtId: { _id: 'fc-apt', name: 'Apartment Food Courts', status: 'OPEN' },
     description: 'Traditional South Indian dosas, ghee podi idlis, crispy vadas, and filter coffee.',
-    image: 'https://images.unsplash.com/photo-1610192773928-86641e7f34ad?auto=format&fit=crop&q=80&w=600',
+    image: '/images/kitchens/south-city-apt.webp',
     estimatedPreparationTime: 8,
     isOpen: true
   },
@@ -127,7 +127,7 @@ const AUTHENTIC_SHOPS = [
     name: 'Basant Ice Cream',
     foodCourtId: { _id: 'fc-apt', name: 'Apartment Food Courts', status: 'OPEN' },
     description: 'Legendary Punjab ice creams, thick sundaes, royal kulfis, and rabri falooda.',
-    image: 'https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=600',
+    image: '/images/kitchens/basant-icecream-apt.webp',
     estimatedPreparationTime: 5,
     isOpen: true
   },
@@ -136,7 +136,7 @@ const AUTHENTIC_SHOPS = [
     name: 'Kitchen Ette',
     foodCourtId: { _id: 'fc-apt', name: 'Apartment Food Courts', status: 'OPEN' },
     description: 'Special student meal thalis, dal makhani, shahi paneer, and hot rotis.',
-    image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&q=80&w=600',
+    image: '/images/kitchens/kitchen-ette-apt.webp',
     estimatedPreparationTime: 12,
     isOpen: true
   },
@@ -145,7 +145,7 @@ const AUTHENTIC_SHOPS = [
     name: 'Nand Juice',
     foodCourtId: { _id: 'fc-apt', name: 'Apartment Food Courts', status: 'OPEN' },
     description: 'Fresh seasonal fruit bowls, citrus juices, energy smoothies, and coconut water.',
-    image: 'https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&q=80&w=600',
+    image: '/images/kitchens/nand-juice-apt.webp',
     estimatedPreparationTime: 5,
     isOpen: true
   },
@@ -154,7 +154,7 @@ const AUTHENTIC_SHOPS = [
     name: 'NesCafe',
     foodCourtId: { _id: 'fc-apt', name: 'Apartment Food Courts', status: 'OPEN' },
     description: 'Signature iced frappes, grilled paninis, cheese garlic bread, and maggi.',
-    image: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&q=80&w=600',
+    image: '/images/kitchens/nescafe-apt.webp',
     estimatedPreparationTime: 8,
     isOpen: true
   },
@@ -163,7 +163,7 @@ const AUTHENTIC_SHOPS = [
     name: 'Protein House',
     foodCourtId: { _id: 'fc-apt', name: 'Apartment Food Courts', status: 'OPEN' },
     description: 'Gym diets, boiled sprouts, peanut butter oats bowls, and clean whey smoothies.',
-    image: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&q=80&w=600',
+    image: '/images/kitchens/protein-house-apt.webp',
     estimatedPreparationTime: 10,
     isOpen: true
   },
@@ -172,7 +172,7 @@ const AUTHENTIC_SHOPS = [
     name: 'South Centre',
     foodCourtId: { _id: 'fc-apt', name: 'Apartment Food Courts', status: 'OPEN' },
     description: 'Mysore masala dosas, onion uttapams, piping hot sambar, and coconut chutney.',
-    image: 'https://images.unsplash.com/photo-1610192773928-86641e7f34ad?auto=format&fit=crop&q=80&w=600',
+    image: '/images/kitchens/south-centre-apt.webp',
     estimatedPreparationTime: 9,
     isOpen: true
   },
@@ -181,7 +181,7 @@ const AUTHENTIC_SHOPS = [
     name: 'Yippee Café',
     foodCourtId: { _id: 'fc-apt', name: 'Apartment Food Courts', status: 'OPEN' },
     description: 'Quick-tossed spicy noodles, schezwan stir-fry bowls, and cheesy bites.',
-    image: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&q=80&w=600',
+    image: '/images/kitchens/yippee-apt.webp',
     estimatedPreparationTime: 7,
     isOpen: true
   },
@@ -190,7 +190,7 @@ const AUTHENTIC_SHOPS = [
     name: 'Kannu Ki Chai',
     foodCourtId: { _id: 'fc-apt', name: 'Apartment Food Courts', status: 'OPEN' },
     description: 'Pure milk adrak-elaichi chai, crusty samosas, and evening snacks.',
-    image: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&q=80&w=600',
+    image: '/images/kitchens/kannu-chai-apt.webp',
     estimatedPreparationTime: 4,
     isOpen: true
   },
@@ -199,7 +199,7 @@ const AUTHENTIC_SHOPS = [
     name: 'Chinese Café',
     foodCourtId: { _id: 'fc-apt', name: 'Apartment Food Courts', status: 'OPEN' },
     description: 'Hakka noodles, manchurian gravies, chilli paneer, and fried rice bowls.',
-    image: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&q=80&w=600',
+    image: '/images/kitchens/chinese-cafe-apt.webp',
     estimatedPreparationTime: 11,
     isOpen: true
   },
@@ -208,7 +208,7 @@ const AUTHENTIC_SHOPS = [
     name: 'Dimsum',
     foodCourtId: { _id: 'fc-apt', name: 'Apartment Food Courts', status: 'OPEN' },
     description: 'Steamed momos, fried kurkure momos, chilli garlic dip, and hot wonton soups.',
-    image: 'https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&q=80&w=600',
+    image: '/images/kitchens/dimsum-apt.webp',
     estimatedPreparationTime: 8,
     isOpen: true
   }

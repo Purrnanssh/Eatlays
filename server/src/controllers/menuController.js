@@ -82,6 +82,7 @@ const getAllDishes = async (req, res) => {
 
     const toShopSummary = (shop) => ({
       _id: String(shop._id),
+      slug: shop.slug || '',
       name: shop.name,
       foodCourtId: shop.foodCourtId || { name: 'Campus Café' },
       isOpen: shop.isOpen !== false,

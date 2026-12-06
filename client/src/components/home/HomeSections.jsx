@@ -72,7 +72,7 @@ const ArrowButton = ({ dir, disabled, onClick }) => (
 );
 
 const DEFAULT_ITEM_WIDTH =
-  'w-[68%] min-[400px]:w-[64%] sm:w-[calc((100%-40px)/3)] lg:w-[calc((100%-72px)/4)] xl:w-[calc((100%-96px)/5)]';
+  'w-[38%] sm:w-[calc((100%-40px)/3)] lg:w-[calc((100%-72px)/4)] xl:w-[calc((100%-96px)/5)]';
 
 export const Shelf = ({ title, to, children, itemClassName = DEFAULT_ITEM_WIDTH, id }) => {
   const scroller = useRef(null);
@@ -142,7 +142,7 @@ export const Shelf = ({ title, to, children, itemClassName = DEFAULT_ITEM_WIDTH,
 
       <div
         ref={scroller}
-        className="flex gap-3.5 sm:gap-5 lg:gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth scrollbar-none -mx-4 px-4 scroll-px-4 sm:-mx-8 sm:px-8 sm:scroll-px-8 lg:mx-0 lg:px-0 lg:scroll-px-0 pb-1"
+        className="flex gap-2.5 sm:gap-5 lg:gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth scrollbar-none -mx-4 px-4 scroll-px-4 sm:-mx-8 sm:px-8 sm:scroll-px-8 lg:mx-0 lg:px-0 lg:scroll-px-0 pb-1"
       >
         {Children.map(children, (child) =>
           child ? <div className={`snap-start shrink-0 ${itemClassName}`}>{child}</div> : null
@@ -173,81 +173,64 @@ export const GroceryCard = ({ product, inCartQty = 0, onOpen, onAdd, onUpdateQty
         }
       }}
       aria-label={`${title}, ₹${pricing.priceFormatted}`}
-      className="group cursor-pointer flex flex-col h-full rounded-[20px] bg-white border border-[#F0EEEA] hover:border-[#E6E2DC] transition-colors duration-300 ease-airy overflow-hidden focus-ring"
+      className="group cursor-pointer flex flex-col h-full rounded-[14px] sm:rounded-[20px] bg-white border border-[#F0EEEA] hover:border-[#E6E2DC] transition-colors duration-300 ease-airy overflow-hidden focus-ring"
     >
-      <div className="relative aspect-[1/0.94] bg-gradient-to-b from-[#FBFAF8] to-[#F4F2ED] border-b border-[#F3F0EB] p-3.5 sm:p-4 overflow-hidden">
+      <div className="relative aspect-[1/0.94] bg-gradient-to-b from-[#FBFAF8] to-[#F4F2ED] border-b border-[#F3F0EB] p-2 sm:p-4 overflow-hidden">
         <img
           src={product.image || PACKSHOT_FALLBACK}
           alt={title}
           loading="lazy"
           referrerPolicy="no-referrer"
-          className="w-full h-full rounded-[12px] object-contain mix-blend-multiply drop-shadow-[0_8px_14px_rgba(31,27,24,0.08)] transition-transform duration-700 ease-airy group-hover:scale-[1.025]"
+          className="w-full h-full rounded-[10px] sm:rounded-[12px] object-contain mix-blend-multiply drop-shadow-[0_8px_14px_rgba(31,27,24,0.08)] transition-transform duration-700 ease-airy group-hover:scale-[1.025]"
           onError={(e) => {
             e.currentTarget.onerror = null;
             e.currentTarget.src = PACKSHOT_FALLBACK;
           }}
         />
 
-        {pricing.hasDiscount && pricing.discountPercent >= 5 && (
-          <span
-            className={`absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full text-[11px] font-bold tabular-nums ${
-              pricing.discountPercent >= 25
-                ? 'bg-[#222222] text-white'
-                : 'bg-[#FFF1F2] text-[#C81E2E] border border-[#FFD6DA]'
-            }`}
-          >
-            {pricing.discountPercent}% OFF
-          </span>
-        )}
-
-        <span className="absolute bottom-2.5 left-2.5 inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-white/90 backdrop-blur-sm border border-[#ECE8E1] text-[10.5px] font-semibold text-[#5C554F]">
-          <Zap className="w-2.5 h-2.5 text-[#E23744] fill-[#E23744]" />
+        <span className="absolute bottom-1.5 left-1.5 sm:bottom-2.5 sm:left-2.5 inline-flex items-center gap-0.5 px-1.5 sm:px-2 py-0.5 rounded-full bg-white/90 backdrop-blur-sm border border-[#ECE8E1] text-[9px] sm:text-[10.5px] font-semibold text-[#5C554F]">
+          <Zap className="w-2 h-2 sm:w-2.5 sm:h-2.5 text-[#E23744] fill-[#E23744]" />
           {eta.toUpperCase()}
         </span>
       </div>
 
-      <div className="flex flex-col flex-1 p-3 sm:p-3.5">
+      <div className="flex flex-col flex-1 p-2 sm:p-3.5">
         {eyebrow && (
-          <p className="text-[11.5px] font-medium text-[#7A736D] truncate">{eyebrow}</p>
+          <p className="text-[10.5px] sm:text-[11.5px] font-medium text-[#7A736D] truncate">{eyebrow}</p>
         )}
-        <h3 className="mt-1 text-[14px] leading-[1.3] font-semibold text-[#1F1B18] line-clamp-2 min-h-[2.6em]">
+        <h3 className="mt-0.5 sm:mt-1 text-[12px] sm:text-[14px] leading-[1.28] sm:leading-[1.3] font-semibold text-[#1F1B18] line-clamp-2 min-h-[2.56em] sm:min-h-[2.6em]">
           {title}
         </h3>
 
-        <div className="mt-auto pt-3 flex items-center justify-between gap-2">
-          <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 min-w-0">
-            <span className="text-[15.5px] font-bold text-[#1F1B18] tabular-nums leading-none">
+        <div className="mt-auto pt-2 sm:pt-3 flex items-center justify-between gap-1 sm:gap-2">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-baseline gap-0.5 sm:gap-x-1.5 min-w-0">
+            <span className="text-[13px] sm:text-[15.5px] font-bold text-[#1F1B18] tabular-nums leading-none">
               ₹{pricing.priceFormatted}
             </span>
-            {pricing.hasDiscount && (
-              <span className="text-[12px] text-[#9A938C] line-through tabular-nums leading-none">
-                ₹{pricing.mrpFormatted}
-              </span>
-            )}
           </div>
 
           {canAdd && (
             <div className="shrink-0" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
               {inCartQty > 0 ? (
-                <div className="inline-flex items-center h-10 sm:h-9 rounded-full bg-[#E23744] text-white shadow-[0_4px_12px_rgba(226,55,68,0.26)]">
+                <div className="inline-flex items-center h-7 sm:h-9 rounded-full bg-[#E23744] text-white shadow-[0_4px_12px_rgba(226,55,68,0.26)]">
                   <button
                     type="button"
                     aria-label={`Remove one ${title}`}
                     onClick={() => onUpdateQty?.(product._id, inCartQty - 1)}
-                    className="w-8 h-10 sm:w-8 sm:h-9 rounded-l-full flex items-center justify-center hover:bg-black/10 transition-colors"
+                    className="w-6 h-7 sm:w-8 sm:h-9 rounded-l-full flex items-center justify-center hover:bg-black/10 transition-colors"
                   >
-                    <Minus className="w-3.5 h-3.5" strokeWidth={2.6} />
+                    <Minus className="w-3 h-3 sm:w-3.5 sm:h-3.5" strokeWidth={2.6} />
                   </button>
-                  <span className="min-w-[18px] text-center text-[13px] font-bold tabular-nums">
+                  <span className="min-w-[14px] sm:min-w-[18px] text-center text-[11.5px] sm:text-[13px] font-bold tabular-nums">
                     {inCartQty}
                   </span>
                   <button
                     type="button"
                     aria-label={`Add one more ${title}`}
                     onClick={() => onUpdateQty?.(product._id, inCartQty + 1)}
-                    className="w-8 h-10 sm:w-8 sm:h-9 rounded-r-full flex items-center justify-center hover:bg-black/10 transition-colors"
+                    className="w-6 h-7 sm:w-8 sm:h-9 rounded-r-full flex items-center justify-center hover:bg-black/10 transition-colors"
                   >
-                    <Plus className="w-3.5 h-3.5" strokeWidth={2.6} />
+                    <Plus className="w-3 h-3 sm:w-3.5 sm:h-3.5" strokeWidth={2.6} />
                   </button>
                 </div>
               ) : (
@@ -255,7 +238,7 @@ export const GroceryCard = ({ product, inCartQty = 0, onOpen, onAdd, onUpdateQty
                   type="button"
                   aria-label={`Add ${title} to Minute Man bag`}
                   onClick={() => onAdd(product, 1)}
-                  className="h-10 sm:h-9 px-4 rounded-full border border-[#E23744]/30 bg-[#FFF5F5] text-[#E23744] hover:bg-[#FFECEE] hover:border-[#E23744]/50 text-[12.5px] font-bold tracking-[0.02em] active:scale-[0.97] transition-colors duration-200 focus-ring"
+                  className="h-7 sm:h-9 px-2.5 sm:px-4 rounded-full border border-[#E23744]/30 bg-[#FFF5F5] text-[#E23744] hover:bg-[#FFECEE] hover:border-[#E23744]/50 text-[11px] sm:text-[12.5px] font-bold tracking-[0.02em] active:scale-[0.97] transition-colors duration-200 focus-ring"
                 >
                   ADD
                 </button>
