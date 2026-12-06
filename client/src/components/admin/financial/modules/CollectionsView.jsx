@@ -373,7 +373,7 @@ export default function CollectionsView() {
 
       {/* Slide-over Inspection Drawer */}
       {selectedRecord && (
-        <div className="fixed inset-0 z-50 flex justify-end bg-[#222222]/40 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 flex justify-end bg-[#222222]/40">
           <div className="w-full max-w-lg bg-[#F7F7F7] border-l border-[#EBEBEB] h-full overflow-y-auto p-6 space-y-6">
             <div className="flex items-center justify-between pb-4 border-b border-[#EBEBEB]">
               <div>

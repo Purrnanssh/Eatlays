@@ -287,10 +287,9 @@
     display: inline-flex;
     align-items: center;
     gap: 0.375rem;
-    background-color: rgba(255, 255, 255, 0.94);
-    backdrop-filter: blur(8px);
+    background-color: #FFFFFF;
     color: #222222;
-    border: 1px solid rgba(255, 255, 255, 0.7);
+    border: 1px solid #EBEBEB;
     font-size: 0.72rem;
     font-weight: 700;
     padding: 0.25rem 0.7rem;

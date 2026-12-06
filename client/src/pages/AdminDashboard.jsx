@@ -214,7 +214,7 @@ const AdminDashboard = () => {
   return (
     <div className="min-h-screen bg-[#FFFFFF] text-[#222222] flex flex-col md:flex-row">
       {/* MOBILE TOP BAR + COLLAPSIBLE NAVIGATION DRAWER */}
-      <div className="md:hidden sticky top-[60px] z-30 bg-[#FFFFFF]/95 backdrop-blur-md border-b border-[#EBEBEB] px-4 py-3">
+      <div className="md:hidden sticky top-[60px] z-30 bg-white border-b border-[#EBEBEB] px-4 py-3">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="w-9 h-9 rounded-xl bg-[#F7F7F7] border border-[#EBEBEB] flex items-center justify-center text-[#E23744] shrink-0">

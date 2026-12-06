@@ -712,7 +712,7 @@ const PartnerDashboard = () => {
 
       {/* DELIVERY OTP VERIFICATION MODAL */}
       {otpModalOpen && selectedOrderForOtp && (
-        <div className="fixed inset-0 z-[75] flex items-end sm:items-center justify-center sm:p-4 bg-[#222222]/45 backdrop-blur-sm">
+        <div className="fixed inset-0 z-[75] flex items-end sm:items-center justify-center sm:p-4 bg-[#222222]/45">
           <div className="bg-[#FFFFFF] border border-[#FFE1E4] rounded-t-[28px] sm:rounded-3xl p-5 sm:p-8 safe-pb max-w-md w-full shadow-card space-y-6 animate-sheet-up">
             <div className="flex items-center justify-between pb-3 border-b border-[#EBEBEB]">
               <div className="flex items-center gap-2 text-[#E23744]">

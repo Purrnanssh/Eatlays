@@ -72,7 +72,7 @@ const GroceryProductCard = ({
         >
           {isOutOfStock ? (
             <span
-              className={`rounded-full font-semibold bg-[#222222]/85 text-white backdrop-blur-sm ${
+              className={`rounded-full font-semibold bg-[#222222] text-white ${
                 compactOnMobile ? 'px-1.5 py-0.5 sm:px-2.5 sm:py-1 text-[9.5px] sm:text-[11px]' : 'px-2.5 py-1 text-[11px]'
               }`}
             >
@@ -80,7 +80,7 @@ const GroceryProductCard = ({
             </span>
           ) : isLowStock ? (
             <span
-              className={`rounded-full font-semibold bg-white/95 text-[#9A6214] border border-[#F3E2C0] ${
+              className={`rounded-full font-semibold bg-white text-[#9A6214] border border-[#F3E2C0] ${
                 compactOnMobile ? 'px-1.5 sm:px-2 py-0.5 text-[9.5px] sm:text-[11px]' : 'px-2 py-0.5 text-[11px]'
               }`}
             >

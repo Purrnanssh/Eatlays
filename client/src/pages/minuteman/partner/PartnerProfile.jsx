@@ -270,7 +270,7 @@ const PartnerProfile = () => {
 
       {/* Deactivation Modal */}
       {showDeactivateModal && (
-        <div className="fixed inset-0 z-[75] flex items-end sm:items-center justify-center sm:p-4 bg-[#222222]/45 backdrop-blur-sm">
+        <div className="fixed inset-0 z-[75] flex items-end sm:items-center justify-center sm:p-4 bg-[#222222]/45">
           <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-t-[28px] sm:rounded-3xl p-5 sm:p-6 safe-pb max-w-md w-full shadow-card animate-sheet-up">
             <h3 className="font-bold text-lg text-[#222222] mb-2">Request Account Deactivation</h3>
             <p className="text-xs text-[#6A6A6A] mb-4">

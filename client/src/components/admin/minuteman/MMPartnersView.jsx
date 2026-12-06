@@ -527,7 +527,7 @@ const MMPartnersView = () => {
 
       {/* DETAIL MODAL */}
       {detailPartner && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#FFFFFF] backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#222222]/45">
           <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl p-6 max-w-lg w-full shadow-card space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-[#EBEBEB]">
               <h3 className="font-bold text-lg text-[#222222] flex items-center gap-2">
@@ -610,7 +610,7 @@ const MMPartnersView = () => {
 
       {/* APPROVE MODAL */}
       {approveModal.open && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#FFFFFF] backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#222222]/45">
           <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl p-6 max-w-md w-full shadow-card">
             <h3 className="font-bold text-lg text-[#222222] mb-1">Approve Delivery Partner</h3>
             <p className="text-xs text-[#6A6A6A] mb-4">
@@ -670,7 +670,7 @@ const MMPartnersView = () => {
 
       {/* REJECT MODAL */}
       {rejectModal.open && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#FFFFFF] backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#222222]/45">
           <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl p-6 max-w-md w-full shadow-card">
             <h3 className="font-bold text-lg text-[#222222] mb-1">Reject Partner Application</h3>
             <p className="text-xs text-[#6A6A6A] mb-4">
@@ -713,7 +713,7 @@ const MMPartnersView = () => {
 
       {/* SUSPEND MODAL */}
       {suspendModal.open && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#FFFFFF] backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#222222]/45">
           <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl p-6 max-w-md w-full shadow-card">
             <h3 className="font-bold text-lg text-[#222222] mb-1">Suspend Delivery Partner</h3>
             <p className="text-xs text-[#6A6A6A] mb-4">
@@ -756,7 +756,7 @@ const MMPartnersView = () => {
 
       {/* ASSIGNMENT MODAL */}
       {assignModal.open && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#FFFFFF] backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#222222]/45">
           <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl p-6 max-w-md w-full shadow-card">
             <h3 className="font-bold text-lg text-[#222222] mb-1">Update Residential Assignment</h3>
             <p className="text-xs text-[#6A6A6A] mb-4">
@@ -821,7 +821,7 @@ const MMPartnersView = () => {
 
       {/* CONFIG MODAL */}
       {configModal.open && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#FFFFFF] backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#222222]/45">
           <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl p-6 max-w-md w-full shadow-card">
             <h3 className="font-bold text-lg text-[#222222] mb-1">Configure Operational Settings</h3>
             <p className="text-xs text-[#6A6A6A] mb-4">

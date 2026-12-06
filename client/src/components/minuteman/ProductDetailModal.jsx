@@ -89,7 +89,7 @@ const ProductDetailModal = ({
       <div
         aria-hidden="true"
         onClick={onClose}
-        className="absolute inset-0 bg-[#141210]/40 backdrop-blur-[4px] animate-fade-in"
+        className="absolute inset-0 bg-[#141210]/40 animate-fade-in"
       />
 
       <div
@@ -100,7 +100,7 @@ const ProductDetailModal = ({
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-3.5 right-3.5 z-20 w-11 h-11 sm:w-9 sm:h-9 rounded-full bg-white/95 backdrop-blur-md text-[#5C5650] hover:text-[#1A1816] hover:bg-white shadow-[0_2px_10px_rgba(0,0,0,0.1)] ring-1 ring-black/[0.05] flex items-center justify-center transition-all focus-ring"
+          className="absolute top-3.5 right-3.5 z-20 w-11 h-11 sm:w-9 sm:h-9 rounded-full bg-white text-[#5C5650] hover:text-[#1A1816] hover:bg-[#F7F7F7] shadow-[0_2px_10px_rgba(0,0,0,0.1)] ring-1 ring-black/[0.05] flex items-center justify-center transition-all focus-ring"
           aria-label="Close modal"
         >
           <X className="w-[18px] h-[18px] sm:w-4 sm:h-4" strokeWidth={2.2} />
@@ -125,7 +125,7 @@ const ProductDetailModal = ({
             {/* Top-left badge: Out of stock */}
             {isOutOfStock && (
               <div className="absolute top-4 left-4 flex items-center gap-1.5">
-                <span className="px-3 py-1 rounded-full text-[11.5px] font-semibold bg-[#1A1816]/85 backdrop-blur-sm text-white">
+                <span className="px-3 py-1 rounded-full text-[11.5px] font-semibold bg-[#1A1816] text-white">
                   Out of stock
                 </span>
               </div>

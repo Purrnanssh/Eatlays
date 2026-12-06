@@ -130,7 +130,7 @@ const LegalLayout = ({
                         className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-[13px] transition-colors ${
                           isActive
                             ? 'bg-[#FFFFFF] text-[#222222] font-semibold border border-[#EBEBEB]'
-                            : 'text-[#6A6A6A] hover:text-[#222222] hover:bg-[#FFFFFF]/60 font-medium'
+                            : 'text-[#6A6A6A] hover:text-[#222222] hover:bg-white font-medium'
                         }`}
                       >
                         <div className="flex items-center gap-2.5">

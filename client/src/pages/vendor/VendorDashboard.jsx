@@ -1317,7 +1317,7 @@ const VendorDashboard = () => {
 
       {/* MENU ITEM ADD/EDIT MODAL */}
       {dishModalOpen && (
-        <div className="fixed inset-0 z-[75] bg-black/55 backdrop-blur-xs flex items-end sm:items-center justify-center sm:p-4">
+        <div className="fixed inset-0 z-[75] bg-black/55 flex items-end sm:items-center justify-center sm:p-4">
           <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-t-[28px] sm:rounded-3xl w-full sm:max-w-md max-h-[92dvh] overflow-y-auto p-5 sm:p-6 safe-pb space-y-4 shadow-card animate-sheet-up">
             <div className="flex items-center justify-between pb-3 border-b border-[#EBEBEB]">
               <h3 className="font-display font-bold text-lg text-[#222222]">

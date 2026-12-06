@@ -19,7 +19,7 @@ export const VegMark = ({ isVeg = true, className = '' }) => (
 export const PhotoBadge = ({ children, tone = 'light', className = '' }) => (
   <span
     className={`inline-flex items-center gap-1 h-[26px] px-2.5 max-w-[calc(100%-64px)] rounded-full text-[12.5px] font-semibold leading-none whitespace-nowrap overflow-hidden text-ellipsis shadow-[0_2px_6px_rgba(0,0,0,0.14)] ${
-      tone === 'dark' ? 'bg-[#222222] text-white' : 'bg-white/95 text-[#222222] backdrop-blur-sm'
+      tone === 'dark' ? 'bg-[#222222] text-white' : 'bg-white text-[#222222]'
     } ${className}`}
   >
     {children}

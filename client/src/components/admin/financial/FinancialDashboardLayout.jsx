@@ -114,7 +114,7 @@ export default function FinancialDashboardLayout({
                     className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13px] transition-colors text-left ${
                       isCurrent
                         ? 'bg-[#FFFFFF] text-[#222222] font-semibold border border-[#EBEBEB] shadow-subtle'
-                        : 'text-[#6A6A6A] hover:text-[#222222] hover:bg-[#FFFFFF]/70 border border-transparent font-medium'
+                        : 'text-[#6A6A6A] hover:text-[#222222] hover:bg-white border border-transparent font-medium'
                     }`}
                   >
                     <div className="flex items-center gap-2.5 truncate">

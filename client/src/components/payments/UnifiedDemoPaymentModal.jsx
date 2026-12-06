@@ -80,7 +80,7 @@ const UnifiedDemoPaymentModal = ({
   };
 
   return createPortal(
-    <div className="fixed inset-0 z-[80] bg-[#222222]/45 backdrop-blur-xs flex items-end sm:items-center justify-center sm:p-4" role="dialog" aria-modal="true">
+    <div className="fixed inset-0 z-[80] bg-[#222222]/45 flex items-end sm:items-center justify-center sm:p-4" role="dialog" aria-modal="true">
       <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-t-[28px] sm:rounded-[24px] w-full sm:max-w-md max-h-[92dvh] overflow-y-auto overscroll-contain p-5 sm:p-7 safe-pb space-y-5 shadow-[0_24px_60px_rgba(0,0,0,0.16)] text-[#222222] animate-sheet-up">
         {/* Header */}
         <div className="flex items-start justify-between gap-3">

@@ -52,7 +52,7 @@ const DishQuickViewModal = ({
         type="button"
         aria-label="Close dish details"
         onClick={onClose}
-        className="absolute inset-0 bg-black/45 backdrop-blur-[2px] animate-fade-in cursor-default"
+        className="absolute inset-0 bg-black/45 animate-fade-in cursor-default"
       />
 
       <div className="relative w-full sm:max-w-[500px] max-h-[92dvh] flex flex-col bg-white rounded-t-[28px] sm:rounded-[28px] shadow-float overflow-hidden animate-sheet-up">
@@ -76,7 +76,7 @@ const DishQuickViewModal = ({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="absolute top-3 left-3 w-11 h-11 sm:w-9 sm:h-9 rounded-full bg-white/95 hover:bg-white text-[#222222] shadow-[0_2px_10px_rgba(0,0,0,0.16)] flex items-center justify-center transition-transform active:scale-95 focus-ring"
+            className="absolute top-3 left-3 w-11 h-11 sm:w-9 sm:h-9 rounded-full bg-white hover:bg-[#F7F7F7] text-[#222222] shadow-[0_2px_10px_rgba(0,0,0,0.16)] flex items-center justify-center transition-transform active:scale-95 focus-ring"
           >
             <X className="w-[18px] h-[18px]" strokeWidth={2.4} />
           </button>

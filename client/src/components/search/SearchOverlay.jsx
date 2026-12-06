@@ -42,7 +42,7 @@ const SearchOverlay = ({ initialService = 'kitchens', onClose }) => {
         type="button"
         aria-label="Close search"
         onClick={onClose}
-        className="absolute inset-0 w-full h-full bg-[#222222]/25 backdrop-blur-[2px] animate-fade-in cursor-default"
+        className="absolute inset-0 w-full h-full bg-[#222222]/25 animate-fade-in cursor-default"
       />
 
       <div className="relative bg-white h-full sm:h-auto sm:rounded-b-[32px] shadow-[0_12px_40px_rgba(0,0,0,0.12)] animate-rise-in">

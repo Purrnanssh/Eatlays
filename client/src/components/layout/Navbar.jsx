@@ -195,7 +195,13 @@ const Navbar = () => {
   const isStaffArea = pathname.startsWith('/admin') || pathname.startsWith('/vendor');
   const isBrowsePage = isHome || pathname === '/student/shops' || pathname === '/minuteman';
   // These pages carry their own search field.
-  const hasPageSearch = pathname === '/student/shops' || pathname === '/minuteman';
+  const hasPageSearch =
+    pathname === '/student/shops' ||
+    pathname === '/minuteman' ||
+    pathname.startsWith('/student/shop/');
+  // Shop detail pages dock a full-bleed sticky bar seamlessly beneath Navbar
+  // and render the single subtle bottom hairline themselves.
+  const hasDockedSubheader = pathname.startsWith('/student/shop/');
   const [scrolled, setScrolled] = useState(false);
 
   const isAdmin = ADMIN_ROLES.includes(user?.role);
@@ -241,8 +247,8 @@ const Navbar = () => {
 
   return (
     <>
-      <header className={`sticky top-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-b transition-colors duration-200 ${
-          scrolled ? 'border-[#EBEBEB]' : 'border-transparent'
+      <header className={`sticky top-0 inset-x-0 z-50 bg-white border-b transition-colors duration-200 ${
+          scrolled && !hasDockedSubheader ? 'border-[#EBEBEB]' : 'border-white'
         }`}>
         <div className="container-wide">
           <div className="flex items-center justify-between gap-3 h-[60px] md:h-[76px]">

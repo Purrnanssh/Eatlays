@@ -146,7 +146,7 @@ const DestinationModal = ({ isOpen, onClose, currentDestination, onDestinationUp
       <div
         aria-hidden="true"
         onClick={onClose}
-        className="absolute inset-0 bg-[#1F1B18]/45 backdrop-blur-[2px] animate-fade-in"
+        className="absolute inset-0 bg-[#1F1B18]/45 animate-fade-in"
       />
       <div
         className="relative bg-[#FFFFFF] border border-[#EBEBEB] rounded-t-[28px] sm:rounded-[28px] w-full sm:max-w-md max-h-[92dvh] flex flex-col overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.18)] text-[#222222] animate-sheet-up"

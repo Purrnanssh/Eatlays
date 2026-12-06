@@ -115,7 +115,7 @@ const CravingDishCard = ({
               }}
               onKeyDown={(e) => e.stopPropagation()}
               aria-label={`Add ${dish.name} from ${shop.name}`}
-              className="absolute bottom-3 right-3 w-11 h-11 sm:w-9 sm:h-9 rounded-full bg-white/95 backdrop-blur-sm text-[#222222] shadow-[0_2px_8px_rgba(0,0,0,0.16)] ring-1 ring-black/[0.06] flex items-center justify-center hover:bg-white hover:shadow-[0_3px_10px_rgba(0,0,0,0.2)] active:scale-95 transition-[background-color,box-shadow,transform] duration-150 focus-ring"
+              className="absolute bottom-3 right-3 w-11 h-11 sm:w-9 sm:h-9 rounded-full bg-white text-[#222222] shadow-[0_2px_8px_rgba(0,0,0,0.16)] ring-1 ring-black/[0.06] flex items-center justify-center hover:bg-[#FAFAFA] hover:shadow-[0_3px_10px_rgba(0,0,0,0.2)] active:scale-95 transition-[background-color,box-shadow,transform] duration-150 focus-ring"
             >
               <Plus className="w-4 h-4" strokeWidth={2.4} />
             </button>

@@ -661,7 +661,7 @@ const MMInventoryView = () => {
 
       {/* ADJUST STOCK MODAL */}
       {adjustModalOpen && targetItem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#222222]/45 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#222222]/45">
           <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-card space-y-6">
             <div className="flex items-center justify-between pb-3 border-b border-[#EBEBEB]">
               <div>
@@ -730,7 +730,7 @@ const MMInventoryView = () => {
 
       {/* STOCK-IN (PURCHASE) MODAL */}
       {addStockModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#222222]/45 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#222222]/45">
           <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-card space-y-6">
             <div className="flex items-center justify-between pb-3 border-b border-[#EBEBEB]">
               <h3 className="font-display font-black text-lg text-[#222222]">Record Supplier Stock-In</h3>
@@ -824,7 +824,7 @@ const MMInventoryView = () => {
 
       {/* CREATE / EDIT PRODUCT MODAL */}
       {productModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#222222]/45 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#222222]/45">
           <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-card space-y-5 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-3 border-b border-[#EBEBEB]">
               <h3 className="font-display font-black text-lg text-[#222222]">

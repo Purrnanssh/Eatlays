@@ -229,7 +229,7 @@ const MMHostelsView = () => {
 
       {/* CREATE HOSTEL MODAL */}
       {hostelModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#222222]/45 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#222222]/45">
           <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-card space-y-6">
             <div className="flex items-center justify-between pb-3 border-b border-[#EBEBEB]">
               <h3 className="font-display font-black text-lg text-[#222222]">Add Residential Hostel</h3>
@@ -341,7 +341,7 @@ const MMHostelsView = () => {
 
       {/* CREATE BLOCK MODAL */}
       {blockModalOpen && targetHostel && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#222222]/45 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#222222]/45">
           <div className="bg-[#FFFFFF] border border-[#EBEBEB] rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-card space-y-6">
             <div className="flex items-center justify-between pb-3 border-b border-[#EBEBEB]">
               <h3 className="font-display font-black text-lg text-[#222222]">

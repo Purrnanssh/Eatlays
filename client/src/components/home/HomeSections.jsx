@@ -188,7 +188,7 @@ export const GroceryCard = ({ product, inCartQty = 0, onOpen, onAdd, onUpdateQty
           }}
         />
 
-        <span className="absolute bottom-1.5 left-1.5 sm:bottom-2.5 sm:left-2.5 inline-flex items-center gap-0.5 px-1.5 sm:px-2 py-0.5 rounded-full bg-white/90 backdrop-blur-sm border border-[#ECE8E1] text-[9px] sm:text-[10.5px] font-semibold text-[#5C554F]">
+        <span className="absolute bottom-1.5 left-1.5 sm:bottom-2.5 sm:left-2.5 inline-flex items-center gap-0.5 px-1.5 sm:px-2 py-0.5 rounded-full bg-white border border-[#ECE8E1] text-[9px] sm:text-[10.5px] font-semibold text-[#5C554F]">
           <Zap className="w-2 h-2 sm:w-2.5 sm:h-2.5 text-[#E23744] fill-[#E23744]" />
           {eta.toUpperCase()}
         </span>
