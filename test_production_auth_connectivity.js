@@ -28,6 +28,11 @@ const bcrypt = require('bcryptjs');
 const User = require('./server/src/models/User');
 const ConsentRecord = require('./server/src/models/ConsentRecord');
 const authRoutes = require('./server/src/routes/authRoutes');
+const {
+  REQUIRED_DEPLOYMENT_DB,
+  assertSafeDeploymentBootstrap,
+  bootstrapDeploymentDemoStudent,
+} = require('./server/src/seed/bootstrapDeploymentDemoStudent');
 const axios = require(require.resolve('axios', { paths: [path.resolve(__dirname, 'client/node_modules')] }));
 
 let readyStateStub = 1;
@@ -51,6 +56,14 @@ function installInMemoryAuthDoubles() {
     };
     doc.matchPassword = async function (entered) {
       return bcrypt.compare(String(entered), this.password);
+    };
+    doc.save = async function () {
+      if (this.password && !String(this.password).startsWith('$2')) {
+        this.password = await bcrypt.hash(String(this.password), 6);
+      }
+      this.updatedAt = new Date();
+      users.set(this._id.toString(), this);
+      return this;
     };
     return doc;
   };
@@ -81,6 +94,8 @@ function installInMemoryAuthDoubles() {
   User.create = async (data) => {
     const hashed = await bcrypt.hash(String(data.password), 6);
     const doc = wrapUser({
+      tokenVersion: 0,
+      isActive: true,
       ...data,
       _id: new mongoose.Types.ObjectId(),
       password: hashed,
@@ -89,6 +104,14 @@ function installInMemoryAuthDoubles() {
     });
     users.set(doc._id.toString(), doc);
     return doc;
+  };
+
+  User.deleteOne = async (filter = {}) => {
+    if (filter._id && users.has(filter._id.toString())) {
+      users.delete(filter._id.toString());
+      return { deletedCount: 1 };
+    }
+    return { deletedCount: 0 };
   };
 
   ConsentRecord.create = async (docs) => {
@@ -126,7 +149,7 @@ async function run() {
     resolveSocketUrl,
     configureAxiosDefaults,
   } = await import(apiConfigUrl);
-  const { formatAuthError } = await import(authErrorsUrl);
+  const { formatAuthError, classifyAuthError } = await import(authErrorsUrl);
 
   console.log('--- Suite 1: Frontend API Base URL, Timeout & Vercel Config Checks ---');
 
@@ -195,17 +218,24 @@ async function run() {
     );
   });
 
-  await test('7. formatAuthError accurately distinguishes timeout, network error, 503, 502/504, 409 & 401', () => {
+  await test('7. classifyAuthError & formatAuthError accurately distinguish timeout, network error, 503, 502/504, 409 duplicate field & 400 validation errors', () => {
     assert(formatAuthError({ code: 'ECONNABORTED', message: 'timeout of 60000ms exceeded' }).includes('timed out'));
     assert(formatAuthError({ message: 'Network Error' }).includes('Unable to reach EatLays API server'));
     assert(formatAuthError({ response: { status: 503, data: {} } }).includes('503'));
     assert(formatAuthError({ response: { status: 502, data: {} } }).includes('waking up'));
     assert(formatAuthError({ response: { status: 409, data: { message: 'An account already exists with this email' } } }).includes('already exists'));
     assert.strictEqual(formatAuthError({ response: { status: 401, data: { message: 'Invalid email or password' } } }), 'Invalid email or password');
+
+    const dup = classifyAuthError({ response: { status: 409, data: { message: 'Registration number is already in use', field: 'registrationNumber' } } }, 'register');
+    assert.strictEqual(dup.category, 'duplicate');
+    assert.strictEqual(dup.field, 'registrationNumber');
+
+    const dbDenied = classifyAuthError({ response: { status: 503, data: { message: 'Write denied', errorCode: 'DB_WRITE_DENIED' } } }, 'register');
+    assert.strictEqual(dbDenied.category, 'database');
   });
 
   console.log('\n--- Suite 2: Live Express HTTP Auth & Cold-Start Timeout Verification ---');
-  installInMemoryAuthDoubles();
+  const doubles = installInMemoryAuthDoubles();
 
   const app = express();
   app.use(express.json());
@@ -310,6 +340,309 @@ async function run() {
       const slowRes = await client.post('/api/auth/slow-coldstart-probe', {});
       assert.strictEqual(slowRes.status, 200);
       assert.strictEqual(slowRes.data.ok, true);
+    });
+
+    console.log('\n--- Suite 3: Registration Normalization, Consent Rollback & Demo Student Bootstrap ---');
+
+    await test('13. Register normalizes registrationNumber uppercase/trimmed, rejects duplicate regNo (409), invalid age/gender (400), and supports VISITOR without regNo (201)', async () => {
+      const regRes = await client.post('/api/auth/register', {
+        name: 'Student Two',
+        email: 'student2@lpu.in',
+        password: 'Password123!',
+        role: 'STUDENT',
+        age: '21',
+        gender: 'Female',
+        registrationNumber: '  1220ab88  ',
+        termsAccepted: true,
+        privacyPolicyAcknowledged: true,
+      });
+      assert.strictEqual(regRes.status, 201);
+      assert.strictEqual(regRes.data.registrationNumber, '1220AB88');
+      assert.strictEqual(regRes.data.age, 21);
+
+      let dupRegStatus = null;
+      try {
+        await client.post('/api/auth/register', {
+          name: 'Dup Reg',
+          email: 'student3@lpu.in',
+          password: 'Password123!',
+          role: 'STUDENT',
+          registrationNumber: '1220ab88',
+          termsAccepted: true,
+          privacyPolicyAcknowledged: true,
+        });
+      } catch (err) {
+        dupRegStatus = err?.response?.status;
+      }
+      assert.strictEqual(dupRegStatus, 409);
+
+      for (const badPayload of [
+        { name: 'Bad Age', email: 'badage@lpu.in', password: 'Password123!', role: 'STUDENT', age: 8, termsAccepted: true, privacyPolicyAcknowledged: true },
+        { name: 'Bad Gender', email: 'badgender@lpu.in', password: 'Password123!', role: 'STUDENT', gender: 'InvalidOption', termsAccepted: true, privacyPolicyAcknowledged: true },
+      ]) {
+        let badStatus = null;
+        try {
+          await client.post('/api/auth/register', badPayload);
+        } catch (err) {
+          badStatus = err?.response?.status;
+        }
+        assert.strictEqual(badStatus, 400);
+      }
+
+      const visitorRes = await client.post('/api/auth/register', {
+        name: 'Campus Visitor',
+        email: 'visitor1@lpu.in',
+        password: 'Password123!',
+        role: 'VISITOR',
+        termsAccepted: true,
+        privacyPolicyAcknowledged: true,
+      });
+      assert.strictEqual(visitorRes.status, 201);
+      assert.strictEqual(visitorRes.data.role, 'VISITOR');
+
+      const visitorLogin = await client.post('/api/auth/login', {
+        email: 'visitor1@lpu.in',
+        password: 'Password123!',
+      });
+      assert.strictEqual(visitorLogin.status, 200);
+      const meRes = await client.get('/api/auth/me', {
+        headers: { Authorization: `Bearer ${visitorLogin.data.token}` },
+      });
+      assert.strictEqual(meRes.status, 200);
+      assert.strictEqual(meRes.data.email, 'visitor1@lpu.in');
+    });
+
+    await test('14. ConsentRecord persistence failure rolls back created User and never returns false 201 success; DB down returns 503', async () => {
+      const origConsentCreate = ConsentRecord.create;
+      const beforeCount = doubles.users.size;
+      ConsentRecord.create = async () => {
+        throw new Error('Simulated ConsentRecord write outage');
+      };
+
+      let errStatus = null;
+      let errMsg = '';
+      try {
+        await client.post('/api/auth/register', {
+          name: 'Rollback Student',
+          email: 'rollback@lpu.in',
+          password: 'Password123!',
+          role: 'STUDENT',
+          registrationNumber: '12209900',
+          termsAccepted: true,
+          privacyPolicyAcknowledged: true,
+        });
+      } catch (err) {
+        errStatus = err?.response?.status;
+        errMsg = err?.response?.data?.message || '';
+      } finally {
+        ConsentRecord.create = origConsentCreate;
+      }
+
+      assert.strictEqual(errStatus, 500);
+      assert(errMsg.includes('consent'), `Unexpected message: ${errMsg}`);
+      assert.strictEqual(doubles.users.size, beforeCount, 'Partial user record must be rolled back');
+
+      readyStateStub = 0;
+      let dbDownRegStatus = null;
+      try {
+        await client.post('/api/auth/register', {
+          name: 'Offline DB Student',
+          email: 'offlinedb@lpu.in',
+          password: 'Password123!',
+          role: 'STUDENT',
+          termsAccepted: true,
+          privacyPolicyAcknowledged: true,
+        });
+      } catch (err) {
+        dbDownRegStatus = err?.response?.status;
+      } finally {
+        readyStateStub = 1;
+      }
+      assert.strictEqual(dbDownRegStatus, 503);
+    });
+
+    await test('15. Deployment bootstrap refuses noqueue, non-eatlays_deployment DBs, and missing opt-in flag', () => {
+      const prevEnabled = process.env.EATLAYS_DEPLOYMENT_BOOTSTRAP_ENABLED;
+      const prevPw = process.env.EATLAYS_DEPLOY_DEMO_STUDENT_PASSWORD;
+      try {
+        delete process.env.EATLAYS_DEPLOYMENT_BOOTSTRAP_ENABLED;
+        assert.throws(
+          () => assertSafeDeploymentBootstrap({ mongoUri: 'mongodb+srv://cluster/eatlays_deployment' }),
+          /EATLAYS_DEPLOYMENT_BOOTSTRAP_ENABLED/
+        );
+
+        process.env.EATLAYS_DEPLOYMENT_BOOTSTRAP_ENABLED = 'true';
+        for (const blockedDb of ['noqueue', 'eatlays_dev', 'eatlays_test', 'prod']) {
+          assert.throws(
+            () => assertSafeDeploymentBootstrap({ mongoUri: `mongodb+srv://cluster/${blockedDb}` }),
+            /ABORT/
+          );
+        }
+
+        const safeTarget = assertSafeDeploymentBootstrap({
+          mongoUri: 'mongodb+srv://user:pass@cluster.mongodb.net/eatlays_deployment?retryWrites=true',
+          logger: null,
+        });
+        assert.strictEqual(safeTarget.dbName, REQUIRED_DEPLOYMENT_DB);
+      } finally {
+        if (prevEnabled === undefined) delete process.env.EATLAYS_DEPLOYMENT_BOOTSTRAP_ENABLED;
+        else process.env.EATLAYS_DEPLOYMENT_BOOTSTRAP_ENABLED = prevEnabled;
+        if (prevPw === undefined) delete process.env.EATLAYS_DEPLOY_DEMO_STUDENT_PASSWORD;
+        else process.env.EATLAYS_DEPLOY_DEMO_STUDENT_PASSWORD = prevPw;
+      }
+    });
+
+    await test('16. Deployment bootstrap idempotently provisions one restricted STUDENT, enables login, and rotates password + tokenVersion safely', async () => {
+      const prevEnabled = process.env.EATLAYS_DEPLOYMENT_BOOTSTRAP_ENABLED;
+      const prevEmail = process.env.EATLAYS_DEPLOY_DEMO_STUDENT_EMAIL;
+      const prevPw = process.env.EATLAYS_DEPLOY_DEMO_STUDENT_PASSWORD;
+      const prevRegNo = process.env.EATLAYS_DEPLOY_DEMO_STUDENT_REGNO;
+      try {
+        process.env.EATLAYS_DEPLOYMENT_BOOTSTRAP_ENABLED = 'true';
+        process.env.EATLAYS_DEPLOY_DEMO_STUDENT_EMAIL = 'deploy.student@demo.com';
+        process.env.EATLAYS_DEPLOY_DEMO_STUDENT_PASSWORD = 'DeployDemoPassword!2026';
+        process.env.EATLAYS_DEPLOY_DEMO_STUDENT_REGNO = 'DEMO202609';
+
+        const created = await bootstrapDeploymentDemoStudent({
+          mongoUri: 'mongodb+srv://cluster.mongodb.net/eatlays_deployment',
+          connectedDbName: 'eatlays_deployment',
+          rotatePassword: false,
+          logger: null,
+        });
+        assert.strictEqual(created.status, 'created');
+        assert.strictEqual(created.role, 'STUDENT');
+        assert.strictEqual(created.dbName, 'eatlays_deployment');
+
+        const login1 = await client.post('/api/auth/login', {
+          email: 'deploy.student@demo.com',
+          password: 'DeployDemoPassword!2026',
+        });
+        assert.strictEqual(login1.status, 200);
+        assert.strictEqual(login1.data.role, 'STUDENT');
+        const oldToken = login1.data.token;
+
+        const reused = await bootstrapDeploymentDemoStudent({
+          mongoUri: 'mongodb+srv://cluster.mongodb.net/eatlays_deployment',
+          connectedDbName: 'eatlays_deployment',
+          rotatePassword: false,
+          logger: null,
+        });
+        assert.strictEqual(reused.status, 'reused');
+        assert.strictEqual(reused.userId, created.userId);
+
+        process.env.EATLAYS_DEPLOY_DEMO_STUDENT_PASSWORD = 'RotatedPassword!2026';
+        const rotated = await bootstrapDeploymentDemoStudent({
+          mongoUri: 'mongodb+srv://cluster.mongodb.net/eatlays_deployment',
+          connectedDbName: 'eatlays_deployment',
+          rotatePassword: true,
+          logger: null,
+        });
+        assert.strictEqual(rotated.status, 'rotated');
+        assert.strictEqual(rotated.tokenVersion, 1);
+
+        let staleTokenStatus = null;
+        try {
+          await client.get('/api/auth/me', { headers: { Authorization: `Bearer ${oldToken}` } });
+        } catch (err) {
+          staleTokenStatus = err?.response?.status;
+        }
+        assert.strictEqual(staleTokenStatus, 401);
+
+        const login2 = await client.post('/api/auth/login', {
+          email: 'deploy.student@demo.com',
+          password: 'RotatedPassword!2026',
+        });
+        assert.strictEqual(login2.status, 200);
+      } finally {
+        if (prevEnabled === undefined) delete process.env.EATLAYS_DEPLOYMENT_BOOTSTRAP_ENABLED;
+        else process.env.EATLAYS_DEPLOYMENT_BOOTSTRAP_ENABLED = prevEnabled;
+        if (prevEmail === undefined) delete process.env.EATLAYS_DEPLOY_DEMO_STUDENT_EMAIL;
+        else process.env.EATLAYS_DEPLOY_DEMO_STUDENT_EMAIL = prevEmail;
+        if (prevPw === undefined) delete process.env.EATLAYS_DEPLOY_DEMO_STUDENT_PASSWORD;
+        else process.env.EATLAYS_DEPLOY_DEMO_STUDENT_PASSWORD = prevPw;
+        if (prevRegNo === undefined) delete process.env.EATLAYS_DEPLOY_DEMO_STUDENT_REGNO;
+        else process.env.EATLAYS_DEPLOY_DEMO_STUDENT_REGNO = prevRegNo;
+      }
+    });
+
+    await test('17. Public Login & Home UI restrict quick-fill to Student Demo only and exclude Admin/Vendor/Partner/Vite password secrets', () => {
+      const loginSrc = fs.readFileSync(path.resolve(__dirname, 'client/src/pages/Login.jsx'), 'utf8');
+      const homeSrc = fs.readFileSync(path.resolve(__dirname, 'client/src/pages/Home.jsx'), 'utf8');
+      for (const forbidden of [
+        'admin@demo.com',
+        'masteradmin@demo.com',
+        'partner@demo.com',
+        'vendor.nescafe@eatlays.local',
+        'Vendor: NesCafe',
+        'VITE_DEMO_PASSWORD',
+        'VITE_DEMO_STUDENT_PASSWORD',
+        'EATLAYS_DEMO_PASSWORD',
+      ]) {
+        assert.strictEqual(loginSrc.includes(forbidden), false, `Login.jsx must not expose ${forbidden}`);
+        assert.strictEqual(homeSrc.includes(forbidden), false, `Home.jsx must not expose ${forbidden}`);
+      }
+      assert(loginSrc.includes('Fill Limited-Access Student Demo'));
+      assert(homeSrc.includes('Student Demo Access'));
+    });
+
+    await test('18. MongoDB write/auth error (code 13) returns 503 DB_WRITE_DENIED and ValidationError returns field-specific 400 (never generic "Please verify submitted fields")', async () => {
+      const origUserCreate = User.create;
+      try {
+        User.create = async () => {
+          const err = new Error('not authorized on eatlays_deployment to execute command insert');
+          err.name = 'MongoServerError';
+          err.code = 13;
+          throw err;
+        };
+
+        let dbErrResp = null;
+        try {
+          await client.post('/api/auth/register', {
+            name: 'DB Auth Test',
+            email: 'dbauth@lpu.in',
+            password: 'Password123!',
+            role: 'STUDENT',
+            age: 20,
+            gender: 'Male',
+            registrationNumber: '12207777',
+            termsAccepted: true,
+            privacyPolicyAcknowledged: true,
+          });
+        } catch (err) {
+          dbErrResp = err?.response;
+        }
+        assert.strictEqual(dbErrResp?.status, 503);
+        assert.strictEqual(dbErrResp?.data?.errorCode, 'DB_WRITE_DENIED');
+
+        User.create = async () => {
+          const ve = new Error('User validation failed');
+          ve.name = 'ValidationError';
+          ve.errors = { email: { message: 'Path `email` is invalid.' } };
+          throw ve;
+        };
+
+        let valErrResp = null;
+        try {
+          await client.post('/api/auth/register', {
+            name: 'Val Test',
+            email: 'valtest@lpu.in',
+            password: 'Password123!',
+            role: 'STUDENT',
+            age: 20,
+            gender: 'Male',
+            registrationNumber: '12207778',
+            termsAccepted: true,
+            privacyPolicyAcknowledged: true,
+          });
+        } catch (err) {
+          valErrResp = err?.response;
+        }
+        assert.strictEqual(valErrResp?.status, 400);
+        assert.strictEqual(valErrResp?.data?.field, 'email');
+        assert.ok(Array.isArray(valErrResp?.data?.errors) && valErrResp.data.errors.length === 1);
+      } finally {
+        User.create = origUserCreate;
+      }
     });
 
     console.log('\n======================================================================');
