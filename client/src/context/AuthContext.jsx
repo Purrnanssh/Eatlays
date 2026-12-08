@@ -1,6 +1,11 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { AuthContext } from './auth';
+import {
+  DEMO_SESSION_PREFIX,
+  authenticateDemoAccount,
+  resolveDemoUserFromToken,
+} from '../data/demoAccounts';
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
@@ -9,10 +14,18 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     const checkUser = async () => {
       const token = localStorage.getItem('eatlays_token');
-      // Purge any legacy client-side demo bypass state
-      localStorage.removeItem('eatlays_demo_user');
 
-      if (token && !token.startsWith('demo-')) {
+      if (token && token.startsWith(DEMO_SESSION_PREFIX)) {
+        const demoUser = resolveDemoUserFromToken(token);
+        if (demoUser) {
+          delete axios.defaults.headers.common['Authorization'];
+          setUser(demoUser);
+          setLoading(false);
+          return;
+        }
+        localStorage.removeItem('eatlays_token');
+        localStorage.removeItem('eatlays_demo_user');
+      } else if (token && !token.startsWith('demo-')) {
         axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
         try {
           const { data } = await axios.get('/api/auth/me');
@@ -25,6 +38,7 @@ export const AuthProvider = ({ children }) => {
         }
       } else if (token) {
         localStorage.removeItem('eatlays_token');
+        localStorage.removeItem('eatlays_demo_user');
         delete axios.defaults.headers.common['Authorization'];
       }
       setLoading(false);
@@ -33,6 +47,24 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   const login = async (email, password) => {
+    const demoResult = authenticateDemoAccount(email, password);
+    if (demoResult.matchedEmail) {
+      if (!demoResult.user) {
+        const authErr = new Error('Invalid email or password');
+        authErr.response = {
+          status: 401,
+          data: { message: 'Invalid email or password' },
+        };
+        throw authErr;
+      }
+
+      localStorage.setItem('eatlays_token', demoResult.token);
+      localStorage.setItem('eatlays_demo_user', JSON.stringify(demoResult.user));
+      delete axios.defaults.headers.common['Authorization'];
+      setUser(demoResult.user);
+      return demoResult.user;
+    }
+
     const { data } = await axios.post('/api/auth/login', { email, password });
     localStorage.setItem('eatlays_token', data.token);
     localStorage.removeItem('eatlays_demo_user');
@@ -51,7 +83,13 @@ export const AuthProvider = ({ children }) => {
   };
 
   const updateUser = (updatedData) => {
-    setUser((prev) => (prev ? { ...prev, ...updatedData } : updatedData));
+    setUser((prev) => {
+      const next = prev ? { ...prev, ...updatedData } : updatedData;
+      if (next?.isDemoAccount) {
+        localStorage.setItem('eatlays_demo_user', JSON.stringify(next));
+      }
+      return next;
+    });
   };
 
   const logout = () => {

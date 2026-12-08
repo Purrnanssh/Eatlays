@@ -1,0 +1,154 @@
+erDiagram
+    MINUTE_MAN_ORDER {
+        ObjectId _id PK
+        String orderNumber UK
+        ObjectId studentId FK
+        ObjectId assignedPartnerId FK
+        Number total "Integer Paise"
+        String paymentMode
+        String paymentStatus
+        String orderStatus
+    }
+
+    MINUTE_MAN_PARTNER {
+        ObjectId _id PK
+        ObjectId userId UK
+        String partnerId UK
+        Number deliveryPayoutPaise "1500 Paise"
+        Number totalEarnings "Paise Counter"
+        Number paidEarnings "Paise Counter"
+    }
+
+    MINUTE_MAN_PAYMENT {
+        ObjectId _id PK
+        String transactionId UK
+        ObjectId orderId FK
+        ObjectId studentId FK
+        Number amount "Integer Paise"
+        String paymentMode "PREPAID | PAY_AFTER_DELIVERY"
+        String status "11 Payment States"
+        String gatewayProvider "RAZORPAY | MOCK | NONE"
+        String gatewayOrderId
+        String gatewayPaymentId
+        Number amountRefundedPaise
+        Number amountRefundReservedPaise
+        String reconciliationStatus
+        String idempotencyKey UK
+    }
+
+    MINUTE_MAN_WEBHOOK_EVENT {
+        ObjectId _id PK
+        String provider "Compound UK with eventId"
+        String eventId
+        String eventType
+        Boolean signatureVerified
+        String processingStatus
+        ObjectId relatedPaymentId FK
+        ObjectId relatedOrderId FK
+    }
+
+    MINUTE_MAN_COLLECTION {
+        ObjectId _id PK
+        ObjectId orderId FK "Partial UK when CONFIRMED"
+        ObjectId paymentId FK
+        ObjectId studentId FK
+        ObjectId partnerId FK
+        Number amountPaise "Integer Paise >= 1"
+        String collectionMethod "CASH | UPI_DIRECT"
+        String collectionStatus "7 States"
+        String studentConfirmationStatus
+        Number amountRefundedPaise
+        Number amountRefundReservedPaise
+        String idempotencyKey UK
+    }
+
+    MINUTE_MAN_REFUND {
+        ObjectId _id PK
+        String refundId UK
+        ObjectId orderId FK
+        ObjectId paymentId FK
+        ObjectId collectionId FK
+        ObjectId studentId FK
+        Number amountPaise "Integer Paise >= 1"
+        String refundMethod "RAZORPAY | CASH | UPI_DIRECT | MANUAL"
+        String refundStatus "8 States"
+        String idempotencyKey UK
+    }
+
+    MINUTE_MAN_EARNING {
+        ObjectId _id PK
+        ObjectId partnerId FK
+        ObjectId orderId UK "Strict 1 Earning per Order"
+        Number amount "Integer Paise (1500)"
+        Number amountPaise "Integer Paise"
+        String earningStatus "PENDING | ELIGIBLE | ON_HOLD | ALLOCATED | SETTLED | REVERSED"
+        String payoutStatus "UNPAID | PROCESSING | PAID"
+        ObjectId settlementBatchId FK
+        Date eligibleAt
+        Date settledAt
+    }
+
+    MINUTE_MAN_SETTLEMENT_BATCH {
+        ObjectId _id PK
+        String batchId UK
+        ObjectId partnerId FK "Compound UK with periodStart/End"
+        Date periodStart "Mon 00:00:00 IST"
+        Date periodEnd "Sun 23:59:59 IST"
+        Number totalEligibleEarningsPaise
+        Number adjustmentsPaise
+        Number netPayablePaise
+        Number earningCount
+        String batchStatus "Immutable once APPROVED/PAID"
+        String payoutMethod "BANK | UPI_MANUAL | CASH_MANUAL"
+        String payoutReference
+    }
+
+    MINUTE_MAN_SETTLEMENT_CONFIG {
+        ObjectId _id PK
+        String configKey UK "DEFAULT_SETTLEMENT_CONFIG"
+        String periodType "WEEKLY"
+        String timezone "Asia/Kolkata"
+        Number periodStartDay "1 (Monday)"
+        Number periodEndDay "0 (Sunday)"
+        Boolean isConfirmed
+        Boolean autoApproval "false"
+        Number minimumSettlementPaise
+    }
+
+    MINUTE_MAN_RECONCILIATION {
+        ObjectId _id PK
+        String reconciliationId UK
+        String reconciliationType "GATEWAY | COLLECTION | REFUND"
+        ObjectId internalPaymentId FK
+        ObjectId orderId FK
+        ObjectId collectionId FK
+        ObjectId internalRefundId FK
+        Number internalAmountPaise
+        Number gatewayAmountPaise
+        Number differencePaise
+        String reconciliationStatus
+        String discrepancyType
+    }
+
+    MINUTE_MAN_TX_HEALTHCHECK {
+        ObjectId _id PK
+        String probeId "Canary Tx Rollback Probe"
+        Date probeAt
+        String purpose
+    }
+
+    MINUTE_MAN_ORDER ||--o{ MINUTE_MAN_PAYMENT : "records prepaid/settled tx"
+    MINUTE_MAN_PAYMENT |o--o{ MINUTE_MAN_WEBHOOK_EVENT : "deduplicates events"
+    MINUTE_MAN_ORDER ||--o{ MINUTE_MAN_COLLECTION : "tracks offline cash/UPI"
+    MINUTE_MAN_PARTNER ||--o{ MINUTE_MAN_COLLECTION : "submits collection"
+    MINUTE_MAN_PAYMENT |o--o{ MINUTE_MAN_COLLECTION : "links confirmed sync"
+    MINUTE_MAN_ORDER ||--o{ MINUTE_MAN_REFUND : "initiates refund"
+    MINUTE_MAN_PAYMENT ||--o{ MINUTE_MAN_REFUND : "attributes prepaid refund"
+    MINUTE_MAN_COLLECTION |o--o{ MINUTE_MAN_REFUND : "attributes offline refund"
+    MINUTE_MAN_ORDER ||--o| MINUTE_MAN_EARNING : "accrues 1500 paise on OTP"
+    MINUTE_MAN_PARTNER ||--o{ MINUTE_MAN_EARNING : "accumulates earnings"
+    MINUTE_MAN_SETTLEMENT_BATCH |o--o{ MINUTE_MAN_EARNING : "allocates into weekly batch"
+    MINUTE_MAN_PARTNER ||--o{ MINUTE_MAN_SETTLEMENT_BATCH : "receives manual payout"
+    MINUTE_MAN_PAYMENT |o--o{ MINUTE_MAN_RECONCILIATION : "audits gateway parity"
+    MINUTE_MAN_COLLECTION |o--o{ MINUTE_MAN_RECONCILIATION : "audits offline parity"
+    MINUTE_MAN_REFUND |o--o{ MINUTE_MAN_RECONCILIATION : "audits refund parity"

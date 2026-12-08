@@ -1,13 +1,8 @@
 import { Link, useLocation } from 'react-router-dom';
 import BrandMark from '../common/BrandMark';
+import { useAuth } from '../../hooks/useAuth';
 import { useCart } from '../../hooks/useCart';
 import { useMinuteManCart } from '../../context/MinuteManCartContext';
-
-const LINKS = [
-  { to: '/student/shops', label: 'Kitchens' },
-  { to: '/minuteman', label: 'Minute Man' },
-  { to: '/minuteman/partner/apply', label: 'Deliver with us' },
-];
 
 const LEGAL = [
   { to: '/privacy-policy', label: 'Privacy' },
@@ -21,10 +16,20 @@ const linkClass =
 
 const Footer = () => {
   const { pathname } = useLocation();
+  const { user } = useAuth();
   const { cartCount } = useCart();
   const { cartCount: mmCount } = useMinuteManCart();
-  const isStaffArea = pathname.startsWith('/admin') || pathname.startsWith('/vendor');
+  const isPartnerPortal = pathname === '/admin' || pathname === '/admin/partner';
+  const isStaffArea = !isPartnerPortal && (pathname.startsWith('/admin') || pathname.startsWith('/vendor'));
+  const isAdmin = ['ADMIN', 'MASTER_ADMIN'].includes(user?.role);
   const year = new Date().getFullYear();
+
+  const links = [
+    { to: '/student/shops', label: 'Kitchens' },
+    { to: '/minuteman', label: 'Minute Man' },
+    { to: isAdmin ? '/admin' : '/login?role=admin', label: 'Become a partner' },
+    { to: '/minuteman/partner/apply', label: 'Deliver with us' },
+  ];
 
   const hasMinuteManBar = pathname === '/minuteman' && mmCount > 0;
   const hasKitchenBar = pathname.startsWith('/student/shop') && cartCount > 0;
@@ -39,7 +44,7 @@ const Footer = () => {
               <BrandMark size="sm" />
             </Link>
             <nav aria-label="Explore" className="flex flex-wrap gap-x-6 sm:gap-x-7 gap-y-1 font-medium text-[#484848]">
-              {LINKS.map((link) => (
+              {links.map((link) => (
                 <Link key={link.label} to={link.to} className={linkClass}>
                   {link.label}
                 </Link>

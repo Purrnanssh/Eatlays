@@ -1,0 +1,162 @@
+erDiagram
+    MINUTE_MAN_LOCATION {
+        ObjectId _id PK
+        String locationId UK "5 Fulfilment Hubs"
+        String name
+        String address
+        Boolean isActive
+        Boolean isInventoryReady
+    }
+
+    MINUTE_MAN_HOSTEL {
+        ObjectId _id PK
+        String hostelId UK "BH-1..13, GH-1..12, UNI-APT-1"
+        String name
+        String category "BOYS | GIRLS | UNIVERSITY_APARTMENT"
+        Array residentTypes
+        ObjectId inventoryLocationId FK
+        Boolean isActive
+    }
+
+    MINUTE_MAN_BLOCK {
+        ObjectId _id PK
+        String blockId UK "66 Blocks"
+        ObjectId hostelId FK
+        String name
+        ObjectId inventoryLocationId FK
+        Boolean isDeliveryEligible
+    }
+
+    MINUTE_MAN_CATEGORY {
+        ObjectId _id PK
+        String name UK "16 Active Aisles"
+        String slug
+        Number displayOrder
+        Boolean isActive
+    }
+
+    MINUTE_MAN_PRODUCT {
+        ObjectId _id PK
+        String productId UK "148 SKUs"
+        String name
+        ObjectId categoryId FK
+        Number sellingPrice "Integer Paise"
+        Number mrp "Integer Paise"
+        Number purchaseCost "Integer Paise"
+        Boolean isActive
+    }
+
+    MINUTE_MAN_INVENTORY {
+        ObjectId _id PK
+        ObjectId locationId FK "Compound UK with productId"
+        ObjectId productId FK
+        Number currentStock
+        Number reservedStock
+        Number lowStockThreshold
+        String stockStatus "IN_STOCK | LOW_STOCK | OUT_OF_STOCK"
+    }
+
+    MINUTE_MAN_INVENTORY_TX {
+        ObjectId _id PK
+        ObjectId locationId FK
+        ObjectId productId FK
+        String type "PURCHASE | RESERVATION | DEDUCTION | EXPIRY"
+        Number quantity
+        Number balanceBefore
+        Number balanceAfter
+        ObjectId referenceOrderId FK
+        String idempotencyKey UK
+        Number unitCostPaise
+    }
+
+    MINUTE_MAN_FAILED_COMP {
+        ObjectId _id PK
+        String operationType "ROLLBACK | RELEASE | RESTORE"
+        ObjectId locationId FK
+        ObjectId productId FK
+        ObjectId referenceOrderId FK
+        Number retryAttempts
+        String status "PENDING_RETRY | RESOLVED | MANUAL"
+    }
+
+    MINUTE_MAN_ORDER {
+        ObjectId _id PK
+        String orderNumber UK
+        ObjectId studentId FK
+        ObjectId hostelId FK
+        ObjectId blockId FK
+        ObjectId inventoryLocationId FK
+        ObjectId assignedPartnerId FK
+        Number subtotal "Integer Paise"
+        Number deliveryFee "1000 Paise Default"
+        Number total "Integer Paise"
+        String reservationStatus "ACTIVE | FULFILLED | CANCELLED | EXPIRED"
+        Date reservationExpiresAt
+        String paymentMode "PREPAID | PAY_AFTER_DELIVERY"
+        String paymentStatus
+        String orderStatus "16 Lifecycle States"
+        String deliveryOtp "4-Digit Handover PIN"
+        String idempotencyKey "Compound UK with studentId"
+    }
+
+    MINUTE_MAN_PARTNER {
+        ObjectId _id PK
+        ObjectId userId UK
+        String partnerId UK
+        ObjectId hostelId FK
+        ObjectId primaryBlockId FK
+        ObjectId locationId FK
+        String verificationStatus "PENDING | APPROVED | REJECTED | SUSPENDED"
+        Boolean isOnline
+        Number maxActiveOrders "Default 2"
+        Number currentActiveOrders
+        Number deliveryPayoutPaise "Default 1500"
+    }
+
+    MINUTE_MAN_ASSIGNMENT {
+        ObjectId _id PK
+        ObjectId orderId FK
+        String attemptWave "PRIMARY_BLOCK | HOSTEL_FALLBACK | MANUAL_ADMIN"
+        Array targetedPartnerIds
+        Date waveExpiresAt
+        String status "PENDING | ACCEPTED | REJECTED_ALL | TIMED_OUT"
+        ObjectId acceptedByPartnerId FK
+    }
+
+    MINUTE_MAN_NOTIFICATION {
+        ObjectId _id PK
+        ObjectId recipientUserId FK
+        ObjectId recipientPartnerId FK
+        String type "NEW_ORDER | FALLBACK | STATUS | REMINDER"
+        ObjectId referenceOrderId FK
+        Boolean isRead
+    }
+
+    MINUTE_MAN_SETTING {
+        ObjectId _id PK
+        Boolean isServiceEnabled
+        Number defaultDeliveryFee "1000 Paise"
+        Number defaultPartnerPayout "1500 Paise"
+        Number primaryAcceptanceWindowSeconds "15s"
+        Number fallbackAcceptanceWindowSeconds "30s"
+        Number maxPayAfterDeliveryOrderValue "30000 Paise"
+        Number reservationExpiryMinutes "15m"
+    }
+
+    MINUTE_MAN_LOCATION ||--o{ MINUTE_MAN_HOSTEL : "serves"
+    MINUTE_MAN_HOSTEL ||--o{ MINUTE_MAN_BLOCK : "contains"
+    MINUTE_MAN_LOCATION ||--o{ MINUTE_MAN_INVENTORY : "holds stock"
+    MINUTE_MAN_CATEGORY ||--o{ MINUTE_MAN_PRODUCT : "classifies"
+    MINUTE_MAN_PRODUCT ||--o{ MINUTE_MAN_INVENTORY : "tracked per hub"
+    MINUTE_MAN_INVENTORY ||--o{ MINUTE_MAN_INVENTORY_TX : "audits movements"
+    MINUTE_MAN_ORDER ||--o{ MINUTE_MAN_INVENTORY_TX : "triggers reserve/deduct"
+    MINUTE_MAN_ORDER |o--o{ MINUTE_MAN_FAILED_COMP : "logs rollback retries"
+    MINUTE_MAN_HOSTEL ||--o{ MINUTE_MAN_ORDER : "destination hostel"
+    MINUTE_MAN_BLOCK ||--o{ MINUTE_MAN_ORDER : "destination block"
+    MINUTE_MAN_HOSTEL ||--o{ MINUTE_MAN_PARTNER : "assigns hostel"
+    MINUTE_MAN_BLOCK ||--o{ MINUTE_MAN_PARTNER : "assigns primary block"
+    MINUTE_MAN_PARTNER |o--o{ MINUTE_MAN_ORDER : "delivers"
+    MINUTE_MAN_ORDER ||--o{ MINUTE_MAN_ASSIGNMENT : "dispatches waves"
+    MINUTE_MAN_PARTNER |o--o{ MINUTE_MAN_ASSIGNMENT : "accepts"
+    MINUTE_MAN_ORDER |o--o{ MINUTE_MAN_NOTIFICATION : "notifies"
+    MINUTE_MAN_PARTNER |o--o{ MINUTE_MAN_NOTIFICATION : "receives alerts"

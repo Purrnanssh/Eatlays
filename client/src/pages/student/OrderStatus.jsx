@@ -11,6 +11,7 @@ import {
   Store,
   ArrowLeft,
 } from 'lucide-react';
+import { DEMO_PAST_ORDERS, createDemoActiveOrder } from '../../data/demoAccounts';
 
 const OrderStatus = () => {
   const { orderId } = useParams();
@@ -23,6 +24,16 @@ const OrderStatus = () => {
     async (showRefresh = false) => {
       if (showRefresh) setIsRefreshing(true);
       setFetchError('');
+
+      if (String(orderId || '').startsWith('demo-')) {
+        const demoOrders = [createDemoActiveOrder(), ...DEMO_PAST_ORDERS];
+        const found = demoOrders.find((item) => item._id === orderId) || demoOrders[0];
+        setOrder(found);
+        setLoading(false);
+        setIsRefreshing(false);
+        return;
+      }
+
       try {
         const { data } = await axios.get(`/api/orders/${orderId}`);
         if (data) {

@@ -1,0 +1,71 @@
+flowchart TB
+    %% External Entities
+    ST["Student / Customer"]
+    VN["Restaurant / Vendor"]
+    DP["Delivery Partner"]
+    AD["Campus / Master Admin"]
+
+    %% Processes
+    P1(("1.0<br/>Auth, RBAC &<br/>DPDP Privacy"))
+    P2(("2.0<br/>Outlet & Menu<br/>Management"))
+    P3(("3.0<br/>Skip the Queue<br/>Order Processing"))
+    P4(("4.0<br/>Minute Man<br/>Catalogue & Stock"))
+    P5(("5.0<br/>Cart Validation &<br/>Idempotent Checkout"))
+    P6(("6.0<br/>3-Wave Delivery<br/>Allocation & Socket"))
+    P7(("7.0<br/>4-Digit OTP<br/>Verification & Deduct"))
+    P8(("8.0<br/>Financial Ledgers &<br/>Weekly Settlement"))
+    P9(("9.0<br/>Master Admin &<br/>Reconciliation"))
+
+    %% Data Stores
+    D1[("D1: Users &<br/>ConsentRecords")]
+    D2[("D2: Colleges, FoodCourts,<br/>Shops & MenuItems")]
+    D3[("D3: Skip the Queue<br/>Orders")]
+    D4[("D4: Hostels, Blocks, Hubs,<br/>Products & Inventories")]
+    D5[("D5: MM Orders, Partners,<br/>Assignments & Notifs")]
+    D6[("D6: Payments, Collections,<br/>Refunds, Earnings & Batches")]
+
+    %% Flows
+    ST <-->|"Credentials / JWT & Consent"| P1
+    VN <-->|"Credentials / JWT"| P1
+    DP <-->|"Credentials / JWT"| P1
+    AD <-->|"Credentials / JWT"| P1
+    P1 <-->|"Verify tokenVersion / Role"| D1
+
+    VN <-->|"Menu CRUD / Outlet Toggle"| P2
+    P2 <-->|"Shop.vendorId Scoped"| D2
+    ST -->|"Browse Menus & Order"| P3
+    D2 -->|"Authoritative Prices"| P3
+    P3 <-->|"Atomic 409 State Machine"| D3
+    VN <-->|"Accept / Prepare / Ready / Complete"| P3
+
+    AD <-->|"Manage Hubs / Stock-In / Adjust"| P4
+    P4 <-->|"Atomic Stock & Tx Log"| D4
+    ST -->|"Select Hostel/Block & Cart"| P5
+    D4 -->|"Live Available Stock & Paise Price"| P5
+    P5 -->|"Reserve Stock & Create Order"| D4
+    P5 -->|"Persist Order & 4-Digit OTP"| D5
+
+    D5 -->|"PLACED Order Event"| P6
+    P6 <-->|"Wave 1/2/3 & Notifications"| D5
+    P6 <-->|"Socket Ping / Accept / Reject"| DP
+    P6 -->|"Manual Dispatch Alert"| AD
+
+    DP -->|"Submit 4-Digit OTP"| P7
+    ST -.->|"Verbal Handover OTP"| DP
+    P7 <-->|"Verify OTP & Mark DELIVERED"| D5
+    P7 -->|"Fulfillment Deduction"| D4
+    P7 -->|"Accrue 1500 Paise Earning"| P8
+
+    P5 -.->|"Demo / Prepaid Payment"| P8
+    DP -.->|"Offline Cash/UPI Collection"| P8
+    P8 <-->|"Separate Ledgers & Weekly Batch"| D6
+    AD <-->|"Read-Only 6-Ledger Overview,<br/>Approve Batch, Record Payout"| P9
+    P9 <-->|"Audit & Reconciliation"| D6
+    P9 <-->|"Operational Oversight"| D5
+
+    classDef entity fill:#1E3A5F,stroke:#0F172A,color:#FFFFFF,font-weight:bold
+    classDef proc fill:#EFF6FF,stroke:#1D4ED8,stroke-width:1.6px,color:#0F172A,font-weight:bold
+    classDef store fill:#F8FAFC,stroke:#475569,stroke-width:1.4px,color:#0F172A
+    class ST,VN,DP,AD entity
+    class P1,P2,P3,P4,P5,P6,P7,P8,P9 proc
+    class D1,D2,D3,D4,D5,D6 store

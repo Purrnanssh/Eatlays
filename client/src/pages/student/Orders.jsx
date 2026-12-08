@@ -2,16 +2,26 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
 import { Clock, Store, ChevronRight, Package, ArrowLeft } from 'lucide-react';
+import { useAuth } from '../../hooks/useAuth';
+import { DEMO_PAST_ORDERS, createDemoActiveOrder } from '../../data/demoAccounts';
 
 const Orders = () => {
-  const [orders, setOrders] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const { user } = useAuth();
+  const isDemo = Boolean(user?.isDemoAccount);
+  const [orders, setOrders] = useState(() =>
+    isDemo ? [createDemoActiveOrder(), ...DEMO_PAST_ORDERS] : []
+  );
+  const [loading, setLoading] = useState(() => !isDemo);
 
   useEffect(() => {
+    if (isDemo) {
+      return undefined;
+    }
+
     const fetchOrders = async () => {
       try {
         const { data } = await axios.get('/api/orders/my-orders');
-        setOrders(data);
+        setOrders(Array.isArray(data) ? data : []);
       } catch (error) {
         console.error('Error fetching orders', error);
       } finally {
@@ -21,7 +31,7 @@ const Orders = () => {
     fetchOrders();
     const interval = setInterval(fetchOrders, 10000);
     return () => clearInterval(interval);
-  }, []);
+  }, [isDemo]);
 
   if (loading) {
     return (
@@ -123,7 +133,11 @@ const Orders = () => {
                       </div>
 
                       <Link
-                        to={`/student/order/${order._id}`}
+                        to={
+                          String(order._id || '').startsWith('demo-preparing')
+                            ? '/student/order-status'
+                            : `/student/order/${order._id}`
+                        }
                         className="btn-primary w-full md:w-auto px-5 py-2.5 text-[13px] shrink-0"
                       >
                         Track order <ChevronRight className="w-4 h-4" />

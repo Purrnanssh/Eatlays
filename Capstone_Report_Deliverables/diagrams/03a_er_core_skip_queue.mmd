@@ -1,0 +1,96 @@
+erDiagram
+    COLLEGE {
+        ObjectId _id PK
+        String name
+        String location
+    }
+
+    FOOD_COURT {
+        ObjectId _id PK
+        String name
+        ObjectId collegeId FK
+        String status "OPEN | CLOSED"
+    }
+
+    USER {
+        ObjectId _id PK
+        String name
+        String email UK
+        String password "bcrypt hash"
+        String role "7 canonical roles"
+        Boolean isActive
+        Number tokenVersion
+        ObjectId collegeId FK
+        ObjectId outletId FK
+        String registrationNumber UK
+        String teacherUID UK
+        ObjectId residentialHostelId FK
+        ObjectId residentialBlockId FK
+        String residentialRoomNumber
+        Object privacyPreferences
+    }
+
+    CONSENT_RECORD {
+        ObjectId _id PK
+        ObjectId userId FK
+        String consentType
+        String status "GRANTED | DECLINED | WITHDRAWN"
+        String policyVersion
+        String source
+        String ipAddress
+        Date timestamp
+    }
+
+    SHOP {
+        ObjectId _id PK
+        String name
+        String slug UK
+        ObjectId collegeId FK
+        ObjectId foodCourtId FK
+        ObjectId vendorId FK
+        String seedKey UK
+        Boolean isSeedManaged
+        Boolean isActive
+        Boolean isOpen
+        Number estimatedPreparationTime
+    }
+
+    MENU_ITEM {
+        ObjectId _id PK
+        ObjectId shopId FK
+        String name
+        Number price "INR Rupees"
+        String category
+        Boolean isAvailable
+        String seedKey "Partial UK with shopId"
+        Boolean isSeedManaged
+    }
+
+    ORDER {
+        ObjectId _id PK
+        String orderNumber UK
+        ObjectId studentId FK
+        ObjectId shopId FK
+        ObjectId foodCourtId FK
+        ObjectId collegeId FK
+        String orderType "TAKEAWAY | DINE_IN"
+        Number subtotal "INR Rupees"
+        Number total "INR Rupees"
+        String paymentMethod "CASH | DEMO_UPI | DEMO_CARD"
+        String paymentStatus "PENDING | PAID | FAILED"
+        Boolean isDemoPayment
+        String status "PENDING to COMPLETED"
+        Array items "Embedded orderItemSchema[]"
+    }
+
+    COLLEGE ||--o{ FOOD_COURT : "hosts"
+    COLLEGE ||--o{ USER : "affiliates"
+    COLLEGE ||--o{ SHOP : "contains"
+    FOOD_COURT ||--o{ SHOP : "houses"
+    USER ||--o{ CONSENT_RECORD : "records DPDP audit"
+    USER |o--o{ SHOP : "owns as vendorId"
+    SHOP ||--o{ MENU_ITEM : "offers"
+    USER ||--o{ ORDER : "places as studentId"
+    SHOP ||--o{ ORDER : "fulfills"
+    FOOD_COURT ||--o{ ORDER : "scopes"
+    MENU_ITEM ||--o{ ORDER : "referenced in items[]"

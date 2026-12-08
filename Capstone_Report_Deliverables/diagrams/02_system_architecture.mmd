@@ -1,0 +1,59 @@
+flowchart TB
+    subgraph L1["1. Presentation Layer — React 19 + Vite 8 + Tailwind CSS 3.4"]
+        direction LR
+        UI1["Student Portal<br/>Home, Kitchens, Menu, MinuteMan"]
+        UI2["Vendor Console<br/>Multi-Outlet, Queue, Menu CRUD"]
+        UI3["Partner Console<br/>Availability, Alerts, OTP, Earnings"]
+        UI4["Admin & Financial Suite<br/>Hostels, Stock, 6-Ledger Read-Only"]
+        CTX["State & Realtime<br/>Auth, Cart, MMCart, Socket.IO"]
+    end
+
+    subgraph L2["2. Edge Proxy, API & Real-Time Transport Layer"]
+        direction LR
+        VCL["Vercel Frontend Edge<br/>SPA Fallback + /api/* Proxy"]
+        HTTP["Express 5 REST API<br/>(Node.js HTTP / Render)"]
+        WS["Socket.IO 4 Server<br/>JWT Auth + Role/Hostel Rooms"]
+        VCL -->|"Proxy /api/*"| HTTP
+    end
+
+    subgraph L3["3. Security, RBAC & Guard Middleware Layer"]
+        direction LR
+        MW1["protect Middleware<br/>JWT + DB tokenVersion + 503"]
+        MW2["7-Role RBAC Guards<br/>Vendor / Partner / Admin / Master"]
+        MW3["Input & Policy Guards<br/>rawBody HMAC, Multer, seedGuard"]
+    end
+
+    subgraph L4["4. Modular Domain Services & Background Worker Layer"]
+        direction LR
+        M1["Skip the Queue<br/>Shops, Menus, 409 Orders"]
+        M2["Minute Man Core<br/>3-Wave Alloc, $expr Stock, 30s Worker"]
+        M3["Financial & Settlements<br/>6 Ledgers, Weekly IST Tx Batches"]
+        M4["Cross-Cutting Services<br/>DemoPay Adapter, Overview, DPDP"]
+    end
+
+    subgraph L5["5. Data Access, MongoDB Persistence & Gateway Layer"]
+        direction LR
+        ODM["Mongoose 9 ODM<br/>bufferCommands: false"]
+        DB1[("Core & Skip Queue<br/>7 Collections")]
+        DB2[("Minute Man Ops<br/>13 Collections")]
+        DB3[("Minute Man Finance<br/>9 Collections")]
+        EXT["GatewayFactory<br/>Mock Active; Live Razorpay Off"]
+    end
+
+    UI1 & UI2 & UI3 & UI4 --> CTX
+    CTX -->|"HTTPS JSON (60s)"| VCL
+    CTX <-->|"WebSocket + JWT"| WS
+    HTTP --> MW1 & MW2 & MW3
+    WS --> MW1
+    MW1 & MW2 & MW3 --> M1 & M2 & M3 & M4
+    M2 <-->|"Socket Events"| WS
+    M1 & M2 & M3 & M4 --> ODM
+    ODM --> DB1 & DB2 & DB3
+    M3 & M4 -.->|"BaseGateway"| EXT
+
+    classDef box fill:#FFFFFF,stroke:#1E3A5F,stroke-width:1.4px,color:#0F172A
+    classDef db fill:#EFF6FF,stroke:#1D4ED8,stroke-width:1.5px,color:#1E3A8A
+    classDef ext fill:#FFFBEB,stroke:#B45309,stroke-dasharray:5 5,color:#78350F
+    class UI1,UI2,UI3,UI4,CTX,VCL,HTTP,WS,MW1,MW2,MW3,M1,M2,M3,M4,ODM box
+    class DB1,DB2,DB3 db
+    class EXT ext

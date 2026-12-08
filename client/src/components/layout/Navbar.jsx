@@ -106,8 +106,8 @@ const AccountMenu = ({ user, onLogout }) => {
               </MenuItem>
               <MenuItem to="/login">Log in</MenuItem>
               <Divider />
+              <MenuItem to="/login?role=admin">Become an EatLays partner</MenuItem>
               <MenuItem to="/minuteman/partner/apply">Deliver with Minute Man</MenuItem>
-              <MenuItem to="/login">Kitchen partner login</MenuItem>
             </>
           )}
 
@@ -121,10 +121,13 @@ const AccountMenu = ({ user, onLogout }) => {
 
               {isStudentFacing && (
                 <>
+                  <MenuItem to="/student/order-status" strong>
+                    Live order status
+                  </MenuItem>
                   <MenuItem to="/student/orders" strong>
                     Kitchen orders
                   </MenuItem>
-                  <MenuItem to="/minuteman/orders" strong>
+                  <MenuItem to="/minuteman/orders">
                     Minute Man orders
                   </MenuItem>
                   <MenuItem to="/student/cart">Pre-order tray</MenuItem>
@@ -142,7 +145,10 @@ const AccountMenu = ({ user, onLogout }) => {
               {isAdmin && (
                 <>
                   <MenuItem to="/admin" strong>
-                    Admin console
+                    Become a partner portal
+                  </MenuItem>
+                  <MenuItem to="/admin/console">
+                    Operations console
                   </MenuItem>
                   {user.role === 'MASTER_ADMIN' && <MenuItem to="/admin/financial">Financial operations</MenuItem>}
                 </>
@@ -203,6 +209,17 @@ const Navbar = () => {
   // and render the single subtle bottom hairline themselves.
   const hasDockedSubheader = pathname.startsWith('/student/shop/');
   const [scrolled, setScrolled] = useState(false);
+  const [liveOrderStatus, setLiveOrderStatus] = useState('PREPARING');
+
+  useEffect(() => {
+    const onStatusChange = (e) => {
+      if (typeof e?.detail === 'string' && e.detail) {
+        setLiveOrderStatus(e.detail);
+      }
+    };
+    window.addEventListener('eatlays:demo-order-status', onStatusChange);
+    return () => window.removeEventListener('eatlays:demo-order-status', onStatusChange);
+  }, []);
 
   const isAdmin = ADMIN_ROLES.includes(user?.role);
   const isVendor = user?.role === 'VENDOR';
@@ -264,7 +281,56 @@ const Navbar = () => {
               </div>
             )}
 
-            <div className="flex items-center justify-end gap-1 md:flex-1 md:basis-0">
+            <div className="flex items-center justify-end gap-1.5 md:flex-1 md:basis-0">
+              {user && isStudentFacing && (
+                <Link
+                  to="/student/order-status"
+                  aria-label={`Order status: ${liveOrderStatus}`}
+                  className={`inline-flex items-center gap-2 h-10 px-3.5 rounded-full text-[13px] font-semibold whitespace-nowrap transition-colors focus-ring ${
+                    pathname === '/student/order-status'
+                      ? 'bg-[#222222] text-white'
+                      : 'bg-[#F3F3F3] text-[#222222] hover:bg-[#EAEAEA]'
+                  }`}
+                >
+                  {liveOrderStatus !== 'COMPLETED' && (
+                    <span
+                      aria-hidden="true"
+                      className={`h-[7px] w-[7px] rounded-full shrink-0 ${
+                        liveOrderStatus === 'READY'
+                          ? pathname === '/student/order-status'
+                            ? 'bg-[#4ADE80]'
+                            : 'bg-[#16A34A]'
+                          : 'bg-[#E23744]'
+                      }`}
+                    />
+                  )}
+                  <span>
+                    {liveOrderStatus === 'READY'
+                      ? 'Ready'
+                      : liveOrderStatus === 'COMPLETED'
+                      ? 'Collected'
+                      : liveOrderStatus === 'PENDING'
+                      ? 'Placed'
+                      : liveOrderStatus === 'ACCEPTED'
+                      ? 'Accepted'
+                      : 'Preparing'}
+                  </span>
+                </Link>
+              )}
+
+              {user && isAdmin && (
+                <Link
+                  to="/admin"
+                  className={`inline-flex items-center h-10 px-3.5 rounded-full text-[13px] font-semibold whitespace-nowrap transition-colors focus-ring ${
+                    pathname === '/admin' || pathname === '/admin/partner'
+                      ? 'bg-[#222222] text-white'
+                      : 'bg-[#F7F7F7] text-[#222222] border border-[#EBEBEB] hover:bg-[#EBEBEB]'
+                  }`}
+                >
+                  Partner portal
+                </Link>
+              )}
+
               {isStudentFacing && (
                 <Link
                   key={onMinuteMan ? 'mm-bag' : 'kitchen-bag'}

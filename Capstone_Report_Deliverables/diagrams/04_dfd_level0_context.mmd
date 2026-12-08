@@ -1,0 +1,34 @@
+flowchart LR
+    ST["Student / Customer<br/>(External Entity)"]
+    VN["Restaurant / Vendor<br/>(External Entity)"]
+    DP["Delivery Partner<br/>(External Entity)"]
+    AD["Campus & Master Admin<br/>(External Entity)"]
+    DB[("MongoDB / Atlas<br/>(29 Collections)")]
+    GW["Razorpay / Mock Gateway<br/>(Mock Active; Live Disabled)"]
+
+    SYS(("0.0<br/>EatLays Unified<br/>Campus Ordering &<br/>Delivery Platform"))
+
+    ST -->|"Registration, Login, DPDP Consent,<br/>Food/Grocery Orders, Hostel Selection,<br/>Demo Payment, 4-Digit OTP"| SYS
+    SYS -->|"JWT Session, Live Menus, 148-SKU Stock,<br/>Pickup PIN, Delivery OTP, Order Status,<br/>Socket Updates, DPDP Data Export"| ST
+
+    VN -->|"Login, Menu CRUD, Outlet Open/Close,<br/>Order Status Updates (Accept/Prep/Ready)"| SYS
+    SYS -->|"Owned Outlet Queue, Persisted SKUs,<br/>Atomic 409 Conflict Alerts, Revenue KPIs"| VN
+
+    DP -->|"Partner Application, Availability Toggle,<br/>Wave Accept/Reject, Delivery OTP Verify,<br/>Offline Collection Submission"| SYS
+    SYS -->|"Real-Time Socket Assignment Waves,<br/>Active Delivery Details (OTP Stripped),<br/>1500 Paise Earnings & Weekly Settlements"| DP
+
+    AD -->|"Hostel/Hub/Inventory/Partner Mgmt,<br/>Manual Dispatch, Settlement Approval,<br/>Manual Payout Reference Recording"| SYS
+    SYS -->|"Operational Dashboards, Unassigned Alerts,<br/>6-Ledger Read-Only Financial Overview,<br/>Reconciliation & Audit Trails"| AD
+
+    SYS <-->|"Mongoose 9 CRUD, Atomic $expr Updates,<br/>Replica-Set Transactions, Audit Ledgers"| DB
+    SYS -.->|"Prepaid Order Create, Signature Verify,<br/>Refund Request, Webhook Events"| GW
+    GW -.->|"Payment Verification, Refund Status,<br/>HMAC-SHA256 Webhooks"| SYS
+
+    classDef entity fill:#1E3A5F,stroke:#0F172A,color:#FFFFFF,font-weight:bold
+    classDef proc fill:#EFF6FF,stroke:#1D4ED8,stroke-width:2.5px,color:#0F172A,font-weight:bold
+    classDef store fill:#F1F5F9,stroke:#334155,stroke-width:1.5px,color:#0F172A
+    classDef ext fill:#FFFBEB,stroke:#B45309,stroke-dasharray:5 5,color:#78350F
+    class ST,VN,DP,AD entity
+    class SYS proc
+    class DB store
+    class GW ext

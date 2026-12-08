@@ -1,0 +1,62 @@
+flowchart TD
+    ST["Student<br/>(Authenticated User)"]
+    DP["Approved Delivery Partner<br/>(Online, Same Hostel)"]
+    MA["Master Administrator<br/>(MASTER_ADMIN)"]
+
+    P51(("5.1<br/>Check IdempotencyKey &<br/>PAD Debt Lockout"))
+    P52(("5.2<br/>Compute Paise Total &<br/>Atomic $expr Stock Reserve"))
+    P53(("5.3<br/>ReservationExpiryWorker<br/>(30s Poll / 15m TTL)"))
+    P61(("6.1<br/>Wave 1: PRIMARY_BLOCK<br/>(15s Socket + Persisted Notif)"))
+    P62(("6.2<br/>Wave 2: HOSTEL_FALLBACK<br/>(30s Same Hostel, Excl. Rejects)"))
+    P63(("6.3<br/>Wave 3: MANUAL_ADMIN<br/>(role:admin Alert & Dispatch)"))
+    P64(("6.4<br/>Concurrency-Safe Accept<br/>(Atomic findOneAndUpdate)"))
+    P71(("7.1<br/>4-Digit OTP Handover<br/>& Fulfillment Deduction"))
+    P81(("8.1<br/>Accrue MinuteManEarning<br/>(1500 Paise, Unique orderId)"))
+    P82(("8.2<br/>Weekly Settlement Batch<br/>Mon 00:00–Sun 23:59:59 IST"))
+    P83(("8.3<br/>Immutable Approval &<br/>Manual Payout Reference"))
+
+    D_INV[("MinuteManInventory &<br/>InventoryTransactions")]
+    D_ORD[("MinuteManOrder &<br/>MinuteManAssignment")]
+    D_EARN[("MinuteManEarning<br/>(Partner Ledger)")]
+    D_BATCH[("MinuteManSettlementBatch<br/>(Replica-Set Tx)")]
+
+    ST -->|"POST /api/minuteman/orders<br/>+ idempotencyKey"| P51
+    P51 -->|"Replay Existing (200)"| ST
+    P51 -->|"New Valid Request"| P52
+    P52 <-->|"currentStock - reservedStock >= qty<br/>Rollback on Failure"| D_INV
+    P52 -->|"Save PLACED Order + 4-Digit OTP"| D_ORD
+
+    P53 -.->|"If Unclaimed > 15m:<br/>Atomic EXPIRED/CANCELLED"| D_ORD
+    P53 -.->|"Release Reserved Stock"| D_INV
+
+    D_ORD -->|"Trigger Allocation"| P61
+    P61 -->|"Timeout 15s / All Reject"| P62
+    P62 -->|"Timeout 30s / All Reject"| P63
+    P63 <-->|"Manual Assign"| MA
+
+    P61 & P62 -->|"Socket order:assignment_request"| DP
+    DP -->|"POST /partner/orders/:id/accept"| P64
+    P64 <-->|"assignedPartnerId: null Lock<br/>(409 on Race)"| D_ORD
+    P64 -->|"Emit order:assignment_claimed"| DP
+
+    DP -->|"Deliver & Submit Student 4-Digit OTP"| P71
+    ST -.->|"Provides 4-Digit OTP"| DP
+    P71 -->|"Deduct currentStock & reservedStock"| D_INV
+    P71 -->|"Mark DELIVERED (+ COMPLETED if PAID)"| D_ORD
+    P71 -->|"Verified Delivery Trigger"| P81
+
+    P81 -->|"ELIGIBLE, UNPAID (1500 Paise)"| D_EARN
+    D_EARN -->|"Confirmed Weekly Config"| P82
+    P82 -->|"Atomic Batch Create + ALLOCATED"| D_BATCH
+    MA -->|"Review, Approve & Record Manual Payout"| P83
+    P83 <-->|"APPROVED -> PAID (Immutable)"| D_BATCH
+    P83 -->|"Mark SETTLED / PAID"| D_EARN
+
+    classDef entity fill:#1E3A5F,stroke:#0F172A,color:#FFFFFF,font-weight:bold
+    classDef proc fill:#EFF6FF,stroke:#1D4ED8,stroke-width:1.5px,color:#0F172A
+    classDef warn fill:#FFFBEB,stroke:#B45309,stroke-width:1.5px,color:#78350F
+    classDef store fill:#F1F5F9,stroke:#334155,stroke-width:1.5px,color:#0F172A
+    class ST,DP,MA entity
+    class P51,P52,P61,P62,P64,P71,P81,P82,P83 proc
+    class P53,P63 warn
+    class D_INV,D_ORD,D_EARN,D_BATCH store

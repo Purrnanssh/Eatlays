@@ -17,6 +17,7 @@ const ShopDetails = lazy(() => import('./pages/student/ShopDetails'));
 const Cart = lazy(() => import('./pages/student/Cart'));
 const Checkout = lazy(() => import('./pages/student/Checkout'));
 const OrderStatus = lazy(() => import('./pages/student/OrderStatus'));
+const LiveOrderStatus = lazy(() => import('./pages/student/LiveOrderStatus'));
 const Orders = lazy(() => import('./pages/student/Orders'));
 
 // Vendor Pages
@@ -24,6 +25,7 @@ const VendorDashboard = lazy(() => import('./pages/vendor/VendorDashboard'));
 
 // Admin Pages
 const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
+const AdminPartnerPortal = lazy(() => import('./pages/admin/AdminPartnerPortal'));
 const FinancialDashboardPage = lazy(() => import('./pages/admin/FinancialDashboardPage'));
 
 // Legal & Privacy Pages
@@ -122,6 +124,7 @@ function App() {
             <Route path="/student/shop/:shopId" element={<ShopDetails />} />
             <Route path="/student/cart" element={<Cart />} />
             <Route path="/student/checkout" element={<Checkout />} />
+            <Route path="/student/order-status" element={<PrivateRoute role={['STUDENT', 'TEACHER', 'VISITOR', 'DELIVERY_PARTNER', 'ADMIN', 'MASTER_ADMIN']}><LiveOrderStatus /></PrivateRoute>} />
             <Route path="/student/order/:orderId" element={<OrderStatus />} />
             <Route path="/student/orders" element={<PrivateRoute role={['STUDENT', 'TEACHER', 'VISITOR', 'DELIVERY_PARTNER', 'ADMIN', 'MASTER_ADMIN']}><Orders /></PrivateRoute>} />
 
@@ -129,8 +132,9 @@ function App() {
             <Route path="/vendor" element={<PrivateRoute role={['VENDOR']}><VendorDashboard /></PrivateRoute>} />
             <Route path="/vendor/dashboard" element={<PrivateRoute role={['VENDOR']}><VendorDashboard /></PrivateRoute>} />
 
-            {/* Campus Admin & Unified Master Admin Console */}
-            <Route path="/admin" element={<PrivateRoute role={['ADMIN', 'MASTER_ADMIN']}><AdminDashboard /></PrivateRoute>} />
+            {/* Campus Admin Partner Portal & Operations Console */}
+            <Route path="/admin" element={<PrivateRoute role={['ADMIN', 'MASTER_ADMIN']}><AdminPartnerPortal /></PrivateRoute>} />
+            <Route path="/admin/partner" element={<PrivateRoute role={['ADMIN', 'MASTER_ADMIN']}><AdminPartnerPortal /></PrivateRoute>} />
             <Route path="/admin/console" element={<PrivateRoute role={['ADMIN', 'MASTER_ADMIN']}><AdminDashboard /></PrivateRoute>} />
 
             {/* Master Admin Financial Operations Console */}

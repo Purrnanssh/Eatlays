@@ -43,7 +43,7 @@ const Profile = () => {
   const fetchProfile = useCallback(async () => {
     try {
       const token = localStorage.getItem('eatlays_token');
-      if (token && !token.startsWith('demo-jwt')) {
+      if (token && !token.startsWith('demo-')) {
         const { data } = await axios.get(`${API_URL}/api/profile`, {
           headers: { Authorization: `Bearer ${token}` },
         });
@@ -140,7 +140,7 @@ const Profile = () => {
     setSavingDetails(true);
     try {
       const token = localStorage.getItem('eatlays_token');
-      if (token && !token.startsWith('demo-jwt')) {
+      if (token && !token.startsWith('demo-')) {
         const { data } = await axios.put(`${API_URL}/api/profile`, editFormData, {
           headers: { Authorization: `Bearer ${token}` },
         });
@@ -175,7 +175,7 @@ const Profile = () => {
     setSaving(true);
     try {
       const token = localStorage.getItem('eatlays_token');
-      if (token && !token.startsWith('demo-jwt')) {
+      if (token && !token.startsWith('demo-')) {
         const { data } = await axios.put(
           `${API_URL}/api/profile/preferences`,
           { department, favoriteFoods },
@@ -230,7 +230,7 @@ const Profile = () => {
 
     try {
       const token = localStorage.getItem('eatlays_token');
-      if (token && !token.startsWith('demo-jwt')) {
+      if (token && !token.startsWith('demo-')) {
         const formData = new FormData();
         formData.append('image', file);
 
@@ -262,7 +262,7 @@ const Profile = () => {
     if (!window.confirm('Are you sure you want to remove your profile photo?')) return;
     try {
       const token = localStorage.getItem('eatlays_token');
-      if (token && !token.startsWith('demo-jwt')) {
+      if (token && !token.startsWith('demo-')) {
         await axios.delete(`${API_URL}/api/profile/image`, {
           headers: { Authorization: `Bearer ${token}` },
         });

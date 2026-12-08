@@ -1,0 +1,82 @@
+flowchart LR
+    %% Actors
+    ST(["Student / Customer<br/>(STUDENT / TEACHER / VISITOR)"])
+    VN(["Restaurant / Vendor<br/>(VENDOR)"])
+    DP(["Delivery Partner<br/>(DELIVERY_PARTNER)"])
+    CA(["Campus Administrator<br/>(ADMIN)"])
+    MA(["Master Administrator<br/>(MASTER_ADMIN)"])
+
+    subgraph SYS["EatLays Unified Campus Platform"]
+        direction TB
+
+        subgraph AUTH["Shared Auth, Profile & DPDP Privacy"]
+            UC1(("Register & Login<br/>(JWT + tokenVersion)"))
+            UC2(("Manage Profile &<br/>DPDP Privacy Controls"))
+        end
+
+        subgraph STQ["Module 1: Skip the Queue"]
+            UC3(("Browse Campus Kitchens<br/>& Live Menus"))
+            UC4(("Manage Tray & Place<br/>Takeaway/Dine-In Order"))
+            UC5(("Simulate Demo Payment<br/>(UPI / Card / Cash)"))
+            UC6(("Track Order &<br/>Pickup Counter PIN"))
+            UC7(("Manage Owned Outlets,<br/>Menus & Order Queue"))
+        end
+
+        subgraph MM["Module 2: Minute Man"]
+            UC8(("Select Hostel/Block &<br/>Browse 148-SKU Catalogue"))
+            UC9(("Validate Cart & Place<br/>Idempotent Order"))
+            UC10(("Atomic Stock Reserve &<br/>3-Wave Allocation"))
+            UC11(("Apply for Partner &<br/>Toggle Availability"))
+            UC12(("Accept/Reject Wave &<br/>Verify 4-Digit OTP"))
+            UC13(("Manage Hostels, Hubs,<br/>Inventory & Partners"))
+        end
+
+        subgraph FIN["Master Financial Governance"]
+            UC14(("Inspect 6 Read-Only<br/>Financial Ledgers"))
+            UC15(("Manage Weekly Batches<br/>& Manual Payouts"))
+            UC16(("Live Razorpay Checkout &<br/>Auto Payouts [Planned]"))
+        end
+    end
+
+    %% Student associations
+    ST --- UC1
+    ST --- UC2
+    ST --- UC3
+    ST --- UC4
+    ST --- UC6
+    ST --- UC8
+    ST --- UC9
+
+    %% Vendor associations
+    VN --- UC1
+    VN --- UC7
+
+    %% Delivery Partner associations
+    DP --- UC1
+    DP --- UC11
+    DP --- UC12
+
+    %% Campus Admin associations
+    CA --- UC1
+    CA --- UC13
+
+    %% Master Admin associations
+    MA --- UC1
+    MA --- UC13
+    MA --- UC14
+    MA --- UC15
+
+    %% Include / Extend relationships
+    UC4 -. "«include»" .-> UC1
+    UC4 -. "«extend»" .-> UC5
+    UC9 -. "«include»" .-> UC10
+    UC9 -. "«extend»" .-> UC5
+    UC12 -. "«include»<br/>Accrues 1500 paise" .-> UC15
+    UC5 -. "«extend» [Future]" .-> UC16
+
+    classDef actor fill:#1E3A5F,stroke:#0F172A,color:#FFFFFF,font-weight:bold
+    classDef uc fill:#FFFFFF,stroke:#1E3A5F,stroke-width:1.5px,color:#0F172A
+    classDef planned fill:#FFFBEB,stroke:#B45309,stroke-dasharray:5 5,color:#78350F
+    class ST,VN,DP,CA,MA actor
+    class UC1,UC2,UC3,UC4,UC5,UC6,UC7,UC8,UC9,UC10,UC11,UC12,UC13,UC14,UC15 uc
+    class UC16 planned
